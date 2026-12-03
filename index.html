@@ -121,6 +121,13 @@ input[type=range].sl{width:100%;accent-color:var(--y)}
 .empty{padding:60px 20px;text-align:center;opacity:.55;line-height:1.4}
 canvas.c-ico{width:min(100%,460px);height:auto}
 .note{opacity:.55;font-size:14px;margin-top:22px}
+
+/* --- v1.18: zakładki w jednej linii na komputerze + numer wersji --- */
+@media(min-width:641px){
+  .tabs{flex-wrap:nowrap}
+  .tab{flex:0 1 auto;white-space:nowrap;font-size:clamp(13px,1.9vw,19px);padding:9px clamp(6px,1.4vw,16px);clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,0 100%)}
+}
+.appver{position:fixed;right:10px;bottom:6px;z-index:5;color:#8a8a8a;font:500 12px/1 Rajdhani,system-ui,sans-serif;letter-spacing:.06em;opacity:.75;pointer-events:none;user-select:none}
 </style>
 </head>
 <body>
@@ -1000,6 +1007,7 @@ let CL={on:false};
 let Wv={w:1080,h:1920,cards:[],total:6,sumS:3,tok:0,bgc:null,bgk:'',bgimg:null,dirty:true,pack:0,dur:1.3,hit:3};
 function saveD(){Wv.dirty=true;cloudDirty();try{localStorage.setItem(LS,JSON.stringify(D));dNote('Zapisano na tym komputerze ✓')}catch(e){dNote('Nie udało się zapisać w przeglądarce — pobierz kopię JSON.',true)}}
 const parsePrice=s=>{const v=parseFloat(String(s).replace(/[€\s]/g,'').replace(',','.'));return isFinite(v)&&v>=0?v:null};
+const parseSigned=s=>{const v=parseFloat(String(s).replace(/[\s\u00a0€zł]/g,'').replace(/[\u2212\u2013\u2014]/g,'-').replace(',','.'));return isFinite(v)?v:null};
 
 // --- podpowiedzi
 const dcard=$('dcard'),dac=$('dac');let acItems=[],acIdx=-1,selCard=null;
@@ -1274,7 +1282,7 @@ async function zipFiles(items){
   return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:'application/zip'});
 }
 async function genPack(p){
-  const mt=pmeta(p),start=parsePrice(mt.gstart);
+  const mt=pmeta(p),start=mt.gstart==null?null:parseSigned(mt.gstart);
   if(start==null){dMsg('Wpisz cenę początkową (zł) dla tej paczki.',true);return}
   if(exporting||genBusy){dMsg('Trwa inny eksport — poczekaj chwilę.',true);return}
   const v1=mt.gscene==='v1',sc=v1?scenes.counter:scenes.v2,fmtId=mt.gfmt||'mp4';
@@ -1303,7 +1311,7 @@ function genPanel(p){
   if(!genOpen[p])return null;
   const mt=D.meta[p]||{},g=GEN[p];
   const st=el('input',{type:'text',inputmode:'decimal',placeholder:'np. 150',value:mt.gstart!=null?String(mt.gstart):'',style:'width:110px'});
-  st.onchange=()=>{const v=parsePrice(st.value),m=pmeta(p);if(v==null)delete m.gstart;else m.gstart=v;saveD()};
+  st.onchange=()=>{const v=parseSigned(st.value),m=pmeta(p);if(v==null)delete m.gstart;else{m.gstart=v;st.value=String(v)}saveD()};
   const sel=el('select',null,el('option',{value:'v2',text:'Licznik v2'}),el('option',{value:'v1',text:'Licznik v1'}));sel.value=mt.gscene||'v2';sel.onchange=()=>{pmeta(p).gscene=sel.value;saveD()};
   const fm=el('select',null,...['mp4','gif','png','apng'].map(x=>el('option',{value:x,text:x.toUpperCase()})));fm.value=mt.gfmt||'mp4';fm.onchange=()=>{pmeta(p).gfmt=fm.value;saveD()};
   const list=el('div',{class:'genl'});
@@ -1416,6 +1424,8 @@ loadD();buildDB();$('dpack').value=D.lastPack||1;showPrev(null);renderD();
 
 /* ======================= SCENY, ODTWARZANIE ======================= */
 /* ---------- SKANER KART ---------- */
+// TODO (do poprawy później): przy nagraniach H.264 z drugiego telefonu skaner łapie wszystkie karty, ale czasem liczy powtórki
+// albo zalicza rozmazaną klatkę — na razie usuwane ręcznie. Pomysł: porównywać z poprzednią kartą i odrzucać klatki o niskiej ostrości.
 const NK='cp_numidx_v1';let NUM={};try{NUM=JSON.parse(localStorage.getItem(NK)||'{}')||{}}catch(e){}
 const saveNum=()=>{try{localStorage.setItem(NK,JSON.stringify(NUM))}catch(e){}};
 function numIdxAdd(slug,l){let ch=false;for(const x of l||[]){if(!/Welcome to Night City/.test(x.set||''))continue;const k=String(x.num||'').replace(/^[^\d]*/,'').replace(/[a-z]+$/i,'');if(/^\d{3}$/.test(k)&&!NUM[k]){NUM[k]=slug;ch=true}}if(ch)saveNum()}
@@ -1860,26 +1870,30 @@ async function cloudStart(cfg){
 function cloudListen(){
   cloudStop();CL.root=CL.db.collection('users').doc(CL.user.uid);CL.on=true;CL.snap={};CL.synced=false;CL.dirty=false;CL.pushing=false;CL.last={e:{},a:{},m:null,s:null};CL.unsub=[];
   let ch=false;D.entries.forEach(e=>{if(e.id<1e12){e.id=uid();ch=true}});if(ch)localSave();   // stare numery (1,2,3…) zamieniamy na unikalne, żeby karty z dwóch urządzeń się nie myliły
-  for(const k of['e','a','m'])CL.unsub.push(CL.root.collection(k).onSnapshot(sn=>{if(sn.metadata&&sn.metadata.hasPendingWrites)return;CL.snap[k]=sn;cloudApply()},e=>cmsg('Błąd chmury: '+(e.message||e),true)));
+  for(const k of['e','a','m'])CL.unsub.push(CL.root.collection(k).onSnapshot(sn=>{CL.snap[k]=sn;if(sn.metadata&&sn.metadata.hasPendingWrites)return;cloudApply()},e=>cmsg('Błąd chmury: '+(e.message||e),true)));
   cmsg('Łączę z chmurą…');
 }
 function cloudApply(){
   if(CL.dirty||CL.pushing||!CL.on)return;const S=CL.snap;if(!S.e||!S.a||!S.m)return;
-  CL.applying=true;let needPush=false;
+  const ae=document.activeElement;   // ktoś właśnie pisze w zakładce Dane — odłóż zastosowanie zmian z chmury, żeby nie zniknęła wpisywana liczba
+  if(CL.synced&&ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.closest&&ae.closest('#tab-data')&&(CL.defer=(CL.defer||0)+1)<=20){clearTimeout(CL.dt);CL.dt=setTimeout(cloudApply,700);return}
+  CL.defer=0;CL.applying=true;let needPush=false,changed=!CL.synced;
   try{
     const cloud=[];S.e.forEach(d=>cloud.push(d.data()));cloud.sort((a,b)=>(a.o||0)-(b.o||0));
     const ids=new Set(cloud.map(x=>String(x.id))),loc=CL.synced?[]:D.entries.filter(e=>!ids.has(String(e.id)));
-    D.entries=cloud.map(({o,...r})=>r).concat(loc);if(loc.length)needPush=true;
+    const newE=cloud.map(({o,...r})=>r).concat(loc);if(loc.length)needPush=true;
+    if(newE.length!==D.entries.length||newE.some((e,i)=>ser(e,i)!==ser(D.entries[i],i))){D.entries=newE;changed=true}
     CL.last.e={};cloud.forEach(x=>{CL.last.e[String(x.id)]=ser(x,x.o)});
     let mp=null,ms=null;S.m.forEach(d=>{if(d.id==='packs')mp=d.data().json;if(d.id==='settings')ms=d.data().json});
-    if(mp!=null){D.meta=JSON.parse(mp||'{}');CL.last.m=mp}else if(Object.keys(D.meta||{}).length)needPush=true;
+    if(mp!=null){if(mp!==JSON.stringify(D.meta||{})){D.meta=JSON.parse(mp||'{}');changed=true}CL.last.m=mp}else if(Object.keys(D.meta||{}).length)needPush=true;
     const art={};S.a.forEach(d=>{art[d.id]=d.data().u});
-    if(Object.keys(art).length||CL.synced){artCustom=art;try{localStorage.setItem(ACUS_KEY,JSON.stringify(artCustom))}catch(e){}}
+    if(Object.keys(art).length||CL.synced){if(JSON.stringify(art)!==JSON.stringify(artCustom)){artCustom=art;try{localStorage.setItem(ACUS_KEY,JSON.stringify(artCustom))}catch(e){}changed=true}}
     CL.last.a=Object.assign({},artCustom);if(Object.keys(artCustom).some(k=>!(k in art)))needPush=true;
     if(!CL.synced){
       if(ms!=null){SETT=JSON.parse(ms||'{}');try{localStorage.setItem(SET_KEY,JSON.stringify(SETT))}catch(e){}restoreSettings();readCounter();readIntro();readV2();readIcon();CL.last.s=ms}else needPush=true;
     }
-    localSave();Wv.dirty=true;renderD();CL.synced=true;
+    if(changed){localSave();Wv.dirty=true;renderD()}
+    CL.synced=true;
     cmsg('Połączono z chmurą ✓ ('+D.entries.length+' kart) · '+(CL.user&&CL.user.email||''));
   }catch(e){cmsg('Błąd odczytu z chmury: '+(e.message||e),true)}
   CL.applying=false;if(needPush)cloudDirty();
@@ -2007,5 +2021,6 @@ $('resetset').onclick=async()=>{
 })();
 })();
 </script>
+<div class="appver" id="appver">v1.18</div>
 </body>
 </html>
