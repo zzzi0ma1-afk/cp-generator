@@ -85,7 +85,7 @@ summary{cursor:pointer;color:var(--y);font-weight:700;text-transform:uppercase;l
 .genp .gf{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.genp .gf label{display:flex;flex-direction:column;gap:2px;font-size:13px}
 .genl{display:flex;flex-direction:column;gap:4px}.genl .gi{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:3px 6px;background:#14060a}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid var(--y);border-top-color:transparent;border-radius:50%;animation:spn .8s linear infinite;vertical-align:middle;margin-right:6px}@keyframes spn{to{transform:rotate(360deg)}}
-.srow{display:flex;gap:10px;align-items:flex-start;padding:8px;background:#14060a;margin-bottom:6px}.srow>img{width:72px;border:1px solid var(--line);flex:none}
+.srow{display:flex;gap:10px;align-items:flex-start;padding:8px;background:#14060a;margin-bottom:6px}.srow>img{width:120px;border:1px solid var(--line);flex:none}
 .sinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}.sinfo input.err{border-color:#ff3c5a}.sinfo .alts{display:flex;gap:6px;flex-wrap:wrap}.srow .sn{opacity:.6;width:24px;text-align:right;flex:none}
 .pos{color:#39ff6a}.neg{color:#ff5a7e}.pdelta{font-size:14px;padding:1px 8px;white-space:nowrap}
 .chartbox{margin:12px 0;border:1px solid var(--line);background:#14060a;padding:8px}.chartbox canvas{width:100%;display:block}
@@ -222,10 +222,11 @@ canvas.c-ico{width:min(100%,460px);height:auto}
     <div class="export" style="flex-wrap:wrap;margin-bottom:10px">
       <button class="primary" id="skcam" type="button">📷 Włącz kamerę</button><button class="primary" id="skshot" type="button" disabled>📸 Skanuj kartę</button>
       <label class="filebtn">🖼 Zdjęcia<input id="skimg" type="file" accept="image/*" multiple hidden></label>
-      <label class="filebtn">🎞 Nagranie<input id="skvid" type="file" accept="video/*" hidden></label>
+      <label class="filebtn">🎞 Nagranie (auto)<input id="skvid" type="file" accept="video/*" hidden></label>
+      <label class="filebtn">🎞 Nagranie → ręcznie<input id="skvidm" type="file" accept="video/*" hidden></label>
       <button class="mini" id="skstop" type="button" style="display:none">■ Stop</button>
     </div>
-    <div class="grid"><label>Nagranie: próbkowanie co (s)<input id="skint" type="text" inputmode="decimal" value="0.5"></label>
+    <div class="grid"><label>Nagranie: co ile sekund klatka<input id="skint" type="text" inputmode="decimal" value="0.5"></label>
       <label>&nbsp;<button class="mini" id="skidx" type="button">Zbuduj indeks numerów kart</button></label></div>
     <video id="skcamv" playsinline muted style="display:none;max-width:100%;max-height:320px;margin:8px 0"></video><video id="skvv" muted playsinline style="display:none"></video>
     <p class="note" id="skmsg"></p><div id="sklist"></div><div class="export" id="skbar" style="flex-wrap:wrap"></div><datalist id="sknames"></datalist>
@@ -1426,7 +1427,7 @@ function analyzeOCR(data,W,H,num,video){
   const words=(data.words||[]).filter(w=>w.text&&w.text.trim()&&(w.confidence==null||w.confidence>25));
   const toks=[...new Set(words.flatMap(w=>normS(w.text).split(' ')).filter(t=>t.length>=2))];
   const scored=DB.map(c=>({c,s:scoreName(toks,c)})).sort((a,b)=>b.s-a.s),top=scored[0];
-  const alts=scored.filter(x=>x.s>=.45).slice(0,3).map(x=>x.c);let card=null,conf=0,how='';
+  const alts=scored.filter(x=>x.s>=.35).slice(0,3).map(x=>x.c);let card=null,conf=0,how='';
   if(top&&top.s>=.75){card=top.c;conf=top.s;how='nazwa'}
   const numCard=num&&NUM[num]&&bySlug[NUM[num]]||null;
   if(numCard){
@@ -1434,7 +1435,7 @@ function analyzeOCR(data,W,H,num,video){
     else if(!card&&!video){if(top&&top.s>=.45&&alts.includes(numCard)){card=numCard;conf=Math.max(.8,top.s);how='numer '+num+' + nazwa (częściowo)'}else{card=numCard;conf=.6;how='numer '+num+' (sprawdź: nazwa nieodczytana)'}}
     else if(card&&!alts.includes(numCard))alts.push(numCard);
   }
-  return{card,conf,how,alts,top:top?top.s:0,num:num||'',raw:(data.text||words.map(w=>w.text).join(' ')).replace(/\s+/g,' ').trim().slice(0,120)};
+  return{card,conf,how,alts,cand:scored.filter(x=>x.s>=.35).slice(0,3),top:top?top.s:0,num:num||'',raw:(data.text||words.map(w=>w.text).join(' ')).replace(/\s+/g,' ').trim().slice(0,120)};
 }
 let tessP=null,tessW=null;
 function loadTess(){if(window.Tesseract)return Promise.resolve(window.Tesseract);if(tessP)return tessP;
@@ -1479,7 +1480,7 @@ async function scanSource(src,label,video){
   const d1=await ocrCanvas(gr),d2=await ocrCanvas(br),data={words:(d1.words||[]).concat(d2.words||[]),text:(d1.text||'')+' '+(d2.text||'')};
   let r=analyzeOCR(data,cc.width,cc.height,null,video);
   if(r.top<.95){let num=null;try{num=await readNumber(cc)}catch(e){}if(num)r=analyzeOCR(data,cc.width,cc.height,num,video)}
-  const th=document.createElement('canvas');th.width=120;th.height=Math.max(1,Math.round(120*H0/W0));th.getContext('2d').drawImage(src,0,0,th.width,th.height);
+  const th=document.createElement('canvas');th.width=200;th.height=Math.max(1,Math.round(200*H0/W0));th.getContext('2d').drawImage(src,0,0,th.width,th.height);
   return Object.assign({id:++SCN.id,thumb:th.toDataURL('image/jpeg',.7),label},r);
 }
 function findCardByText(t){const n=normS(t);if(!n)return null;if(byNorm[n])return byNorm[n];const h=DB.find(c=>c.s&&c.s.includes(n));if(h)return h;const sc=DB.map(c=>({c,s:scoreName(n.split(' '),c)})).sort((a,b)=>b.s-a.s)[0];return sc&&sc.s>=.7?sc.c:null}
@@ -1489,7 +1490,7 @@ function renderScan(){
   SCN.items.forEach((it,i)=>{
     const inp=el('input',{type:'text',list:'sknames',placeholder:'wpisz lub wybierz kartę',value:it.card?it.card.name:'',style:'width:100%'});
     inp.onchange=()=>{const c=findCardByText(inp.value);if(c){it.card=c;it.how='poprawione ręcznie';renderScan()}else inp.classList.add('err')};
-    const info=it.card?el('div',{},'Wykryto: ',el('b',{text:it.card.name}),el('span',{class:'tl',text:' ('+it.how+(it.conf?', '+Math.round(it.conf*100)+'%':'')+')'})):el('div',{class:'neg'},'Nie rozpoznano. Odczytano: „'+(it.raw||'—')+'”');
+    const info=it.card?el('div',{},'Wykryto: ',el('b',{text:it.card.name}),el('span',{class:'tl',text:' ('+it.how+(it.conf?', '+Math.round(it.conf*100)+'%':'')+')'})):el('div',{class:'neg'},it.alts.length?'Niepewne — wybierz właściwą kartę z propozycji poniżej':'Nie rozpoznano.',it.raw?el('span',{class:'tl',text:' Odczytano: „'+it.raw.slice(0,60)+'”'}):null);
     const alts=el('div',{class:'alts'});it.alts.filter(c=>c!==it.card).forEach(c=>alts.append(el('button',{class:'mini',type:'button',text:c.name,onclick:()=>{it.card=c;it.how='wybrane z propozycji';renderScan()}})));
     L.append(el('div',{class:'srow'},el('span',{class:'sn',text:(i+1)+'.'}),el('img',{src:it.thumb,alt:''}),el('div',{class:'sinfo'},info,inp,alts),it.card?thumb(it.card,{fetch:false}):el('span'),
       el('button',{class:'mini',type:'button',title:'Usuń z listy',text:'✕',onclick:()=>{SCN.items.splice(i,1);renderScan()}})));
@@ -1518,25 +1519,67 @@ $('skstop').onclick=()=>{SCN.stop=true};
 $('skcam').onclick=async()=>{
   const v=$('skcamv');
   if(SCN.cam){SCN.cam.getTracks().forEach(t=>t.stop());SCN.cam=null;v.style.display='none';$('skshot').disabled=true;$('skcam').textContent='📷 Włącz kamerę';return}
-  try{SCN.cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920}}});v.srcObject=SCN.cam;v.style.display='block';await v.play();$('skshot').disabled=false;$('skcam').textContent='⏹ Wyłącz kamerę';skmsg('Ułóż kartę w kadrze (nazwa i numer w rogu widoczne) i kliknij „Skanuj kartę”.')}
+  try{v.removeAttribute('src');v.controls=false;SCN.cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920}}});v.srcObject=SCN.cam;v.style.display='block';await v.play();$('skshot').disabled=false;$('skcam').textContent='⏹ Wyłącz kamerę';skmsg('Ułóż kartę w kadrze (nazwa i numer w rogu widoczne) i kliknij „Skanuj kartę”.')}
   catch(e){skmsg('Brak dostępu do kamery ('+(e.message||e)+'). Możesz wczytać zdjęcia.',true)}
 };
 $('skshot').onclick=()=>guard(async()=>{skmsg('Odczytuję kartę…');SCN.items.push(await scanSource($('skcamv'),'kamera'));skmsg('Gotowe — sprawdź wynik niżej.')});
+$('skvidm').onchange=e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;const v=$('skcamv');
+  if(SCN.cam){SCN.cam.getTracks().forEach(t=>t.stop());SCN.cam=null;$('skcam').textContent='📷 Włącz kamerę'}
+  v.srcObject=null;v.src=URL.createObjectURL(f);v.controls=true;v.muted=true;v.style.display='block';v.style.maxHeight='460px';$('skshot').disabled=false;
+  v.onerror=()=>skmsg('Przeglądarka nie odtwarza tego nagrania (często to format HEVC/H.265). Zamień je na H.264 (MP4).',true);
+  skmsg('Odtwórz nagranie i zatrzymaj na karcie (suwak lub spacja), potem kliknij „📸 Skanuj kartę”. Każda zeskanowana klatka trafia na listę poniżej, gdzie możesz poprawić nazwę.');
+};
 $('skimg').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;guard(async()=>{let n=0;for(const f of fs){if(SCN.stop)break;skmsg('Odczytuję zdjęcie '+(++n)+'/'+fs.length+'…');const im=new Image();const url=URL.createObjectURL(f);await new Promise((r,j)=>{im.onload=r;im.onerror=()=>j(new Error('Nie mogę odczytać pliku '+f.name));im.src=url});SCN.items.push(await scanSource(im,f.name));URL.revokeObjectURL(url);renderScan()}skmsg('Gotowe — '+n+' zdjęć. Sprawdź wyniki niżej.')})};
-$('skvid').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;guard(async()=>{
-  const v=$('skvv');v.src=URL.createObjectURL(f);await new Promise((r,j)=>{v.onloadedmetadata=r;v.onerror=()=>j(new Error('Nie mogę odczytać tego nagrania.'))});
-  const step=clamp(num($('skint').value)||.5,.2,3),dur=v.duration,fc=document.createElement('canvas'),sg=document.createElement('canvas');fc.width=v.videoWidth;fc.height=v.videoHeight;sg.width=sg.height=16;
-  const sx=sg.getContext('2d',{willReadFrequently:true});let prev=null,last=null,moved=true,found=0;
-  const sig=()=>{sx.drawImage(fc,0,0,16,16);const d=sx.getImageData(0,0,16,16).data,o=new Float32Array(768);for(let i=0;i<256;i++){o[i*3]=d[i*4];o[i*3+1]=d[i*4+1];o[i*3+2]=d[i*4+2]}return o};
-  const diff=(a,b)=>{let t=0;for(let i=0;i<768;i++)t+=Math.abs(a[i]-b[i]);return t/768};
-  for(let t=0;t<dur&&!SCN.stop;t+=step){
-    v.currentTime=Math.min(t,dur-.05);await new Promise(r=>{v.onseeked=r});fc.getContext('2d').drawImage(v,0,0);
-    const s=sig(),dm=prev?diff(s,prev):99;prev=s;if(dm>12){moved=true;continue}
-    if(dm<=6&&moved&&(!last||diff(s,last)>15)){const it=await scanSource(fc,'t='+t.toFixed(1)+' s',true);it.t=t;moved=false;last=s;const key=x=>x&&(x.card||x.alts[0])?(x.card||x.alts[0]).name:'',pv=SCN.items[SCN.items.length-1];
-      if((it.card||it.alts.length)&&!(pv&&pv.t!=null&&key(pv)===key(it)&&t-pv.t<4)){SCN.items.push(it);found++;renderScan()}}
-    skmsg('Nagranie: '+t.toFixed(1)+' / '+dur.toFixed(1)+' s — znaleziono '+found);
+const POOL=[],poolFree=[],poolQ=[];
+async function poolInit(n){const T=await loadTess();while(POOL.length<n){const w=await T.createWorker('eng');await w.setParameters({tessedit_pageseg_mode:'11',preserve_interword_spaces:'1'});POOL.push(w);poolFree.push(w)}}
+function poolPump(){while(poolFree.length&&poolQ.length){const w=poolFree.pop(),j=poolQ.shift();w.recognize(j.cv).then(r=>j.res(r.data),()=>j.res({words:[],text:''})).then(()=>{poolFree.push(w);poolPump()})}}
+const ocrPool=cv=>new Promise(res=>{poolQ.push({cv,res});poolPump()});
+async function analyzeFrame(cc,t){
+  const gr=document.createElement('canvas');gr.width=cc.width;gr.height=cc.height;const gx=gr.getContext('2d');try{gx.filter='grayscale(1) contrast(1.35)'}catch(e){}gx.drawImage(cc,0,0);gx.filter='none';
+  const br=document.createElement('canvas');br.width=cc.width;br.height=cc.height;const bx=br.getContext('2d');bx.drawImage(cc,0,0);
+  const id=bx.getImageData(0,0,br.width,br.height),dd=id.data;for(let i=0;i<dd.length;i+=4){const v=.299*dd[i]+.587*dd[i+1]+.114*dd[i+2]>205?0:255;dd[i]=dd[i+1]=dd[i+2]=v}bx.putImageData(id,0,0);
+  gr._t=br._t=t;
+  const[d1,d2]=await Promise.all([ocrPool(gr),ocrPool(br)]);
+  const r=analyzeOCR({words:(d1.words||[]).concat(d2.words||[]),text:(d1.text||'')+' '+(d2.text||'')},cc.width,cc.height,null,true);
+  let th=null;if(r.cand.length&&r.cand[0].s>=.45){const c=document.createElement('canvas');c.width=200;c.height=Math.max(1,Math.round(200*cc.height/cc.width));c.getContext('2d').drawImage(cc,0,0,c.width,c.height);th=c.toDataURL('image/jpeg',.7)}
+  return{t,cand:r.cand,raw:r.raw,th};
+}
+// kolejne klatki z tą samą kartą zlewamy w jedną pozycję; niepewne sąsiadujące wyniki łączymy w jedną z propozycjami
+function buildItems(res,step){
+  const runs=[];let cur=null;
+  for(const r of res){
+    const top=r.cand[0];if(!top||top.s<.45)continue;
+    if(cur&&cur.c===top.c&&r.t-cur.t1<=step*3+.01){cur.t1=r.t;cur.n++;if(top.s>cur.max){cur.max=top.s;cur.th=r.th;cur.raw=r.raw}r.cand.slice(1).forEach(x=>cur.alt.set(x.c,Math.max(cur.alt.get(x.c)||0,x.s)))}
+    else{if(cur)runs.push(cur);cur={c:top.c,t0:r.t,t1:r.t,n:1,max:top.s,th:r.th,raw:r.raw,alt:new Map(r.cand.slice(1).map(x=>[x.c,x.s]))}}
   }
-  skmsg('Gotowe — znaleziono '+found+' kart. Sprawdź wyniki niżej i popraw te, które nie zostały rozpoznane.');URL.revokeObjectURL(v.src);
+  if(cur)runs.push(cur);
+  const items=[];
+  for(const run of runs){
+    const strong=run.max>=.85||(run.n>=2&&run.max>=.75),pv=items[items.length-1],alts=[...run.alt.entries()].sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0]);
+    if(strong)items.push({card:run.c,conf:run.max,how:'nazwa (wideo, '+run.t0.toFixed(1)+' s)',alts:[run.c,...alts],t:run.t0,t1:run.t1,thumb:run.th,raw:run.raw,weak:false});
+    else if(pv&&pv.weak&&run.t0-pv.t1<=1.0){if(!pv.alts.includes(run.c))pv.alts.push(run.c);pv.t1=run.t1}
+    else if(run.max>=.5||(run.n>=2&&run.max>=.45))items.push({card:null,conf:0,how:'',alts:[run.c,...alts],t:run.t0,t1:run.t1,thumb:run.th,raw:run.raw,weak:true});
+  }
+  return items.map(it=>Object.assign({id:++SCN.id,label:'t='+it.t.toFixed(1)+' s'},it));
+}
+$('skvid').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;guard(async()=>{
+  const v=$('skvv');v.src=URL.createObjectURL(f);await new Promise((r,j)=>{v.onloadedmetadata=r;v.onerror=()=>j(new Error('Przeglądarka nie odtwarza tego nagrania (często to format HEVC/H.265). Zamień nagranie na H.264 (MP4) albo użyj opcji „Nagranie → ręcznie” w innej przeglądarce.'))});
+  if(!v.videoWidth)throw new Error('Przeglądarka nie odtwarza tego nagrania (często to format HEVC/H.265). Zamień nagranie na H.264 (MP4) albo użyj opcji „Nagranie → ręcznie” w innej przeglądarce.');
+  const step=clamp(num($('skint').value)||.5,.3,3),dur=v.duration,np=clamp(Math.floor((navigator.hardwareConcurrency||4)/2),1,3),total=Math.max(1,Math.floor(dur/step)),k=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight));
+  skmsg('Ładuję silnik odczytu…');await poolInit(np);
+  const jobs=[],res=[];let done=0;const t0=Date.now();
+  const upd=()=>{const el=(Date.now()-t0)/1000,eta=done?Math.round(el/done*(total-done)):0;skmsg('Nagranie: przeanalizowano '+done+' / '+total+' klatek ('+Math.round(100*done/total)+'%)'+(done>3?', zostało ok. '+eta+' s':'')+'. Przycisk „Stop” przerywa analizę.')};
+  for(let i=0;i<total&&!SCN.stop;i++){
+    const t=Math.min(i*step,dur-.05);v.currentTime=t;await new Promise(r=>{let ok=false;const h=()=>{if(!ok){ok=true;r()}};v.onseeked=h;setTimeout(h,3000)});
+    const cc=document.createElement('canvas');cc.width=Math.round(v.videoWidth*k);cc.height=Math.round(v.videoHeight*k);cc.getContext('2d').drawImage(v,0,0,cc.width,cc.height);
+    if(i===2||i===Math.floor(total/2)){const px=cc.getContext('2d').getImageData(0,0,cc.width,cc.height).data;let sum=0,n=0;for(let q=0;q<px.length;q+=4*997){sum+=px[q]+px[q+1]+px[q+2];n+=3}if(sum/n<6)throw new Error('Klatki z nagrania są czarne — przeglądarka nie dekoduje tego formatu (HEVC/H.265?). Zamień nagranie na H.264 (MP4).')}
+    jobs.push(analyzeFrame(cc,t).then(r=>{res.push(r);done++;upd()}));
+    while(jobs.length-done>=np*2)await new Promise(r=>setTimeout(r,40));
+  }
+  await Promise.all(jobs);res.sort((a,b)=>a.t-b.t);
+  const items=buildItems(res,step);SCN.items.push(...items);renderScan();URL.revokeObjectURL(v.src);
+  const ok=items.filter(x=>x.card).length;skmsg('Gotowe — znaleziono '+items.length+' kart: '+ok+' rozpoznanych pewnie, '+(items.length-ok)+' do sprawdzenia (wybierz właściwą z propozycji lub wpisz nazwę). Przejrzyj listę, bo mogło coś umknąć.');
 })};
 $('skidx').onclick=()=>guard(async()=>{
   const cs=DB.filter(c=>c.slug);let i=0,done=0;skmsg('Buduję indeks numerów… 0/'+cs.length);
