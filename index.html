@@ -134,7 +134,7 @@ canvas.c-ico{width:min(100%,460px);height:auto}
 .boxg{border:1px solid var(--y);margin:0 0 18px;background:rgba(252,238,10,.03)}
 .boxh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:rgba(252,238,10,.08)}.boxh .pname{flex:1;min-width:200px;font-size:18px}
 .boxicon{width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;background:#14060a;border:1px dashed var(--line);clip-path:none;cursor:pointer;font-size:20px;flex:none;overflow:hidden}.boxicon img{width:100%;height:100%;object-fit:cover}
-.boxbody{padding:8px 10px}.boxbody .grp{margin-bottom:12px}.chopts{display:flex;gap:16px;flex-wrap:wrap;padding:4px 6px 8px;font-size:14px}.chopts label{display:flex;flex-direction:row;gap:6px;align-items:center;text-transform:none;letter-spacing:0;color:#f3ecd0;font-size:15px}.chopts input{width:16px;height:16px;margin:0;accent-color:var(--y)}.chartnote{margin:4px 8px 0;font-size:13px;opacity:.6}
+.boxbody{padding:8px 10px}.boxbody .grp{margin-bottom:12px}.chopts{display:flex;gap:16px;flex-wrap:wrap;padding:4px 6px 8px;font-size:14px}.chopts label{display:flex;gap:6px;align-items:center}
 /* rarity */
 .rar{display:inline-flex;align-items:center;margin-right:7px;vertical-align:middle;cursor:help;color:var(--rc,#9fb0b5)}.rar svg{width:18px;height:18px}
 .r-common{--rc:#9fb0b5}.r-uncommon{--rc:#3ddc84}.r-rare{--rc:#3aa0ff}.r-epic{--rc:#b05cff}.r-secret{--rc:#ff3c8c}.r-iconic{--rc:#ffb020}.r-nova{--rc:#ffffff}
@@ -344,7 +344,7 @@ canvas.c-ico{width:min(100%,460px);height:auto}
     </div>
     <div class="grid" style="margin-bottom:10px"><label>Cena paczki (zł)<input id="dpackcost" type="text" inputmode="decimal" value="22"></label><label>Kurs € → zł<input id="drate" type="text" inputmode="decimal" value="4.25"></label><label>&nbsp;<button type="button" id="drfetch" class="mini">↻ kurs z NBP</button></label><label>&nbsp;<button type="button" id="drefr" class="mini">↻ Odśwież ceny kart</button></label></div>
     <div class="stats" id="dstats"></div>
-    <div class="chartbox"><div class="chopts"><label><input id="chA" type="checkbox" checked> ceny z chwili dodania</label><label><input id="chR" type="checkbox"> ceny po odświeżeniu</label></div><canvas id="dchart" height="240"></canvas><p class="chartnote">Paczka spada o swój koszt, każda karta podnosi bilans o swoją cenę. Zaznacz, które ceny pokazać.</p></div>
+    <div class="chartbox"><div class="chopts"><label><input id="chA" type="checkbox" checked> ceny z chwili dodania</label><label><input id="chR" type="checkbox"> ceny po odświeżeniu</label></div><canvas id="dchart" height="240"></canvas></div>
     <div class="seg">
       <button type="button" class="on" data-dv="boxes">Wg boxów</button>
       <button type="button" data-dv="packs">Wg paczek</button>
@@ -1370,7 +1370,7 @@ function drawChart(){
   const build=m=>{let v=0;const pts=[[0,0]];ids.forEach(p=>{if(m==='a')marks.push([pts.length,p]);v-=pcost(p);pts.push([pts.length,v]);g[p].forEach(e=>{v+=pr(e,m)*RT;pts.push([pts.length,v])})});return pts};
   const series=[];if(R)series.push({m:'r',pts:build('r'),lw:2,dash:[6,4],al:.95});if(A)series.push({m:'a',pts:build('a'),lw:2.8,dash:[],al:1});
   if(!A&&R)ids.forEach((p,i)=>{});
-  x.font='13px Rajdhani,sans-serif';x.fillStyle='#f3ecd0';x.fillText('Bilans sesji (zł)'+(A&&R?' · ciągła: z dodania, przerywana: po odświeżeniu':R?' · po odświeżeniu':''),10,16);
+  x.font='13px Rajdhani,sans-serif';x.fillStyle='#f3ecd0';x.fillText('Bilans sesji (zł): paczka spada o swój koszt, każda karta podnosi o swoją cenę'+(A&&R?' · ciągła: z dodania, przerywana: po odświeżeniu':R?' · ceny po odświeżeniu':''),10,16);
   if(!series.length||D.entries.length<1){x.globalAlpha=.6;x.fillText(series.length?'Dodaj karty, aby zobaczyć wykres.':'Zaznacz, które ceny pokazać na wykresie.',10,40);return}
   const ys=series.flatMap(s_=>s_.pts.map(p=>p[1])),lo=Math.min(0,...ys),hi=Math.max(0,...ys),pad=(hi-lo)*.12||1,mn=lo-pad,mx=hi+pad,L=44,Rr=14,T=26,B=24,N=series[0].pts.length;
   const X=i=>L+(W-L-Rr)*i/(N-1),Y=val=>T+(H-T-B)*(1-(val-mn)/(mx-mn));
@@ -2195,6 +2195,6 @@ $('resetset').onclick=async()=>{
 })();
 })();
 </script>
-<div class="appver" id="appver">v1.22</div>
+<div class="appver" id="appver">v1.21</div>
 </body>
 </html>
