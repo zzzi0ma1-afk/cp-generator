@@ -1035,7 +1035,7 @@ const plabel=p=>(ptype(p)==='topper'?'BOX TOPPER #':'PACZKA #')+packOrd(p);
 function dNote(t,err){const n=$('dnote');n.textContent=t||'';n.style.color=err?'#ff5a7e':''}
 function dMsg(t,err){const e=$('dmsg');e.textContent=t||'';e.className='msg'+(err?' err':'')}
 function loadD(){try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j&&Array.isArray(j.entries))D=Object.assign(D,j)}catch(e){}}
-let CL={on:false};
+let CL={on:false},lastUidV=0;
 let Wv={w:1080,h:1920,cards:[],total:6,sumS:3,tok:0,bgc:null,bgk:'',bgimg:null,dirty:true,pack:0,dur:1.3,hit:3};
 function saveD(){Wv.dirty=true;cloudDirty();try{localStorage.setItem(LS,JSON.stringify(D));dNote('Zapisano na tym komputerze ✓')}catch(e){dNote('Nie udało się zapisać w przeglądarce — pobierz kopię JSON.',true)}}
 const parsePrice=s=>{const v=parseFloat(String(s).replace(/[€\s]/g,'').replace(',','.'));return isFinite(v)&&v>=0?v:null};
@@ -1413,10 +1413,9 @@ async function genPack(p){
   const v1=mt.gscene==='v1',sc=v1?scenes.counter:scenes.v2,fmtId=mt.gfmt||'mp4';
   const fn={mp4:exportMP4,gif:exportGIF,png:exportPNG,apng:exportAPNG}[fmtId],ext=fmtId==='mp4'?'mp4':fmtId==='gif'?'gif':'png';
   const cards=D.entries.filter(e=>e.pack===p),RT=rate();
-  const r2=x=>Math.round((x+(x<0?-1:1)*1e-9)*100)/100;
-  const steps=[{label:'Opłata za paczkę',d:r2(-pcost(p)),name:'0 - Koszt paczki'},...cards.map((e,i)=>({label:e.name,d:r2(e.price*RT),name:(i+1)+' - '+e.name}))];
+  const steps=[{label:'Opłata za paczkę',d:-pcost(p),name:'0 - Koszt paczki'},...cards.map((e,i)=>({label:e.name,d:e.price*RT,name:(i+1)+' - '+e.name}))];
   GEN[p]={items:steps.map(x=>({label:x.label,name:x.name,state:'wait'}))};genBusy=true;genCancel=false;renderD();
-  const keep=v1?[$('a').value,$('b').value]:[$('v2a').value,$('v2d').value];let amt=r2(start);
+  const keep=v1?[$('a').value,$('b').value]:[$('v2a').value,$('v2d').value];let amt=start;
   try{
     for(let i=0;i<steps.length&&!genCancel;i++){
       const st=steps[i],it=GEN[p].items[i];it.state='work';renderD();
@@ -1425,7 +1424,7 @@ async function genPack(p){
       let got=null;dlHook=(b)=>{got=b};
       await run(sc,fn);dlHook=null;
       if(got){it.blob=got;it.file=safeName(st.name)+'.'+ext;it.state='done'}else{it.state='err';it.msg=$(sc.p+'msg').textContent}
-      amt=r2(a+d);renderD();
+      amt=a+d;renderD();
     }
   }finally{
     dlHook=null;genBusy=false;
@@ -2023,7 +2022,9 @@ for(const sc of Object.values(scenes)){
 
 /* ======================= CHMURA (Firebase) — wspólne dane na telefonie i komputerze ======================= */
 const CK='cp_cloud_cfg',FB_VER='10.12.2';
-let lastUidV=0;function uid(){let t=Date.now()*1000+Math.floor(Math.random()*1000);if(t<=lastUidV)t=lastUidV+1;lastUidV=t;return t}
+const FB_DEFAULT={apiKey:"AIzaSyCewgiX1HGzKWb3hGlgseW7TOpWCQ5NYfE",authDomain:"zzzi0ma1-cp-generator.firebaseapp.com",projectId:"zzzi0ma1-cp-generator",storageBucket:"zzzi0ma1-cp-generator.firebasestorage.app",messagingSenderId:"441312253809",appId:"1:441312253809:web:84b0febb7601dfcb1008d0"};
+const fbErr=e=>({'auth/invalid-credential':'Zły e-mail lub hasło.','auth/wrong-password':'Zły e-mail lub hasło.','auth/user-not-found':'Nie ma takiego konta.','auth/email-already-in-use':'Takie konto już istnieje — zaloguj się.','auth/weak-password':'Hasło za krótkie (min. 6 znaków).','auth/invalid-email':'Niepoprawny adres e-mail.','auth/missing-password':'Wpisz hasło.','auth/operation-not-allowed':'Logowanie e-mailem nie jest włączone w Firebase.','auth/popup-closed-by-user':'Zamknięto okno logowania.','auth/network-request-failed':'Brak połączenia z internetem.'}[e&&e.code]||(e&&e.message)||String(e));
+function uid(){let t=Date.now()*1000+Math.floor(Math.random()*1000);if(t<=lastUidV)t=lastUidV+1;lastUidV=t;return t}
 function loadScript(u){return new Promise((res,rej)=>{const t=document.createElement('script');t.src=u;t.onload=res;t.onerror=()=>rej(new Error('Nie udało się pobrać '+u));document.head.append(t)})}
 async function fbLoad(){if(window.firebase&&firebase.firestore)return;for(const m of['app','auth','firestore'])await loadScript('https://www.gstatic.com/firebasejs/'+FB_VER+'/firebase-'+m+'-compat.js')}
 function parseCfg(t){
@@ -2091,7 +2092,7 @@ async function cloudPush(){
   CL.pushing=false;if(CL.dirty){clearTimeout(CL.t);CL.t=setTimeout(cloudPush,5000)}else cloudApply();
 }
 function cloudBoot(){
-  try{const c=JSON.parse(localStorage.getItem(CK)||'null');if(c){CL.cfg=c;cloudStart(c).catch(e=>cmsg('Chmura: '+(e.message||e),true))}}catch(e){}
+  try{const c=JSON.parse(localStorage.getItem(CK)||'null')||FB_DEFAULT;CL.cfg=c;cloudStart(c).catch(e=>cmsg('Chmura: '+(e.message||e),true))}catch(e){}
 }
 function openCloud(){
   const ov=el('div',{class:'artov'}),box=el('div',{class:'artbox',style:'max-width:520px;text-align:left'}),st=el('p',{id:'cloudstat',class:'tl',style:'margin:8px 0'});
@@ -2104,13 +2105,19 @@ function openCloud(){
       el('button',{type:'button',class:'primary',text:'Zapisz i połącz',onclick:()=>{try{const c=parseCfg(ta.value);localStorage.setItem(CK,JSON.stringify(c));CL.cfg=c;close();cloudStart(c).then(()=>openCloud()).catch(e=>cmsg('Chmura: '+(e.message||e),true))}catch(e){err(e.message)}}}),
       el('button',{type:'button',text:'Zamknij',onclick:close})));
   }else if(!CL.user){
-    box.append(el('p',{class:'tl',text:'Projekt: '+CL.cfg.projectId}),st,el('div',{class:'btns'},
-      el('button',{type:'button',class:'primary',text:'Zaloguj przez Google',onclick:async()=>{try{if(!CL.auth)await cloudStart(CL.cfg);await CL.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());close()}catch(e){err('Logowanie nie powiodło się: '+(e.message||e))}}}),
-      el('button',{type:'button',class:'mini',text:'Usuń konfigurację',onclick:async()=>{if(await askConfirm('Usunąć konfigurację chmury z tej przeglądarki? (Dane w chmurze zostają.)','Usuń','Anuluj')){localStorage.removeItem(CK);CL.cfg=null;cloudStop();close();cmsg('Chmura wyłączona.')}}}),
-      el('button',{type:'button',text:'Zamknij',onclick:close})));
+    const em=el('input',{type:'email',placeholder:'e-mail',autocomplete:'username',style:'width:100%;margin:4px 0'}),pw=el('input',{type:'password',placeholder:'hasło (min. 6 znaków)',autocomplete:'current-password',style:'width:100%;margin:4px 0'}),nk=el('input',{type:'text',placeholder:'nick (tylko przy zakładaniu konta)',style:'width:100%;margin:4px 0'});
+    const run=async f=>{try{if(!CL.auth)await cloudStart(CL.cfg);await f();close()}catch(e){err(fbErr(e))}};
+    box.append(el('p',{class:'tl',text:'Zaloguj się, aby dane synchronizowały się między urządzeniami. Każde konto ma własne, prywatne dane.'}),
+      el('div',{class:'btns',style:'justify-content:flex-start'},el('button',{type:'button',class:'primary',text:'Zaloguj przez Google',onclick:()=>run(()=>CL.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()))})),
+      el('p',{class:'tl',style:'margin:12px 0 2px',text:'albo e-mailem i hasłem:'}),em,pw,nk,st,
+      el('div',{class:'btns',style:'justify-content:flex-start'},
+        el('button',{type:'button',class:'primary',text:'Zaloguj',onclick:()=>run(()=>CL.auth.signInWithEmailAndPassword(em.value.trim(),pw.value))}),
+        el('button',{type:'button',text:'Załóż konto',onclick:()=>run(async()=>{const c=await CL.auth.createUserWithEmailAndPassword(em.value.trim(),pw.value);if(nk.value.trim())await c.user.updateProfile({displayName:nk.value.trim()})})}),
+        el('button',{type:'button',class:'mini',text:'Nie pamiętam hasła',onclick:async()=>{try{if(!CL.auth)await cloudStart(CL.cfg);await CL.auth.sendPasswordResetEmail(em.value.trim());err('Wysłano e-mail z linkiem do zmiany hasła.');st.style.color=''}catch(e){err(fbErr(e))}}}),
+        el('button',{type:'button',text:'Zamknij',onclick:close})));
   }else{
     st.textContent=CL.msg||'';
-    box.append(el('p',{text:'Zalogowano: '+(CL.user.email||CL.user.uid)}),st,el('p',{class:'tl',text:'Karty, paczki, ustawienia i własne okładki synchronizują się między urządzeniami zalogowanymi na to samo konto. Pierwszą synchronizację zrób na urządzeniu, które ma dane.'}),el('div',{class:'btns'},
+    box.append(el('p',{text:'Zalogowano: '+(CL.user.displayName?CL.user.displayName+' · ':'')+(CL.user.email||CL.user.uid)}),st,el('p',{class:'tl',text:'Karty, paczki, ustawienia i własne okładki synchronizują się między urządzeniami zalogowanymi na to samo konto. Pierwszą synchronizację zrób na urządzeniu, które ma dane.'}),el('div',{class:'btns'},
       el('button',{type:'button',text:'⟳ Wyślij wszystko ponownie',onclick:()=>{CL.last={e:{},a:{},m:null,s:null};CL.dirty=true;cloudPush()}}),
       el('button',{type:'button',text:'Wyloguj',onclick:async()=>{await CL.auth.signOut();close()}}),el('button',{type:'button',text:'Zamknij',onclick:close})));
   }
