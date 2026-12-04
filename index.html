@@ -1413,9 +1413,10 @@ async function genPack(p){
   const v1=mt.gscene==='v1',sc=v1?scenes.counter:scenes.v2,fmtId=mt.gfmt||'mp4';
   const fn={mp4:exportMP4,gif:exportGIF,png:exportPNG,apng:exportAPNG}[fmtId],ext=fmtId==='mp4'?'mp4':fmtId==='gif'?'gif':'png';
   const cards=D.entries.filter(e=>e.pack===p),RT=rate();
-  const steps=[{label:'Opłata za paczkę',d:-pcost(p),name:'0 - Koszt paczki'},...cards.map((e,i)=>({label:e.name,d:e.price*RT,name:(i+1)+' - '+e.name}))];
+  const r2=x=>Math.round((x+(x<0?-1:1)*1e-9)*100)/100;
+  const steps=[{label:'Opłata za paczkę',d:r2(-pcost(p)),name:'0 - Koszt paczki'},...cards.map((e,i)=>({label:e.name,d:r2(e.price*RT),name:(i+1)+' - '+e.name}))];
   GEN[p]={items:steps.map(x=>({label:x.label,name:x.name,state:'wait'}))};genBusy=true;genCancel=false;renderD();
-  const keep=v1?[$('a').value,$('b').value]:[$('v2a').value,$('v2d').value];let amt=start;
+  const keep=v1?[$('a').value,$('b').value]:[$('v2a').value,$('v2d').value];let amt=r2(start);
   try{
     for(let i=0;i<steps.length&&!genCancel;i++){
       const st=steps[i],it=GEN[p].items[i];it.state='work';renderD();
@@ -1424,7 +1425,7 @@ async function genPack(p){
       let got=null;dlHook=(b)=>{got=b};
       await run(sc,fn);dlHook=null;
       if(got){it.blob=got;it.file=safeName(st.name)+'.'+ext;it.state='done'}else{it.state='err';it.msg=$(sc.p+'msg').textContent}
-      amt=a+d;renderD();
+      amt=r2(a+d);renderD();
     }
   }finally{
     dlHook=null;genBusy=false;
