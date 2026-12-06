@@ -13,3 +13,5 @@ const money=v=>'€'+(Math.round(v*100)/100).toFixed(2);
 function el(t,a,...k){const e=document.createElement(t);if(a)for(const[n,v]of Object.entries(a)){if(n==='class')e.className=v;else if(n==='text')e.textContent=v;else if(n.startsWith('on'))e[n]=v;else e.setAttribute(n,v)}for(const c of k.flat())if(c!=null)e.append(c&&c.nodeType?c:document.createTextNode(c));return e}
 // unikalny numer (czas*1000 + losowa), używany jako id wpisów i boxów; musi być w core, bo wołany podczas ładowania
 function uid(){let t=Date.now()*1000+Math.floor(Math.random()*1000);if(t<=lastUidV)t=lastUidV+1;lastUidV=t;return t}
+// znacznik czasu do nazw plików, np. 5-12-2026-20-01 (dzień-miesiąc-rok-godzina-minuta)
+function stampName(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getDate()+'-'+(d.getMonth()+1)+'-'+d.getFullYear()+'-'+p(d.getHours())+'-'+p(d.getMinutes())}

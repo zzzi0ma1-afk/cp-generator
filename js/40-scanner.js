@@ -82,23 +82,28 @@ function renderScan(){
       el('button',{class:'mini',type:'button',title:'Usuń z listy',text:'✕',onclick:()=>{SCN.items.splice(i,1);renderScan()}})));
   });
   const bar=$('skbar');bar.textContent='';if(!SCN.items.length)return;
-  const ids=[...new Set(D.entries.map(e=>e.pack))].sort((a,b)=>a-b),next=(ids[ids.length-1]||0)+1,n=SCN.items.filter(x=>x.card).length;
-  const sel=el('select',null,...ids.map(p=>el('option',{value:p,text:plabel(p)})));if(ids.length)sel.value=ids[ids.length-1];
-  bar.append(el('button',{class:'primary',type:'button',text:'➕ Dodaj '+n+' kart do nowej paczki (#'+next+')',onclick:()=>addScanned(next)}),
+  const ids=allPackIds().filter(p=>{const m=D.meta[p];return D.entries.some(e=>e.pack===p)||(m&&m.box)}),n=SCN.items.filter(x=>x.card).length,lb=scanTargetBox();
+  const plab=p=>plabel(p)+(boxOf(p)?' · '+boxName(boxOf(p),Object.keys(bxs()).indexOf(boxOf(p))):'');
+  const sel=el('select',null,...ids.map(p=>el('option',{value:p,text:plab(p)})));if(ids.length)sel.value=ids[ids.length-1];
+  const nextNo=lb?packsOfBox(lb).filter(x=>ptype(x)==='pack').length+1:ids.length+1;
+  bar.append(el('button',{class:'primary',type:'button',text:'➕ Dodaj '+n+' kart do nowej paczki (PACZKA #'+nextNo+(lb?' · '+boxName(lb,Object.keys(bxs()).indexOf(lb)):'')+')',onclick:()=>addScanned(null)}),
     ids.length?el('button',{class:'primary',type:'button',text:'➕ Dodaj do wybranej paczki:',onclick:()=>addScanned(+sel.value)}):null,ids.length?sel:null,
     el('button',{class:'mini',type:'button',text:'Wyczyść listę',onclick:()=>{SCN.items=[];renderScan()}}));
 }
+// box, do którego trafi nowa paczka ze skanera: ostatni box (jeśli są boxy)
+function scanTargetBox(){const k=Object.keys(bxs());return k.length?k[k.length-1]:null}
 async function addScanned(pack){
   const items=SCN.items.filter(x=>x.card),skipped=SCN.items.length-items.length;
   if(!items.length){skmsg('Brak rozpoznanych kart — wybierz karty na liście.',true);return}
   if(skipped&&!(await askConfirm(skipped+' pozycji bez wybranej karty zostanie pominiętych. Dodać '+items.length+' kart?','Dodaj','Anuluj')))return;
+  if(pack==null){pack=newPackId();const b=scanTargetBox();if(b){const m=pmeta(pack);m.box=b;m.type='pack'}}
   skmsg('Pobieram ceny…');let i=0;const res=[];
   const w=async()=>{while(i<items.length){const k=i++,c=items[k].card;let price=0,ps=null,rar=null;if(c.slug){try{const d=pickDefaultPrinting(await getPrices(c));if(d){price=d.eur;ps=pkey(d);rar=rarKey(d.rar)}}catch(e){}}res[k]={price,ps,rar}}};
   await Promise.all([w(),w(),w()]);
   items.forEach((it,k)=>D.entries.push({id:uid(),pack,name:it.card.name,slug:it.card.slug||null,ps:res[k].ps,rar:res[k].rar,price:res[k].price,ts:Date.now()}));
   D.lastPack=pack;saveD();renderD();const miss=res.filter(r=>!r.price).length;
   SCN.items=[];renderScan();skmsg('');document.querySelector('.tab[data-tab="data"]').click();
-  dMsg('Dodano '+items.length+' kart do paczki #'+pack+(miss?' ('+miss+' bez ceny — uzupełnij ręcznie)':'')+'.',!!miss);
+  dMsg('Dodano '+items.length+' kart do: '+plabel(pack)+(miss?' ('+miss+' bez ceny — uzupełnij ręcznie)':'')+'.',!!miss);
 }
 async function guard(fn){if(SCN.busy)return;SCN.busy=true;SCN.stop=false;$('skstop').style.display='';try{await fn()}catch(e){skmsg(e.message||String(e),true)}SCN.busy=false;$('skstop').style.display='none';renderScan()}
 $('skstop').onclick=()=>{SCN.stop=true};

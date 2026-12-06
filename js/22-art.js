@@ -1,4 +1,4 @@
-/* OKŁADKI: wybór źródła (własna → ARTS → pobrana z ripperdeck.gg), thumb(), okno „Zmień okładkę”, cache stron kart (getPage). */
+/* OKŁADKI (własna → ARTS → pobrana z ripperdeck.gg), thumb(), okno „Zmień okładkę”, getPage; ORAZ STAN DANYCH: D, loadD, saveD, dMsg, parsePrice, cardOf, Wv (stan wideo). */
 // --- okładki kart: własne (z pliku/schowka), wpisane na stałe (ARTS), dociągane ze strony karty na ripperdeck.gg
 const ART_KEY='cp_art_v1',ART_RETRY=24*3600e3,ACUS_KEY='cp_art_custom_v1';
 let artCache={};try{artCache=JSON.parse(localStorage.getItem(ART_KEY)||'{}')||{}}catch(e){}

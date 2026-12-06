@@ -5,7 +5,7 @@ $('exall').onclick=()=>{
   const keys={};
   for(const k of BK_KEYS){try{const v=localStorage.getItem(k);if(v!=null)keys[k]=JSON.parse(v)}catch(e){}}
   const n=(keys.cp_dane_v1&&keys.cp_dane_v1.entries||[]).length;
-  download(new Blob([JSON.stringify({app:'cyberpunk-tcg-generator',v:1,exported:new Date().toISOString(),keys})],{type:'application/json'}),'cyberpunk_tcg_kopia_'+new Date().toISOString().slice(0,10)+'.json');
+  download(new Blob([JSON.stringify({app:'cyberpunk-tcg-generator',v:1,exported:new Date().toISOString(),keys})],{type:'application/json'}),'cyberpunk_tcg_kopia_'+stampName()+'.json');
   dMsg('Wyeksportowano kopię: '+n+' wpisów + ustawienia i własne obrazy.');
 };
 $('imall').addEventListener('change',async e=>{

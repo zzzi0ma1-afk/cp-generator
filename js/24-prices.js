@@ -42,7 +42,7 @@ function parsePrintings(html){
 const pickDefaultPrinting=l=>l.find(x=>/Welcome to Night City — Retail$/.test(x.set))||l.find(x=>/Welcome to Night City — Beta$/.test(x.set))||l[0];
 async function getPrices(c){
   const hit=prcCache[c.slug];
-  if(hit&&Date.now()-hit.t<PRC_TTL){numIdxAdd(c.slug,hit.l);return hit.l}
+  if(hit&&Date.now()-hit.t<PRC_TTL){numIdxAdd(c.slug,hit.l);if(!MK[c.slug])mkSet(c.slug,hit.l);return hit.l}
   const l=parsePrintings(await getPage(c.slug));
   if(!l.length)throw new Error('nie znaleziono cen na stronie karty');
   recSnap(c.slug,l);prcCache[c.slug]={t:Date.now(),l};savePrc();return l;

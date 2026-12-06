@@ -44,7 +44,7 @@ Szczegółowa lista funkcji z numerami linii: **`docs/INDEKS.md`** (generowany).
 | `js/14-scene-secret.js` | Zakładka „Secret” (pikselizacja). |
 | `js/20-cards-data.js` | Dane stałe: `CARDS_RAW` (153 karty), `ARTS` (okładki wpisane na stałe). Duże — otwieraj tylko gdy trzeba. |
 | `js/21-cards-db.js` | `DB`, `buildDB()`, `bySlug`, `byNorm`. |
-| `js/22-art.js` | Okładki, `thumb()`, okno zmiany okładki, `resolveArt`, `getPage`, `cardOf`, `saveD`/`loadD`/`D`. |
+| `js/22-art.js` | Okładki (`thumb()`, okno zmiany okładki, `resolveArt`, `getPage`) **oraz stan danych**: `D`, `loadD`, `saveD`, `dMsg`, `parsePrice`, `cardOf`, `Wv`. |
 | `js/23-autocomplete.js` | Pole karty w formularzu dodawania (podpowiedzi, podgląd). |
 | `js/24-prices.js` | Ceny z ripperdeck.gg, `getPrices`, `suggestPrice`, **`addEntry`**. |
 | `js/25-dialogs.js` | `askConfirm`, `askAlert`. |
@@ -62,12 +62,13 @@ Szczegółowa lista funkcji z numerami linii: **`docs/INDEKS.md`** (generowany).
 | `js/70-cloud.js` | Firebase: logowanie, synchronizacja, okno „☁ Chmura”. |
 | `js/71-backup-all.js` | Eksport/import wszystkiego (dane + ustawienia + obrazy). |
 | `js/72-settings.js` | Zapamiętywanie pól formularzy (`SETT`), „Przywróć domyślne”. |
+| `js/80-best.js` | Zakładka „The Best”: ranking najdroższych wydań kart (dane rynkowe `MK` z ripperdeck.gg), filtry rarity i zestawów, „Pokaż więcej” (5→25), miniaturki wykresu cen, przyciski pobierania/odświeżania cen. |
 | `js/99-main.js` | START: wczytanie danych, ustawienia, pętla, `cloudBoot`, `window.__ready`. |
 | `tools/make_index.py` | Generuje `docs/INDEKS.md`. |
 | `tools/smoke-test.js`, `tools/test-boxes-undo-chart.js` | Testy Playwright (patrz „Testowanie”). |
 
 ## 5. Zakładki i sceny
-Zakładki (`data-tab`): `v2` (Licznik v2), `intro`, `counter` (Licznik v1, ukryta), `icons`, `secret`, `scan` (Skaner), `pack` (Wideo), `data` (Dane). Przełączanie: `50-scene-pack-video.js` (handler `.tab`), lista paneli `tab-…`.
+Zakładki (`data-tab`): `v2` (Licznik v2), `intro`, `counter` (Licznik v1, ukryta), `icons`, `secret`, `scan` (Skaner), `pack` (Wideo), `best` (The Best), `data` (Dane). Przełączanie: `50-scene-pack-video.js` (handler `.tab`), lista paneli `tab-…`.
 **Scena** (`scenes.<nazwa>`) to obiekt: `p` (prefiks id paska eksportu), `cv`, `W`/`H`, `total()`, `render(t, czysta)`, `read()`, `name()`, `tpos`, `playing`, opcjonalnie `alpha()`. Prefiksy ids paska eksportu: `v` = Licznik v2, `c` = v1, `i` = intro, `k` = ikony, `w` = wideo z paczki (np. `vmfps`, `wgsc`). Nowa scena: obiekt w `scenes`, panel `tab-…`, przycisk `data-tab`, `barHTML/expHTML` w `05-bars.js`/`index.html`, wpis w liście zakładek w handlerze.
 
 ## 6. Model danych (zapis w przeglądarce, `localStorage`)
@@ -82,6 +83,8 @@ Zakładki (`data-tab`): `v2` (Licznik v2), `intro`, `counter` (Licznik v1, ukryt
 | `cp_price_hist_v1` | historia cen (`PH[slug|num|set] = [[czas, €],…]`) |
 | `cp_numidx_v1` | indeks numer karty → slug (skaner) |
 | `cp_rar_v1` | `RAR[slug]` = rarity |
+| `cp_market_v1` | `MK[slug] = {t, l:[[zestaw, numer, rarity, €],…]}` — ceny wszystkich wydań (The Best); zapisuje je `recSnap`/`getPrices` |
+| `cp_best_filter` | filtry The Best (`BF.r` rarity, `BF.s` zestawy; domyślnie wszystko zaznaczone) |
 | `cp_cloud_cfg` | własna konfiguracja Firebase (opcjonalnie; domyślna wbudowana) |
 
 **Wpis (`D.entries[]`)**: `{id (unikalna liczba z uid()), pack, name, slug|null, ps ('numer|zestaw' wybranego wydania), rar, price (€), ts}`. Kolejność w tablicy = kolejność w paczce.
@@ -108,14 +111,13 @@ Playwright jest w `/opt/npm-tools/node_modules` (uruchamiaj: `NODE_PATH=/opt/npm
 ## 9. Znane ograniczenia i do zrobienia
 - Skanowanie na żywo z aparatu (ramka + automatyczne łapanie karty) — niezrobione (dziś: przycisk „Skanuj kartę”).
 - Skaner nagrań: automatyczny odczyt słaby przy pochylonych kartach i małym tekście; pomysł: odrzucanie rozmazanych klatek i powtórek, prostowanie karty (OpenCV.js).
-- Poprawka MP4 dla Firefoksa (brak `decoderConfig`) — niewdrożona (jest w starszych plikach; w Chrome działa).
-- Brakująca 154. karta w bazie (oficjalna lista: 154, `CARDS_RAW`: 153).
 - Import „Dołącz” (`71-backup-all.js`) nie scala nazw/kosztów paczek i boxów (tylko „Zastąp”).
 - Zakładka „Publiczne” (profile z nickiem, podgląd bez konta, konto tylko do dodawania) — pomysł, niezrobione; wymaga reguł Firestore z odczytem publicznym.
 - Ceny/okładki z ripperdeck.gg zależą od dostępności strony i CORS (fallback przez publiczne proxy).
 
 ## 10. Dziennik zmian
-- **1.22** — Podział monolitu `index.html` na `css/`, `js/` (28 plików), loader z jedną wersją `APP_VER`; dokumentacja i indeks; `uid` w core; pierwsze wczytanie danych w `99-main.js`.
+- **1.23** — Zakładka „The Best” (ranking najdroższych wydań, filtry rarity/zestawów, top 5→25, miniaturki wykresu, odświeżanie cen); skaner: nowa paczka trafia do ostatniego boxu jako zwykła paczka, a etykieta „PACZKA #n” liczy się w obrębie boxu (topper osobno); nazwy kopii zapasowych z datą i godziną (`stampName()` w `00-core.js`, np. `6-12-2026-05-39`); z listy „do zrobienia” usunięto poprawkę MP4 dla Firefoksa (właściciel używa Opery) i brakującą kartę (prawdopodobnie set Beta).
+- **1.22** — Podział monolitu `index.html` na `css/`, `js/` (28 plików; od 1.23: 29 z `80-best.js`), loader z jedną wersją `APP_VER`; dokumentacja i indeks; `uid` w core; pierwsze wczytanie danych w `99-main.js`.
 - 1.21 — Układ „wg boxów”, numeracja topper/paczki w boxie, cofanie, wykres z przełącznikami, e-mail/hasło w logowaniu, wbudowana konfiguracja Firebase.
 - 1.20 — Rarity z ściągawką, wideo: ramka i odwracanie kolejności, Licznik v1 jako podkategoria v2, ciemna stopka.
 - 1.19 — Zakładki bez nakładania, podgląd klatek (zoom, suwak), ręczne dodawanie kart w skanerze.

@@ -3,7 +3,7 @@
 const HK='cp_price_hist_v1';let PH={};try{PH=JSON.parse(localStorage.getItem(HK)||'{}')||{}}catch(e){}
 const savePH=()=>{try{localStorage.setItem(HK,JSON.stringify(PH))}catch(e){}};
 const pkey=x=>x.num+'|'+x.set,hkey=e=>e.slug+'|'+(e.ps||'def');
-function recSnap(slug,l){numIdxAdd(slug,l);{const d=pickDefaultPrinting(l),k=d&&rarKey(d.rar);if(k)setRar(slug,k)}
+function recSnap(slug,l){numIdxAdd(slug,l);mkSet(slug,l);{const d=pickDefaultPrinting(l),k=d&&rarKey(d.rar);if(k)setRar(slug,k)}
   const now=Date.now(),put=(k,eur)=>{const a=PH[k]=PH[k]||[],last=a[a.length-1];if(!last||last[1]!==eur||now-last[0]>12*3600e3){a.push([now,eur]);if(a.length>120)a.splice(0,a.length-120)}};
   l.forEach(x=>put(slug+'|'+pkey(x),x.eur));const d=pickDefaultPrinting(l);if(d)put(slug+'|def',d.eur);savePH();
 }

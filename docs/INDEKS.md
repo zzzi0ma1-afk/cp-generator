@@ -2,9 +2,9 @@
 
 Wygenerowano przez `tools/make_index.py`. Pokazuje deklaracje na najwyższym poziomie plików JS (plik:linia).
 
-## js/00-core.js  (16 linii)
+## js/00-core.js  (18 linii)
 _RDZEŃ: skróty ($, el), stałe, pomocnicze funkcje (clamp, money, normS, uid). Ładowany pierwszy._
-YEL:2, $:3, clamp:4, rng:5, num:6, GL:7, normS:9, TYPE_PL:10, TYPE_L:11, money:12, el:13, uid:15
+YEL:2, $:3, clamp:4, rng:5, num:6, GL:7, normS:9, TYPE_PL:10, TYPE_L:11, money:12, el:13, uid:15, stampName:17
 
 ## js/05-bars.js  (16 linii)
 _Pasek odtwarzania i panel „Ustawienia eksportu” (barHTML/expHTML) generowane dla każdej zakładki-sceny._
@@ -39,7 +39,7 @@ _Baza kart w pamięci (DB, bySlug, byNorm), buildDB() łączy CARDS_RAW + karty 
 DB:2, buildDB:3
 
 ## js/22-art.js  (150 linii)
-_OKŁADKI: wybór źródła (własna → ARTS → pobrana z ripperdeck.gg), thumb(), okno „Zmień okładkę”, cache stron kart (getPage)._
+_OKŁADKI (własna → ARTS → pobrana z ripperdeck.gg), thumb(), okno „Zmień okładkę”, getPage; ORAZ STAN DANYCH: D, loadD, saveD, dMsg, parsePrice, cardOf, Wv (stan wideo)._
 ART_KEY:3, artCache:4, artCustom:5, saveArt:6, saveArtCustom:7, ckey:8, prevCard:9, pageCache:10, getPage:11, parseArtFile:19, artPending:30, artPump:31, resolveArt:32, artUrl:55, imgToDataUrl:56, thumb:65, openArtDialog:86, cardOf:135, D:137, LS:138, pmeta:139, pcost:140, plabel:141, dNote:142, dMsg:143, loadD:144, CL:145, Wv:146, saveD:147, parsePrice:148, parseSigned:149
 
 ## js/23-autocomplete.js  (40 linii)
@@ -82,15 +82,15 @@ GEN:3, safeName:4, zipFiles:5, genPack:18, genPanel:44
 _Eksport/import samego spisu kart (JSON/CSV), import listy kart, czyszczenie._
 csvCell:3, importEntriesJson:7, parseCardList:19
 
-## js/40-scanner.js  (112 linii)
+## js/40-scanner.js  (117 linii)
 _SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki._
-NK:5, saveNum:6, numIdxAdd:7, numFromFiles:8, lev:9, simil:10, scoreName:11, analyzeOCR:12, tessP:26, loadTess:27, tw:29, ocrCanvas:30, convexHull:31, readNumber:36, SCN:58, skmsg:59, scanSource:60, findCardByText:72, renderScan:73, addScanned:91, guard:103
+NK:5, saveNum:6, numIdxAdd:7, numFromFiles:8, lev:9, simil:10, scoreName:11, analyzeOCR:12, tessP:26, loadTess:27, tw:29, ocrCanvas:30, convexHull:31, readNumber:36, SCN:58, skmsg:59, scanSource:60, findCardByText:72, renderScan:73, scanTargetBox:94, addScanned:95, guard:108
 
 ## js/41-scanner-video.js  (114 linii)
 _SKANER – nagrania: tryb ręczny (podgląd po pauzie, zoom, suwak klatek, ręczne dodawanie) i tryb auto (pula silników OCR, buildItems)._
 PV:3, pvDims:4, pvRect:5, pvDraw:6, pvOpen:15, pvClose:16, pvSeek:17, pvStep:22, addManualCard:41, POOL:58, poolInit:59, poolPump:60, ocrPool:61, analyzeFrame:62, buildItems:73
 
-## js/50-scene-pack-video.js  (136 linii)
+## js/50-scene-pack-video.js  (137 linii)
 _ZAKŁADKA „Wideo” (wideo z paczki) + REJESTR SCEN (const scenes), przełączanie zakładek, pętla animacji (loop)._
 cv5:3, buildBg:4, packImg:22, readPack:28, wrapText:47, drawFace:48, renderPack:56, scenes:94, active:105, sizeLabels:106, loop:109
 
@@ -110,6 +110,10 @@ BK_KEYS:3
 _Zapamiętywanie ustawień pól formularzy w przeglądarce (SETT) i przycisk „Przywróć domyślne”._
 SET_KEY:3, SET_SKIP:4, setOK:5, SETT:6, persistSettings:7, restoreSettings:8, onSetChange:16
 
+## js/80-best.js  (67 linii)
+_THE BEST: ranking najdroższych wydań kart (ceny z ripperdeck.gg zapisane w MK); filtry rarity i zestawów; „Pokaż więcej” do top 25; wykres zmiany ceny._
+MK_KEY:2, MK:3, BF:4, mkSave:5, mkSet:6, BEST_MAX:7, bestAll:8, bestShort:13, bestItems:14, sparkline:15, bestRow:24, bestFilters:34, renderBest:48, bestFetch:55
+
 ## js/99-main.js  (14 linii)
 _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli, cloudBoot(), window.__ready. Ładowany ostatni._
 (brak deklaracji na najwyższym poziomie)
@@ -125,6 +129,8 @@ _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli,
 **tab-intro:** tab-intro, stage2, cv2, bar-i, ix, iy, id, ititle, ipre, ifmt, exp-i
 
 **tab-scan:** tab-scan, skcam, skshot, skimg, skvid, skvidm, skstop, skint, skidx, skcamv, skvv, skmanual, skadd, skaddb, skprev, skpc, skpm, skfine, skpp, skft, skpscan, skpreset, skpclose, skmsg, sklist, skbar, sknames
+
+**tab-best:** tab-best, bsref, bsall, bsmsg, bsf, bslist, bsmore
 
 **tab-pack:** tab-pack, stage5, cv5, bar-w, wpack, wfmt, wdur, wrev, whit, wbg, wbgf, wmsg, exp-w
 

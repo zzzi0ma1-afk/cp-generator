@@ -1,9 +1,9 @@
 /* Eksport/import samego spisu kart (JSON/CSV), import listy kart, czyszczenie. */
 // --- kopia / eksport / import
 const csvCell=s=>'"'+String(s).replace(/"/g,'""')+'"';
-$('dexj').onclick=()=>download(new Blob([JSON.stringify({app:'cyberpunk-tcg-dane',v:1,exported:new Date().toISOString(),entries:D.entries},null,1)],{type:'application/json'}),'cyberpunk_tcg_dane.json');
+$('dexj').onclick=()=>download(new Blob([JSON.stringify({app:'cyberpunk-tcg-dane',v:1,exported:new Date().toISOString(),entries:D.entries},null,1)],{type:'application/json'}),'cyberpunk_tcg_dane_'+stampName()+'.json');
 $('dexc').onclick=()=>{const rows=[['Paczka','Karta','Cena (€)','Data']].concat(D.entries.slice().sort((a,b)=>a.pack-b.pack||a.id-b.id).map(e=>[e.pack,e.name,e.price.toFixed(2).replace('.',','),new Date(e.ts||Date.now()).toLocaleDateString('pl-PL')]));
-  download(new Blob(['\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'cyberpunk_tcg_dane.csv')};
+  download(new Blob(['\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'cyberpunk_tcg_dane_'+stampName()+'.csv')};
 async function importEntriesJson(j){
     const arr=Array.isArray(j)?j:j.entries;if(!Array.isArray(arr))throw new Error('To nie wygląda na kopię spisu.');
     const clean=arr.map(x=>({pack:Math.max(1,parseInt(x.pack,10)||1),name:String(x.name||x.card||'').trim(),slug:x.slug||null,price:parsePrice(x.price)??0,ts:x.ts||Date.now()})).filter(x=>x.name);

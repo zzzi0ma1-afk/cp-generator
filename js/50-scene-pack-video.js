@@ -130,6 +130,7 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
   const tb=b.parentElement;tb.scrollTo({left:b.offsetLeft-(tb.clientWidth-b.offsetWidth)/2,behavior:'smooth'});
   active=b.dataset.tab;SETT.tab=active;persistSettings();
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b||(b.dataset.tab==='counter'&&x.dataset.tab==='v2')));
-  for(const k of ['v2','intro','counter','icons','secret','scan','pack','data'])$('tab-'+k).classList.toggle('on',k===active);
+  for(const k of ['v2','intro','counter','icons','secret','scan','pack','best','data'])$('tab-'+k).classList.toggle('on',k===active);
+  if(active==='best')renderBest();
   const sc=scenes[active];if(sc){sc.tpos=0;sc.playing=true;$(sc.p+'play').textContent='⏸ Pauza'}
 });
