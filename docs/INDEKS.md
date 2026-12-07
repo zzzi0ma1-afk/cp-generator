@@ -38,17 +38,17 @@ CARDS_RAW:3, ART:4, ARTS:5
 _Baza kart w pamięci (DB, bySlug, byNorm), buildDB() łączy CARDS_RAW + karty własne (cp_cards_extra)._
 DB:2, buildDB:3
 
-## js/22-art.js  (150 linii)
+## js/22-art.js  (151 linii)
 _OKŁADKI (własna → ARTS → pobrana z ripperdeck.gg), thumb(), okno „Zmień okładkę”, getPage; ORAZ STAN DANYCH: D, loadD, saveD, dMsg, parsePrice, cardOf, Wv (stan wideo)._
-ART_KEY:3, artCache:4, artCustom:5, saveArt:6, saveArtCustom:7, ckey:8, prevCard:9, pageCache:10, getPage:11, parseArtFile:19, artPending:30, artPump:31, resolveArt:32, artUrl:55, imgToDataUrl:56, thumb:65, openArtDialog:86, cardOf:135, D:137, LS:138, pmeta:139, pcost:140, plabel:141, dNote:142, dMsg:143, loadD:144, CL:145, Wv:146, saveD:147, parsePrice:148, parseSigned:149
+ART_KEY:3, artCache:4, artCustom:5, saveArt:6, saveArtCustom:7, ckey:8, prevCard:9, pageCache:10, getPage:11, parseArtFile:19, artPending:30, artPump:31, resolveArt:32, artUrl:55, imgToDataUrl:56, thumb:65, openArtDialog:86, cardOf:136, D:138, LS:139, pmeta:140, pcost:141, plabel:142, dNote:143, dMsg:144, loadD:145, CL:146, Wv:147, saveD:148, parsePrice:149, parseSigned:150
 
 ## js/23-autocomplete.js  (40 linii)
 _Pole „Karta” w formularzu dodawania: podpowiedzi (acSearch/acRender/acPick) i podgląd (showPrev)._
 dcard:3, acSearch:4, showPrev:10, acRender:17, acPick:28
 
-## js/24-prices.js  (94 linii)
+## js/24-prices.js  (93 linii)
 _CENY z ripperdeck.gg: fetchHtml (+proxy), parsowanie wydań, getPrices, suggestPrice, addEntry (dodanie wpisu)._
-PRC_KEY:3, prcCache:4, savePrc:5, PRC_PROXIES:7, fetchHtml:8, parsePrintingsText:22, parsePrintings:35, pickDefaultPrinting:42, getPrices:43, psug:53, psugClear:54, chipLabel:56, suggestPrice:57, addEntry:83
+PRC_KEY:3, prcCache:4, savePrc:5, PRC_PROXIES:7, fetchHtml:8, parsePrintingsText:22, parsePrintings:35, pickDefaultPrinting:42, getPrices:43, psug:53, psugClear:54, chipLabel:56, suggestPrice:57, addEntry:82
 
 ## js/25-dialogs.js  (21 linii)
 _Własne okienka potwierdzeń askConfirm/askAlert (zamiast confirm/alert przeglądarki)._
@@ -70,9 +70,9 @@ RARS:3, RPATH:5, RVB:13, rarKey:15, RAR:16, setRar:17, rarIcon:18, rtTimer:19, r
 _BOXY (nazwa setu, ikonka, numeracja topper/paczki w boxie), widok „wg boxów” (renderBoxes) i COFANIE (pushUndo/undo)._
 UNDO:3, pushUndo:4, updUndo:5, undo:6, bxs:9, allPackIds:10, boxOf:11, boxOrder:12, packsOfBox:13, newPackId:14, packOrd:15, boxName:16, updPackHint:17, iconFromBlob:19, ensureBoxes:20, addPackTo:21, packBlock2:22, boxBlock:35, renderBoxes:47
 
-## js/30-data-list.js  (92 linii)
+## js/30-data-list.js  (112 linii)
 _Zakładka DANE – lista: przenoszenie ± (movePack), wiersz karty (entryRow), wykres bilansu (drawChart), renderD/renderD0 i przełączniki widoków._
-dview:3, movePack:4, entryRow:13, packCost:23, drawChart:24, renderD:53, renderD0:54
+dview:3, movePack:4, entryRow:13, packCost:23, drawChart:24, dnObs:54, buildDNav:55, renderD:73, renderD0:74
 
 ## js/31-counter-generator.js  (64 linii)
 _GENEROWANIE LICZNIKÓW dla paczki: genPack, genPanel, ZIP (zipFiles), nazwy plików._
@@ -114,9 +114,9 @@ SET_KEY:3, SET_SKIP:4, setOK:5, SETT:6, persistSettings:7, restoreSettings:8, on
 _DANE CARDMARKET (wygenerowane: tools/make_cm_data.py). Wiersz: [nazwa, idZestawu, idProduktu, trend, najniższa, trend foil, najniższa foil]._
 CMS:2
 
-## js/74-pricesrc.js  (177 linii)
+## js/74-pricesrc.js  (153 linii)
 _ŹRÓDŁO CEN: ripperdeck.gg albo Cardmarket (oficjalny plik cen), ikona ⚙ „Ustawienia”, aktualizacja cen dodanych kart po zmianie źródła._
-CM_BASE:3, CM_EXP:5, CM_NOVA:6, MK_KEYS:7, CMD:8, psrc:9, psrcName:10, cmEur:11, cmIsLow:12, cmLabel:13, cmIndex:14, cmList:16, cmLoadCache:28, cmLiveStart:29, setId:43, pickFor:48, repriceAll:53, readJ:67, loadStores:68, setSrc:69, phPut:76, cmRecord:77, cmSnapAll:84, cmFillMK:89, cmEnsureMK:102, cmAfterData:103, nearestBy:105, rdRows:106, otherEur:107, dbgLine:111, dbgBest:116, psugDebug:120, openSettings:129
+CM_BASE:3, CM_EXP:5, CM_NOVA:6, MK_KEYS:7, CMD:8, psrc:9, psrcName:10, cmEur:11, cmIsLow:12, cmLabel:13, cmIndex:14, _rdm:16, rdMk:17, cmRarFor:18, cmList:24, cmLoadCache:36, cmLiveStart:37, setId:51, pickFor:56, repriceAll:61, readJ:75, loadStores:76, setSrc:77, phPut:84, cmRecord:85, cmSnapAll:93, cmFillMK:99, cmEnsureMK:108, cmAfterData:109, openSettings:110
 
 ## js/76-totop.js  (10 linii)
 _Przycisk „na górę” (prawy dolny róg): pokazuje się po przewinięciu strony, strzałka z ikony Uncommon._
@@ -158,4 +158,4 @@ _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli,
 
 **tab-public:** tab-public
 
-**tab-data:** tab-data, dprev, dpack, dpackhint, dcard, dac, dprice, dpsug, dadd, dnote, dmsg, dpackcost, drate, drfetch, drefr, dstats, chA, chR, dchart, dundo, dfilter, dlist, dexj, dexc, dimj, dclr, dimc, dclrc, dbinfo
+**tab-data:** tab-data, dprev, dpack, dpackhint, dcard, dac, dprice, dpsug, dadd, dnote, dmsg, dpackcost, drate, drfetch, drefr, dstats, chA, chR, dchart, dundo, dfilter, dwrap, dnav, dlist, dexj, dexc, dimj, dclr, dimc, dclrc, dbinfo

@@ -25,9 +25,9 @@ function bestRow(it,i){
   const hk=it.slug+'|'+it.num+'|'+it.set,hist=PH[hk]||[],first=hist[0];
   const own=D.entries.filter(e=>e.slug===it.slug).length,rk=it.rk==='inne'?null:it.rk,cv=el('canvas',{class:'bsspark'});
   const open=()=>openPriceChart({name:it.c.name+' ('+bestShort(it.set)+' #'+it.num+')',slug:it.slug,ps:it.num+'|'+it.set,price:first?first[1]:it.eur,ts:first?first[0]:Date.now()});
-  const row=el('div',{class:'bsrow'},el('span',{class:'bsn',text:(i+1)+'.'}),thumb(it.c,{fetch:true}),
+  const row=el('div',{class:'bsrow'},el('span',{class:'bsn',text:'#'+(i+1)}),thumb(it.c,{fetch:true}),
     el('div',{class:'bsi'},el('div',{class:'bst'},rk?rarIcon(rk):null,it.c.name),el('div',{class:'tl',text:bestShort(it.set)+' · #'+it.num+(it.rar?' · '+it.rar:'')}),
-      el('div',{class:'bsp',text:money(it.eur)+'  ≈ '+(it.eur*rate()).toFixed(2)+' zł'}),own?el('div',{class:'tl',text:'W Twojej kolekcji: '+own+' szt.'}):null,typeof dbgBest==='function'?dbgBest(it):null),
+      el('div',{class:'bsp',text:money(it.eur)+'  ≈ '+(it.eur*rate()).toFixed(2)+' zł'}),own?el('div',{class:'tl',text:'W Twojej kolekcji: '+own+' szt.'}):null),
     el('div',{class:'bsg',title:'Kliknij, aby powiększyć wykres',onclick:open},cv));
   requestAnimationFrame(()=>sparkline(cv,hist));return row;
 }

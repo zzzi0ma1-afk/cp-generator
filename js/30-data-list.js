@@ -15,10 +15,10 @@ function entryRow(e){
   const pr=el('input',{type:'text',inputmode:'decimal',value:e.price.toFixed(2),title:'cena €'});
   pr.onchange=()=>{const v=parsePrice(pr.value);if(v!=null){e.price=v;saveD()}renderD()};
   const idx=D.entries.filter(x=>x.pack===e.pack).indexOf(e)+1;
-  const dup=el('button',{class:'mini',type:'button',title:'Duplikuj (dodaj kolejną sztukę)',text:'⧉',onclick:()=>{pushUndo('duplikat karty');const i=D.entries.indexOf(e);D.entries.splice(i+1,0,{id:uid(),pack:e.pack,name:e.name,slug:e.slug,ps:e.ps,rar:e.rar||null,price:e.price,ts:Date.now()});saveD();renderD()}});
-  const del=el('button',{class:'mini',type:'button',title:'Usuń',text:'✕',onclick:async()=>{if(await askConfirm('Usunąć: '+e.name+' (paczka '+e.pack+', '+money(e.price)+')?','Usuń','Anuluj')){pushUndo('usunięcie karty „'+e.name+'”');D.entries.splice(D.entries.indexOf(e),1);saveD();renderD()}}});
+  const dup=el('button',{class:'mini',type:'button',title:'Duplikuj (dodaj kolejną sztukę)',text:'⧉',onclick:()=>{pushUndo('duplikat karty');const i=D.entries.indexOf(e),nid=uid();if(artCustom['e:'+e.id]){artCustom['e:'+nid]=artCustom['e:'+e.id];saveArtCustom()}D.entries.splice(i+1,0,{id:nid,pack:e.pack,name:e.name,slug:e.slug,ps:e.ps,rar:e.rar||null,price:e.price,ts:Date.now()});saveD();renderD()}});
+  const del=el('button',{class:'mini',type:'button',title:'Usuń',text:'✕',onclick:async()=>{if(await askConfirm('Usunąć: '+e.name+' (paczka '+e.pack+', '+money(e.price)+')?','Usuń','Anuluj')){pushUndo('usunięcie karty „'+e.name+'”');D.entries.splice(D.entries.indexOf(e),1);if(artCustom['e:'+e.id]){delete artCustom['e:'+e.id];saveArtCustom()}saveD();renderD()}}});
   const ctl=el('div',{class:'packctl'},el('button',{class:'mini',type:'button',title:'Przenieś do poprzedniej paczki',text:'−',onclick:()=>movePack(e,-1)}),el('span',{class:'tl',text:(ptype(e.pack)==='topper'?'TOPPER ':'PACZKA ')+packOrd(e.pack)}),el('button',{class:'mini',type:'button',title:'Przenieś do następnej paczki (na końcu: nowa paczka)',text:'+',onclick:()=>movePack(e,1)}));
-  return el('div',{class:'row erow','data-id':e.id},dragHandle()||el('span'),el('span',{class:'idx',text:idx+'.'}),thumb(c||{name:e.name},{edit:true,fetch:true}),el('div',{class:'nm'},rarEl(e),e.name,c&&c.pl?el('small',{text:c.pl}):null,typeof dbgLine==='function'?dbgLine(e):null),ctl,el('label',{class:'pricebox'},'€',pr),deltaBadge(e)||el('span'),dup,del);
+  return el('div',{class:'row erow','data-id':e.id},dragHandle()||el('span'),el('span',{class:'idx',text:idx+'.'}),thumb(c||{name:e.name},{edit:true,fetch:true,eid:e.id}),el('div',{class:'nm'},rarEl(e),e.name,c&&c.pl?el('small',{text:c.pl}):null),ctl,el('label',{class:'pricebox'},'€',pr),deltaBadge(e)||el('span'),dup,del);
 }
 const packCost=()=>{const v=parsePrice($('dpackcost').value);return v==null?22:v},rate=()=>{const v=parsePrice($('drate').value);return v&&v>0?v:4.25};
 function drawChart(){
@@ -50,7 +50,27 @@ $('chA').addEventListener('change',()=>drawChart());$('chR').addEventListener('c
 window.addEventListener('resize',()=>{try{drawChart()}catch(e){}});
 $('dpackcost').addEventListener('input',()=>renderD());$('drate').addEventListener('input',()=>renderD());
 $('drfetch').onclick=async()=>{try{const r=await fetch('https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json');const j=await r.json();const m=j.rates[0].mid;$('drate').value=m.toFixed(4);$('drate').dispatchEvent(new Event('input',{bubbles:true}));dMsg('Kurs EUR z NBP: '+m.toFixed(4)+' zł ('+j.rates[0].effectiveDate+').')}catch(e){dMsg('Nie udało się pobrać kursu z NBP — wpisz go ręcznie.',true)}};
-function renderD(){try{renderD0()}finally{try{drawChart()}catch(e){}try{updPackHint();updUndo()}catch(e){}}}
+// spis treści po lewej (jak w Wiedzy): skok do boxu / paczki; widoczny w widokach „wg boxów” i „wg paczek”
+let dnObs=null;
+function buildDNav(){
+  const nav=$('dnav'),wrap=$('dwrap'),out=$('dlist');if(!nav)return;
+  nav.textContent='';if(dnObs){dnObs.disconnect();dnObs=null}
+  const items=[];
+  if(dview==='boxes')out.querySelectorAll(':scope > .boxg').forEach((g,i)=>{
+    const inp=g.querySelector('.boxh .pname');items.push([g,inp?(inp.value||'Box '+(i+1)):'Bez boxu','kwb']);
+    g.querySelectorAll('.grp[data-pack]').forEach(q=>{const p=+q.dataset.pack;items.push([q,(ptype(p)==='topper'?'Topper ':'Paczka ')+packOrd(p),'kwp'])});
+  });
+  else if(dview==='packs')out.querySelectorAll(':scope > .grp[data-pack]').forEach(q=>items.push([q,plabel(+q.dataset.pack),'kwp']));
+  wrap.classList.toggle('nonav',!items.length);if(!items.length)return;
+  nav.append(el('h4',{text:'Spis'}));const links=new Map();
+  items.forEach(([t,label,cls],i)=>{t.id='dn-'+i;t.style.scrollMarginTop='14px';
+    const l=el('a',{href:'#dn-'+i,class:'kwl '+cls,text:label,onclick:e=>{e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}});links.set(t,l);nav.append(l)});
+  if(!('IntersectionObserver'in window))return;
+  dnObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){nav.querySelectorAll('.kwl.on').forEach(x=>x.classList.remove('on'));const l=links.get(en.target);l.classList.add('on');
+    const r=l.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)l.scrollIntoView({block:'nearest'})}}),{rootMargin:'-10% 0px -75% 0px'});
+  items.forEach(([t])=>dnObs.observe(t));
+}
+function renderD(){try{renderD0()}finally{try{buildDNav()}catch(e){}try{drawChart()}catch(e){}try{updPackHint();updUndo()}catch(e){}}}
 function renderD0(){
   const ents=D.entries,n=ents.length,sum=ents.reduce((s,e)=>s+e.price,0);
   const packs=new Set(ents.map(e=>e.pack)).size,top=ents.reduce((m,e)=>(!m||e.price>m.price)?e:m,null);

@@ -77,7 +77,6 @@ async function suggestPrice(c){
     psug.textContent='';
     psug.append(el('span',{class:'tl',text:'Nie udało się pobrać ceny ('+(e&&e.message||e)+') — wpisz ją ręcznie.'}));
   }
-  if(tok===psugTok)await psugDebug(c,tok);
 }
 
 function addEntry(){

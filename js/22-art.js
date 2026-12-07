@@ -62,7 +62,7 @@ async function imgToDataUrl(blob){
   if(!u.startsWith('data:image/webp')){x.globalCompositeOperation='destination-over';x.fillStyle='#14060a';x.fillRect(0,0,cv.width,cv.height);u=cv.toDataURL('image/jpeg',.88)}
   return u;
 }
-function thumb(c,o){
+function thumb(c,o){   // o.eid = id wpisu w spisie → własna okładka tylko dla tego wpisu (klucz 'e:ID'), inaczej dla karty
   o=o||{};
   const w=el('div',{class:'th'});
   const ph=()=>{w.textContent='';w.append(el('span',{class:'ph',text:c&&c.type?TYPE_L[c.type]:'?'}))};
@@ -70,7 +70,7 @@ function thumb(c,o){
   const og=c.slug?'https://ripperdeck.gg/cards/'+c.slug+'/opengraph-image':null;
   const show=(src,next)=>{const im=new Image();im.referrerPolicy='no-referrer';im.alt=c.name;im.onerror=()=>{next?next():0};im.onload=()=>{w.textContent='';w.append(im)};im.src=src};
   const tryOg=()=>{if(og)show(og)};
-  const custom=artCustom[ckey(c)];
+  const ec=o.eid?artCustom['e:'+o.eid]:null,custom=ec==='rd'?null:(ec||artCustom[ckey(c)]);
   if(custom)show(custom);
   else if(c.img)show(artUrl(c.img),tryOg);
   else if(c.slug){
@@ -80,15 +80,15 @@ function thumb(c,o){
       if('IntersectionObserver' in window){const io=new IntersectionObserver(en=>{if(en.some(x=>x.isIntersecting)){io.disconnect();go()}});io.observe(w)}else go();
     }
   }
-  if(o.edit){w.classList.add('edit');w.title='Kliknij, aby zmienić okładkę';w.onclick=ev=>{ev.stopPropagation();openArtDialog(c)}}
+  if(o.edit){w.classList.add('edit');w.title='Kliknij, aby zmienić okładkę';w.onclick=ev=>{ev.stopPropagation();openArtDialog(c,o.eid)}}
   return w;
 }
-function openArtDialog(c){
-  const key=ckey(c);
+function openArtDialog(c,eid){
+  const key=eid?'e:'+eid:ckey(c),cardKey=ckey(c);
   const ov=el('div',{class:'artov'}),box=el('div',{class:'artbox',tabindex:'-1'}),prev=el('div',{class:'artprev'}),msg=el('div',{class:'msg'});
   const fi=el('input',{type:'file',accept:'image/*'});fi.hidden=true;
-  const paint=()=>{prev.textContent='';prev.append(thumb(c,{fetch:true}))};
-  const refreshAll=()=>{paint();renderD();if(prevCard&&ckey(prevCard)===key)showPrev(prevCard,true);delBtn.style.display=artCustom[key]?'':'none'};
+  const paint=()=>{prev.textContent='';prev.append(thumb(c,{fetch:true,eid}))};
+  const refreshAll=()=>{paint();renderD();if(prevCard&&ckey(prevCard)===cardKey)showPrev(prevCard,true);delBtn.style.display=(artCustom[key]&&artCustom[key]!=='rd')?'':'none'};
   const say=(t,err)=>{msg.className='msg'+(err?' err':'');msg.textContent=t};
   function close(){document.removeEventListener('keydown',onKey);document.removeEventListener('paste',onPaste);ov.remove()}
   const onKey=e=>{if(e.key==='Escape')close()};
@@ -114,7 +114,8 @@ function openArtDialog(c){
   }});
   const bNet=el('button',{type:'button',text:'↻ Z ripperdeck.gg',onclick:async()=>{
     if(!c.slug){say('Ta karta nie ma strony na ripperdeck.gg.',true);return}
-    delete artCustom[key];saveArtCustom();delete artCache[c.slug];saveArt();delete pageCache[c.slug];
+    if(eid){if(artCustom[cardKey])artCustom[key]='rd';else delete artCustom[key]}else delete artCustom[key];
+    saveArtCustom();delete artCache[c.slug];saveArt();delete pageCache[c.slug];
     if(!ARTS[c.slug])c.img=null;
     say('Pobieram okładkę z ripperdeck.gg…');
     const f=await resolveArt(c);
@@ -123,14 +124,14 @@ function openArtDialog(c){
   }});
   const delBtn=el('button',{type:'button',text:'🗑 Usuń własną',onclick:()=>{delete artCustom[key];saveArtCustom();say('Usunięto własną okładkę.');refreshAll()}});
   box.append(el('h3',{text:c.name}),prev,msg,el('div',{class:'btns'},bFile,bClip,bNet,delBtn,el('button',{type:'button',text:'Zamknij',onclick:close})),
-    el('p',{class:'hint',text:'Możesz też przeciągnąć obraz na to okno albo wcisnąć Ctrl+V. Własny obraz zapisuje się przy karcie na stałe.'}),fi);
+    el('p',{class:'hint',text:'Możesz też przeciągnąć obraz na to okno albo wcisnąć Ctrl+V. '+(eid?'Zmiana dotyczy tylko tej jednej karty w spisie — inne sztuki i wydania tej karty zostają bez zmian.':'Własny obraz zapisuje się przy karcie na stałe.')}),fi);
   ov.append(box);
   ov.onmousedown=e=>{if(e.target===ov)close()};
   ov.addEventListener('dragover',e=>{e.preventDefault();box.classList.add('drag')});
   ov.addEventListener('dragleave',e=>{if(e.target===ov||e.target===box)box.classList.remove('drag')});
   ov.addEventListener('drop',e=>{e.preventDefault();box.classList.remove('drag');const f=[...e.dataTransfer.files].find(x=>x.type.startsWith('image/'));if(f)useBlob(f);else say('To nie jest obraz.',true)});
   document.addEventListener('keydown',onKey);document.addEventListener('paste',onPaste);
-  document.body.append(ov);paint();delBtn.style.display=artCustom[key]?'':'none';box.focus();
+  document.body.append(ov);paint();delBtn.style.display=(artCustom[key]&&artCustom[key]!=='rd')?'':'none';box.focus();
 }
 const cardOf=e=>(e.slug&&bySlug[e.slug])||byNorm[normS(e.name)]||null;
 

@@ -12,13 +12,21 @@ const cmEur=t=>t[3]>0?t[3]:t[5]>0?t[5]:t[4]>0?t[4]:t[6]>0?t[6]:null; // trend �
 const cmIsLow=t=>!(t[3]>0||t[5]>0); // brak trendu: cena = najniższa oferta (mało wiarygodna)
 const cmLabel=id=>CM_EXP[id]||('Inny zestaw (Cardmarket #'+id+')');
 function cmIndex(){if(CMD._ix)return CMD._ix;const ix={};CMD.p.forEach(t=>{const k=normS(t[0]);(ix[k]=ix[k]||[]).push(t)});return CMD._ix=ix}
+// rarity wydania Cardmarket: Cardmarket jej nie podaje → bierzemy z zapisanych danych ripperdecka (ten sam zestaw, najbliższa cena); dla Retail awaryjnie rarity domyślnego wydania
+let _rdm=null,_rdmT=0;
+const rdMk=()=>{if(!_rdm||Date.now()-_rdmT>3000){_rdm=readJ(MK_KEYS.rd);_rdmT=Date.now()}return _rdm};
+function cmRarFor(slug,set,eur){
+  const rows=(rdMk()[slug]&&rdMk()[slug].l)||[],s=setId(set),cand=rows.filter(q=>setId(q[0])===s&&q[2]);
+  if(cand.length){const q=cand.reduce((b,y)=>Math.abs(y[3]-eur)<Math.abs(b[3]-eur)?y:b);if(Math.abs(q[3]-eur)<=Math.max(.5,eur*.35))return q[2]}
+  return s==='retail'&&RAR[slug]?RAR[slug]:'';
+}
 // lista „wydań” karty w formacie ripperdecka: {set,num,rar,eur}
 function cmList(c){
   const arr=cmIndex()[normS(c.name)];if(!arr)throw new Error('tej karty nie ma w pliku cen Cardmarket');
   const grp={};arr.forEach(t=>(grp[t[1]]=grp[t[1]]||[]).push(t));
   const out=[];
   Object.keys(grp).forEach(k=>{const g=grp[k].sort((a,b)=>a[2]-b[2]);g.forEach((t,i)=>{const eur=cmEur(t);if(eur==null)return;
-    out.push({set:cmLabel(+k),num:g.length>1?'V.'+(i+1):'',rar:CM_NOVA.has(+k)?'Nova Rare':'',eur,_x:+k,_id:t[2],_lo:cmIsLow(t)})})});
+    out.push({set:cmLabel(+k),num:g.length>1?'V.'+(i+1):'',rar:CM_NOVA.has(+k)?'Nova Rare':cmRarFor(c.slug,cmLabel(+k),eur),eur,_x:+k,_id:t[2],_lo:cmIsLow(t)})})});
   if(!out.length)throw new Error('Cardmarket nie ma jeszcze ceny tej karty (brak ofert)');
   const known=new Set(Object.values(CM_EXP));
   const w=x=>/Welcome to Night City — Retail$/.test(x.set)?0:/Welcome to Night City — Beta$/.test(x.set)?1:x.set==='Box Toppers — Retail'?2:/Retail/.test(x.set)?3:known.has(x.set)?4:5;
@@ -78,54 +86,27 @@ function cmRecord(c,l){
   if(!c.slug)return;
   l.forEach(x=>phPut(c.slug+'|'+pkey(x),x.eur));
   const d=pickDefaultPrinting(l);if(d)phPut(c.slug+'|def',d.eur);
-  D.entries.forEach(e=>{if(e.slug===c.slug){const x=pickFor(l,e);if(x)phPut(hkey(e),x.eur)}});
-  savePH();
+  let chg=false;
+  D.entries.forEach(e=>{if(e.slug===c.slug){const x=pickFor(l,e);if(x){phPut(hkey(e),x.eur);if(!e.rar){const k=rarKey(x.rar);if(k){e.rar=k;chg=true}}}}});
+  savePH();return chg;
 }
 function cmSnapAll(){ // aktualna cena każdej dodanej karty trafia do historii (wykres, plakietka „stara → obecna”)
-  if(psrc()!=='cm')return;
-  const seen={};
-  D.entries.forEach(e=>{const c=cardOf(e);if(!c||!c.slug||seen[c.slug])return;seen[c.slug]=1;try{cmRecord(c,cmList(c))}catch(er){}});
+  if(psrc()!=='cm')return false;
+  const seen={};let chg=false;
+  D.entries.forEach(e=>{const c=cardOf(e);if(!c||!c.slug||seen[c.slug])return;seen[c.slug]=1;try{if(cmRecord(c,cmList(c)))chg=true}catch(er){}});
+  if(chg)saveD();return chg;
 }
 function cmFillMK(){ // The Best: wszystkie karty z danych Cardmarket (lokalnie, bez pobierania stron)
   if(psrc()!=='cm')return;
-  const rdm=readJ(MK_KEYS.rd);
   DB.forEach(c=>{
     if(!c.slug)return;let l;try{l=cmList(c)}catch(e){return}
-    const rows=(rdm[c.slug]&&rdm[c.slug].l)||[];
     MK[c.slug]={t:Date.now(),l:l.filter(x=>!x._lo).map(x=>{let r=x.rar;
-      if(!r){const s=setId(x.set),cand=rows.filter(q=>setId(q[0])===s&&q[2]);
-        if(cand.length){const q=cand.reduce((b,y)=>Math.abs(y[3]-x.eur)<Math.abs(b[3]-x.eur)?y:b);if(Math.abs(q[3]-x.eur)<=Math.max(.5,x.eur*.35))r=q[2]}}
       return[x.set,x.num,r,x.eur]})};
   });
   MK._d=CMD.d;mkSave();
 }
 function cmEnsureMK(){if(psrc()==='cm'&&MK._d!==CMD.d)cmFillMK()}
 function cmAfterData(){if(psrc()!=='cm')return;cmFillMK();cmSnapAll();try{renderD()}catch(e){}try{renderBest()}catch(e){}}
-// --- tryb debug: ceny z obu źródeł naraz ---
-const nearestBy=(arr,get,set,price)=>{const w=setId(set),c=arr.filter(r=>setId(get(r).set)===w);return c.length?c.reduce((b,x)=>Math.abs(get(x).eur-price)<Math.abs(get(b).eur-price)?x:b):null};
-const rdRows=slug=>((psrc()==='rd'?MK[slug]:readJ(MK_KEYS.rd)[slug])||{}).l||[];
-function otherEur(c,set,price){ // cena z DRUGIEGO źródła dla tego samego zestawu → {name,eur}|null
-  if(psrc()==='cm'){const r=nearestBy(rdRows(c.slug),q=>({set:q[0],eur:q[3]}),set,price);return r?{name:'ripperdeck',eur:r[3]}:null}
-  try{const x=nearestBy(cmList(c),q=>q,set,price);return x?{name:'Cardmarket',eur:x.eur}:null}catch(e){return null}
-}
-function dbgLine(e){
-  if(!SETT.dbg)return null;const c=cardOf(e);if(!c)return null;
-  const set=e.ps?e.ps.split('|').slice(1).join('|'):'retail',o=otherEur(c,set,e.price);
-  return el('div',{class:'tl dbgline',text:'DEBUG · '+psrcName()+': '+money(e.price)+' · '+(psrc()==='cm'?'ripperdeck':'Cardmarket')+': '+(o?money(o.eur):'brak')});
-}
-function dbgBest(it){
-  if(!SETT.dbg)return null;const o=otherEur(it.c,it.set,it.eur);
-  return el('div',{class:'tl dbgline',text:'DEBUG · '+(o?o.name+': '+money(o.eur):(psrc()==='cm'?'ripperdeck: brak (nie pobrano)':'Cardmarket: brak'))});
-}
-async function psugDebug(c,tok){
-  if(!SETT.dbg||!c||!c.slug&&psrc()==='rd')return;
-  const o=psrc()==='cm'?'rd':'cm',box=el('div',{class:'psugdbg'},el('span',{class:'tl',text:'DEBUG · '+(o==='cm'?'Cardmarket (plik cen)':'ripperdeck.gg')+':'}));
-  psug.append(box);
-  try{const l2=await getPrices(c,o);if(tok!==psugTok)return;
-    l2.slice(0,12).forEach(x=>{const b=el('button',{class:'mini pchip',type:'button',text:chipLabel(x),title:'Użyj tej ceny (z drugiego źródła)'});
-      b.onclick=()=>{const pr=$('dprice');pr.value=x.eur.toFixed(2);curPs=pkey(x);curRar=rarKey(x.rar);psug.querySelectorAll('.pchip.on').forEach(k=>k.classList.remove('on'));pr.focus();pr.select()};box.append(b)})}
-  catch(e2){if(tok===psugTok)box.append(el('span',{class:'tl',text:'nie udało się pobrać: '+(e2&&e2.message||e2)}))}
-}
 function openSettings(){
   const ov=el('div',{class:'artov'}),box=el('div',{class:'artbox setbox',tabindex:'-1'});
   const kk=e=>{if(e.key==='Escape')close()};
@@ -133,8 +114,6 @@ function openSettings(){
   const cb=el('input',{type:'checkbox'});cb.checked=psrc()==='cm';
   const lr=el('span',{class:'l',text:'Ripperdeck.gg'}),lc=el('span',{class:'l',text:'Cardmarket'});
   const note=el('p',{class:'hint',style:'margin:10px 0 0'});
-  const dcb=el('input',{type:'checkbox'});dcb.checked=!!SETT.dbg;
-  dcb.onchange=()=>{SETT.dbg=dcb.checked;persistSettings();try{renderD()}catch(e){}try{renderBest()}catch(e){}};
   const dbtn=el('button',{type:'button',class:'mini',text:'↻ Odśwież ceny Cardmarket teraz'}),dnote=el('p',{class:'hint',style:'margin:8px 0 0'});
   const dupd=()=>{dnote.textContent='Stan danych Cardmarket: '+CMD.d+'. Odświeżają się też same raz dziennie (automat w repozytorium).'};
   dbtn.onclick=async()=>{
@@ -166,11 +145,8 @@ function openSettings(){
     el('p',{class:'note',style:'margin:0 0 8px',text:'Źródło cen kart'}),
     el('label',{class:'sw'},lr,cb,el('span',{class:'trk'}),lc),note,
     el('p',{class:'note',style:'margin:18px 0 8px',text:'Dane Cardmarket'}),dbtn,dnote,
-    el('p',{class:'note',style:'margin:18px 0 8px',text:'Diagnostyka'}),
-    el('label',{class:'dbgopt'},dcb,el('span',{text:'Tryb debug: pokazuj ceny z obu źródeł naraz'})),
-    el('p',{class:'hint',style:'margin:6px 0 0',text:'Przy dodawaniu karty, na liście kart i w The Best pojawi się dodatkowa linia z ceną z drugiego źródła.'}),
     el('div',{class:'btns',style:'margin-top:16px'},el('button',{type:'button',class:'primary',text:'Zamknij',onclick:close})));
   upd();dupd();ov.append(box);ov.onmousedown=e=>{if(e.target===ov)close()};document.addEventListener('keydown',kk);document.body.append(ov);box.focus();
 }
 $('setbtn').onclick=openSettings;
-cmLoadCache();if(psrc()==='cm'){PH=readJ(HKC);cmLiveStart();setTimeout(cmSnapAll,0)}
+cmLoadCache();if(psrc()==='cm'){PH=readJ(HKC);cmLiveStart();setTimeout(()=>{if(cmSnapAll())try{renderD()}catch(e){}},0)}
