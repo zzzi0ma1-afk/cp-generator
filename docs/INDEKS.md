@@ -70,9 +70,9 @@ RARS:3, RPATH:5, RVB:13, rarKey:15, RAR:16, setRar:17, rarIcon:18, rtTimer:19, r
 _BOXY (nazwa setu, ikonka, numeracja topper/paczki w boxie), widok „wg boxów” (renderBoxes) i COFANIE (pushUndo/undo)._
 UNDO:3, pushUndo:4, updUndo:5, undo:6, bxs:9, allPackIds:10, boxOf:11, boxOrder:12, packsOfBox:13, newPackId:14, packOrd:15, boxName:16, updPackHint:17, iconFromBlob:19, ensureBoxes:20, addPackTo:21, packBlock2:22, boxBlock:35, renderBoxes:47
 
-## js/30-data-list.js  (112 linii)
+## js/30-data-list.js  (130 linii)
 _Zakładka DANE – lista: przenoszenie ± (movePack), wiersz karty (entryRow), wykres bilansu (drawChart), renderD/renderD0 i przełączniki widoków._
-dview:3, movePack:4, entryRow:13, packCost:23, drawChart:24, dnObs:54, buildDNav:55, renderD:73, renderD0:74
+dview:3, movePack:4, entryRow:13, packCost:23, drawChart:24, dnObs:54, dnMob:56, dnSet:57, dnBtnUpd:58, buildDNav:71, renderD:91, renderD0:92
 
 ## js/31-counter-generator.js  (64 linii)
 _GENEROWANIE LICZNIKÓW dla paczki: genPack, genPanel, ZIP (zipFiles), nazwy plików._
@@ -122,9 +122,9 @@ CM_BASE:3, CM_EXP:5, CM_NOVA:6, MK_KEYS:7, CMD:8, psrc:9, psrcName:10, cmEur:11,
 _Przycisk „na górę” (prawy dolny róg): pokazuje się po przewinięciu strony, strzałka z ikony Uncommon._
 (brak deklaracji na najwyższym poziomie)
 
-## js/80-best.js  (98 linii)
+## js/80-best.js  (99 linii)
 _THE BEST: ranking najdroższych wydań kart (ceny z wybranego źródła — ripperdeck.gg lub Cardmarket — zapisane w MK); filtry rarity i zestawów; „Pokaż więcej” do top 25; wykres zmiany ceny._
-BF_KEY:2, MK:3, BF:4, mkSave:5, mkSet:6, BEST_MAX:7, bestAll:8, bestShort:13, bestItems:14, sparkline:15, bestRow:24, bsOpen:34, bestFilters:35, renderBest:77, bestFetch:85
+BF_KEY:2, MK:3, BF:4, mkSave:5, mkSet:6, BEST_MAX:7, bestAll:8, bestShort:13, bestItems:14, sparkline:15, bestRow:24, bsOpen:34, bestFilters:35, renderBest:77, bestFetch:86
 
 ## js/82-wiedza.js  (34 linii)
 _WIEDZA: poradniki o TCG. Lewy spis jest przyklejony (sticky) i podświetla czytany poradnik._

@@ -78,7 +78,8 @@ function renderBest(){
   if(typeof cmEnsureMK==='function')cmEnsureMK();{const s=$('bssrc');if(s)s.textContent=psrcName()}
   const all=bestAll(),items=bestItems(all),list=$('bslist');list.textContent='';bestFilters(all);
   if(!Object.keys(MK).length){list.append(el('p',{class:'tl',text:'Brak cen kart. Kliknij „Pobierz ceny wszystkich kart” (ok. 150 stron, potrwa kilka minut; robisz to raz, potem wystarczy „Odśwież ceny kart”).'}));$('bsmore').style.display='none';return}
-  const n=Math.min(BF.n,BEST_MAX,items.length);items.slice(0,n).forEach((it,i)=>list.append(bestRow(it,i)));
+  const n=Math.min(BF.n,BEST_MAX,items.length);
+  if(n){const bx=el('div',{class:'bsbox'});for(let g=0;g<n;g+=BEST_STEP){const grp=el('div',{class:'bsgrp'});items.slice(g,Math.min(g+BEST_STEP,n)).forEach((it,j)=>grp.append(bestRow(it,g+j)));bx.append(grp)}list.append(bx)}
   if(!items.length)list.append(el('p',{class:'tl',text:'Żadna karta nie pasuje do filtrów.'}));
   const more=$('bsmore');more.style.display=(n<items.length&&n<BEST_MAX)?'':'none';more.textContent='Pokaż więcej ('+n+'/'+Math.min(BEST_MAX,items.length)+')';
 }

@@ -52,22 +52,40 @@ $('dpackcost').addEventListener('input',()=>renderD());$('drate').addEventListen
 $('drfetch').onclick=async()=>{try{const r=await fetch('https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json');const j=await r.json();const m=j.rates[0].mid;$('drate').value=m.toFixed(4);$('drate').dispatchEvent(new Event('input',{bubbles:true}));dMsg('Kurs EUR z NBP: '+m.toFixed(4)+' zł ('+j.rates[0].effectiveDate+').')}catch(e){dMsg('Nie udało się pobrać kursu z NBP — wpisz go ręcznie.',true)}};
 // spis treści po lewej (jak w Wiedzy): skok do boxu / paczki; widoczny w widokach „wg boxów” i „wg paczek”
 let dnObs=null;
+// szuflada spisu na telefonie: przycisk „☰ Spis” (lewy dolny róg) wysuwa spis z lewej; na komputerze spis wisi poza głównym obrysem strony
+const dnMob=()=>window.matchMedia&&matchMedia('(max-width:640px)').matches;
+function dnSet(open){const n=$('dnav'),k=$('dnbk');if(n)n.classList.toggle('open',!!open);if(k)k.classList.toggle('show',!!open)}
+function dnBtnUpd(){
+  const b=$('dnbtn'),w=$('dwrap');if(!b||!w)return;
+  let show=false;
+  if(dnMob()&&w.offsetParent!==null&&!w.classList.contains('nonav')){const r=w.getBoundingClientRect();show=r.top<innerHeight*.7&&r.bottom>80}
+  b.classList.toggle('show',show);if(!dnMob())dnSet(false);
+}
+(()=>{
+  const b=el('button',{type:'button',id:'dnbtn',class:'dnbtn',title:'Spis boxów i paczek','aria-label':'Otwórz spis boxów i paczek',text:'☰ Spis'}),k=el('div',{id:'dnbk',class:'dnbk'});
+  b.onclick=()=>dnSet(true);k.onclick=()=>dnSet(false);document.body.append(k,b);
+  window.addEventListener('scroll',dnBtnUpd,{passive:true});window.addEventListener('resize',dnBtnUpd);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')dnSet(false)});
+})();
+// spis treści (jak w Wiedzy): skok do boxu / paczki; widoczny w widokach „wg boxów” i „wg paczek”
 function buildDNav(){
   const nav=$('dnav'),wrap=$('dwrap'),out=$('dlist');if(!nav)return;
-  nav.textContent='';if(dnObs){dnObs.disconnect();dnObs=null}
+  nav.textContent='';if(dnObs){dnObs.disconnect();dnObs=null}dnSet(false);
   const items=[];
   if(dview==='boxes')out.querySelectorAll(':scope > .boxg').forEach((g,i)=>{
     const inp=g.querySelector('.boxh .pname');items.push([g,inp?(inp.value||'Box '+(i+1)):'Bez boxu','kwb']);
     g.querySelectorAll('.grp[data-pack]').forEach(q=>{const p=+q.dataset.pack;items.push([q,(ptype(p)==='topper'?'Topper ':'Paczka ')+packOrd(p),'kwp'])});
   });
   else if(dview==='packs')out.querySelectorAll(':scope > .grp[data-pack]').forEach(q=>items.push([q,plabel(+q.dataset.pack),'kwp']));
-  wrap.classList.toggle('nonav',!items.length);if(!items.length)return;
-  nav.append(el('h4',{text:'Spis'}));const links=new Map();
-  items.forEach(([t,label,cls],i)=>{t.id='dn-'+i;t.style.scrollMarginTop='14px';
-    const l=el('a',{href:'#dn-'+i,class:'kwl '+cls,text:label,onclick:e=>{e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}});links.set(t,l);nav.append(l)});
+  wrap.classList.toggle('nonav',!items.length);if(!items.length){dnBtnUpd();return}
+  const inner=el('div',{class:'kwin'});nav.append(inner);
+  inner.append(el('h4',{text:'Spis'}));const links=new Map();
+  items.forEach(([t,label,cls],i)=>{t.id='dn-'+i;
+    const l=el('a',{href:'#dn-'+i,class:'kwl '+cls,text:label,onclick:e=>{e.preventDefault();dnSet(false);t.scrollIntoView({behavior:'smooth',block:'start'})}});links.set(t,l);inner.append(l)});
+  dnBtnUpd();
   if(!('IntersectionObserver'in window))return;
-  dnObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){nav.querySelectorAll('.kwl.on').forEach(x=>x.classList.remove('on'));const l=links.get(en.target);l.classList.add('on');
-    const r=l.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top||r.bottom>n.bottom)l.scrollIntoView({block:'nearest'})}}),{rootMargin:'-10% 0px -75% 0px'});
+  dnObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){inner.querySelectorAll('.kwl.on').forEach(x=>x.classList.remove('on'));const l=links.get(en.target);l.classList.add('on');
+    const r=l.getBoundingClientRect(),n=inner.getBoundingClientRect();if(r.top<n.top)inner.scrollTop-=n.top-r.top+8;else if(r.bottom>n.bottom)inner.scrollTop+=r.bottom-n.bottom+8}}),{rootMargin:'-10% 0px -75% 0px'});
   items.forEach(([t])=>dnObs.observe(t));
 }
 function renderD(){try{renderD0()}finally{try{buildDNav()}catch(e){}try{drawChart()}catch(e){}try{updPackHint();updUndo()}catch(e){}}}
