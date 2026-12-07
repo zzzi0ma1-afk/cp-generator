@@ -62,17 +62,17 @@ HK:3, savePH:4, pkey:5, recSnap:6, deltaBadge:10, refreshCard:15, openPriceChart
 _Przeciąganie wpisów uchwytem ⠿ (zmiana kolejności w obrębie paczki), mysz i dotyk._
 dragOK:3, dragHandle:4, drag:5, dragEnd:6
 
-## js/28-rarity.js  (39 linii)
+## js/28-rarity.js  (42 linii)
 _RARITY: ikony SVG, mapa slug→rarity (RAR), ściągawka po najechaniu (rarShow), rarEl()._
-RARS:3, RPATH:5, RVB:13, rarKey:15, RAR:16, setRar:17, rarIcon:18, rtTimer:19, rarHide:20, rarShow:21, rarEl:33
+RARS:3, RPATH:5, RVB:13, rarKey:15, RAR:16, setRar:17, rarIcon:18, rtTimer:19, rarHide:20, rarShow:21, rarTip:34, rarEl:39
 
 ## js/29-boxes-undo.js  (54 linii)
 _BOXY (nazwa setu, ikonka, numeracja topper/paczki w boxie), widok „wg boxów” (renderBoxes) i COFANIE (pushUndo/undo)._
 UNDO:3, pushUndo:4, updUndo:5, undo:6, bxs:9, allPackIds:10, boxOf:11, boxOrder:12, packsOfBox:13, newPackId:14, packOrd:15, boxName:16, updPackHint:17, iconFromBlob:19, ensureBoxes:20, addPackTo:21, packBlock2:22, boxBlock:35, renderBoxes:47
 
-## js/30-data-list.js  (130 linii)
+## js/30-data-list.js  (107 linii)
 _Zakładka DANE – lista: przenoszenie ± (movePack), wiersz karty (entryRow), wykres bilansu (drawChart), renderD/renderD0 i przełączniki widoków._
-dview:3, movePack:4, entryRow:13, packCost:23, drawChart:24, dnObs:54, dnMob:56, dnSet:57, dnBtnUpd:58, buildDNav:71, renderD:91, renderD0:92
+dview:3, movePack:4, entryRow:13, packCost:23, dnObs:30, dnLock:32, dnMob:33, dnSet:34, dnBtnUpd:35, buildDNav:48, renderD:68, renderD0:69
 
 ## js/31-counter-generator.js  (64 linii)
 _GENEROWANIE LICZNIKÓW dla paczki: genPack, genPanel, ZIP (zipFiles), nazwy plików._
@@ -82,9 +82,13 @@ GEN:3, safeName:4, zipFiles:5, genPack:18, genPanel:44
 _Eksport/import samego spisu kart (JSON/CSV), import listy kart, czyszczenie._
 csvCell:3, importEntriesJson:7, parseCardList:19
 
-## js/40-scanner.js  (117 linii)
+## js/33-chart.js  (107 linii)
+_WYKRES BILANSU (zakładka Dane): rysowanie, przybliżanie (kółko myszy / szczypanie), przesuwanie, wybór punktu i panel szczegółów._
+CHT:3, chZoomed:4, chBuild:5, chPrice:13, drawChart:14, chSetView:54, chZoom:55, chReset:56, chPick:58, chClosePanel:64, chShowPanel:65
+
+## js/40-scanner.js  (136 linii)
 _SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki._
-NK:5, saveNum:6, numIdxAdd:7, numFromFiles:8, lev:9, simil:10, scoreName:11, analyzeOCR:12, tessP:26, loadTess:27, tw:29, ocrCanvas:30, convexHull:31, readNumber:36, SCN:58, skmsg:59, scanSource:60, findCardByText:72, renderScan:73, scanTargetBox:94, addScanned:95, guard:108
+NK:5, saveNum:6, numIdxAdd:7, numFromFiles:8, lev:9, simil:10, scoreName:11, analyzeOCR:12, tessP:26, loadTess:27, tw:29, ocrCanvas:30, convexHull:31, readNumber:36, SCN:58, skmsg:59, scanSource:60, findCardByText:72, cardZoom:74, cardArtSrc:85, renderScan:90, scanTargetBox:113, addScanned:114, guard:127
 
 ## js/41-scanner-video.js  (114 linii)
 _SKANER – nagrania: tryb ręczny (podgląd po pauzie, zoom, suwak klatek, ręczne dodawanie) i tryb auto (pula silników OCR, buildItems)._
@@ -136,7 +140,7 @@ _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli,
 
 ## Identyfikatory elementów w index.html (wg zakładek)
 
-**Poza zakładkami (nagłówek/stopka):** setbtn, subtabs
+**Poza zakładkami (nagłówek/stopka):** setbtn, cloudbtn, subtabs
 
 **tab-v2:** tab-v2, goc1, stage3, cv3, bar-v, v2a, v2d, v2end, v2hs, v2pc, v2ph, v2cd, v2he, v2lab, v2cur, v2tag, v2bl, v2bg, v2eh, v2pw, v2sep, exp-v
 
@@ -158,4 +162,4 @@ _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli,
 
 **tab-public:** tab-public
 
-**tab-data:** tab-data, dprev, dpack, dpackhint, dcard, dac, dprice, dpsug, dadd, dnote, dmsg, dpackcost, drate, drfetch, drefr, dstats, chA, chR, dchart, dundo, dfilter, dwrap, dnav, dlist, dexj, dexc, dimj, dclr, dimc, dclrc, dbinfo
+**tab-data:** tab-data, dprev, dpack, dpackhint, dcard, dac, dprice, dpsug, dadd, dnote, dmsg, dpackcost, drate, drfetch, drefr, dstats, chA, chR, chreset, dchart, dundo, dfilter, dwrap, dnav, dlist, dexj, dexc, dimj, dclr, dimc, dclrc, dbinfo

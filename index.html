@@ -6,14 +6,14 @@
 <title>Generator banera — licznik kwoty</title>
 <script>
 /* WERSJA aplikacji — jedyne miejsce do zmiany przy wydaniu (ma wpływ na napis w rogu i na adresy plików, żeby przeglądarka pobrała świeże wersje) */
-window.APP_VER='1.29';
+window.APP_VER='1.33';
 (function(){var v='?v='+APP_VER;['fonts','base','features'].forEach(function(n){document.write('<link rel="stylesheet" href="css/'+n+'.css'+v+'">')})})();
 </script>
 </head>
 <body>
 <div class="wrap">
+  <div class="topbtns"><button type="button" id="setbtn" class="gear" title="Ustawienia" aria-label="Ustawienia">⚙</button><button type="button" id="cloudbtn" class="mini cloudtop">☁ Chmura</button></div>
   <h1>Generator banera // Cyberpunk TCG</h1>
-  <button type="button" id="setbtn" class="gear" title="Ustawienia" aria-label="Ustawienia">⚙</button>
   <div class="tabs">
     <button class="tab on" data-tab="tiktok" type="button">TikTok</button>
     <button class="tab" data-tab="scan" type="button">Skaner</button>
@@ -233,7 +233,7 @@ window.APP_VER='1.29';
     </div>
     <div class="grid" style="margin-bottom:10px"><label>Cena paczki (zł)<input id="dpackcost" type="text" inputmode="decimal" value="22"></label><label>Kurs € → zł<input id="drate" type="text" inputmode="decimal" value="4.25"></label><label>&nbsp;<button type="button" id="drfetch" class="mini">↻ kurs z NBP</button></label><label>&nbsp;<button type="button" id="drefr" class="mini">↻ Odśwież ceny kart</button></label></div>
     <div class="stats" id="dstats"></div>
-    <div class="chartbox"><div class="chopts"><label><input id="chA" type="checkbox" checked> ceny z chwili dodania</label><label><input id="chR" type="checkbox"> ceny po odświeżeniu</label></div><canvas id="dchart" height="240"></canvas></div>
+    <div class="chartbox"><div class="chopts"><label><input id="chA" type="checkbox" checked> ceny z chwili dodania</label><label><input id="chR" type="checkbox"> ceny po odświeżeniu</label><button type="button" id="chreset" class="mini" style="display:none">↺ Reset powiększenia</button><span class="tl chhint">kółko myszy / szczypanie: przybliżanie · przeciągnięcie: przesuwanie · kliknięcie: szczegóły punktu</span></div><canvas id="dchart" height="240"></canvas></div>
     <div class="seg">
       <button type="button" class="on" data-dv="boxes">Wg boxów</button>
       <button type="button" data-dv="packs">Wg paczek</button>
@@ -267,13 +267,13 @@ window.APP_VER='1.29';
   <footer class="foot">
   <p class="note">Wszystko liczy się lokalnie w przeglądarce — nic nie jest nigdzie wysyłane. MP4 wymaga nowoczesnej przeglądarki (Chrome, Edge, Safari 16.4+). PNG to czysta klatka końcowa (bez glitchy).</p>
   <p class="note" style="margin-top:8px">Ustawienia (kwoty, czasy, tło, klatki/s itd.) zapamiętują się same na tym komputerze. <button type="button" id="resetset" class="mini">↺ Przywróć domyślne</button></p>
-  <p class="note" style="margin-top:8px">Przenoszenie danych (karty, ustawienia, własne obrazy) między przeglądarkami lub komputerami: <button type="button" id="exall" class="mini">⬇ Eksport wszystkiego</button> <label class="filebtn" style="padding:2px 9px;font-size:16px;background:transparent;color:var(--y)">⬆ Import wszystkiego<input id="imall" type="file" accept=".json,application/json" hidden></label> <button type="button" id="cloudbtn" class="mini">☁ Chmura</button></p>
+  <p class="note" style="margin-top:8px">Przenoszenie danych (karty, ustawienia, własne obrazy) między przeglądarkami lub komputerami: <button type="button" id="exall" class="mini">⬇ Eksport wszystkiego</button> <label class="filebtn" style="padding:2px 9px;font-size:16px;background:transparent;color:var(--y)">⬆ Import wszystkiego<input id="imall" type="file" accept=".json,application/json" hidden></label></p>
   </footer>
 </div>
 <div class="appver" id="appver"></div>
 <script>
 /* Ładowanie skryptów po kolei (zwykłe skrypty, bez modułów — działa też po otwarciu pliku z dysku). Dodając nowy plik, dopisz go w tej liście we właściwym miejscu. */
-(function(){var v='?v='+APP_VER,F=['vendor/mp4-muxer.js','00-core.js','05-bars.js','10-scene-counter.js','11-scene-intro.js','12-scene-v2.js','13-scene-icons.js','14-scene-secret.js','20-cards-data.js','21-cards-db.js','22-art.js','23-autocomplete.js','24-prices.js','25-dialogs.js','26-price-history.js','27-drag.js','28-rarity.js','29-boxes-undo.js','30-data-list.js','31-counter-generator.js','32-data-backup.js','40-scanner.js','41-scanner-video.js','50-scene-pack-video.js','60-export.js','70-cloud.js','71-backup-all.js','72-settings.js','73-cm-data.js','74-pricesrc.js','76-totop.js','80-best.js','82-wiedza.js','99-main.js'];
+(function(){var v='?v='+APP_VER,F=['vendor/mp4-muxer.js','00-core.js','05-bars.js','10-scene-counter.js','11-scene-intro.js','12-scene-v2.js','13-scene-icons.js','14-scene-secret.js','20-cards-data.js','21-cards-db.js','22-art.js','23-autocomplete.js','24-prices.js','25-dialogs.js','26-price-history.js','27-drag.js','28-rarity.js','29-boxes-undo.js','30-data-list.js','31-counter-generator.js','32-data-backup.js','33-chart.js','40-scanner.js','41-scanner-video.js','50-scene-pack-video.js','60-export.js','70-cloud.js','71-backup-all.js','72-settings.js','73-cm-data.js','74-pricesrc.js','76-totop.js','80-best.js','82-wiedza.js','99-main.js'];
 F.forEach(function(f){document.write('<script src="js/'+f+v+'"><\/script>')});
 var a=document.getElementById('appver');if(a)a.textContent='v'+APP_VER;
 })();

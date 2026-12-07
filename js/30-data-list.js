@@ -21,31 +21,7 @@ function entryRow(e){
   return el('div',{class:'row erow','data-id':e.id},dragHandle()||el('span'),el('span',{class:'idx',text:idx+'.'}),thumb(c||{name:e.name},{edit:true,fetch:true,eid:e.id}),el('div',{class:'nm'},rarEl(e),e.name,c&&c.pl?el('small',{text:c.pl}):null),ctl,el('label',{class:'pricebox'},'€',pr),deltaBadge(e)||el('span'),dup,del);
 }
 const packCost=()=>{const v=parsePrice($('dpackcost').value);return v==null?22:v},rate=()=>{const v=parsePrice($('drate').value);return v&&v>0?v:4.25};
-function drawChart(){
-  const cv=$('dchart'),W=cv.clientWidth||600,H=240,dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;
-  const x=cv.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,W,H);
-  const RT=rate(),A=$('chA').checked,R=$('chR').checked,g={};D.entries.forEach(e=>(g[e.pack]=g[e.pack]||[]).push(e));
-  const ids=Object.keys(g).map(Number).sort((a,b)=>a-b),marks=[];
-  const pr=(e,m)=>{if(m==='a')return e.price;const h=e.slug&&PH[hkey(e)];return h&&h.length?h[h.length-1][1]:e.price};
-  const build=m=>{let v=0;const pts=[[0,0]];ids.forEach(p=>{if(m==='a')marks.push([pts.length,p]);v-=pcost(p);pts.push([pts.length,v]);g[p].forEach(e=>{v+=pr(e,m)*RT;pts.push([pts.length,v])})});return pts};
-  const series=[];if(R)series.push({m:'r',pts:build('r'),lw:2,dash:[6,4],al:.95});if(A)series.push({m:'a',pts:build('a'),lw:2.8,dash:[],al:1});
-  if(!A&&R)ids.forEach((p,i)=>{});
-  x.font='13px Rajdhani,sans-serif';x.fillStyle='#f3ecd0';x.fillText('Bilans sesji (zł): paczka spada o swój koszt, każda karta podnosi o swoją cenę'+(A&&R?' · ciągła: z dodania, przerywana: po odświeżeniu':R?' · ceny po odświeżeniu':''),10,16);
-  if(!series.length||D.entries.length<1){x.globalAlpha=.6;x.fillText(series.length?'Dodaj karty, aby zobaczyć wykres.':'Zaznacz, które ceny pokazać na wykresie.',10,40);return}
-  const ys=series.flatMap(s_=>s_.pts.map(p=>p[1])),lo=Math.min(0,...ys),hi=Math.max(0,...ys),pad=(hi-lo)*.12||1,mn=lo-pad,mx=hi+pad,L=44,Rr=14,T=26,B=24,N=series[0].pts.length;
-  const X=i=>L+(W-L-Rr)*i/(N-1),Y=val=>T+(H-T-B)*(1-(val-mn)/(mx-mn));
-  x.strokeStyle='rgba(252,238,10,.35)';x.setLineDash([5,4]);x.beginPath();x.moveTo(L,Y(0));x.lineTo(W-Rr,Y(0));x.stroke();x.setLineDash([]);
-  x.fillStyle='rgba(243,236,208,.7)';x.textAlign='right';[mn+pad*.3,0,mx-pad*.3].forEach(t=>x.fillText(t.toFixed(0),L-5,Y(t)+4));x.textAlign='left';
-  marks.forEach(([i,p])=>{x.strokeStyle='rgba(252,238,10,.15)';x.beginPath();x.moveTo(X(i),T);x.lineTo(X(i),H-B);x.stroke();x.fillStyle='rgba(252,238,10,.8)';x.fillText(plabel(p).replace('PACZKA ','P').replace('BOX TOPPER ','T'),X(i)+3,H-8)});
-  for(const S of series){
-    const seg=(x0,y0,x1,y1,c)=>{x.globalAlpha=S.al;x.strokeStyle=c;x.lineWidth=S.lw;x.setLineDash(S.dash);x.beginPath();x.moveTo(X(x0),Y(y0));x.lineTo(X(x1),Y(y1));x.stroke();x.setLineDash([]);x.globalAlpha=1};
-    for(let i=1;i<S.pts.length;i++){const[a,ya]=S.pts[i-1],[b,yb]=S.pts[i];
-      if((ya<0&&yb>0)||(ya>0&&yb<0)){const t=-ya/(yb-ya),xm=a+(b-a)*t;seg(a,ya,xm,0,ya<0?'#ff3c5a':'#39ff6a');seg(xm,0,b,yb,yb<0?'#ff3c5a':'#39ff6a')}
-      else seg(a,ya,b,yb,(ya+yb)/2<0?'#ff3c5a':'#39ff6a')}
-  }
-  let ly=T-6;x.textAlign='right';x.font='700 16px Rajdhani,sans-serif';
-  series.slice().reverse().forEach((S_,k)=>{const last=S_.pts[S_.pts.length-1][1];x.fillStyle=last<0?'#ff3c5a':'#39ff6a';x.fillText((S_.m==='r'&&A?'po odśw.: ':'')+(last>=0?'+':'')+last.toFixed(2)+' zł',W-Rr-(k?170:0),ly)});x.textAlign='left';
-}
+// drawChart (wykres bilansu, zoom, wybór punktu) → js/33-chart.js
 $('chA').addEventListener('change',()=>drawChart());$('chR').addEventListener('change',()=>drawChart());
 window.addEventListener('resize',()=>{try{drawChart()}catch(e){}});
 $('dpackcost').addEventListener('input',()=>renderD());$('drate').addEventListener('input',()=>renderD());
@@ -53,6 +29,7 @@ $('drfetch').onclick=async()=>{try{const r=await fetch('https://api.nbp.pl/api/e
 // spis treści po lewej (jak w Wiedzy): skok do boxu / paczki; widoczny w widokach „wg boxów” i „wg paczek”
 let dnObs=null;
 // szuflada spisu na telefonie: przycisk „☰ Spis” (lewy dolny róg) wysuwa spis z lewej; na komputerze spis wisi poza głównym obrysem strony
+let dnLock=0; // po kliknięciu w spis przez chwilę ignorujemy automatyczne podświetlanie (żeby zostało zaznaczone to, co kliknięto)
 const dnMob=()=>window.matchMedia&&matchMedia('(max-width:640px)').matches;
 function dnSet(open){const n=$('dnav'),k=$('dnbk');if(n)n.classList.toggle('open',!!open);if(k)k.classList.toggle('show',!!open)}
 function dnBtnUpd(){
@@ -74,17 +51,17 @@ function buildDNav(){
   const items=[];
   if(dview==='boxes')out.querySelectorAll(':scope > .boxg').forEach((g,i)=>{
     const inp=g.querySelector('.boxh .pname');items.push([g,inp?(inp.value||'Box '+(i+1)):'Bez boxu','kwb']);
-    g.querySelectorAll('.grp[data-pack]').forEach(q=>{const p=+q.dataset.pack;items.push([q,(ptype(p)==='topper'?'Topper ':'Paczka ')+packOrd(p),'kwp'])});
+    g.querySelectorAll('.grp[data-pack]').forEach(q=>{const p=+q.dataset.pack;items.push([q,(ptype(p)==='topper'?'Box Topper #':'Paczka #')+packOrd(p),'kwp'])});
   });
   else if(dview==='packs')out.querySelectorAll(':scope > .grp[data-pack]').forEach(q=>items.push([q,plabel(+q.dataset.pack),'kwp']));
   wrap.classList.toggle('nonav',!items.length);if(!items.length){dnBtnUpd();return}
   const inner=el('div',{class:'kwin'});nav.append(inner);
   inner.append(el('h4',{text:'Spis'}));const links=new Map();
   items.forEach(([t,label,cls],i)=>{t.id='dn-'+i;
-    const l=el('a',{href:'#dn-'+i,class:'kwl '+cls,text:label,onclick:e=>{e.preventDefault();dnSet(false);t.scrollIntoView({behavior:'smooth',block:'start'})}});links.set(t,l);inner.append(l)});
+    const l=el('a',{href:'#dn-'+i,class:'kwl '+cls,text:label,onclick:e=>{e.preventDefault();dnSet(false);dnLock=Date.now()+1300;inner.querySelectorAll('.kwl.on').forEach(x=>x.classList.remove('on'));l.classList.add('on');t.scrollIntoView({behavior:'smooth',block:'start'})}});links.set(t,l);inner.append(l)});
   dnBtnUpd();
   if(!('IntersectionObserver'in window))return;
-  dnObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){inner.querySelectorAll('.kwl.on').forEach(x=>x.classList.remove('on'));const l=links.get(en.target);l.classList.add('on');
+  dnObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&Date.now()>dnLock){inner.querySelectorAll('.kwl.on').forEach(x=>x.classList.remove('on'));const l=links.get(en.target);l.classList.add('on');
     const r=l.getBoundingClientRect(),n=inner.getBoundingClientRect();if(r.top<n.top)inner.scrollTop-=n.top-r.top+8;else if(r.bottom>n.bottom)inner.scrollTop+=r.bottom-n.bottom+8}}),{rootMargin:'-10% 0px -75% 0px'});
   items.forEach(([t])=>dnObs.observe(t));
 }

@@ -151,10 +151,11 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 @media(max-width:640px){.cl-box{padding:16px 14px 18px}.cl-head h3{font-size:21px}.cl-in input{font-size:17px}}
 
 /* ===== Ustawienia (⚙) i przełącznik źródła cen ===== */
-.wrap{position:relative}.wrap>h1{padding-right:52px}
-.gear{position:absolute;top:14px;right:16px;width:38px;height:38px;min-height:0;padding:0;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;background:transparent;color:var(--y);border:1px solid var(--y);cursor:pointer}
+.wrap{position:relative}.wrap>h1{padding-right:190px}
+.topbtns{position:absolute;top:14px;right:16px;display:flex;align-items:center;gap:8px;z-index:5}.topbtns button{height:34px;min-height:34px;box-sizing:border-box}.cloudtop{padding:0 12px;font-size:17px;line-height:1;white-space:nowrap;background:transparent;color:var(--y);border:1px solid var(--y);cursor:pointer}.cloudtop:hover{background:var(--y);color:#000}
+.gear{width:34px;padding:0;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;background:transparent;color:var(--y);border:1px solid var(--y);cursor:pointer}
 .gear:hover{background:var(--y);color:#000}
-@media(max-width:640px){.gear{top:8px;right:8px}}
+@media(max-width:640px){.topbtns{position:static;justify-content:flex-end;margin:0 0 6px}.wrap>h1{padding-right:0}}
 .setbox{max-width:460px;text-align:left}
 .sw{display:flex;align-items:center;gap:12px;cursor:pointer;font-size:17px;letter-spacing:.04em;position:relative}
 .sw input{position:absolute;opacity:0;width:0;height:0}
@@ -201,3 +202,19 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
   .dnbtn.show{display:flex}
   .dnbtn:active{background:var(--y);color:#000}
 }
+
+/* duży podgląd karty (skaner) */
+.cpv{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:zoom-out;padding:10px;box-sizing:border-box}
+.cpv img{height:80vh;height:80dvh;max-height:80vh;max-width:94vw;width:auto;object-fit:contain;border:2px solid var(--y);box-shadow:0 0 30px rgba(252,238,10,.25);background:#14060a}
+.cpvn{color:var(--y);font-size:18px;font-weight:700;letter-spacing:.04em;text-align:center}
+.cpvx{position:absolute;top:10px;right:12px;width:40px;height:40px;min-height:0;padding:0;font-size:20px;line-height:1;background:transparent;color:var(--y);border:1px solid var(--y);cursor:pointer}
+.cpvx:hover{background:var(--y);color:#000}
+/* wykres bilansu: panel szczegółów punktu (rozwija się jak ściągawka rarity) */
+.chhint{opacity:.55;font-size:13px}
+.chpanel{position:relative;display:flex;gap:12px;align-items:flex-start;margin-top:8px;padding:10px 38px 10px 12px;background:#0b0509;border:1px solid var(--y);box-shadow:0 0 18px rgba(252,238,10,.18);overflow:hidden;transform-origin:top;animation:rtst .38s ease-out both}
+.chpanel .chpth{width:96px;height:134px;flex:none}
+.chpl{flex:1;min-width:0;font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#cfc9b0}
+.chpl .ln{display:flex;gap:10px;align-items:baseline;padding:2px 0;opacity:0;transform:translateY(-5px);transition:opacity .16s,transform .16s}.chpl .ln.show{opacity:1;transform:none}
+.chpl .k{flex:none;width:98px;white-space:nowrap;color:#8a8a8a}.chpl .k::after{content:' ─'}.chpl .v{min-width:0;overflow-wrap:anywhere}.chpl .v .rar{margin:0 6px 0 0}
+.chpx{position:absolute;top:6px;right:6px;width:28px;height:28px;min-height:0;padding:0;line-height:1;font-size:14px;background:transparent;color:var(--y);border:1px solid var(--y);cursor:pointer}.chpx:hover{background:var(--y);color:#000}
+@media(max-width:640px){.chpanel .chpth{width:72px;height:101px}.chpl .k{width:90px}}
