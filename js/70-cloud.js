@@ -72,33 +72,85 @@ async function cloudPush(){
 function cloudBoot(){
   try{const c=JSON.parse(localStorage.getItem(CK)||'null')||FB_DEFAULT;CL.cfg=c;cloudStart(c).catch(e=>cmsg('Chmura: '+(e.message||e),true))}catch(e){}
 }
+const CLI={
+  cloud:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.5 8.5H7z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeoff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.5 6.5A17 17 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 4.5-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',
+  google:'<svg viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A8.97 8.97 0 0 0 9 0 9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>'
+};
+const clIco=(k,c)=>{const s=document.createElement('span');s.className=c||'cl-ico';s.innerHTML=CLI[k];return s};
+
 function openCloud(){
-  const ov=el('div',{class:'artov'}),box=el('div',{class:'artbox',style:'max-width:520px;text-align:left'}),st=el('p',{id:'cloudstat',class:'tl',style:'margin:8px 0'});
-  const close=()=>{document.removeEventListener('keydown',kk);ov.remove()};const kk=e=>{if(e.key==='Escape')close()};
+  const ov=el('div',{class:'artov'}),box=el('div',{class:'cl-box',tabindex:'-1',role:'dialog','aria-modal':'true','aria-label':'Chmura'}),body=el('div'),
+        st=el('p',{id:'cloudstat',class:'cl-stat'});
+  const close=()=>{document.removeEventListener('keydown',kk);ov.remove()};
+  const kk=e=>{if(e.key==='Escape')close()};
   const err=t=>{st.textContent=t;st.style.color='#ff5a7e'};
-  box.append(el('h3',{text:'☁ Chmura — wspólne dane'}));
+  const info=t=>{st.textContent=t;st.style.color=''};
+  const run=async(f,b)=>{if(b)b.disabled=true;info('Łączę…');try{if(!CL.auth)await cloudStart(CL.cfg);await f();close()}catch(e){err(fbErr(e));if(b)b.disabled=false}};
+
+  const head=(sub)=>el('div',{class:'cl-head'},clIco('cloud','cl-logo'),el('div',null,el('h3',{text:'Chmura'}),el('small',{text:sub})),el('button',{type:'button',class:'cl-x',title:'Zamknij','aria-label':'Zamknij',text:'✕',onclick:close}));
+  const field=(icon,label,input,extra,id)=>el('label',{class:'cl-f',id:id||null},el('span',{text:label}),el('span',{class:'cl-in'},clIco(icon),input,extra));
+
+  /* ---- widok 1: brak konfiguracji Firebase ---- */
   if(!CL.cfg){
-    const ta=el('textarea',{rows:'8',style:'width:100%;font-size:13px',placeholder:'Wklej tu konfigurację Firebase (od { do }), np.\n{\n  apiKey: "...",\n  authDomain: "...firebaseapp.com",\n  projectId: "...",\n  ...\n}'});
-    box.append(el('p',{class:'tl',text:'Wklej konfigurację swojej aplikacji internetowej z Firebase (Ustawienia projektu → Twoje aplikacje).'}),ta,st,el('div',{class:'btns'},
-      el('button',{type:'button',class:'primary',text:'Zapisz i połącz',onclick:()=>{try{const c=parseCfg(ta.value);localStorage.setItem(CK,JSON.stringify(c));CL.cfg=c;close();cloudStart(c).then(()=>openCloud()).catch(e=>cmsg('Chmura: '+(e.message||e),true))}catch(e){err(e.message)}}}),
-      el('button',{type:'button',text:'Zamknij',onclick:close})));
-  }else if(!CL.user){
-    const em=el('input',{type:'email',placeholder:'e-mail',autocomplete:'username',style:'width:100%;margin:4px 0'}),pw=el('input',{type:'password',placeholder:'hasło (min. 6 znaków)',autocomplete:'current-password',style:'width:100%;margin:4px 0'}),nk=el('input',{type:'text',placeholder:'nick (tylko przy zakładaniu konta)',style:'width:100%;margin:4px 0'});
-    const run=async f=>{try{if(!CL.auth)await cloudStart(CL.cfg);await f();close()}catch(e){err(fbErr(e))}};
-    box.append(el('p',{class:'tl',text:'Zaloguj się, aby dane synchronizowały się między urządzeniami. Każde konto ma własne, prywatne dane.'}),
-      el('div',{class:'btns',style:'justify-content:flex-start'},el('button',{type:'button',class:'primary',text:'Zaloguj przez Google',onclick:()=>run(()=>CL.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()))})),
-      el('p',{class:'tl',style:'margin:12px 0 2px',text:'albo e-mailem i hasłem:'}),em,pw,nk,st,
-      el('div',{class:'btns',style:'justify-content:flex-start'},
-        el('button',{type:'button',class:'primary',text:'Zaloguj',onclick:()=>run(()=>CL.auth.signInWithEmailAndPassword(em.value.trim(),pw.value))}),
-        el('button',{type:'button',text:'Załóż konto',onclick:()=>run(async()=>{const c=await CL.auth.createUserWithEmailAndPassword(em.value.trim(),pw.value);if(nk.value.trim())await c.user.updateProfile({displayName:nk.value.trim()})})}),
-        el('button',{type:'button',class:'mini',text:'Nie pamiętam hasła',onclick:async()=>{try{if(!CL.auth)await cloudStart(CL.cfg);await CL.auth.sendPasswordResetEmail(em.value.trim());err('Wysłano e-mail z linkiem do zmiany hasła.');st.style.color=''}catch(e){err(fbErr(e))}}}),
+    const ta=el('textarea',{rows:'8',class:'cl-ta',placeholder:'Wklej tu konfigurację Firebase (od { do }), np.\n{\n  apiKey: "...",\n  authDomain: "...firebaseapp.com",\n  projectId: "...",\n  ...\n}'});
+    body.append(head('Wspólne dane'),el('p',{class:'cl-lead',text:'Wklej konfigurację swojej aplikacji internetowej z Firebase (Ustawienia projektu → Twoje aplikacje).'}),ta,st,
+      el('div',{class:'cl-acts'},
+        el('button',{type:'button',class:'primary',text:'Zapisz i połącz',onclick:()=>{try{const c=parseCfg(ta.value);localStorage.setItem(CK,JSON.stringify(c));CL.cfg=c;close();cloudStart(c).then(()=>openCloud()).catch(e=>cmsg('Chmura: '+(e.message||e),true))}catch(e){err(e.message)}}}),
         el('button',{type:'button',text:'Zamknij',onclick:close})));
+
+  /* ---- widok 2: niezalogowany ---- */
+  }else if(!CL.user){
+    let mode='in';
+    const em=el('input',{type:'email',placeholder:'adres@email.pl',autocomplete:'username',inputmode:'email'}),
+          pw=el('input',{type:'password',placeholder:'min. 6 znaków',autocomplete:'current-password'}),
+          nk=el('input',{type:'text',placeholder:'jak mamy Cię nazywać',autocomplete:'nickname'});
+    const eye=el('button',{type:'button',class:'cl-eye',title:'Pokaż / ukryj hasło','aria-label':'Pokaż lub ukryj hasło',onclick:()=>{const s=pw.type==='password';pw.type=s?'text':'password';eye.replaceChildren(clIco(s?'eyeoff':'eye',''))}});
+    eye.append(clIco('eye',''));
+    const submit=()=>{
+      const b=$('cl-submit');
+      if(mode==='in')run(()=>CL.auth.signInWithEmailAndPassword(em.value.trim(),pw.value),b);
+      else run(async()=>{const c=await CL.auth.createUserWithEmailAndPassword(em.value.trim(),pw.value);if(nk.value.trim())await c.user.updateProfile({displayName:nk.value.trim()})},b);
+    };
+    [em,pw,nk].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}}));
+    const draw=()=>{
+      const reg=mode==='up';pw.autocomplete=reg?'new-password':'current-password';
+      body.replaceChildren(
+        head('Wspólne dane na wszystkich urządzeniach'),
+        el('p',{class:'cl-lead',text:'Zaloguj się, aby dane synchronizowały się między urządzeniami. Każde konto ma własne, prywatne dane.'}),
+        el('button',{type:'button',class:'cl-g',onclick:e=>run(()=>CL.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()),e.currentTarget)},clIco('google',''),'Zaloguj przez Google'),
+        el('div',{class:'cl-or',text:'lub e-mailem'}),
+        el('div',{class:'cl-tabs'},
+          el('button',{type:'button',class:mode==='in'?'on':'',text:'Zaloguj',onclick:()=>{mode='in';info('');draw()}}),
+          el('button',{type:'button',class:reg?'on':'',text:'Załóż konto',onclick:()=>{mode='up';info('');draw()}})),
+        field('mail','E-mail',em),
+        reg?field('user','Nick',nk):null,
+        field('lock','Hasło',pw,eye),
+        reg?null:el('div',{class:'cl-row'},el('button',{type:'button',class:'cl-link',text:'Nie pamiętam hasła',onclick:async()=>{try{if(!CL.auth)await cloudStart(CL.cfg);await CL.auth.sendPasswordResetEmail(em.value.trim());info('Wysłano e-mail z linkiem do zmiany hasła.')}catch(e){err(fbErr(e))}}})),
+        el('button',{type:'button',id:'cl-submit',class:'primary cl-submit',text:reg?'Utwórz konto':'Zaloguj',onclick:submit}),
+        st);
+    };
+    draw();
+
+  /* ---- widok 3: zalogowany ---- */
   }else{
+    const nm=CL.user.displayName||CL.user.email||CL.user.uid;
     st.textContent=CL.msg||'';
-    box.append(el('p',{text:'Zalogowano: '+(CL.user.displayName?CL.user.displayName+' · ':'')+(CL.user.email||CL.user.uid)}),st,el('p',{class:'tl',text:'Karty, paczki, ustawienia i własne okładki synchronizują się między urządzeniami zalogowanymi na to samo konto. Pierwszą synchronizację zrób na urządzeniu, które ma dane.'}),el('div',{class:'btns'},
-      el('button',{type:'button',text:'⟳ Wyślij wszystko ponownie',onclick:()=>{CL.last={e:{},a:{},m:null,s:null};CL.dirty=true;cloudPush()}}),
-      el('button',{type:'button',text:'Wyloguj',onclick:async()=>{await CL.auth.signOut();close()}}),el('button',{type:'button',text:'Zamknij',onclick:close})));
+    body.append(head('Synchronizacja włączona'),
+      el('div',{class:'cl-acc'},el('div',{class:'cl-av',text:(nm||'?').trim().charAt(0)}),el('div',null,el('b',{text:CL.user.displayName||'Zalogowano'}),el('small',{text:CL.user.email||CL.user.uid}))),
+      st,
+      el('p',{class:'hint',text:'Karty, paczki, ustawienia i własne okładki synchronizują się między urządzeniami zalogowanymi na to samo konto. Pierwszą synchronizację zrób na urządzeniu, które ma dane.'}),
+      el('div',{class:'cl-acts'},
+        el('button',{type:'button',text:'⟳ Wyślij wszystko ponownie',onclick:()=>{CL.last={e:{},a:{},m:null,s:null};CL.dirty=true;cloudPush()}}),
+        el('button',{type:'button',text:'Wyloguj',onclick:async()=>{await CL.auth.signOut();close()}})));
   }
-  ov.append(box);ov.onmousedown=e=>{if(e.target===ov)close()};document.addEventListener('keydown',kk);document.body.append(ov);
+  box.append(body);ov.append(box);
+  ov.onmousedown=e=>{if(e.target===ov)close()};
+  document.addEventListener('keydown',kk);document.body.append(ov);
 }
+
 $('cloudbtn').onclick=openCloud;

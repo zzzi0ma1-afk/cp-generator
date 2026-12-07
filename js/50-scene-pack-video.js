@@ -126,11 +126,22 @@ for(const id of ['a','b','cd','hs','he','cur','tag','bl','sep'])$(id).addEventLi
 for(const id of ['icsel','icd','iccol','iclab','icbg']){$(id).addEventListener('input',()=>{readIcon();scenes.icons.tpos=Math.min(scenes.icons.tpos,K.total)});$(id).addEventListener('change',()=>{readIcon()})}
 for(const id of ['v2a','v2d','v2hs','v2pc','v2ph','v2cd','v2he','v2lab','v2cur','v2tag','v2bl','v2sep','v2bg','v2eh','v2pw']){$(id).addEventListener('input',()=>{readV2();scenes.v2.tpos=Math.min(scenes.v2.tpos,V.total)});$(id).addEventListener('change',()=>{readV2()})}
 for(const id of ['ix','iy','id','ititle','ipre','ifmt'])$(id).addEventListener('input',()=>{readIntro();sizeLabels(scenes.intro);scenes.intro.tpos=Math.min(scenes.intro.tpos,I.d)});
+const TT_SUB=['v2','intro','counter','icons','secret'];   // podzakładki TikToka
+const TAB_KEYS=['v2','intro','counter','icons','secret','scan','pack','best','wiedza','public','data'];
+let ttLast='v2';                                           // ostatnia podzakładka TikToka (wraca się do niej klikając „TikTok”)
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  let want=b.dataset.tab;
+  if(want==='tiktok')want=ttLast;
+  if(TT_SUB.includes(want))ttLast=want;
+  const grp=TT_SUB.includes(want)?'tiktok':want;
   const tb=b.parentElement;tb.scrollTo({left:b.offsetLeft-(tb.clientWidth-b.offsetWidth)/2,behavior:'smooth'});
-  active=b.dataset.tab;SETT.tab=active;persistSettings();
-  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b||(b.dataset.tab==='counter'&&x.dataset.tab==='v2')));
-  for(const k of ['v2','intro','counter','icons','secret','scan','pack','best','data'])$('tab-'+k).classList.toggle('on',k===active);
+  active=want;SETT.tab=active;persistSettings();
+  document.querySelectorAll('.tab').forEach(x=>{
+    const sub=x.classList.contains('stab');
+    x.classList.toggle('on',sub?(x.dataset.tab===want||(want==='counter'&&x.dataset.tab==='v2')):x.dataset.tab===grp);
+  });
+  $('subtabs').hidden=grp!=='tiktok';
+  for(const k of TAB_KEYS)$('tab-'+k).classList.toggle('on',k===active);
   if(active==='best')renderBest();
   const sc=scenes[active];if(sc){sc.tpos=0;sc.playing=true;$(sc.p+'play').textContent='⏸ Pauza'}
 });

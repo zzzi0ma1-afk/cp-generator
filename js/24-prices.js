@@ -40,21 +40,24 @@ function parsePrintings(html){
   return parsePrintingsText(parts.join('\u0001'));
 }
 const pickDefaultPrinting=l=>l.find(x=>/Welcome to Night City — Retail$/.test(x.set))||l.find(x=>/Welcome to Night City — Beta$/.test(x.set))||l[0];
-async function getPrices(c){
+async function getPrices(c,src){
+  src=src||psrc();
+  if(src==='cm'){const l=cmList(c);if(psrc()==='cm')cmRecord(c,l);return l}
   const hit=prcCache[c.slug];
-  if(hit&&Date.now()-hit.t<PRC_TTL){numIdxAdd(c.slug,hit.l);if(!MK[c.slug])mkSet(c.slug,hit.l);return hit.l}
+  if(hit&&Date.now()-hit.t<PRC_TTL){numIdxAdd(c.slug,hit.l);if(psrc()==='rd'&&!MK[c.slug])mkSet(c.slug,hit.l);return hit.l}
   const l=parsePrintings(await getPage(c.slug));
   if(!l.length)throw new Error('nie znaleziono cen na stronie karty');
-  recSnap(c.slug,l);prcCache[c.slug]={t:Date.now(),l};savePrc();return l;
+  if(psrc()==='rd')recSnap(c.slug,l);else numIdxAdd(c.slug,l);
+  prcCache[c.slug]={t:Date.now(),l};savePrc();return l;
 }
 const psug=$('dpsug');let psugTok=0,curPs=null,curRar=null;
 function psugClear(){psugTok++;curPs=null;curRar=null;psug.textContent=''}
 $('dprice').addEventListener('input',()=>{curPs=null;curRar=null});
-const chipLabel=x=>(x.set==='cena główna'?'cena':x.set.replace(/^Welcome to Night City — /,'')+' '+(x.num?'#'+x.num:'')+(x.rar?' '+x.rar:''))+' · '+money(x.eur);
+const chipLabel=x=>(x.set==='cena główna'?'cena':x.set.replace(/^Welcome to Night City — /,'')+' '+(x.num?'#'+x.num:'')+(x.rar?' '+x.rar:''))+' · '+money(x.eur)+(x._lo?' (najniższa oferta)':'');
 async function suggestPrice(c){
   const tok=++psugTok;psug.textContent='';
   if(!c||!c.slug)return;
-  psug.append(el('span',{class:'tl',text:'pobieram cenę z ripperdeck.gg…'}));
+  psug.append(el('span',{class:'tl',text:'pobieram cenę z '+psrcName()+'…'}));
   try{
     const l=await getPrices(c);
     if(tok!==psugTok)return;
@@ -62,7 +65,7 @@ async function suggestPrice(c){
     const filled=!pr.value.trim();
     if(filled){pr.value=def.eur.toFixed(2);curPs=pkey(def);curRar=rarKey(def.rar);if(document.activeElement===pr)pr.select()}
     psug.textContent='';
-    psug.append(el('span',{class:'tl',text:'ripperdeck.gg (Cardmarket, trend):'}));
+    psug.append(el('span',{class:'tl',text:psrcName()+(psrc()==='cm'?' (trend):':' (Cardmarket, trend):')}));
     const chips=[];
     l.slice(0,12).forEach(x=>{
       const b=el('button',{class:'mini pchip'+(filled&&x===def?' on':''),type:'button',text:chipLabel(x),title:'Użyj tej ceny'});
@@ -74,6 +77,7 @@ async function suggestPrice(c){
     psug.textContent='';
     psug.append(el('span',{class:'tl',text:'Nie udało się pobrać ceny ('+(e&&e.message||e)+') — wpisz ją ręcznie.'}));
   }
+  if(tok===psugTok)await psugDebug(c,tok);
 }
 
 function addEntry(){

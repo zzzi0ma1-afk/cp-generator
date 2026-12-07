@@ -6,23 +6,30 @@
 <title>Generator banera — licznik kwoty</title>
 <script>
 /* WERSJA aplikacji — jedyne miejsce do zmiany przy wydaniu (ma wpływ na napis w rogu i na adresy plików, żeby przeglądarka pobrała świeże wersje) */
-window.APP_VER='1.23';
+window.APP_VER='1.28';
 (function(){var v='?v='+APP_VER;['fonts','base','features'].forEach(function(n){document.write('<link rel="stylesheet" href="css/'+n+'.css'+v+'">')})})();
 </script>
 </head>
 <body>
 <div class="wrap">
   <h1>Generator banera // Cyberpunk TCG</h1>
+  <button type="button" id="setbtn" class="gear" title="Ustawienia" aria-label="Ustawienia">⚙</button>
   <div class="tabs">
-    <button class="tab on" data-tab="v2" type="button">Licznik v2</button>
-    <button class="tab" data-tab="intro" type="button">Intro</button>
-    <button class="tab" data-tab="counter" type="button" style="display:none">Licznik v1</button>
-    <button class="tab" data-tab="icons" type="button">Ikony</button>
-    <button class="tab" data-tab="secret" type="button">Secret</button>
+    <button class="tab on" data-tab="tiktok" type="button">TikTok</button>
     <button class="tab" data-tab="scan" type="button">Skaner</button>
     <button class="tab" data-tab="pack" type="button">Wideo</button>
     <button class="tab" data-tab="best" type="button">The Best</button>
+    <button class="tab" data-tab="wiedza" type="button">Wiedza</button>
+    <button class="tab" data-tab="public" type="button">Publiczne</button>
     <button class="tab right" data-tab="data" type="button">Dane</button>
+  </div>
+  <!-- podmenu widoczne tylko w TikToku -->
+  <div class="subtabs" id="subtabs">
+    <button class="tab stab on" data-tab="v2" type="button">Licznik v2</button>
+    <button class="tab stab" data-tab="intro" type="button">Intro</button>
+    <button class="tab stab" data-tab="counter" type="button" style="display:none">Licznik v1</button>
+    <button class="tab stab" data-tab="icons" type="button">Ikony</button>
+    <button class="tab stab" data-tab="secret" type="button">Secret</button>
   </div>
 
   <!-- ================= LICZNIK ================= -->
@@ -128,9 +135,9 @@ window.APP_VER='1.23';
 
   <!-- ================= THE BEST ================= -->
   <section class="panel" id="tab-best">
-    <p class="sub">The Best: najdroższe karty (wydania) wg cen z ripperdeck.gg. Domyślnie wszystkie rarity i zestawy; odznacz, czego nie chcesz. Pokazuje po 5 kart, „Pokaż więcej” rozwija do top 25.</p>
+    <p class="sub">The Best: najdroższe karty (wydania) wg cen z <span id="bssrc">ripperdeck.gg</span> (źródło zmienisz w ⚙ Ustawieniach). Domyślnie wszystkie rarity i zestawy; odznacz, czego nie chcesz. Pokazuje po 5 kart, „Pokaż więcej” rozwija do top 25.</p>
     <div class="export" style="flex-wrap:wrap;margin-bottom:8px"><button class="primary" id="bsref" type="button">↻ Odśwież ceny kart</button><button class="mini" id="bsall" type="button">Pobierz ceny wszystkich kart</button><span class="tl" id="bsmsg"></span></div>
-    <details class="bsfilt" open><summary>Filtry (rarity, zestaw / box)</summary><div id="bsf"></div></details>
+    <div id="bsf" class="bsbar"></div>
     <div id="bslist"></div><div class="export" style="justify-content:center;margin-top:10px"><button class="primary" id="bsmore" type="button">Pokaż więcej</button></div>
   </section>
 
@@ -194,6 +201,20 @@ window.APP_VER='1.23';
     <div class="msg" id="smsg"></div>
   </section>
 
+  <!-- ================= WIEDZA ================= -->
+  <section class="panel" id="tab-wiedza">
+    <div class="soon"><div class="soon-t">Coming soon</div><p>Prace trwają. Pojawią się tu proste poradniki o TCG (rodzaje ochrony kart, sleeves’y i inne), a później bardziej zaawansowane.</p></div>
+    <div class="kw">
+      <nav class="kwnav" id="kwnav" aria-label="Spis poradników"></nav>
+      <div class="kwmain" id="kwmain"></div>
+    </div>
+  </section>
+
+  <!-- ================= PUBLICZNE ================= -->
+  <section class="panel" id="tab-public">
+    <div class="soon"><div class="soon-t">Coming soon</div><p>Ta zakładka jest w przygotowaniu.</p></div>
+  </section>
+
   <!-- ================= DANE ================= -->
   <section class="panel" id="tab-data">
     <p class="sub">Spis kart z paczek: wpisz kartę (podpowiedzi z obrazkiem), numer paczki i cenę. Wszystko zapisuje się automatycznie na tym komputerze, w przeglądarce.</p>
@@ -249,7 +270,7 @@ window.APP_VER='1.23';
 <div class="appver" id="appver"></div>
 <script>
 /* Ładowanie skryptów po kolei (zwykłe skrypty, bez modułów — działa też po otwarciu pliku z dysku). Dodając nowy plik, dopisz go w tej liście we właściwym miejscu. */
-(function(){var v='?v='+APP_VER,F=['vendor/mp4-muxer.js','00-core.js','05-bars.js','10-scene-counter.js','11-scene-intro.js','12-scene-v2.js','13-scene-icons.js','14-scene-secret.js','20-cards-data.js','21-cards-db.js','22-art.js','23-autocomplete.js','24-prices.js','25-dialogs.js','26-price-history.js','27-drag.js','28-rarity.js','29-boxes-undo.js','30-data-list.js','31-counter-generator.js','32-data-backup.js','40-scanner.js','41-scanner-video.js','50-scene-pack-video.js','60-export.js','70-cloud.js','71-backup-all.js','72-settings.js','80-best.js','99-main.js'];
+(function(){var v='?v='+APP_VER,F=['vendor/mp4-muxer.js','00-core.js','05-bars.js','10-scene-counter.js','11-scene-intro.js','12-scene-v2.js','13-scene-icons.js','14-scene-secret.js','20-cards-data.js','21-cards-db.js','22-art.js','23-autocomplete.js','24-prices.js','25-dialogs.js','26-price-history.js','27-drag.js','28-rarity.js','29-boxes-undo.js','30-data-list.js','31-counter-generator.js','32-data-backup.js','40-scanner.js','41-scanner-video.js','50-scene-pack-video.js','60-export.js','70-cloud.js','71-backup-all.js','72-settings.js','73-cm-data.js','74-pricesrc.js','76-totop.js','80-best.js','82-wiedza.js','99-main.js'];
 F.forEach(function(f){document.write('<script src="js/'+f+v+'"><\/script>')});
 var a=document.getElementById('appver');if(a)a.textContent='v'+APP_VER;
 })();

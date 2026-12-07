@@ -46,13 +46,13 @@ ART_KEY:3, artCache:4, artCustom:5, saveArt:6, saveArtCustom:7, ckey:8, prevCard
 _Pole „Karta” w formularzu dodawania: podpowiedzi (acSearch/acRender/acPick) i podgląd (showPrev)._
 dcard:3, acSearch:4, showPrev:10, acRender:17, acPick:28
 
-## js/24-prices.js  (90 linii)
+## js/24-prices.js  (94 linii)
 _CENY z ripperdeck.gg: fetchHtml (+proxy), parsowanie wydań, getPrices, suggestPrice, addEntry (dodanie wpisu)._
-PRC_KEY:3, prcCache:4, savePrc:5, PRC_PROXIES:7, fetchHtml:8, parsePrintingsText:22, parsePrintings:35, pickDefaultPrinting:42, getPrices:43, psug:50, psugClear:51, chipLabel:53, suggestPrice:54, addEntry:79
+PRC_KEY:3, prcCache:4, savePrc:5, PRC_PROXIES:7, fetchHtml:8, parsePrintingsText:22, parsePrintings:35, pickDefaultPrinting:42, getPrices:43, psug:53, psugClear:54, chipLabel:56, suggestPrice:57, addEntry:83
 
-## js/25-dialogs.js  (12 linii)
+## js/25-dialogs.js  (21 linii)
 _Własne okienka potwierdzeń askConfirm/askAlert (zamiast confirm/alert przeglądarki)._
-askConfirm:3, askAlert:11
+askConfirm:3, askAlert:11, askThree:13
 
 ## js/26-price-history.js  (44 linii)
 _HISTORIA CEN: zapis pobrań (recSnap), plakietka stara→obecna (deltaBadge), wykres zmiany ceny, odświeżanie cen._
@@ -62,9 +62,9 @@ HK:3, savePH:4, pkey:5, recSnap:6, deltaBadge:10, refreshCard:15, openPriceChart
 _Przeciąganie wpisów uchwytem ⠿ (zmiana kolejności w obrębie paczki), mysz i dotyk._
 dragOK:3, dragHandle:4, drag:5, dragEnd:6
 
-## js/28-rarity.js  (33 linii)
+## js/28-rarity.js  (39 linii)
 _RARITY: ikony SVG, mapa slug→rarity (RAR), ściągawka po najechaniu (rarShow), rarEl()._
-RARS:3, RPATH:4, rarKey:9, RAR:10, setRar:11, rarIcon:12, rtTimer:13, rarHide:14, rarShow:15, rarEl:27
+RARS:3, RPATH:5, RVB:13, rarKey:15, RAR:16, setRar:17, rarIcon:18, rtTimer:19, rarHide:20, rarShow:21, rarEl:33
 
 ## js/29-boxes-undo.js  (54 linii)
 _BOXY (nazwa setu, ikonka, numeracja topper/paczki w boxie), widok „wg boxów” (renderBoxes) i COFANIE (pushUndo/undo)._
@@ -90,17 +90,17 @@ NK:5, saveNum:6, numIdxAdd:7, numFromFiles:8, lev:9, simil:10, scoreName:11, ana
 _SKANER – nagrania: tryb ręczny (podgląd po pauzie, zoom, suwak klatek, ręczne dodawanie) i tryb auto (pula silników OCR, buildItems)._
 PV:3, pvDims:4, pvRect:5, pvDraw:6, pvOpen:15, pvClose:16, pvSeek:17, pvStep:22, addManualCard:41, POOL:58, poolInit:59, poolPump:60, ocrPool:61, analyzeFrame:62, buildItems:73
 
-## js/50-scene-pack-video.js  (137 linii)
+## js/50-scene-pack-video.js  (148 linii)
 _ZAKŁADKA „Wideo” (wideo z paczki) + REJESTR SCEN (const scenes), przełączanie zakładek, pętla animacji (loop)._
-cv5:3, buildBg:4, packImg:22, readPack:28, wrapText:47, drawFace:48, renderPack:56, scenes:94, active:105, sizeLabels:106, loop:109
+cv5:3, buildBg:4, packImg:22, readPack:28, wrapText:47, drawFace:48, renderPack:56, scenes:94, active:105, sizeLabels:106, loop:109, TT_SUB:129, TAB_KEYS:130, ttLast:131
 
 ## js/60-export.js  (114 linii)
 _EKSPORT PNG/MP4/GIF/APNG (exportPNG, exportMP4, exportGIF, exportAPNG), download()._
 cancel:3, sleep:4, setMsg:5, setProg:6, busy:7, download:8, scaled:9, endT:10, exportPNG:12, exportMP4:18, frameData:47, emptyA:48, grabFrame:50, matteFix:52, CRCT:54, crc32:55, pngChunk:56, pngParts:57, exportAPNG:60, exportGIF:83, run:102
 
-## js/70-cloud.js  (105 linii)
+## js/70-cloud.js  (157 linii)
 _CHMURA Firebase: logowanie (Google/e-mail), synchronizacja kart/paczek/ustawień/okładek (cloudApply/cloudPush), okno ☁ Chmura._
-CK:3, FB_DEFAULT:4, fbErr:5, loadScript:6, fbLoad:7, parseCfg:8, ser:13, eDoc:14, cmsg:15, cloudDirty:16, localSave:17, cloudStop:18, cloudStart:19, cloudListen:24, cloudApply:30, cloudPush:55, cloudBoot:72, openCloud:75
+CK:3, FB_DEFAULT:4, fbErr:5, loadScript:6, fbLoad:7, parseCfg:8, ser:13, eDoc:14, cmsg:15, cloudDirty:16, localSave:17, cloudStop:18, cloudStart:19, cloudListen:24, cloudApply:30, cloudPush:55, cloudBoot:72, CLI:75, clIco:84, openCloud:86
 
 ## js/71-backup-all.js  (39 linii)
 _„Eksport wszystkiego” i „Import wszystkiego” (JSON ze wszystkimi danymi i ustawieniami)._
@@ -110,9 +110,25 @@ BK_KEYS:3
 _Zapamiętywanie ustawień pól formularzy w przeglądarce (SETT) i przycisk „Przywróć domyślne”._
 SET_KEY:3, SET_SKIP:4, setOK:5, SETT:6, persistSettings:7, restoreSettings:8, onSetChange:16
 
-## js/80-best.js  (67 linii)
-_THE BEST: ranking najdroższych wydań kart (ceny z ripperdeck.gg zapisane w MK); filtry rarity i zestawów; „Pokaż więcej” do top 25; wykres zmiany ceny._
-MK_KEY:2, MK:3, BF:4, mkSave:5, mkSet:6, BEST_MAX:7, bestAll:8, bestShort:13, bestItems:14, sparkline:15, bestRow:24, bestFilters:34, renderBest:48, bestFetch:55
+## js/73-cm-data.js  (3 linii)
+_DANE CARDMARKET (wygenerowane: tools/make_cm_data.py). Wiersz: [nazwa, idZestawu, idProduktu, trend, najniższa, trend foil, najniższa foil]._
+CMS:2
+
+## js/74-pricesrc.js  (177 linii)
+_ŹRÓDŁO CEN: ripperdeck.gg albo Cardmarket (oficjalny plik cen), ikona ⚙ „Ustawienia”, aktualizacja cen dodanych kart po zmianie źródła._
+CM_BASE:3, CM_EXP:5, CM_NOVA:6, MK_KEYS:7, CMD:8, psrc:9, psrcName:10, cmEur:11, cmIsLow:12, cmLabel:13, cmIndex:14, cmList:16, cmLoadCache:28, cmLiveStart:29, setId:43, pickFor:48, repriceAll:53, readJ:67, loadStores:68, setSrc:69, phPut:76, cmRecord:77, cmSnapAll:84, cmFillMK:89, cmEnsureMK:102, cmAfterData:103, nearestBy:105, rdRows:106, otherEur:107, dbgLine:111, dbgBest:116, psugDebug:120, openSettings:129
+
+## js/76-totop.js  (10 linii)
+_Przycisk „na górę” (prawy dolny róg): pokazuje się po przewinięciu strony, strzałka z ikony Uncommon._
+(brak deklaracji na najwyższym poziomie)
+
+## js/80-best.js  (98 linii)
+_THE BEST: ranking najdroższych wydań kart (ceny z wybranego źródła — ripperdeck.gg lub Cardmarket — zapisane w MK); filtry rarity i zestawów; „Pokaż więcej” do top 25; wykres zmiany ceny._
+BF_KEY:2, MK:3, BF:4, mkSave:5, mkSet:6, BEST_MAX:7, bestAll:8, bestShort:13, bestItems:14, sparkline:15, bestRow:24, bsOpen:34, bestFilters:35, renderBest:77, bestFetch:85
+
+## js/82-wiedza.js  (34 linii)
+_WIEDZA: poradniki o TCG. Lewy spis jest przyklejony (sticky) i podświetla czytany poradnik._
+KW:5, kwObs:11, renderWiedza:12
 
 ## js/99-main.js  (14 linii)
 _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli, cloudBoot(), window.__ready. Ładowany ostatni._
@@ -120,7 +136,7 @@ _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli,
 
 ## Identyfikatory elementów w index.html (wg zakładek)
 
-**Poza zakładkami (nagłówek/stopka):** 
+**Poza zakładkami (nagłówek/stopka):** setbtn, subtabs
 
 **tab-v2:** tab-v2, goc1, stage3, cv3, bar-v, v2a, v2d, v2end, v2hs, v2pc, v2ph, v2cd, v2he, v2lab, v2cur, v2tag, v2bl, v2bg, v2eh, v2pw, v2sep, exp-v
 
@@ -130,12 +146,16 @@ _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli,
 
 **tab-scan:** tab-scan, skcam, skshot, skimg, skvid, skvidm, skstop, skint, skidx, skcamv, skvv, skmanual, skadd, skaddb, skprev, skpc, skpm, skfine, skpp, skft, skpscan, skpreset, skpclose, skmsg, sklist, skbar, sknames
 
-**tab-best:** tab-best, bsref, bsall, bsmsg, bsf, bslist, bsmore
+**tab-best:** tab-best, bssrc, bsref, bsall, bsmsg, bsf, bslist, bsmore
 
 **tab-pack:** tab-pack, stage5, cv5, bar-w, wpack, wfmt, wdur, wrev, whit, wbg, wbgf, wmsg, exp-w
 
 **tab-icons:** tab-icons, stage4, cv4, bar-k, icsel, icd, iccol, iclab, icbg, exp-k
 
 **tab-secret:** tab-secret, sfile, sname, sstage, sempty, scv, sclose, sundo, sclear, sval, sstr, sinv, spng, sjpg, smsg
+
+**tab-wiedza:** tab-wiedza, kwnav, kwmain
+
+**tab-public:** tab-public
 
 **tab-data:** tab-data, dprev, dpack, dpackhint, dcard, dac, dprice, dpsug, dadd, dnote, dmsg, dpackcost, drate, drfetch, drefr, dstats, chA, chR, dchart, dundo, dfilter, dlist, dexj, dexc, dimj, dclr, dimc, dclrc, dbinfo
