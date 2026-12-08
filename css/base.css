@@ -121,3 +121,39 @@ canvas.c-ico{width:min(100%,460px);height:auto}
   .tab.right{margin-left:auto}
 }
 .appver{position:fixed;right:10px;bottom:6px;z-index:5;color:#8a8a8a;font:500 12px/1 Rajdhani,system-ui,sans-serif;letter-spacing:.06em;opacity:.75;pointer-events:none;user-select:none}
+
+/* 1.47: suwaki w stylu strony (żółty pasek na ciemnym tle, kanciasty) */
+*{scrollbar-width:thin;scrollbar-color:var(--y) var(--panel)}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-track{background:var(--panel)}::-webkit-scrollbar-thumb{background:var(--y);border:2px solid var(--panel)}::-webkit-scrollbar-thumb:hover{background:#fff35c}::-webkit-scrollbar-corner{background:var(--panel)}
+/* 1.47: checkboxy i wybór pliku w stylu strony */
+input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid var(--y);background:var(--panel);display:inline-grid;place-content:center;cursor:pointer;vertical-align:middle;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%);transition:background .15s,box-shadow .15s}
+input[type=checkbox]::before{content:'';width:12px;height:12px;background:#0a0204;clip-path:polygon(14% 44%,0 62%,40% 100%,100% 22%,86% 6%,38% 70%);transform:scale(0);transition:transform .12s}
+input[type=checkbox]:checked{background:var(--y);box-shadow:0 0 10px rgba(252,238,10,.45)}input[type=checkbox]:checked::before{transform:scale(1)}
+input[type=checkbox]:hover{box-shadow:0 0 0 3px rgba(252,238,10,.18)}input[type=checkbox]:focus-visible{outline:2px solid #fff;outline-offset:2px}
+input[type=checkbox]:disabled{opacity:.4;cursor:default}
+.fpick{cursor:pointer}.fprow{display:flex;align-items:center;gap:10px;min-height:46px;text-transform:none;letter-spacing:0}.fprow .filebtn{white-space:nowrap;padding:9px 14px}.fpick:hover .filebtn{background:#fff86a}
+.fpname{font-size:15px;color:#f3ecd0;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+/* 1.47: nagłówek paczki — po lewej rodzaj paczki, po prawej koszt i zestaw/box; „koszt [pole] zł” nigdy się nie rozdziela */
+.grp h3 .phr{margin-left:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.grp h3 .pk{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+@media(max-width:640px){
+  .grp h3{gap:8px;font-size:17px;padding:8px}.grp h3 select{font-size:16px;padding:6px}.grp h3 .pcost{width:58px;font-size:16px;padding:6px}
+  .grp h3 .phr{margin-left:auto;gap:8px}.grp h3 .phr select{max-width:100%}
+  .ph2{gap:6px 10px}.ph2>.mini{flex:1 1 40%;min-width:0;margin:0}
+}
+/* 1.47 mobile: wiersz karty w spisie — miniatura po lewej, obok nazwa, paczka i cena (zamiast długiej kolumny) */
+@media(max-width:640px){
+  #dlist .row.erow{display:grid;grid-template-columns:18px 46px 84px minmax(0,1fr) 34px 34px;grid-template-areas:"h t n n n n" "i t c c d x" "i t p b b b";gap:6px 8px;align-items:center;padding:8px 6px}
+  #dlist .row.erow>:nth-child(1){grid-area:h}#dlist .row.erow>.idx{grid-area:i;align-self:start;text-align:left;font-size:13px}
+  #dlist .row.erow>.th{grid-area:t;align-self:start;width:46px;height:auto}
+  #dlist .row.erow>.nm{grid-area:n;font-size:16px;line-height:1.2}#dlist .row.erow>.packctl{grid-area:c;justify-content:flex-start}
+  #dlist .row.erow>:nth-child(8){grid-area:d}#dlist .row.erow>:nth-child(9){grid-area:x}
+  #dlist .row.erow>.pricebox{grid-area:p;flex-direction:row;align-items:center;gap:4px;font-size:15px}#dlist .row.erow>.pricebox input{padding:6px;font-size:16px;width:100%}
+  #dlist .row.erow>:nth-child(7){grid-area:b;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;padding:4px 4px;letter-spacing:-.01em}
+  #dlist .row.erow .packctl .mini{min-width:32px;padding:4px 8px}#dlist .row.erow .packctl .tl{font-size:12px}
+  .ph2>.mini{white-space:normal;line-height:1.15;font-size:13px;padding:8px 6px}
+}
+@media(max-width:640px){
+  .dpreview{width:124px;margin:0 auto}.dpreview .th{width:124px;height:174px}
+  .ktseg{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.ktseg button{margin:0;padding:8px 6px;font-size:14px}
+}

@@ -1,4 +1,4 @@
-/* EKSPORT PNG/MP4/GIF/APNG (exportPNG, exportMP4, exportGIF, exportAPNG), download(). */
+/* EKSPORT PNG/MP4/GIF/APNG/WEBM/MOV (exportPNG, exportMP4, exportGIF, exportAPNG, exportWEBM, exportMOV; dźwięk sndLoad/sndTrack), download(). */
 /* ======================= EKSPORT ======================= */
 let cancel=false,dlHook=null;
 const sleep=()=>new Promise(r=>setTimeout(r,0));
@@ -99,6 +99,119 @@ async function exportGIF(sc){
   download(new Blob([gif.bytes()],{type:'image/gif'}),sc.name()+'.gif');
   setMsg(p,'Gotowe — GIF pobrany.');
 }
+/* ---------- dźwięk (assets/audio/money.mp3) — najgłośniejsze miejsce wyrównane do sc.sndAt() ---------- */
+let SND=null;
+async function sndLoad(){
+  if(SND)return SND;
+  let ab;try{const r=await fetch('assets/audio/money.mp3');if(!r.ok)throw 0;ab=await r.arrayBuffer()}catch(e){throw new Error('Nie udało się wczytać dźwięku (assets/audio/money.mp3). Przy otwarciu strony z dysku (file://) dźwięk nie działa — odznacz „Dźwięk” albo użyj strony online.')}
+  const ac=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,48000,48000);
+  const buf=await ac.decodeAudioData(ab);
+  // najgłośniejsze miejsce: energia w oknie 100 ms przesuwanym co 10 ms (pojedynczy krótki trzask nie wygrywa z właściwym „brzdękiem”)
+  const hop=Math.max(1,Math.round(buf.sampleRate*.01)),K=10,ch=[...Array(buf.numberOfChannels)].map((_,i)=>buf.getChannelData(i)),E=[];
+  for(let i=0;i+hop<=buf.length;i+=hop){let s=0;for(const c of ch)for(let j=i;j<i+hop;j++)s+=c[j]*c[j];E.push(s)}
+  let pk=-1,pi=0;for(let k=0;k+K<=E.length;k++){let s=0;for(let q=k;q<k+K;q++)s+=E[q];if(s>pk){pk=s;pi=(k+K/2)*hop}}
+  SND={buf,peak:pi/buf.sampleRate};return SND;
+}
+// gotowa ścieżka o długości filmu: 48 kHz stereo, pik dźwięku w chwili sc.sndAt()
+async function sndTrack(sc,T){
+  const A=await sndLoad(),sr=48000,ac=new OfflineAudioContext(2,Math.max(1,Math.ceil(T*sr)),sr);
+  const src=ac.createBufferSource();src.buffer=A.buf;src.connect(ac.destination);
+  const off=sc.sndAt()-A.peak;if(off>=0)src.start(off);else src.start(0,-off);
+  return ac.startRendering();
+}
+const sndOn=sc=>!!(sc.sndAt&&$(sc.p+'snd')&&$(sc.p+'snd').checked);
+// MediaRecorder nie zapisuje długości — dopisujemy Duration do Segment→Info, żeby edytory widziały czas i dało się przewijać
+function webmDur(u,ms){
+  const vint=p=>{const b=u[p];let l=1,m=0x80;while(l<=8&&!(b&m)){l++;m>>=1}let v=b&(m-1),all=v===m-1;for(let i=1;i<l;i++){v=v*256+u[p+i];if(u[p+i]!==255)all=false}return{l,v,all}};
+  let p=-1;for(let i=0;i<Math.min(u.length-4,8192);i++)if(u[i]===0x15&&u[i+1]===0x49&&u[i+2]===0xA9&&u[i+3]===0x66){p=i;break}
+  if(p<0)return new Blob([u],{type:'video/webm'});
+  const s=vint(p+4);if(s.all)return new Blob([u],{type:'video/webm'});
+  const a=p+4+s.l,b=a+s.v;
+  const d=new Uint8Array(11);d.set([0x44,0x89,0x88]);new DataView(d.buffer).setFloat64(3,ms);
+  for(let i=a;i<b-2;i++)if(u[i]===0x44&&u[i+1]===0x89){const L=u[i+2]&0x7f;if(u[i+2]===0x88){new DataView(u.buffer,u.byteOffset).setFloat64(i+3,ms);return new Blob([u],{type:'video/webm'})}if(u[i+2]===0x84){new DataView(u.buffer,u.byteOffset).setFloat32(i+3,ms);return new Blob([u],{type:'video/webm'})}}
+  const n=s.v+11,sz=new Uint8Array(8);sz[0]=1;for(let i=7,v=n;i>0;i--){sz[i]=v&255;v=Math.floor(v/256)}
+  return new Blob([u.subarray(0,p+4),sz,u.subarray(a,b),d,u.subarray(b)],{type:'video/webm'});
+}
+async function exportWEBM(sc){
+  if(!window.MediaRecorder)throw new Error('Ta przeglądarka nie nagrywa WEBM (MediaRecorder). Użyj Chrome/Edge/Firefox.');
+  const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
+  if(!mime)throw new Error('Przeglądarka nie obsługuje WEBM.');
+  const p=sc.p,fps=+$(p+'mfps').value,S=scaled(sc,+$(p+'msc').value),T=sc.total(),alpha=!!(sc.alpha&&sc.alpha());
+  const draw=t=>{sc.render(Math.min(t,endT(sc)),false);S.x.clearRect(0,0,S.w,S.h);S.x.drawImage(sc.cv,0,0,S.w,S.h)};
+  let ab=null;if(sndOn(sc)){setMsg(p,'Przygotowanie dźwięku…');ab=await sndTrack(sc,T)}
+  draw(0);
+  const st=S.c.captureStream(0),vt=st.getVideoTracks()[0];
+  let ac=null,src=null;
+  if(ab){ac=new AudioContext({sampleRate:48000});const dst=ac.createMediaStreamDestination();src=ac.createBufferSource();src.buffer=ab;src.connect(dst);dst.stream.getAudioTracks().forEach(t=>st.addTrack(t));if(ac.state!=='running')await ac.resume()}
+  const rec=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:Math.round(Math.min(20e6,Math.max(4e6,S.w*S.h*16))),audioBitsPerSecond:160000});
+  const parts=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
+  const stopped=new Promise(r=>rec.onstop=r);
+  rec.start(250);vt.requestFrame&&vt.requestFrame();
+  if(src)src.start(ac.currentTime);
+  const t0=performance.now();
+  try{
+    for(;;){
+      if(cancel)throw new Error('Anulowano.');
+      const t=(performance.now()-t0)/1000;if(t>=T)break;
+      draw(t);vt.requestFrame&&vt.requestFrame();
+      setProg(p,t/T*.97);setMsg(p,'Nagrywanie WEBM w czasie rzeczywistym… '+Math.round(t/T*97)+'% (nie przełączaj karty)');
+      await new Promise(r=>setTimeout(r,1000/fps));
+    }
+    draw(T);vt.requestFrame&&vt.requestFrame();await new Promise(r=>setTimeout(r,150));
+  }finally{rec.state!=='inactive'&&rec.stop();await stopped;st.getTracks().forEach(t=>t.stop());if(ac)ac.close()}
+  const u=new Uint8Array(await new Blob(parts).arrayBuffer());
+  download(webmDur(u,T*1000),sc.name()+'.webm');
+  setMsg(p,'Gotowe — WEBM pobrany'+(alpha?' (z przezroczystością)':'')+(ab?' z dźwiękiem.':'.'));
+}
+/* MOV (QuickTime): klatki PNG z kanałem alfa + dźwięk PCM 16 bit (sowt). Własny prosty zapis atomów. */
+function qtB(t,...k){const n=k.reduce((s,x)=>s+x.length,8),o=new Uint8Array(n);new DataView(o.buffer).setUint32(0,n);for(let i=0;i<4;i++)o[4+i]=t.charCodeAt(i);let q=8;for(const x of k){o.set(x,q);q+=x.length}return o}
+function qtW(){const a=[];const o={u8(...v){for(const x of v)a.push(x&255);return o},u16(...v){for(const x of v)a.push(x>>8&255,x&255);return o},u32(...v){for(const x of v)a.push(x>>>24&255,x>>>16&255,x>>>8&255,x&255);return o},s(t){for(const c of t)a.push(c.charCodeAt(0));return o},z(n){for(let i=0;i<n;i++)a.push(0);return o},done(){return Uint8Array.from(a)}};return o}
+const QT_M=[0x10000,0,0,0,0x10000,0,0,0,0x40000000];
+function qtTrak(id,dur,w,h,isA,mdhd,stsd,stts,stsc,stsz,stco){
+  const tkhd=qtB('tkhd',qtW().u32(0xF,0,0,id,0,dur,0,0).u16(0,0,isA?0x100:0,0).u32(...QT_M).u32(isA?0:w*65536,isA?0:h*65536).done());
+  const hdlr=qtB('hdlr',qtW().u32(0).s('mhlr').s(isA?'soun':'vide').u32(0,0,0).u8(0).done());
+  const mh=isA?qtB('smhd',qtW().u32(0).u16(0,0).done()):qtB('vmhd',qtW().u32(1).u16(0x40,0x8000,0x8000,0x8000).done());
+  const dinf=qtB('dinf',qtB('dref',qtW().u32(0,1).done(),qtB('url ',qtW().u32(1).done())));
+  const stbl=qtB('stbl',stsd,stts,stsc,stsz,stco);
+  return qtB('trak',tkhd,qtB('mdia',mdhd,hdlr,qtB('minf',mh,qtB('hdlr',qtW().u32(0).s('dhlr').s('url ').u32(0,0,0).u8(0).done()),dinf,stbl)));
+}
+async function exportMOV(sc){
+  const p=sc.p,fps=+$(p+'mfps').value,S=scaled(sc,+$(p+'msc').value),T=sc.total(),n=Math.max(1,Math.round(T*fps)),alpha=!!(sc.alpha&&sc.alpha());
+  let ab=null;if(sndOn(sc)){setMsg(p,'Przygotowanie dźwięku…');ab=await sndTrack(sc,T)}
+  const ftyp=qtB('ftyp',qtW().s('qt  ').u32(0x20050300).s('qt  ').done());
+  const parts=[],vSz=[],vOff=[];let pos=ftyp.length+8;
+  for(let i=0;i<n;i++){
+    if(cancel)throw new Error('Anulowano.');
+    sc.render(Math.min(i/fps,endT(sc)),false);S.x.clearRect(0,0,S.w,S.h);S.x.drawImage(sc.cv,0,0,S.w,S.h);
+    const b=await new Promise(r=>S.c.toBlob(r,'image/png'));
+    parts.push(b);vSz.push(b.size);vOff.push(pos);pos+=b.size;
+    if(i%3===0){setProg(p,i/n*.9);setMsg(p,'Zapisywanie MOV… '+Math.round(i/n*90)+'%');await sleep()}
+  }
+  const VTS=600,dV=Math.round(VTS/fps),durMs=Math.round(T*1000);
+  const vDesc=qtW().u32(0).u16(0,1).u16(0,0).s('appl').u32(0,512).u16(S.w,S.h).u32(0x480000,0x480000,0).u16(1);
+  const nm='PNG';vDesc.u8(nm.length).s(nm).z(31-nm.length).u16(32).u16(0xFFFF);
+  const vEnt=vDesc.done(),vStsd=qtB('stsd',qtW().u32(0,1).done(),(()=>{const e=new Uint8Array(vEnt.length+8);new DataView(e.buffer).setUint32(0,e.length);e.set([0x70,0x6e,0x67,0x20],4);e.set(vEnt,8);return e})());
+  const vTrak=qtTrak(1,durMs,S.w,S.h,false,qtB('mdhd',qtW().u32(0,0,0,VTS,n*dV).u16(0,0).done()),vStsd,
+    qtB('stts',qtW().u32(0,1,n,dV).done()),qtB('stsc',qtW().u32(0,1,1,1,1).done()),
+    qtB('stsz',qtW().u32(0,0,n,...vSz).done()),qtB('stco',qtW().u32(0,n,...vOff).done()));
+  const traks=[vTrak];
+  if(ab){
+    setMsg(p,'Dołączanie dźwięku…');
+    const sr=ab.sampleRate,L=ab.length,c0=ab.getChannelData(0),c1=ab.getChannelData(Math.min(1,ab.numberOfChannels-1));
+    const pcm=new Int16Array(L*2);for(let i=0;i<L;i++){pcm[2*i]=Math.max(-1,Math.min(1,c0[i]))*32767;pcm[2*i+1]=Math.max(-1,Math.min(1,c1[i]))*32767}
+    const per=sr,offs=[];for(let i=0;i<L;i+=per){offs.push(pos);const e=Math.min(L,i+per);parts.push(new Blob([pcm.subarray(i*2,e*2)]));pos+=(e-i)*4}
+    // pcm jest little-endian na x86/ARM — 'sowt' = 16-bit LE ze znakiem
+    const stscA=[];const full=Math.floor(L/per),rest=L%per;stscA.push(1,per,1);if(rest&&full>0)stscA.push(full+1,rest,1);else if(rest)stscA[1]=rest;
+    const aEnt=qtW().u32(36).s('sowt').u32(0).u16(0,1).u16(0,0).u32(0).u16(2,16,0,0).u32(sr*65536>>>0).done();
+    traks.push(qtTrak(2,durMs,0,0,true,qtB('mdhd',qtW().u32(0,0,0,sr,L).u16(0,0).done()),qtB('stsd',qtW().u32(0,1).done(),aEnt),
+      qtB('stts',qtW().u32(0,1,L,1).done()),qtB('stsc',qtW().u32(0,stscA.length/3,...stscA).done()),
+      qtB('stsz',qtW().u32(0,4,L).done()),qtB('stco',qtW().u32(0,offs.length,...offs).done())));
+  }
+  const mvhd=qtB('mvhd',qtW().u32(0,0,0,1000,durMs,0x10000).u16(0x100).z(10).u32(...QT_M).u32(0,0,0,0,0,0,traks.length+1).done());
+  const mdatLen=pos-ftyp.length,mh=new Uint8Array(8);new DataView(mh.buffer).setUint32(0,mdatLen);mh.set([0x6d,0x64,0x61,0x74],4);
+  download(new Blob([ftyp,mh,...parts,qtB('moov',mvhd,...traks)],{type:'video/quicktime'}),sc.name()+'.mov');
+  setMsg(p,'Gotowe — MOV pobrany (PNG'+(alpha?' z przezroczystością':'')+(ab?', dźwięk PCM':'')+'). Otwórz w Premiere / DaVinci / Final Cut / After Effects.');
+}
 async function run(sc,fn){
   if(exporting)return;cancel=false;setMsg(sc.p,'');busy(sc,true);
   try{await fn(sc)}catch(e){setMsg(sc.p,e.message||String(e),true)}
@@ -109,5 +222,7 @@ for(const sc of Object.values(scenes)){
   $(sc.p+'bpng').onclick=()=>run(sc,exportPNG);
   $(sc.p+'bmp4').onclick=()=>{if(sc.total()>180){setMsg(sc.p,'Maksymalnie 180 s łącznie.',true);return}run(sc,exportMP4)};
   $(sc.p+'bapng').onclick=()=>{if(sc.total()>60){setMsg(sc.p,'APNG: maksymalnie 60 s łącznie.',true);return}run(sc,exportAPNG)};
+  if($(sc.p+'bwebm'))$(sc.p+'bwebm').onclick=()=>{if(sc.total()>120){setMsg(sc.p,'WEBM: maksymalnie 120 s łącznie.',true);return}run(sc,exportWEBM)};
+  if($(sc.p+'bmov'))$(sc.p+'bmov').onclick=()=>{if(sc.total()>60){setMsg(sc.p,'MOV: maksymalnie 60 s łącznie.',true);return}run(sc,exportMOV)};
   $(sc.p+'bgif').onclick=()=>{if(sc.total()>60){setMsg(sc.p,'GIF: maksymalnie 60 s łącznie.',true);return}run(sc,exportGIF)};
 }

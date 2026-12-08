@@ -96,12 +96,12 @@ function renderPack(t,clean){
   c.fillStyle='rgba(0,0,0,.12)';for(let y=0;y<h;y+=4)c.fillRect(0,y,w,2);
 }
 for(const id of ['wpack','wfmt','wdur','whit','wbg','wrev','wopen']){$(id).addEventListener('change',()=>{readPack();sizeLabels(scenes.pack)});$(id).addEventListener('input',()=>{readPack();scenes.pack.tpos=Math.min(scenes.pack.tpos,Wv.total)})}
-$('wbgf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{Wv.bgimg=im;$('wbg').value='custom';Wv.bgk='';readPack()};im.src=URL.createObjectURL(f)});
+$('wbgf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;$('wbgfn').textContent=f.name;const im=new Image();im.onload=()=>{Wv.bgimg=im;$('wbg').value='custom';Wv.bgk='';readPack()};im.src=URL.createObjectURL(f)});
 const scenes={
   pack:{p:'w',cv:cv5,get W(){return Wv.w},get H(){return Wv.h},total:()=>Wv.total,render:renderPack,read:readPack,name:()=>'wideo_paczka_'+Wv.pack,tpos:0,playing:true},
   icons:{p:'k',cv:cv4,get W(){return IC},get H(){return IC},total:()=>K.total,render:renderIcon,read:readIcon,alpha:()=>K.bgm==='transparent',
     name:()=>'ikona_'+K.type,tpos:0,playing:true},
-  v2:{p:'v',cv:cv3,get W(){return CW},get H(){return VH},total:()=>V.total,render:renderV2,read:readV2,alpha:()=>V.bgm==='transparent',
+  v2:{p:'v',cv:cv3,get W(){return CW},get H(){return VH},total:()=>V.total,render:renderV2,read:readV2,alpha:()=>V.bgm==='transparent',sndAt:()=>V.t.pc0,
     name:()=>{const f=s=>String(s).replace(/[^0-9.\-]/g,'').replace(/\./g,'_');return 'baner_v2_'+f(V.a)+'_'+(V.delta<0?'minus':'plus')+f(Math.abs(V.delta))},tpos:0,playing:true},
   counter:{p:'c',cv,get W(){return CW},get H(){return CH},total:()=>P.total,render:renderCounter,read:readCounter,
     name:()=>{const f=s=>String(s).replace(/[^0-9.\-]/g,'').replace(/\./g,'_');return 'baner_'+f(P.a)+'_do_'+f(P.b)},tpos:0,playing:true},

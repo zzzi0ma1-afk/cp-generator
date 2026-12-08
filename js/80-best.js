@@ -11,7 +11,7 @@ function bestAll(){
   return out;
 }
 const bestShort=s=>s.replace(/^Welcome to Night City — /,'');
-function bestItems(all){return all.filter(x=>BF.r[x.rk]!==false&&BF.s[x.set]!==false).sort((a,b)=>b.eur-a.eur)}
+function bestItems(all){return all.filter(x=>BF.r[x.rk]!==false&&setOn(BF.s,x.set)).sort((a,b)=>b.eur-a.eur)}
 function sparkline(cv,pts){
   const W=cv.clientWidth||260,H=cv.clientHeight||80,dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);
   x.font='12px Rajdhani,sans-serif';
@@ -35,12 +35,13 @@ let bsOpen=null;   // który dropdown jest otwarty: 'r' (rarity), 's' (zestawy) 
 function bestFilters(all){
   const box=$('bsf');box.textContent='';
   const setAll=(items,store,v)=>{items.forEach(k=>store[k]=v);bfSave();renderBest()};
+  const isOn=(store,k)=>store===BF.s?setOn(store,k):store[k]!==false;
   const chip=(k,store,kind,inner)=>{
-    const on=store[k]!==false;
-    return el('button',{type:'button',class:'bschip '+kind+(on?' on':''),'aria-pressed':on?'true':'false',onclick:()=>{store[k]=!(store[k]!==false);bfSave();renderBest()}},inner);
+    const on=isOn(store,k);
+    return el('button',{type:'button',class:'bschip '+kind+(on?' on':''),'aria-pressed':on?'true':'false',onclick:()=>{store[k]=!on;bfSave();renderBest()}},inner);
   };
   const dd=(id,title,items,store,body)=>{
-    const n=items.filter(k=>store[k]!==false).length,open=bsOpen===id;
+    const n=items.filter(k=>isOn(store,k)).length,open=bsOpen===id;
     const head=el('button',{type:'button',class:'bshead','aria-expanded':open?'true':'false',onclick:()=>{bsOpen=open?null:id;bestFilters(all)}},
       el('span',{text:title}),el('span',{class:'bsbadge',text:n+'/'+items.length}),el('span',{class:'bsarr',text:open?'▲':'▼'}));
     const panel=open?el('div',{class:'bspanel '+id},

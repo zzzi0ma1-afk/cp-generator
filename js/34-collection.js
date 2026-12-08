@@ -5,6 +5,8 @@ try{Object.assign(COLS,JSON.parse(localStorage.getItem(COL_KEY)||'{}')||{})}catc
 if(!COLS.sets||typeof COLS.sets!=='object')COLS.sets={};
 const COL_SORTS=[['def','Domyślnie (numer karty)'],['color','Kolor > Typ > Cena (w rozgrywce)'],['type','Typ'],['name','Nazwa'],['cost','Cena (w rozgrywce)'],['mkt','Cena (w markecie)']];
 if(!COL_SORTS.some(x=>x[0]===COLS.sort))COLS.sort='def';
+// 1.47: filtr „Zestaw / box” — domyślnie włączona tylko lewa kolumna (retail) i „nieznany”; zapisane wybory użytkownika mają pierwszeństwo
+function setOn(st,k){const v=st[k];return v===undefined?(/retail/i.test(k)||k===COL_NOSET):v!==false}
 const colSave=()=>{try{localStorage.setItem(COL_KEY,JSON.stringify(COLS))}catch(e){}};
 const colKey=c=>c.slug||('n:'+c.n);
 const colBase=c=>normS(String(c.name).split(' - ')[0]);   // postać: tekst przed „ - ” (np. „Hanako Arasaka”)
@@ -87,7 +89,7 @@ function colList(M){
     if(q&&!((c.s||normS(c.name+' '+(c.pl||''))).includes(q)))return false;
     if(COLS.types[c.type||'other']===false)return false;
     if(COLS.rars[rk(c)]===false)return false;
-    if(Object.values(COLS.sets).includes(false)&&![...colSetsOf(c,M.own[colKey(c)])].some(x=>COLS.sets[x]!==false))return false;
+    if(![...colSetsOf(c,M.own[colKey(c)])].some(x=>setOn(COLS.sets,x)))return false;
     return true;
   });
   const ti=c=>{const i=Object.keys(TYPE_PL).indexOf(c.type);return i<0?99:i},nm=(x,y)=>x.name.localeCompare(y.name),nul=(u,v,f)=>(u==null)-(v==null)||(u==null?0:f(u,v));
@@ -132,18 +134,19 @@ function colRow(c,M){
   return r;
 }
 // widok „Binder”: 18 kart na stronie (3×3 | przerwa | 3×3), strzałki i numer strony
-const BIND_PER=18;
+const BIND_MQ=window.matchMedia?matchMedia('(max-width:640px)'):null,bindHalf=()=>BIND_MQ&&BIND_MQ.matches?4:9;   // 1.47: na telefonie strona 2×2 (więcej stron), na komputerze 3×3
+try{BIND_MQ&&BIND_MQ.addEventListener('change',()=>{if(COLS.view==='binder'&&COLS.kt==='col'){COLS.page=0;renderCol()}})}catch(e){}
 function colBinder(a,M,g){
-  const pages=Math.max(1,Math.ceil(a.length/BIND_PER));
+  const HP=bindHalf(),BIND_PER=HP*2,pages=Math.max(1,Math.ceil(a.length/BIND_PER));
   COLS.page=Math.max(0,Math.min(pages-1,+COLS.page||0));
   const go=d=>{const n=Math.max(0,Math.min(pages-1,COLS.page+d));if(n===COLS.page)return;COLS.page=n;colSave();renderCol()};
   const part=a.slice(COLS.page*BIND_PER,COLS.page*BIND_PER+BIND_PER);
   // puste miejsce = zarys karty + kropkowane pole na tytuł (ta sama wysokość co w zajętych miejscach)
-  const half=(arr,side)=>{const h=el('div',{class:'bpg '+side});for(let i=0;i<9;i++){const c=arr[i];h.append(c?colTile(c,M,true):el('div',{class:'bslot','aria-hidden':'true'},el('div',{class:'bslc'}),el('div',{class:'bslt'})))}return h};
+  const half=(arr,side)=>{const h=el('div',{class:'bpg '+side});for(let i=0;i<HP;i++){const c=arr[i];h.append(c?colTile(c,M,true):el('div',{class:'bslot','aria-hidden':'true'},el('div',{class:'bslc'}),el('div',{class:'bslt'})))}return h};
   const prev=el('button',{type:'button',class:'mini bnav',title:'Poprzednia strona',text:'◀','aria-label':'Poprzednia strona',onclick:()=>go(-1)}),
     next=el('button',{type:'button',class:'mini bnav',title:'Następna strona',text:'▶','aria-label':'Następna strona',onclick:()=>go(1)});
   prev.disabled=COLS.page<=0;next.disabled=COLS.page>=pages-1;
-  const bd=el('div',{class:'binder'},el('div',{class:'bsheet'},half(part.slice(0,9),'l'),el('div',{class:'bgap'}),half(part.slice(9,18),'r')),
+  const bd=el('div',{class:'binder'},el('div',{class:'bsheet'},half(part.slice(0,HP),'l'),el('div',{class:'bgap'}),half(part.slice(HP,BIND_PER),'r')),
     el('div',{class:'bfoot'},prev,el('span',{class:'bpn',text:'Strona '+(COLS.page+1)+' / '+pages}),next));
   g.append(bd);bindNameH(bd,M.cards);
 }
@@ -161,9 +164,9 @@ function bindNameH(bd,cards){
 }
 
 // rewers karty (odrysowany ze zdjęcia jako SVG; wariant ciemny i żółty — wybór w COL_BACK_VARIANT); własny plik: wpisz jego adres/data-URL w COL_BACK
-const COL_BACK='',COL_BACK_VARIANT='dark';
+const COL_BACK='',COL_BACK_VARIANT='yellow';   // 1.47: zwykłe karty = żółty rewers, Legendy = odwrócony (ciemny)
 // COL_BACK_SVG — duże dane wbudowane przeniesione do 34-collection-art.js (ładowany tuż przed tym plikiem)
-function colBackFace(){const w=el('div',{class:'cdbkf'});w.innerHTML=COL_BACK_SVG[COL_BACK_VARIANT]||COL_BACK_SVG.dark;return w}
+function colBackFace(c){const w=el('div',{class:'cdbkf'});w.innerHTML=COL_BACK_SVG[c&&c.type==='legends'?'dark':COL_BACK_VARIANT]||COL_BACK_SVG.yellow;return w}
 
 // widok szczegółów + przełączanie wariantów
 function colOpen(c,opt){   // opt.art = przyciski zmiany okładki pod obrazkiem (z „Dodaj karty”), opt.eid = wpis w spisie (okładka tylko dla niego)
@@ -182,19 +185,24 @@ function colOpen(c,opt){   // opt.art = przyciski zmiany okładki pod obrazkiem 
     // ceny rynkowe wydań (jeśli pobrane w The Best / przy dodawaniu kart)
     const mk=cur.slug&&MK[cur.slug]&&MK[cur.slug].l||[];
     const hd=cur.slug&&PH[cur.slug+'|def'],now=hd&&hd.length?hd[hd.length-1][1]:null;
-    const fl=el('div',{class:'cdflip'},el('div',{class:'cdfr'},thumb(cur,{fetch:true,eid,ps:ed||undefined})),el('div',{class:'cdbk'},COL_BACK?el('img',{src:COL_BACK,alt:'Rewers karty'}):colBackFace())),
+    const fl=el('div',{class:'cdflip'},el('div',{class:'cdfr'},thumb(cur,{fetch:true,eid,ps:ed||undefined})),el('div',{class:'cdbk'},COL_BACK?el('img',{src:COL_BACK,alt:'Rewers karty'}):colBackFace(cur))),
       inn=el('div',{class:'cc-in cdtilt'},fl,el('i',{class:'cc-sh'})),imgBox=el('div',{class:'cdimg'},inn);
     const edx=ed&&mk.find(x=>pkey({num:x[1],set:x[0]})===ed)||null;   // wybrane wydanie (jeśli nadal jest na liście)
-    if(!o){   // karta nieposiadana: kolejne kliknięcie szarego obrazka powoli odsłania kolor; nic nie trafia do kolekcji
-      imgBox.classList.add('miss');imgBox.title='Kliknij, aby odsłonić pełny wygląd karty';
-      const rv=el('div',{class:'cdrevl'},thumb(cur,{fetch:true}));inn.insertBefore(rv,inn.lastChild);
-      imgBox.onclick=ev=>{const r=imgBox.getBoundingClientRect();rv.style.setProperty('--cx',((ev.clientX-r.left)/r.width*100).toFixed(0)+'%');rv.style.setProperty('--cy',((ev.clientY-r.top)/r.height*100).toFixed(0)+'%');rv.classList.toggle('on')};
+    // 1.47: obie wersje obracają się po kliknięciu (rewers); nieposiadana karta jest szara, a po najechaniu kolor rozlewa się okręgiem od miejsca, w którym kursor wszedł na obrazek
+    imgBox.classList.add(o?'own':'miss');imgBox.tabIndex=0;imgBox.setAttribute('role','button');
+    imgBox.title=o?'Kliknij, aby obrócić kartę':'Najedź, aby odsłonić kolor · kliknij, aby obrócić kartę';
+    const flip=()=>{const b=fl.classList.toggle('back');imgBox.setAttribute('aria-pressed',b?'true':'false')};
+    let rv=null;
+    if(!o){
+      rv=el('div',{class:'cdrevl'},thumb(cur,{fetch:true}));fl.firstChild.appendChild(rv);
+      const at=ev=>{const r=imgBox.getBoundingClientRect();rv.style.setProperty('--cx',((ev.clientX-r.left)/r.width*100).toFixed(0)+'%');rv.style.setProperty('--cy',((ev.clientY-r.top)/r.height*100).toFixed(0)+'%')};
+      imgBox.addEventListener('pointerenter',ev=>{if(ev.pointerType==='touch')return;at(ev);rv.classList.add('on')});
+      imgBox.addEventListener('pointerleave',ev=>{if(ev.pointerType==='touch')return;at(ev);rv.classList.remove('on')});
+      imgBox.addEventListener('pointerdown',ev=>{if(ev.pointerType==='touch'&&!rv.classList.contains('on')){at(ev);rv.classList.add('on');rv._tap=1}});
+      imgBox.addEventListener('focus',()=>rv.classList.add('on'));imgBox.addEventListener('blur',()=>rv.classList.remove('on'));
     }
-    else{   // karta posiadana: kliknięcie obraca o 180° (rewers), kolejne wraca do awersu
-      imgBox.classList.add('own');imgBox.title='Kliknij, aby obrócić kartę';imgBox.tabIndex=0;imgBox.setAttribute('role','button');
-      const flip=()=>{const b=fl.classList.toggle('back');imgBox.setAttribute('aria-pressed',b?'true':'false')};
-      imgBox.onclick=flip;imgBox.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();flip()}};
-    }
+    imgBox.onclick=()=>{if(rv&&rv._tap){rv._tap=0;return}flip()};   // dotyk: 1. stuknięcie odsłania kolor, kolejne obracają
+    imgBox.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();flip()}};
     colTilt(imgBox,inn,10);
     let imgCol=imgBox;
     if(opt.art){   // 1.43: zmiana okładki — przyciski pod obrazkiem (wcześniej osobne okno po kliknięciu miniatury)
@@ -246,10 +254,11 @@ let colFB=null,colDD=null;
 function colFilt(){
   const box=colFB;if(!box)return;box.textContent='';
   const setAll=(items,store,v)=>{items.forEach(k=>store[k]=v);COLS.page=0;colSave();colFilt();renderCol()};
-  const chip=(k,store,kind,inner)=>{const on=store[k]!==false;
-    return el('button',{type:'button',class:'bschip '+kind+(on?' on':''),'aria-pressed':on?'true':'false',onclick:()=>{store[k]=!(store[k]!==false);COLS.page=0;colSave();colFilt();renderCol()}},inner)};
+  const isOn=(store,k)=>store===COLS.sets?setOn(store,k):store[k]!==false;
+  const chip=(k,store,kind,inner)=>{const on=isOn(store,k);
+    return el('button',{type:'button',class:'bschip '+kind+(on?' on':''),'aria-pressed':on?'true':'false',onclick:()=>{store[k]=!on;COLS.page=0;colSave();colFilt();renderCol()}},inner)};
   const dd=(id,title,items,store,body)=>{
-    const n=items.filter(k=>store[k]!==false).length,open=colDD===id;
+    const n=items.filter(k=>isOn(store,k)).length,open=colDD===id;
     const head=el('button',{type:'button',class:'bshead','aria-expanded':open?'true':'false',onclick:()=>{colDD=open?null:id;colFilt()}},
       el('span',{text:title}),el('span',{class:'bsbadge',text:n+'/'+items.length}),el('span',{class:'bsarr',text:open?'▲':'▼'}));
     const panel=open?el('div',{class:'bspanel '+id},el('div',{class:'bsph'},el('span',{text:'Filtruj '+title.toLowerCase()}),
@@ -303,13 +312,13 @@ function colRefresh(){if(colVisible())renderCol();else if(COLS.kt==='stat'&&$('t
 
 // --- podzakładki „Dodaj karty” / „Kolekcja”
 function ktShow(k){
-  COLS.kt=['col','stat'].includes(k)?k:'add';colSave();
+  COLS.kt=['col','stat','acc'].includes(k)?k:'add';colSave();
   ktVis();
   if(COLS.kt==='col')renderCol();else if(COLS.kt==='stat'){try{renderStats()}catch(e){console.error(e)}}else{try{renderD()}catch(e){}}
   try{dnBtnUpd()}catch(e){}
 }
 document.querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>ktShow(b.dataset.kt));
-function ktVis(){['add','col','stat'].forEach(k=>{const p=$('kt-'+k);if(p)p.hidden=COLS.kt!==k});document.querySelectorAll('[data-kt]').forEach(b=>b.classList.toggle('on',b.dataset.kt===COLS.kt))}
-if(!['add','col','stat'].includes(COLS.kt))COLS.kt='add';
+function ktVis(){['add','col','stat','acc'].forEach(k=>{const p=$('kt-'+k);if(p)p.hidden=COLS.kt!==k});document.querySelectorAll('[data-kt]').forEach(b=>b.classList.toggle('on',b.dataset.kt===COLS.kt))}
+if(!['add','col','stat','acc'].includes(COLS.kt))COLS.kt='add';
 ktVis();
 colcLoad();   // kolory kart z serwera (async; po wczytaniu odświeża Kolekcję)

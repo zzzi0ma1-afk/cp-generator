@@ -26,9 +26,9 @@ function packBlock2(p,rows){
   cs.onchange=()=>{const v=parsePrice(cs.value),mt=pmeta(p);if(cs.value.trim()===''||v==null)delete mt.cost;else mt.cost=v;saveD();renderD()};
   const sel=el('select',{title:'Przenieś do innego boxu'},...ids.map((id,i)=>el('option',{value:id,text:boxName(id,i)})),el('option',{value:'',text:'bez boxu'}));sel.value=boxOf(p)||'';
   sel.onchange=()=>{pushUndo('przeniesienie paczki');const m=pmeta(p);if(sel.value)m.box=sel.value;else delete m.box;saveD();renderD()};
-  return el('div',{class:'grp','data-pack':p},el('h3',null,plabel(p),typ,el('span',{class:'tl',text:'koszt'}),cs,el('span',{class:'tl',text:'zł'}),sel),
+  return el('div',{class:'grp','data-pack':p},el('h3',null,plabel(p),typ,el('span',{class:'phr'},el('span',{class:'pk'},el('span',{class:'tl',text:'koszt'}),cs,el('span',{class:'tl',text:'zł'})),sel)),
     el('div',{class:'ph2'},el('span',{class:'tl',text:rows.length+' kart'}),el('span',{class:'sp'}),money(s),el('span',{class:bal>=0?'pos':'neg',text:' ('+(bal>=0?'+':'')+bal.toFixed(2)+' zł)'}),
-      el('button',{class:'mini',type:'button',text:'+ dodaj do tej paczki',onclick:()=>{$('dpack').value=p;updPackHint();dcard.focus();window.scrollTo({top:0,behavior:'smooth'})}}),
+      el('button',{class:'mini',type:'button',text:'+ dodaj do tej paczki',onclick:()=>{$('dpack').value=p;updPackHint();dcard.focus();smoothTo(0)}}),
       el('button',{class:'mini',type:'button',text:genOpen[p]?'▲ Licznik':'⚙ Wygeneruj licznik',onclick:()=>{genOpen[p]=!genOpen[p];renderD()}})),
     genPanel(p),rows.length?rows.map(entryRow):el('div',{class:'empty',text:'Pusta — dodaj tu karty (przycisk „+ dodaj do tej paczki”).'}));
 }

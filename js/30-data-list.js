@@ -58,7 +58,7 @@ function buildDNav(){
   const inner=el('div',{class:'kwin'});nav.append(inner);
   inner.append(el('h4',{text:'Spis'}));const links=new Map();
   items.forEach(([t,label,cls],i)=>{t.id='dn-'+i;
-    const l=el('a',{href:'#dn-'+i,class:'kwl '+cls,text:label,onclick:e=>{e.preventDefault();dnSet(false);dnLock=Date.now()+1300;inner.querySelectorAll('.kwl.on').forEach(x=>x.classList.remove('on'));l.classList.add('on');t.scrollIntoView({behavior:'smooth',block:'start'})}});links.set(t,l);inner.append(l)});
+    const l=el('a',{href:'#dn-'+i,class:'kwl '+cls,text:label,onclick:e=>{e.preventDefault();dnSet(false);dnLock=Date.now()+1300;inner.querySelectorAll('.kwl.on').forEach(x=>x.classList.remove('on'));l.classList.add('on');smoothEl(t)}});links.set(t,l);inner.append(l)});
   dnBtnUpd();
   if(!('IntersectionObserver'in window))return;
   dnObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&Date.now()>dnLock){inner.querySelectorAll('.kwl.on').forEach(x=>x.classList.remove('on'));const l=links.get(en.target);l.classList.add('on');
@@ -87,9 +87,9 @@ function renderD0(){
       const nm=el('input',{class:'pname',type:'text',placeholder:'nazwa setu, np. Welcome to Night City Retail',value:mm.name||''});nm.onchange=()=>{pmeta(p).name=nm.value.trim();saveD();renderD()};
       const cs=el('input',{class:'pcost',type:'text',inputmode:'decimal',value:String(pcost(p)),title:'koszt tej paczki (zł)'});
       cs.onchange=()=>{const v=parsePrice(cs.value),mt=pmeta(p);if(cs.value.trim()===''||v==null)delete mt.cost;else mt.cost=v;saveD();renderD()};
-      out.append(el('div',{class:'grp','data-pack':p},el('h3',null,plabel(p),typ,nm,el('span',{class:'tl',text:'koszt'}),cs,el('span',{class:'tl',text:'zł'})),
+      out.append(el('div',{class:'grp','data-pack':p},el('h3',null,plabel(p),typ,nm,el('span',{class:'phr'},el('span',{class:'pk'},el('span',{class:'tl',text:'koszt'}),cs,el('span',{class:'tl',text:'zł'})))),
         el('div',{class:'ph2'},el('span',{class:'tl',text:rows.length+' kart'}),el('span',{class:'sp'}),money(s),el('span',{class:bal>=0?'pos':'neg',text:' ('+(bal>=0?'+':'')+bal.toFixed(2)+' zł)'}),
-          el('button',{class:'mini',type:'button',text:'+ dodaj do tej paczki',onclick:()=>{$('dpack').value=p;dcard.focus();window.scrollTo({top:0,behavior:'smooth'})}}),el('button',{class:'mini',type:'button',text:genOpen[p]?'▲ Licznik':'⚙ Wygeneruj licznik',onclick:()=>{genOpen[p]=!genOpen[p];renderD()}})),genPanel(p),rows.map(entryRow)));
+          el('button',{class:'mini',type:'button',text:'+ dodaj do tej paczki',onclick:()=>{$('dpack').value=p;dcard.focus();smoothTo(0)}}),el('button',{class:'mini',type:'button',text:genOpen[p]?'▲ Licznik':'⚙ Wygeneruj licznik',onclick:()=>{genOpen[p]=!genOpen[p];renderD()}})),genPanel(p),rows.map(entryRow)));
     });
   }else if(dview==='list'){
     out.append(el('div',{class:'grp'},list.slice().reverse().map(entryRow)));

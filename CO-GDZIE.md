@@ -1,9 +1,9 @@
-# CO-GDZIE — główna dokumentacja techniczna (wersja 1.46)
+# CO-GDZIE — główna dokumentacja techniczna (wersja 1.47)
 
 > Przeczytałeś już `START-HERE.md`? Tu jest mapa projektu. Szukaj Ctrl+F po słowie (np. „wykres”, „cena”, `renderBest`). Dokładne numery linii wszystkich funkcji: `docs/INDEKS.md` (generowany: `python3 tools/make_index.py`). Historia zmian: `docs/CHANGELOG.md`.
 
 ## 1. Projekt
-Jednostronicowa aplikacja po polsku do filmów TikTok z otwierania paczek **Cyberpunk 2077 TCG**: generuje banery/liczniki kwoty (PNG/MP4/GIF/APNG), wideo z otwierania paczki, skanuje karty (OCR), prowadzi spis i kolekcję kart z cenami, ranking „The Best” i wykresy cen. Hostowana na **GitHub Pages**, dane użytkownika w `localStorage` + opcjonalnie Firebase.
+Jednostronicowa aplikacja po polsku do filmów TikTok z otwierania paczek **Cyberpunk 2077 TCG**: generuje banery/liczniki kwoty (PNG/MP4/GIF/APNG/WEBM/MOV), wideo z otwierania paczki, skanuje karty (OCR), prowadzi spis i kolekcję kart z cenami, ranking „The Best” i wykresy cen. Hostowana na **GitHub Pages**, dane użytkownika w `localStorage` + opcjonalnie Firebase.
 
 ## 2. Technologia i jak to działa
 - Czysty HTML/CSS/JS. **Bez bundlera, bez modułów ES, bez npm.** Działa też po otwarciu `index.html` z dysku (`file://`; wtedy nie działa tylko wczytanie historii cen z serwera).
@@ -21,6 +21,7 @@ CO-GDZIE.md                ten plik (główna dokumentacja)
 .nojekyll                  wyłącza Jekyll na GitHub Pages (nie usuwać)
 .github/workflows/prices.yml   automat: codzienne ceny + historia
 assets/images/             rewers-ciemny.svg, rewers-zolty.svg (grafiki referencyjne; kod ich NIE ładuje — te same rewersy są wbudowane w js/34-collection-art.js)
+assets/audio/money.mp3     dźwięk do eksportu WEBM/MOV Licznika v2 (ładowany przez fetch, `sndLoad` w 60-export.js)
 css/                       fonts.css (base64, nie edytować), base.css, features.css
 data/price-history.json    historia cen (zapisuje automat; nie edytować ręcznie)
 data/printing-art.json     obrazki wydań {d, a:{slug:{"numer|zestaw":plik}}} (zapisuje automat razem z market-rd.json)
@@ -35,7 +36,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 ### Pliki JS (kolejność ładowania)
 | Plik | Zawartość |
 |---|---|
-| `00-core.js` | `$`, `el(tag,attrs,…dzieci)`, `clamp`, `money`, `normS`, `uid`, `stampName`, stałe kolorów i typów kart |
+| `00-core.js` | `$`, `el(tag,attrs,…dzieci)`, `clamp`, `money`, `normS`, `uid`, `stampName`, stałe kolorów i typów kart, płynne przewijanie `smoothTo(y)`/`smoothEl(el)` |
 | `05-bars.js` | pasek odtwarzania i panel „Ustawienia eksportu” (`barHTML`/`expHTML`) dla każdej sceny |
 | `10-scene-counter.js` … `14-scene-secret.js` | sceny: Licznik v1 (ukryty), Intro, Licznik v2 (`readV2`/`renderV2`, główny), Ikony (`drawIconShape`, HIT), Secret (pikselizacja) |
 | `20-cards-data.js` | dane stałe: `CARDS_RAW` (153 karty), `ARTS`, `ART` (adres okładek). Długie linie — nie otwieraj w całości |
@@ -52,14 +53,14 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `31-counter-generator.js` | generowanie liczników dla paczki (`genPack`, `genPanel`, ZIP) |
 | `32-data-backup.js` | eksport/import samego spisu (JSON/CSV), czyszczenie |
 | `33-chart.js` | wykres bilansu: `drawChart`, `chBuild`, zoom/przesuwanie, panel punktu `chShowPanel` |
-| `34-collection-art.js` | **dane**: `COL_BACK_SVG` (rewers karty, 1 długa linia — nie otwieraj) |
-| `34-collection.js` | Konto → podzakładka „Kolekcja”: `renderCol`, `colModel`, filtry i sortowanie `colFilt` (Rarity, Typ, Zestaw / box `colSetsOf`, Sortuj `COL_SORTS`), Binder `colBinder`/`bindNameH`, `colOpen(c,{eid,art})` (szczegóły karty + wykres historii + przyciski okładki), kolory kart `COLC`/`colcLoad`, przełączanie podzakładek Konto `ktShow`/`ktVis`, `colTilt` |
+| `34-collection-art.js` | **dane**: `COL_BACK_SVG` (`yellow` = zwykła karta, `dark` = Legenda; 1 długa linia — nie otwieraj) |
+| `34-collection.js` | Konto → podzakładka „Kolekcja”: `renderCol`, `colModel`, filtry i sortowanie `colFilt` (Rarity, Typ, Zestaw / box `colSetsOf`, Sortuj `COL_SORTS`), Binder `colBinder`/`bindNameH`, `colOpen(c,{eid,art})` (szczegóły karty + wykres historii + przyciski okładki), kolory kart `COLC`/`colcLoad`, przełączanie podzakładek Konto `ktShow`/`ktVis` (add/col/stat/acc), `colTilt`, domyślny filtr zestawów `setOn` (Retail), rewers `colBackFace(c)` |
 | `35-stats.js` | Konto → podzakładka „Statystyki”: `renderStats` (podsumowanie, paczki, najdroższe, rozkłady, kompletność, duplikaty) |
 | `40-scanner.js`, `41-scanner-video.js` | skaner zdjęć/kamery (Tesseract z CDN) i skaner nagrań |
 | `50-scene-pack-video.js` | zakładka „Wideo” (`renderPack`), **rejestr scen `scenes`**, obsługa zakładek (`TT_SUB`, `TAB_KEYS`), pętla `loop` |
 | `51-pack-art.js` | **dane**: `PACK_ART` (grafika paczki jako data-URL, 1 długa linia — nie otwieraj) |
 | `51-pack-open.js` | animacja otwierania paczki (`drawOpening`, `drawPack`, `drawBack`, `OPEN_T`) |
-| `60-export.js` | `exportPNG/MP4/GIF/APNG`, `download` |
+| `60-export.js` | `exportPNG/MP4/GIF/APNG/WEBM/MOV`, dźwięk `sndLoad`/`sndTrack`, `download` |
 | `70-cloud.js` | Firebase: logowanie, synchronizacja, okno „☁ Chmura” (`openCloud`) |
 | `71-backup-all.js` | eksport/import wszystkiego |
 | `72-settings.js` | zapamiętywanie pól formularzy (`SETT`, `SET_SKIP`), „Przywróć domyślne” |
@@ -93,7 +94,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | historia cen z serwera | `75-history-srv.js` |
 | animacja otwierania paczki (cięcie, stos kart do góry) | `drawOpening` (`51-pack-open.js`) |
 | przejścia kart w filmie (karta do góry i za stos) | `renderPack` (`50-scene-pack-video.js`) |
-| eksport wideo/PNG | `60-export.js` |
+| eksport wideo/PNG | `60-export.js` (WEBM: `exportWEBM` + `webmDur`; MOV: `exportMOV`, atomy `qtB`/`qtTrak`; przyciski WEBM/MOV i checkbox dźwięku tylko dla Licznika v2 — `expHTML` w `05-bars.js`) |
 | skaner | `40-scanner.js`, `41-scanner-video.js` |
 | synchronizacja Firebase | `70-cloud.js` (nowe pole wpisu dopisz do `ser` i `eDoc`) |
 | zakładki, podmenu TikTok | `index.html` (`.tabs`, `#subtabs`) + handler w `50-scene-pack-video.js` |
@@ -104,7 +105,8 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 - Czcionki: `css/fonts.css` (nie ruszać).
 - Wygląd na canvasie (liczniki, intro, ikony, paczka): kod rysujący w `10…14-scene-*.js`, `50-scene-pack-video.js`, `51-pack-open.js` (nie CSS).
 - Wygląd wiersza karty: `entryRow` + `features.css`.
-- Rewers karty: `js/34-collection-art.js` (SVG; wariant wybiera `COL_BACK_VARIANT` w `34-collection.js`).
+- Rewers karty: `js/34-collection-art.js` (SVG zwektoryzowany ze zdjęcia; Legendy = `dark`, reszta = `yellow`, wybór w `colBackFace(c)` w `34-collection.js` i `backImg` w `51-pack-open.js`).
+- Checkboxy, suwaki przewijania, nagłówek paczki (`.phr`, `.pk`) i układ mobilny wierszy spisu: koniec `css/base.css` (sekcje „1.47”).
 
 ## 6. Zależności między plikami (ważne)
 - Kod wykonywany **podczas ładowania** pliku nie może wołać funkcji/zmiennych z plików ładowanych później. Wywołania wewnątrz funkcji i handlerów są bezpieczne. Pierwsze wczytanie danych jest dlatego w `99-main.js`.
@@ -118,8 +120,10 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 - **Cena wpisu**: `e.price` = aktualna, `e.p0` = cena przy dodaniu (ustawia `repriceAll`, czyta `basePrice(e)`).
 - **Historia z serwera** (`75-history-srv.js`): `data/price-history.json` = `{d, p:{idProduktu:[[dzień od 1970, €],…]}}`, tylko zmiany ceny. `shPid(slug,zestaw,numer,cena)` zamienia wydanie na `idProduktu` przez `cmList` (zestaw przez `setId`, numer wariantu, najbliższa cena). `shSeries` przedłuża linię do daty ostatniego sprawdzenia `d`. `shHist` = lokalna sprzed serwera + serwer + lokalna nowsza. Kopia pliku w `cp_srv_hist_v1`. `shLoad()` jest wołane na końcu pliku (async; po wczytaniu odświeża The Best i listę).
 - **Wykres bilansu** (`33-chart.js`): punkty wyłącznie z `D.entries` i `pcost`; przyczyny zmian nie są wymyślane.
-- **Sceny**: `scenes.<nazwa>` ma `p` (prefiks id paska eksportu), `cv`, `W/H`, `total()`, `render(t,czysta)`, `read()`, `name()`. Prefiksy: `v` Licznik v2, `c` v1, `i` intro, `k` ikony, `w` wideo z paczki.
-- **Zakładki**: `tiktok` (grupa z podmenu `v2`, `intro`, `counter`, `icons`, `secret`), `scan`, `pack`, `best`, `wiedza`, `public` (placeholder „Coming soon”), `data` (w UI „Konto”: podzakładki „Dodaj karty” `#kt-add` i „Kolekcja” `#kt-col`, „Statystyki” `#kt-stat`; id `tab-data` bez zmian).
+- **Sceny**: `scenes.<nazwa>` ma `p` (prefiks id paska eksportu), `cv`, `W/H`, `total()`, `render(t,czysta)`, `read()`, `name()`, opcjonalnie `alpha()` i `sndAt()` (chwila, w której ma wypaść najgłośniejsze miejsce dźwięku — Licznik v2: start „Naliczania ceny”). Prefiksy: `v` Licznik v2, `c` v1, `i` intro, `k` ikony, `w` wideo z paczki.
+- **Zakładki**: `tiktok` (grupa z podmenu `v2`, `intro`, `counter`, `icons`, `secret`), `scan`, `pack`, `best`, `wiedza`, `public` (placeholder „Coming soon”), `data` (w UI „Konto”: podzakładki „Dodaj karty” `#kt-add` i „Kolekcja” `#kt-col`, „Statystyki” `#kt-stat`, „Ustawienia konta” `#kt-acc` — pola `accpub`/`accpubst`/`accpubbd` zapamiętywane w `SETT`; id `tab-data` bez zmian).
+- **Filtr „Zestaw / box”** (The Best `BF.s`, Kolekcja `COLS.sets`): brak wpisu = domyślnie włączone tylko zestawy Retail i „nieznany” (`setOn`).
+- **Binder**: na komputerze 2 strony × 3×3, na telefonie (≤640 px) 2 strony × 2×2 (`bindHalf`, `BIND_MQ`).
 - **Pola z `id`** w formularzach są automatycznie zapamiętywane (`72-settings.js`); wyjątki w `SET_SKIP`.
 
 ## 8. Skąd pochodzą dane
@@ -151,7 +155,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `cp_srv_hist_v1` | kopia `data/price-history.json` |
 | `cp_part_v1` | kopia `data/printing-art.json` (okładki wydań) |
 | `cp_numidx_v1`, `cp_rar_v1`, `cp_colors_v1` | indeks numer→slug, rarity, kolory kart |
-| `cp_best_filter`, `cp_col_ui_v1` | filtry The Best / UI Kolekcji (`COLS`: `types`, `rars`, `sets`, `sort`, `view`, …) |
+| `cp_best_filter`, `cp_col_ui_v1` | filtry The Best / UI Kolekcji (`COLS`: `kt`, `types`, `rars`, `sets`, `sort`, `view`, `page`, …) |
 | `cp_cloud_cfg` | własna konfiguracja Firebase (opcjonalnie) |
 
 **Wpis** `D.entries[]`: `{id, pack, name, slug|null, ps ('numer|zestaw'), rar, price (€), p0?, ts}`; kolejność w tablicy = kolejność w paczce.
@@ -183,7 +187,8 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 - Starsze wpisy, którym `repriceAll` nadpisał cenę przed 1.34, mają puste `p0` (pierwotna cena przepadła).
 - Import „Dołącz” (`71-backup-all.js`) nie scala nazw/kosztów paczek i boxów (tylko „Zastąp”).
 - Skaner nagrań: automatyczny odczyt słaby przy pochylonych kartach/małym tekście. Skanowanie na żywo z aparatu (ramka, auto-łapanie) — niezrobione.
-- „Publiczne” (profile bez konta) — tylko placeholder.
+- „Publiczne” (profile bez konta) — tylko placeholder; „Ustawienia konta” zapisują wybór, ale nic jeszcze nie publikują.
+- WEBM nagrywa się w czasie rzeczywistym (karta przeglądarki musi zostać widoczna); MOV to PNG w QuickTime — czytają go Premiere, DaVinci, Final Cut, After Effects (CapCut może nie czytać). Dźwięk nie działa przy `file://`.
 - Nazwy zestawów Cardmarket 6714, 6717, 6762, 6763 są wnioskowane, nie potwierdzone.
 - Kółko myszy nad wykresem bilansu przybliża (nie przewija strony).
 

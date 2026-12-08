@@ -2,9 +2,9 @@
 
 Wygenerowano przez `tools/make_index.py`. Pokazuje deklaracje na najwyższym poziomie plików JS (plik:linia).
 
-## js/00-core.js  (18 linii)
+## js/00-core.js  (31 linii)
 _RDZEŃ: skróty ($, el), stałe, pomocnicze funkcje (clamp, money, normS, uid). Ładowany pierwszy._
-YEL:2, $:3, clamp:4, rng:5, num:6, GL:7, normS:9, TYPE_PL:10, TYPE_L:11, money:12, el:13, uid:15, stampName:17
+YEL:2, $:3, clamp:4, rng:5, num:6, GL:7, normS:9, TYPE_PL:10, TYPE_L:11, money:12, el:13, uid:15, stampName:17, _scrA:20, smoothTo:21, smoothEl:30
 
 ## js/05-bars.js  (16 linii)
 _Pasek odtwarzania i panel „Ustawienia eksportu” (barHTML/expHTML) generowane dla każdej zakładki-sceny._
@@ -87,12 +87,12 @@ _WYKRES BILANSU (zakładka Dane): rysowanie, przybliżanie (kółko myszy / szcz
 CHT:3, chZoomed:4, chBuild:5, chPrice:13, drawChart:14, chSetView:54, chZoom:55, chReset:56, chPick:58, chClosePanel:64, chShowPanel:65
 
 ## js/34-collection-art.js  (3 linii)
-_DANE: awersy rewersu karty jako SVG (COL_BACK_SVG: dark/yellow). Jedna bardzo długa linia — NIE otwieraj tego pliku w całości, nie ma tu logiki. Źródłowe pliki: assets/images/rewers-*.svg. Używa ich 34-collection.js (colBackFace)._
+_DANE: rewers karty jako SVG (COL_BACK_SVG: yellow = zwykła karta, dark = odwrócony rewers Legend). Od 1.47 zwektoryzowany ze zdjęcia prawdziwego rewersu. Jedna bardzo długa linia — NIE otwieraj tego pliku w całości, nie ma tu logiki. Źródłowe pliki: assets/images/rewers-*.svg. Używa ich 34-collection.js (colBackFace) i 51-pack-open.js (backImg)._
 COL_BACK_SVG:2
 
-## js/34-collection.js  (316 linii)
+## js/34-collection.js  (325 linii)
 _KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB — nic tu nie zmienia kolekcji._
-COL_KEY:2, COLS:3, COL_SORTS:6, colSave:8, colKey:9, colBase:10, colVarName:11, colRarLabel:12, COL_NOSET:14, colSetsOf:15, colSet:23, colNumC:26, colNum:27, colMkt:31, COLC_KEY:38, COLC:39, colcSave:40, colcSrvD:41, colcLoad:42, colParseColors:49, colCI:56, colcBusy:57, colFetchColors:58, colModel:71, colList:83, colTilt:104, colTile:113, colRow:123, BIND_PER:135, colBinder:136, bindRO:151, bindNameH:152, COL_BACK:164, colBackFace:166, colOpen:169, colFB:245, colFilt:246, colUI:279, colBuild:280, renderCol:292, colVisible:301, colRefresh:302, ktShow:305, ktVis:312
+COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colBase:12, colVarName:13, colRarLabel:14, COL_NOSET:16, colSetsOf:17, colSet:25, colNumC:28, colNum:29, colMkt:33, COLC_KEY:40, COLC:41, colcSave:42, colcSrvD:43, colcLoad:44, colParseColors:51, colCI:58, colcBusy:59, colFetchColors:60, colModel:73, colList:85, colTilt:106, colTile:115, colRow:125, BIND_MQ:137, colBinder:139, bindRO:154, bindNameH:155, COL_BACK:167, colBackFace:169, colOpen:172, colFB:253, colFilt:254, colUI:288, colBuild:289, renderCol:301, colVisible:310, colRefresh:311, ktShow:314, ktVis:321
 
 ## js/35-stats.js  (60 linii)
 _KONTO → „Statystyki” (od 1.45): podsumowanie kolekcji liczone z D.entries / D.meta (tylko odczyt): wydatki i bilans, paczki (najlepsza / najgorsza),_
@@ -118,9 +118,9 @@ PACK_ART:2
 _ANIMACJA OTWIERANIA PACZKI (od 1.35) na początku filmu w zakładce „Wideo”: zamknięta paczka → rozcięcie od góry → karty wysuwają się rewersami do kamery → obrót → pierwsza karta._
 OPEN_T:3, packOK:6, BACK_IMG:8, backImg:9, backVar:13, packShape:16, drawPack:23, drawPackOld:30, drawBack:43, drawBackOld:48, drawOpening:57, glow2:107
 
-## js/60-export.js  (114 linii)
-_EKSPORT PNG/MP4/GIF/APNG (exportPNG, exportMP4, exportGIF, exportAPNG), download()._
-cancel:3, sleep:4, setMsg:5, setProg:6, busy:7, download:8, scaled:9, endT:10, exportPNG:12, exportMP4:18, frameData:47, emptyA:48, grabFrame:50, matteFix:52, CRCT:54, crc32:55, pngChunk:56, pngParts:57, exportAPNG:60, exportGIF:83, run:102
+## js/60-export.js  (229 linii)
+_EKSPORT PNG/MP4/GIF/APNG/WEBM/MOV (exportPNG, exportMP4, exportGIF, exportAPNG, exportWEBM, exportMOV; dźwięk sndLoad/sndTrack), download()._
+cancel:3, sleep:4, setMsg:5, setProg:6, busy:7, download:8, scaled:9, endT:10, exportPNG:12, exportMP4:18, frameData:47, emptyA:48, grabFrame:50, matteFix:52, CRCT:54, crc32:55, pngChunk:56, pngParts:57, exportAPNG:60, exportGIF:83, SND:103, sndLoad:104, sndTrack:116, sndOn:122, webmDur:124, exportWEBM:135, qtB:167, qtW:168, QT_M:169, qtTrak:170, exportMOV:178, run:215
 
 ## js/70-cloud.js  (157 linii)
 _CHMURA Firebase: logowanie (Google/e-mail), synchronizacja kart/paczek/ustawień/okładek (cloudApply/cloudPush), okno ☁ Chmura._
@@ -150,9 +150,9 @@ SH_KEY:4, SH:5, shCache:7, shLoad:8, shStatus:21, shPid:28, shSeries:38, shHist:
 _Przycisk „na górę” (prawy dolny róg): pokazuje się po przewinięciu strony, strzałka z ikony Uncommon._
 (brak deklaracji na najwyższym poziomie)
 
-## js/80-best.js  (124 linii)
+## js/80-best.js  (125 linii)
 _THE BEST: ranking najdroższych wydań kart (ceny z wybranego źródła — ripperdeck.gg lub Cardmarket — zapisane w MK); filtry rarity i zestawów; „Pokaż więcej” do top 25; wykres zmiany ceny._
-BF_KEY:2, MK:3, BF:4, mkSave:5, mkSet:6, BEST_MAX:7, bestAll:8, bestShort:13, bestItems:14, sparkline:15, bestRow:24, bsOpen:34, bestFilters:35, renderBest:77, bestFetch:87, mkSrvD:103, mkSrvLoad:104
+BF_KEY:2, MK:3, BF:4, mkSave:5, mkSet:6, BEST_MAX:7, bestAll:8, bestShort:13, bestItems:14, sparkline:15, bestRow:24, bsOpen:34, bestFilters:35, renderBest:78, bestFetch:88, mkSrvD:104, mkSrvLoad:105
 
 ## js/82-wiedza.js  (34 linii)
 _WIEDZA: poradniki o TCG. Lewy spis jest przyklejony (sticky) i podświetla czytany poradnik._
@@ -176,7 +176,7 @@ _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli,
 
 **tab-best:** tab-best, bssrc, bsref, bsall, bsmsg, bsq, bsqac, bshist, bsf, bslist, bsmore
 
-**tab-pack:** tab-pack, stage5, cv5, bar-w, wpack, wfmt, wdur, wrev, wopen, whit, wbg, wbgf, wmsg, exp-w
+**tab-pack:** tab-pack, stage5, cv5, bar-w, wpack, wfmt, wdur, wrev, wopen, whit, wbg, wbgfn, wbgf, wmsg, exp-w
 
 **tab-icons:** tab-icons, stage4, cv4, bar-k, icsel, icd, iccol, iclab, icbg, exp-k
 
@@ -186,4 +186,4 @@ _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli,
 
 **tab-public:** tab-public
 
-**tab-data:** tab-data, kt-add, dprev, dpack, dpackhint, dcard, dac, dprice, dpsug, dadd, dnote, dmsg, dpackcost, drate, drfetch, drefr, dstats, chA, chR, chreset, dchart, dundo, dfilter, dwrap, dnav, dlist, dexj, dexc, dimj, dclr, dimc, dclrc, dbinfo, kt-col, kt-stat
+**tab-data:** tab-data, kt-add, dprev, dpack, dpackhint, dcard, dac, dprice, dpsug, dadd, dnote, dmsg, dpackcost, drate, drfetch, drefr, dstats, chA, chR, chreset, dchart, dundo, dfilter, dwrap, dnav, dlist, dexj, dexc, dimj, dclr, dimc, dclrc, dbinfo, kt-col, kt-stat, kt-acc, accpub, accsub, accpubst, accpubbd

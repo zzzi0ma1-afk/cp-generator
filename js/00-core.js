@@ -15,3 +15,16 @@ function el(t,a,...k){const e=document.createElement(t);if(a)for(const[n,v]of Ob
 function uid(){let t=Date.now()*1000+Math.floor(Math.random()*1000);if(t<=lastUidV)t=lastUidV+1;lastUidV=t;return t}
 // znacznik czasu do nazw plików, np. 5-12-2026-20-01 (dzień-miesiąc-rok-godzina-minuta)
 function stampName(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getDate()+'-'+(d.getMonth()+1)+'-'+d.getFullYear()+'-'+p(d.getHours())+'-'+p(d.getMinutes())}
+
+/* 1.47: płynne przewijanie do miejsca (kotwice, „na górę”, spisy treści) — własna animacja, bo przeglądarka przy wyłączonych animacjach systemu skacze */
+let _scrA=0;
+function smoothTo(y){
+  const d=document.documentElement,max=Math.max(0,d.scrollHeight-innerHeight);y=Math.max(0,Math.min(max,y));
+  const y0=scrollY,dy=y-y0;if(Math.abs(dy)<2){scrollTo(0,y);return}
+  const T=Math.min(900,Math.max(320,Math.abs(dy)*.45)),t0=performance.now(),id=++_scrA,ez=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+  d.style.scrollBehavior='auto';
+  const stop=()=>{_scrA++;removeEventListener('wheel',stop);removeEventListener('touchstart',stop)};
+  addEventListener('wheel',stop,{passive:true});addEventListener('touchstart',stop,{passive:true});
+  (function f(now){if(id!==_scrA)return;const u=Math.min(1,(now-t0)/T);scrollTo(0,y0+dy*ez(u));if(u<1)requestAnimationFrame(f);else stop()})(t0);
+}
+function smoothEl(e,off){if(!e)return;const m=parseFloat(getComputedStyle(e).scrollMarginTop)||0;smoothTo(e.getBoundingClientRect().top+scrollY-m-(off||0))}

@@ -15,7 +15,7 @@ function renderWiedza(){
   const links={};
   if(KW.length)nav.append(el('h4',{text:'Poradniki'}));
   KW.forEach(a=>{
-    const l=el('a',{href:'#kw-'+a.id,class:'kwl',text:a.title,onclick:e=>{e.preventDefault();$('kw-'+a.id).scrollIntoView({behavior:'smooth',block:'start'})}});
+    const l=el('a',{href:'#kw-'+a.id,class:'kwl',text:a.title,onclick:e=>{e.preventDefault();smoothEl($('kw-'+a.id))}});
     links[a.id]=l;nav.append(l);
     const sec=el('article',{class:'kwart',id:'kw-'+a.id},el('h2',{text:a.title}));
     if(a.html){const d=el('div',{class:'kwbody'});d.innerHTML=a.html;sec.append(d)}
