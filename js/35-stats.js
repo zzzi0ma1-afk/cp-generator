@@ -21,6 +21,7 @@ function renderStats(){
     tile(money(sum/E.length),'średnia cena karty'),
     tile((sum-sum0>=0?'+':'')+money(sum-sum0).replace('-','−'),'zmiana wartości od dodania kart',sum-sum0>=0?'pos':'neg'));
   root.append(el('h3',{class:'sth',text:'Podsumowanie'}),tiles);
+  try{const vh=stValueHist();if(vh)root.append(vh)}catch(e){console.error(e)}
   root.append(stBadges());
   try{const mc=stMissing(M,RT);if(mc)root.append(mc)}catch(e){console.error(e)}
   // --- paczki: wartość każdej, najlepsza / najgorsza / średnia
@@ -118,3 +119,19 @@ function stDupes(){const m={};D.entries.forEach(e=>{if(e.slug&&bySlug[e.slug])m[
   return stCopyBtn('📋 Kopiuj listę na wymianę',()=>'Mam na wymianę (Cyberpunk TCG):'+NL+d.map(y=>'• '+y.c.name+(y.x>1?' ×'+y.x:'')).join(NL))}
 
 var NL=String.fromCharCode(10);
+
+// 1.100 (2.00): wykres wartości kolekcji z ostatnich 30 dni — dla każdego dnia suma cen kart, które już wtedy były w spisie (cena z historii karty z tamtego dnia)
+function stValueHist(){
+  const E=D.entries;if(E.length<2)return null;const DAY=864e5,now=Date.now(),t0=now-29*DAY,days=[];
+  const H=E.map(e=>{let h=null;try{h=histOf(e)}catch(x){}return h&&h.length?h:null});
+  for(let i=0;i<30;i++){const d=t0+i*DAY;let v=0,n=0;E.forEach((e,j)=>{if(e.ts&&e.ts>d+DAY)return;n++;const h=H[j];if(!h){v+=e.price;return}let p=null;for(const x of h){if(x[0]<=d+DAY)p=x[1];else break}if(p==null)p=h[0][1];const pl=h[h.length-1][1];v+=pl>0?e.price*p/pl:e.price});days.push({d,v,n})}
+  const pts=days.filter(x=>x.n>0);if(pts.length<3)return null;
+  const W=600,Hh=150,P=6,mn=Math.min(...pts.map(x=>x.v)),mx=Math.max(...pts.map(x=>x.v)),rg=mx-mn||1;
+  const X=i=>P+(W-2*P)*i/(pts.length-1),Y=v=>Hh-P-(Hh-2*P)*(v-mn)/rg;
+  const path=pts.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(x.v).toFixed(1)).join(' ');
+  const first=pts[0].v,last=pts[pts.length-1].v,dd=last-first,up=dd>=0;
+  const svg='<svg viewBox="0 0 '+W+' '+Hh+'" preserveAspectRatio="none" class="stvh-svg" role="img" aria-label="Wartość kolekcji w ostatnich 30 dniach"><path d="'+path+' L'+X(pts.length-1).toFixed(1)+' '+Hh+' L'+X(0).toFixed(1)+' '+Hh+' Z" fill="'+(up?'rgba(62,224,122,.12)':'rgba(255,84,112,.12)')+'"/><path d="'+path+'" fill="none" stroke="'+(up?'#3ee07a':'#ff5470')+'" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>';
+  const box=el('div',{class:'stcard stvh'},el('div',{class:'stct',text:'Wartość kolekcji — 30 dni'}),
+    el('div',{class:'tl',text:'Teraz '+money(last)+' · '+(up?'▲ +':'▼ −')+money(Math.abs(dd))+' od '+new Date(pts[0].d).toLocaleDateString('pl-PL')+' (nowe karty też podnoszą wartość)'}));
+  const g=el('div',{class:'stvh-g'});g.innerHTML=svg;box.append(g,el('div',{class:'stvh-ax'},el('span',{text:money(mn)}),el('span',{text:money(mx)})));
+  return box}

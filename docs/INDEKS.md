@@ -94,17 +94,17 @@ COL_BACK_SVG:2
 _KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB — nic tu nie zmienia kolekcji._
 COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colWished:15, colWishToggle:16, colWishT:18, colWishHit:19, colMinPrice:20, colBase:21, colVarName:22, colRarLabel:23, COL_NOSET:25, colSetsOf:26, colSet:34, colNumC:37, colNum:38, colMkt:42, COLC_KEY:49, COLC:50, colcSave:51, colcSrvD:52, colcLoad:53, colParseColors:60, colCI:67, colcBusy:68, colFetchColors:69, colModel:82, colList:94, colTilt:116, colTile:125, colRow:135, BIND_MQ:147, colBinder:149, bindRO:167, bindNameH:168, COL_BACK:180, colBackFace:182, colCloudNag:186, COL_LAST:193, colOpen:194, colFB:294, colFilt:295, colUI:329, colBuild:330, colWelcome:345, renderCol:353, colVisible:371, colRefresh:372, ktShow:375, ktVis:382, colTrend:388
 
-## js/35-stats.js  (121 linii)
+## js/35-stats.js  (138 linii)
 _KONTO → „Statystyki” (od 1.45): podsumowanie kolekcji liczone z D.entries / D.meta (tylko odczyt): wydatki i bilans, paczki (najlepsza / najgorsza),_
-renderStats:3, stBadgeData:65, stBadges:87, stMissing:95, stCopyBtn:112, stDupes:115, NL:120
+renderStats:3, stBadgeData:66, stBadges:88, stMissing:96, stCopyBtn:113, stDupes:116, NL:121, stValueHist:124
 
 ## js/36-account.js  (148 linii)
 _KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publiczny, przycisk Zapisz), baner profilu (Statystyki, Kolekcja),_
 ACC_DEF:4, accGet:5, accSummary:11, accOwned:17, accAv:18, accStats:19, accProg:29, accBanner:32, accTabBtn:42, accImg:49, accRender:51, accPublish:76, pubLink:89, pubShare:90, pubCard:93, pubTry:115, renderPublic:116, pubMyCnt:147
 
-## js/37-mobile.js  (166 linii)
+## js/37-mobile.js  (167 linii)
 _1.50: wersja na telefon — dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy._
-MOB_MQ:4, MOB_IC:5, MOB_TABS:12, MOB_TOOLS:13, mobTab:14, mobCur:15, mobSync:16, mobWishHits:29, mobSheet:30, mobBuild:31, MOB_KT:57, mobSwipe:58, mobFilt:68, mobFilters:80, mobInit:84, WN_VER:97, whatsNew:104, MOB_BIP:135, mobStandalone:136, mobIOS:137, mobCanInstall:138, mobInstall:141, qxAdd:151, QX_SEL:155, qxScan:156
+MOB_MQ:4, MOB_IC:5, MOB_TABS:12, MOB_TOOLS:13, mobTab:14, mobCur:15, mobSync:16, mobWishHits:29, mobSheet:30, mobBuild:31, MOB_KT:57, mobSwipe:58, mobFilt:68, mobFilters:80, mobInit:84, WN_VER:97, whatsNew:105, MOB_BIP:136, mobStandalone:137, mobIOS:138, mobCanInstall:139, mobInstall:142, qxAdd:152, QX_SEL:156, qxScan:157
 
 ## js/40-scanner.js  (117 linii)
 _SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki._

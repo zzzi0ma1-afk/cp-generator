@@ -94,13 +94,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 document.addEventListener('click',e=>{if(e.target.closest('#dadd')&&MOB_MQ.matches&&navigator.vibrate)try{navigator.vibrate(12)}catch(x){}});
 // 1.69: „Co nowego” — raz po aktualizacji, tylko dla osób, które już wcześniej korzystały ze strony (mają zapisany spis kart)
-const WN_VER='1.85',WN=[
+const WN_VER='2.00',WN=[
+  ['📈','Wykres wartości kolekcji','Statystyki → „Wartość kolekcji — 30 dni” (pojawi się, gdy masz karty dodane w różnych dniach)'],
   ['🔄','Pomocnik wymiany','w Publicznych przy cudzym profilu: co ta osoba ma, a Tobie brakuje — i Twoje duplikaty, których ona nie ma'],
-  ['🧩','Do kompletu','w Statystykach: ile kosztują brakujące karty, najtańsze na start i lista do skopiowania („Szukam…”)'],
-  ['📈','Wartość i zmiana 7 dni','w Kolekcji pod licznikiem kart — ▲/▼ ile zyskała lub straciła Twoja kolekcja'],
-  ['♥','Lista życzeń','cena docelowa i zielone ♥, gdy karta potanieje; kliknij linię „♥ Lista życzeń”, by zobaczyć tylko te karty'],
-  ['📱','Wygodniej na telefonie','dolny pasek, przesuwanie palcem, „Wstecz” zamyka okna, ✕ w wyszukiwarkach, cały wiersz w Rynku otwiera kartę'],
-  ['📲','Zainstaluj jako aplikację','Więcej → „Zainstaluj jako aplikację” — ikonka na ekranie telefonu, pełny ekran']];
+  ['🧩','Do kompletu','Statystyki: ile kosztują brakujące karty; przy brakujących kartach w Kolekcji cena „od €X”'],
+  ['🔗','Link do karty','w szczegółach karty „Udostępnij kartę” — wyślij znajomemu konkretną kartę'],
+  ['💚','Lista życzeń','zielona kropka na „Kolekcja”, gdy karta z listy potanieje do Twojej ceny'],
+  ['🏪','Rynek: Mam / Nie mam','w filtrach — ranking tylko Twoich kart albo tylko brakujących'],
+  ['📲','Zainstaluj jako aplikację','Więcej → „Zainstaluj jako aplikację”; „Wstecz” zamyka okna']];
 function whatsNew(){
   let seen=null;try{seen=localStorage.getItem('cp_wn')}catch(e){}
   if(seen===WN_VER)return;try{localStorage.setItem('cp_wn',WN_VER)}catch(e){}

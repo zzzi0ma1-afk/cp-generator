@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **2.00** — Statystyki: wykres „Wartość kolekcji — 30 dni” (dla każdego dnia suma kart, które były już w spisie, z cenami przeskalowanymi wg historii ceny karty; dzisiejszy punkt = wartość kolekcji; ukryty, dopóki historia ma mniej niż 3 dni) — `stValueHist`. Okno „Co nowego” odświeżone (`WN_VER` 2.00).
 - **1.99** — Kolekcja, widok „Katalog”: pod nazwą karty, której nie masz, mała cena „od €X” (najtańsza oferta) — jak w widoku Lista.
 - **1.98** — Publiczne: gdy Twój profil nie jest publiczny, na górze listy zaproszenie „Twojego profilu tu jeszcze nie ma…” z przyciskiem „Włącz profil publiczny →” (przechodzi do Konto → Profil).
 - **1.97** — Rynek: w filtrach przełącznik „Wszystkie / Mam / Nie mam” — ranking tylko Twoich kart albo tylko tych, których brakuje (zapamiętywany, `BF.o`).
