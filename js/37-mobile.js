@@ -17,6 +17,9 @@ function mobSync(){
   const nav=document.querySelector('.mnav');if(!nav)return;const cur=mobCur();
   nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===cur||(b.dataset.m==='more'&&MOB_TOOLS.has(cur))));
   document.querySelectorAll('.msheet [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===cur));
+  // podtytuł w nagłówku: nazwa bieżącej sekcji
+  const H={data:'kolekcja',best:'rynek',public:'publiczne',wiedza:'wiedza',tiktok:'tiktok',scan:'skaner',pack:'wideo'},h=document.querySelector('.wrap>h1');
+  if(h)h.dataset.t=H[cur]||'kolekcja';
   // avatar z profilu zamiast ikony kolekcji
   const a=(typeof accGet==='function')?accGet():{},ic=nav.querySelector('[data-m="data"] .mic');
   if(ic)ic.innerHTML=a.av?'<img class="mav" alt="" src="'+a.av+'">':MOB_IC.col;
@@ -64,7 +67,7 @@ function mobInit(){
   mobBuild();mobFilters();
   // pierwsza wizyta na telefonie: start w Kolekcji zamiast w liczniku TikTok
   try{if(MOB_MQ.matches&&!SETT.tab)mobTab('data')}catch(e){}
-  for(const id of ['kt-col','bsf','tab-best']){const n=$(id);if(n)new MutationObserver(()=>{clearTimeout(mobInit.t);mobInit.t=setTimeout(mobFilters,30)}).observe(n,{childList:true})}
+  for(const id of ['kt-col','bsf','tab-best']){const n=$(id);if(n)new MutationObserver(mobFilters).observe(n,{childList:true})}
   // opisy pod zakładkami: stuknięcie rozwija / zwija
   document.addEventListener('click',e=>{const p=e.target.closest('.panel>p.sub,.ktp>p.sub');if(p&&MOB_MQ.matches)p.classList.toggle('mopen')});
 }

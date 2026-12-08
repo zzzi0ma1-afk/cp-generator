@@ -90,9 +90,9 @@ CHT:3, chZoomed:4, chBuild:5, chPrice:13, drawChart:14, chSetView:54, chZoom:55,
 _DANE: rewers karty jako SVG (COL_BACK_SVG: yellow = zwykła karta, dark = odwrócony rewers Legend). Od 1.49 przerysowany czysto: bryły z krawędziami w pionie/poziomie/45°, proste linie, napis z wektorowych konturów liter (Rajdhani). Jedna bardzo długa linia — NIE otwieraj tego pliku w całości. Źródłowe pliki: assets/images/rewers-*.svg. Używa ich 34-collection.js (colBackFace) i 51-pack-open.js (backImg)._
 COL_BACK_SVG:2
 
-## js/34-collection.js  (329 linii)
+## js/34-collection.js  (340 linii)
 _KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB — nic tu nie zmienia kolekcji._
-COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colBase:12, colVarName:13, colRarLabel:14, COL_NOSET:16, colSetsOf:17, colSet:25, colNumC:28, colNum:29, colMkt:33, COLC_KEY:40, COLC:41, colcSave:42, colcSrvD:43, colcLoad:44, colParseColors:51, colCI:58, colcBusy:59, colFetchColors:60, colModel:73, colList:85, colTilt:106, colTile:115, colRow:125, BIND_MQ:137, colBinder:139, bindRO:154, bindNameH:155, COL_BACK:167, colBackFace:169, colOpen:172, colFB:256, colFilt:257, colUI:291, colBuild:292, renderCol:304, colVisible:314, colRefresh:315, ktShow:318, ktVis:325
+COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colBase:12, colVarName:13, colRarLabel:14, COL_NOSET:16, colSetsOf:17, colSet:25, colNumC:28, colNum:29, colMkt:33, COLC_KEY:40, COLC:41, colcSave:42, colcSrvD:43, colcLoad:44, colParseColors:51, colCI:58, colcBusy:59, colFetchColors:60, colModel:73, colList:85, colTilt:106, colTile:115, colRow:125, BIND_MQ:137, colBinder:139, bindRO:154, bindNameH:155, COL_BACK:167, colBackFace:169, colOpen:172, colFB:256, colFilt:257, colUI:291, colBuild:292, colWelcome:305, renderCol:313, colVisible:325, colRefresh:326, ktShow:329, ktVis:336
 
 ## js/35-stats.js  (61 linii)
 _KONTO → „Statystyki” (od 1.45): podsumowanie kolekcji liczone z D.entries / D.meta (tylko odczyt): wydatki i bilans, paczki (najlepsza / najgorsza),_
@@ -102,9 +102,9 @@ renderStats:3
 _KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publiczny, przycisk Zapisz), baner profilu (Statystyki, Kolekcja),_
 ACC_DEF:4, accGet:5, accSummary:11, accOwned:16, accAv:17, accStats:18, accBanner:26, accTabBtn:36, accImg:43, accRender:45, accPublish:70, pubCard:82, pubTry:93, renderPublic:94
 
-## js/37-mobile.js  (72 linii)
+## js/37-mobile.js  (75 linii)
 _1.50: wersja na telefon — dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy._
-MOB_MQ:4, MOB_IC:5, MOB_TABS:12, MOB_TOOLS:13, mobTab:14, mobCur:15, mobSync:16, mobSheet:24, mobBuild:25, mobFilt:50, mobFilters:59, mobInit:63
+MOB_MQ:4, MOB_IC:5, MOB_TABS:12, MOB_TOOLS:13, mobTab:14, mobCur:15, mobSync:16, mobSheet:27, mobBuild:28, mobFilt:53, mobFilters:62, mobInit:66
 
 ## js/40-scanner.js  (117 linii)
 _SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki._

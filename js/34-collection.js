@@ -301,13 +301,24 @@ function colBuild(){
   root.append(el('div',{class:'colbar'},el('label',{class:'colq'},'Szukaj',q),el('label',{class:'colmiss'},miss,' Pokaż nieposiadane (wyszarzone)')),views,fbox,stat,grid);
   colUI={stat,grid};
 }
+// 1.50: pusta kolekcja — powitanie z 3 krokami zamiast suchego komunikatu
+function colWelcome(){
+  const st=(n,t,d,b)=>el('div',{class:'cwst'},el('span',{class:'cwn',text:n}),el('div',{},el('b',{text:t}),el('p',{text:d}),b||''));
+  const go=(t,fn)=>el('button',{type:'button',class:'mini',text:t,onclick:fn});
+  return el('div',{class:'cwel'},el('h3',{text:'Witaj w swojej kolekcji'}),el('p',{class:'tl',text:'Śledź karty z paczek, ich aktualną wartość i bilans otwierania.'}),
+    st('1','Dodaj karty z paczki','Wpisz nazwę karty — podpowiedzi pokażą obrazek i cenę.',go('+ Dodaj pierwszą kartę',()=>{ktShow('add');setTimeout(()=>{const i=$('dcard');if(i){i.focus();i.scrollIntoView({block:'center'})}},50)})),
+    st('2','Zobacz wartość i statystyki','Kolekcja, Binder i Statystyki liczą się same po dodaniu kart.'),
+    st('3','Przejrzyj wszystkie karty','Katalog wszystkich kart z cenami — także tych, których jeszcze nie masz.',go('Pokaż katalog',()=>{COLS.miss=true;colSave();renderCol()})));
+}
 function renderCol(){
   if(!colUI)colBuild();
   {const old=$('kt-col').querySelector(':scope>.accban');if(old)old.remove();const bn=typeof accBanner==='function'&&accBanner({fold:true});if(bn)$('kt-col').prepend(bn)}   // 1.49: baner profilu nad kartami (strzałka chowa)
   const M=colModel(),a=colList(M),g=colUI.grid;g.textContent='';g.className='colgrid'+(COLS.view==='list'?' list':COLS.view==='binder'?' bind':'');
   const ownedU=Object.keys(M.own).length,total=DB.length,pieces=D.entries.length;
   colUI.stat.textContent='Posiadasz '+ownedU+' z '+total+' unikalnych kart ('+pieces+' szt. łącznie). Widoczne: '+a.length+'.';
-  if(!a.length){g.append(el('div',{class:'empty',text:ownedU||COLS.miss?'Żadna karta nie pasuje do filtrów.':'Kolekcja jest pusta — dodaj karty w zakładce „Dodaj karty” albo włącz „Pokaż nieposiadane”.'}));return}
+  if(!a.length){
+    if(!ownedU&&!COLS.miss){g.append(colWelcome());return}
+    g.append(el('div',{class:'empty',text:'Żadna karta nie pasuje do filtrów.'}));return}
   if(COLS.view==='binder'){colBinder(a,M,g);return}
   const f=document.createDocumentFragment();a.forEach(c=>f.append(COLS.view==='list'?colRow(c,M):colTile(c,M)));g.append(f);
 }

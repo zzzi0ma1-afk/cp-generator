@@ -345,3 +345,10 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .pubbd{margin-top:8px}.pubgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;padding:10px;border:1px solid var(--line);border-top:0;background:rgba(20,6,10,.6)}
 .pubt{position:relative;cursor:pointer}.pubt .th{width:100%;height:auto;aspect-ratio:5/7}
 @media(max-width:640px){.accav{width:52px;height:52px;font-size:24px}.accbn{font-size:20px}.accbs{gap:2px 12px;font-size:13px}.accprof{gap:12px}.accav.lg{width:72px;height:72px}.tab.acctab .accav.sm{width:22px;height:22px}}
+
+/* 1.50: powitanie przy pustej kolekcji */
+.cwel{grid-column:1/-1;max-width:560px;margin:10px auto 20px;padding:18px 20px;border:1px solid var(--y);background:linear-gradient(135deg,rgba(252,238,10,.07),rgba(10,2,4,0) 60%)}
+.cwel h3{margin:0 0 4px;color:var(--y);font-size:24px}.cwel>.tl{margin:0 0 12px;display:block;font-size:15px}
+.cwst{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid rgba(252,238,10,.15)}
+.cwn{flex:none;width:34px;height:34px;display:grid;place-content:center;background:var(--y);color:#0a0204;font-weight:700;font-size:19px;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.cwst b{font-size:18px}.cwst p{margin:2px 0 8px;opacity:.7;font-size:15px;line-height:1.3}
