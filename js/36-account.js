@@ -11,7 +11,8 @@ function accGet(){
 function accSummary(){
   const E=D.entries,sum=E.reduce((s,e)=>s+e.price,0),packs=[...new Set(E.map(e=>e.pack))];
   const cost=packs.reduce((t,p)=>t+pcost(p),0),best=E.reduce((b,e)=>!b||e.price>b.price?e:b,null);
-  return {n:E.length,u:new Set(E.filter(e=>e.slug).map(e=>e.slug)).size,tot:DB.filter(c=>c.slug).length,v:+sum.toFixed(2),p:packs.length,bal:+(sum*rate()-cost).toFixed(2),best:best?[best.name,+best.price.toFixed(2)]:null};
+  let bgn=0,bgt=0;try{const B=stBadgeData();bgt=B.length;bgn=B.filter(b=>b[3]>=b[4]).length}catch(e){}
+  return {n:E.length,u:new Set(E.filter(e=>e.slug).map(e=>e.slug)).size,tot:DB.filter(c=>c.slug).length,v:+sum.toFixed(2),p:packs.length,bal:+(sum*rate()-cost).toFixed(2),best:best?[best.name,+best.price.toFixed(2)]:null,bgn,bgt};
 }
 function accOwned(){const m={};D.entries.forEach(e=>{if(e.slug)m[e.slug]=(m[e.slug]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,400)}
 function accAv(av,nick,cls){const w=el('span',{class:'accav '+(cls||'')});if(av)w.append(el('img',{src:av,alt:''}));else w.textContent=((nick||'?').trim().charAt(0)||'?').toUpperCase();return w}
@@ -20,6 +21,7 @@ function accStats(s){
   const it=(v,l)=>el('span',null,el('b',{text:v}),' '+l);
   return el('div',{class:'accbs'},it(String(s.n),'kart'),it(s.u+'/'+s.tot,'unikalnych'),it(money(s.v),'wartość'),it(String(s.p),'paczek'),
     el('span',null,el('b',{class:s.bal>=0?'pos':'neg',text:(s.bal>=0?'+':'')+s.bal.toFixed(2)+' zł'}),' bilans'),
+    s.bgt?el('span',{class:'accbg',title:'Zdobyte odznaki'},'🏅 ',el('b',{text:s.bgn+'/'+s.bgt}),' odznak'):null,
     s.best?el('span',null,'najdroższa: ',el('b',{text:s.best[0]+' ('+money(s.best[1])+')'})):null,
     s.tot?accProg(s.u,s.tot):null);
 }
@@ -104,7 +106,7 @@ let pubTry=0;
 async function renderPublic(){
   const root=$('pubroot');if(!root)return;root.textContent='';
   root.append(el('h2',{class:'pubh',text:'Publiczne profile'}),el('p',{class:'sub',text:'Konta kolekcjonerów, którzy włączyli „Konto publiczne” w Konto → Ustawienia konta.'}));
-  const PS=[['t','Najnowsze'],['v','Największa wartość'],['u','Najwięcej unikalnych'],['bal','Najlepszy bilans']];
+  const PS=[['t','Najnowsze'],['v','Największa wartość'],['u','Najwięcej unikalnych'],['bal','Najlepszy bilans'],['bgn','Najwięcej odznak']];
   const sel=el('select',{'aria-label':'Sortuj profile'},...PS.map(([k,t])=>{const o=el('option',{value:k,text:t});if(k===(window.PUB_SORT||'t'))o.selected=true;return o}));
   sel.onchange=()=>{window.PUB_SORT=sel.value;renderPublic()};
   root.append(el('label',{class:'pubsort'},'Sortuj ',sel));

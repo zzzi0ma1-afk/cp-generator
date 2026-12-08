@@ -94,13 +94,13 @@ COL_BACK_SVG:2
 _KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB — nic tu nie zmienia kolekcji._
 COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colWished:15, colWishToggle:16, colWishT:18, colWishHit:19, colMinPrice:20, colBase:21, colVarName:22, colRarLabel:23, COL_NOSET:25, colSetsOf:26, colSet:34, colNumC:37, colNum:38, colMkt:42, COLC_KEY:49, COLC:50, colcSave:51, colcSrvD:52, colcLoad:53, colParseColors:60, colCI:67, colcBusy:68, colFetchColors:69, colModel:82, colList:94, colTilt:116, colTile:125, colRow:135, BIND_MQ:147, colBinder:149, bindRO:164, bindNameH:165, COL_BACK:177, colBackFace:179, COL_LAST:182, colOpen:183, colFB:278, colFilt:279, colUI:313, colBuild:314, colWelcome:329, renderCol:337, colVisible:351, colRefresh:352, ktShow:355, ktVis:362
 
-## js/35-stats.js  (88 linii)
+## js/35-stats.js  (92 linii)
 _KONTO → „Statystyki” (od 1.45): podsumowanie kolekcji liczone z D.entries / D.meta (tylko odczyt): wydatki i bilans, paczki (najlepsza / najgorsza),_
-renderStats:3, stBadges:64
+renderStats:3, stBadgeData:64, stBadges:86
 
-## js/36-account.js  (129 linii)
+## js/36-account.js  (131 linii)
 _KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publiczny, przycisk Zapisz), baner profilu (Statystyki, Kolekcja),_
-ACC_DEF:4, accGet:5, accSummary:11, accOwned:16, accAv:17, accStats:18, accProg:27, accBanner:30, accTabBtn:40, accImg:47, accRender:49, accPublish:74, pubLink:87, pubShare:88, pubCard:91, pubTry:103, renderPublic:104
+ACC_DEF:4, accGet:5, accSummary:11, accOwned:17, accAv:18, accStats:19, accProg:29, accBanner:32, accTabBtn:42, accImg:49, accRender:51, accPublish:76, pubLink:89, pubShare:90, pubCard:93, pubTry:105, renderPublic:106
 
 ## js/37-mobile.js  (92 linii)
 _1.50: wersja na telefon — dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy._
