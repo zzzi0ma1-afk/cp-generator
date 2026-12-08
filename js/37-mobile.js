@@ -23,7 +23,10 @@ function mobSync(){
   // avatar z profilu zamiast ikony kolekcji
   const a=(typeof accGet==='function')?accGet():{},ic=nav.querySelector('[data-m="data"] .mic');
   if(ic)ic.innerHTML=a.av?'<img class="mav" alt="" src="'+a.av+'">':MOB_IC.col;
+  try{const b=nav.querySelector('[data-m="data"]'),n=mobWishHits();b.classList.toggle('mhit',n>0);b.title=n?'Lista życzeń: '+n+' w cenie docelowej':''}catch(e){}
 }
+// 1.96: zielona kropka na „Kolekcja”, gdy karta z listy życzeń (której nie masz) jest w cenie docelowej
+function mobWishHits(){if(typeof colWish!=='function')return 0;const w=colWish(),own={};D.entries.forEach(e=>{if(e.slug)own[e.slug]=1});let n=0;DB.forEach(c=>{if(c.slug&&w[colKey(c)]&&!own[c.slug]&&colWishHit(c))n++});return n}
 function mobSheet(on){document.body.classList.toggle('msopen',on)}
 function mobBuild(){
   if(document.querySelector('.mnav'))return;

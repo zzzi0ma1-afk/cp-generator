@@ -115,3 +115,4 @@
 @media(max-width:640px){.msheet .minst{width:100%;display:flex;align-items:center;gap:10px;justify-content:center;margin:4px 0 10px;border-color:var(--y);color:var(--y)}.msheet .minst[hidden]{display:none}}
 @media(max-width:640px){.tl{font-size:13px}small{font-size:12px}.stb small,.stbadges small{font-size:12px}}
 @media(max-width:640px){#totop{width:34px!important;height:34px!important;right:6px!important;opacity:.6}#totop:active{opacity:1}}
+@media(max-width:640px){.mnav button{position:relative}.mnav button.mhit .mic::after{content:'';position:absolute;top:6px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;background:#3ee07a;box-shadow:0 0 0 2px #0a0204}}
