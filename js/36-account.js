@@ -96,9 +96,19 @@ function pubCard(p,mine,id){
   const wrap=el('div',{class:'pubw'},card);
   if(bd.length){
     let g=null;const b=el('button',{type:'button',class:'mini pubbd',text:'Binder ('+bd.length+') ▼'});
-    b.onclick=()=>{if(g){g.remove();g=null;b.textContent='Binder ('+bd.length+') ▼';return}g=el('div',{class:'pubgrid'},bd.map(([k,n])=>{const c=bySlug[k];const t=el('div',{class:'pubt',title:c.name+(n>1?' ×'+n:'')},thumb(c,{fetch:true}),n>1?el('span',{class:'cc-n',text:'×'+n}):null);t.onclick=()=>colOpen(c);return t}));wrap.append(g);b.textContent='Binder ('+bd.length+') ▲'};
+    b.onclick=()=>{if(g){g.remove();g=null;b.textContent='Binder ('+bd.length+') ▼';return}g=el('div',{class:'pubgrid'},bd.map(([k,n])=>{const c=bySlug[k];const t=el('div',{class:'pubt',title:c.name+(n>1?' ×'+n:'')},thumb(c,{fetch:true}),n>1?el('span',{class:'cc-n',text:'×'+n}):null);t.onclick=()=>colOpen(c);if(!mine&&!pubMyCnt()[k])t.classList.add('pubneed');return t}));wrap.append(g);b.textContent='Binder ('+bd.length+') ▲'};
     card.querySelector('.accbi').append(b);
   }
+  if(!mine&&bd.length&&D.entries.length){   // 1.81: pomocnik wymiany
+    const my=pubMyCnt(),their=new Set(bd.map(x=>x[0])),need=bd.filter(([k])=>!my[k]).map(x=>x[0]),give=Object.keys(my).filter(k=>my[k]>=2&&!their.has(k)&&bySlug[k]);
+    if(need.length||give.length){let tp=null;const tb=el('button',{type:'button',class:'mini pubtr',text:'🔄 Wymiana: '+need.length+' ⇄ '+give.length});
+      tb.title='Ma karty, których Tobie brakuje ('+need.length+') · Twoje duplikaty, których nie ma ('+give.length+')';
+      const grid=(arr)=>el('div',{class:'pubgrid'},arr.map(k=>{const c=bySlug[k],t=el('div',{class:'pubt',title:c.name},thumb(c,{fetch:true}));t.onclick=()=>colOpen(c);return t}));
+      tb.onclick=()=>{if(tp){tp.remove();tp=null;return}tp=el('div',{class:'pubtrp'},
+        el('div',{class:'stsub',text:'Ma, a Tobie brakuje ('+need.length+')'}),need.length?grid(need):el('p',{class:'tl',text:'—'}),
+        el('div',{class:'stsub',text:'Twoje duplikaty, których nie ma ('+give.length+')'}),give.length?grid(give):el('p',{class:'tl',text:'—'}),
+        el('p',{class:'tl',text:'Duplikat = masz co najmniej 2 sztuki. Dogadajcie się np. na grupie lub Discordzie.'}));card.after(tp)};
+      card.querySelector('.accbi').append(tb)}}
   if(id){const sb=el('button',{type:'button',class:'mini pubsh',text:'🔗 Udostępnij'});sb.onclick=()=>pubShare(id,p.nick,sb);card.querySelector('.accbi').append(sb);wrap.dataset.u=id}
   return wrap;
 }
@@ -128,3 +138,5 @@ async function renderPublic(){
   }catch(e){note.textContent='Nie udało się wczytać profili innych osób ('+(e.code||e.message)+').'}
 }
 document.addEventListener('DOMContentLoaded',()=>{try{accTabBtn()}catch(e){}});
+
+function pubMyCnt(){const m={};D.entries.forEach(e=>{if(e.slug)m[e.slug]=(m[e.slug]||0)+1});return m}
