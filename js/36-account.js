@@ -1,0 +1,109 @@
+/* KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publiczny, przycisk Zapisz), baner profilu (Statystyki, Kolekcja),
+   przycisk zakładki „Konto” z nickiem i avatarem, zakładka „Publiczne” (profile z Firestore: pub/{uid}).
+   Dane: SETT.acc = {nick, av (data-URL 96×96), pub, st, bd}; zapis tylko przyciskiem „Zapisz” (persistSettings → też chmura). */
+const ACC_DEF={nick:'',av:'',pub:false,st:true,bd:true};
+function accGet(){
+  const a=Object.assign({},ACC_DEF,SETT.acc||{});
+  if(!SETT.acc&&SETT.f){if('accpub'in SETT.f)a.pub=!!SETT.f.accpub;if('accpubst'in SETT.f)a.st=!!SETT.f.accpubst;if('accpubbd'in SETT.f)a.bd=!!SETT.f.accpubbd}   // wybór z 1.47
+  return a;
+}
+// najważniejsze liczby (też do profilu publicznego)
+function accSummary(){
+  const E=D.entries,sum=E.reduce((s,e)=>s+e.price,0),packs=[...new Set(E.map(e=>e.pack))];
+  const cost=packs.reduce((t,p)=>t+pcost(p),0),best=E.reduce((b,e)=>!b||e.price>b.price?e:b,null);
+  return {n:E.length,u:new Set(E.filter(e=>e.slug).map(e=>e.slug)).size,tot:DB.filter(c=>c.slug).length,v:+sum.toFixed(2),p:packs.length,bal:+(sum*rate()-cost).toFixed(2),best:best?[best.name,+best.price.toFixed(2)]:null};
+}
+function accOwned(){const m={};D.entries.forEach(e=>{if(e.slug)m[e.slug]=(m[e.slug]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,400)}
+function accAv(av,nick,cls){const w=el('span',{class:'accav '+(cls||'')});if(av)w.append(el('img',{src:av,alt:''}));else w.textContent=((nick||'?').trim().charAt(0)||'?').toUpperCase();return w}
+function accStats(s){
+  if(!s)return el('div',{class:'accbs'},el('span',{text:'statystyki ukryte'}));
+  const it=(v,l)=>el('span',null,el('b',{text:v}),' '+l);
+  return el('div',{class:'accbs'},it(String(s.n),'kart'),it(s.u+'/'+s.tot,'unikalnych'),it(money(s.v),'wartość'),it(String(s.p),'paczek'),
+    el('span',null,el('b',{class:s.bal>=0?'pos':'neg',text:(s.bal>=0?'+':'')+s.bal.toFixed(2)+' zł'}),' bilans'),
+    s.best?el('span',null,'najdroższa: ',el('b',{text:s.best[0]+' ('+money(s.best[1])+')'})):null);
+}
+// baner profilu; opt.fold = strzałka w prawym górnym rogu (Kolekcja), stan w COLS.ban
+function accBanner(opt){
+  const a=accGet();if(!a.nick&&!a.av)return null;
+  const b=el('div',{class:'accban'+(opt&&opt.fold&&COLS.ban?' fold':'')},accAv(a.av,a.nick),el('div',{class:'accbi'},el('div',{class:'accbn',text:a.nick||'Twoje konto'}),accStats(accSummary())));
+  if(opt&&opt.fold){
+    const t=el('button',{type:'button',class:'accfold',title:'Schowaj / pokaż baner','aria-label':'Schowaj lub pokaż baner',text:'▲',onclick:()=>{COLS.ban=!COLS.ban;colSave();b.classList.toggle('fold',!!COLS.ban)}});
+    b.append(t);
+  }
+  return b;
+}
+// przycisk zakładki „Konto”: nick + mały avatar (max 50% szerokości menu — CSS .acctab)
+function accTabBtn(){
+  const b=document.querySelector('.tab[data-tab="data"]');if(!b)return;const a=accGet();
+  b.textContent='';
+  if(a.nick||a.av){b.classList.add('acctab');b.append(accAv(a.av,a.nick,'sm'),el('span',{class:'acctn',text:a.nick||'Konto'}));b.title='Konto';}
+  else{b.classList.remove('acctab');b.textContent='Konto'}
+}
+// zmniejszenie obrazka do 96×96 (wykadrowany środek)
+function accImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d'),s=Math.min(im.width,im.height);x.imageSmoothingQuality='high';x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,96,96);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.86))};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('To nie jest obrazek.'))};im.src=u})}
+
+function accRender(){
+  const root=$('kt-acc');if(!root)return;root.textContent='';
+  const d=accGet();let dirty=false;
+  const msg=el('div',{class:'msg accmsg'}),save=el('button',{type:'button',class:'primary accsave',text:'💾 Zapisz'});
+  const mark=()=>{dirty=true;save.classList.add('dirty');msg.textContent='Masz niezapisane zmiany.';msg.className='msg accmsg'};
+  const avBox=el('div',{class:'accavw'});const drawAv=()=>{avBox.textContent='';avBox.append(accAv(d.av,d.nick,'lg'))};drawAv();
+  const nick=el('input',{type:'text',maxlength:'24',placeholder:'np. NightCityCollector',value:d.nick,'aria-label':'Nick'});
+  nick.addEventListener('input',()=>{d.nick=nick.value.trim();drawAv();mark()});
+  const fi=el('input',{type:'file',accept:'image/*'});fi.hidden=true;
+  fi.onchange=async()=>{const f=fi.files[0];fi.value='';if(!f)return;try{d.av=await accImg(f);drawAv();mark()}catch(e){msg.textContent=e.message;msg.className='msg accmsg err'}};
+  const pick=el('label',{class:'filebtn'},'🖼 Wybierz avatar',fi),rm=el('button',{type:'button',class:'mini',text:'Usuń avatar',onclick:()=>{d.av='';drawAv();mark()}});
+  const cb=(v,lab,on)=>{const i=el('input',{type:'checkbox'});i.checked=!!v;i.onchange=()=>{on(i.checked);mark()};return el('label',{class:'chk'},i,' '+lab)};
+  const sub=el('div',{class:'accsub'+(d.pub?' on':'')},el('div',{class:'acct',text:'Co ma być publiczne'}),cb(d.st,'Statystyki',v=>d.st=v),cb(d.bd,'Binder kart',v=>d.bd=v));
+  const pub=cb(d.pub,'Konto publiczne',v=>{d.pub=v;sub.classList.toggle('on',v)});pub.classList.add('accmain');
+  save.onclick=async()=>{
+    d.nick=nick.value.trim();SETT.acc={nick:d.nick,av:d.av,pub:!!d.pub,st:!!d.st,bd:!!d.bd};persistSettings();
+    dirty=false;save.classList.remove('dirty');accTabBtn();msg.className='msg accmsg';msg.textContent='Zapisano ✓';
+    const r=await accPublish();if(r)msg.textContent='Zapisano ✓ · '+r.t,msg.className='msg accmsg'+(r.err?' err':'');
+  };
+  root.append(el('div',{class:'accbox'},el('h3',{class:'acch',text:'Ustawienia konta'}),
+    el('div',{class:'accprof'},avBox,el('div',{class:'accpf'},el('label',null,'Nick',nick),el('div',{class:'accavb'},pick,rm))),
+    pub,el('p',{class:'note accnote',text:'Twój profil (nick, avatar i wybrane niżej rzeczy) pojawi się w zakładce „Publiczne”. Żeby widzieli go inni, zaloguj się w „☁ Chmura”.'}),sub,
+    el('div',{class:'accfoot'},msg,save)));
+}
+// wysyłka profilu do Firestore (pub/{uid}); zwraca {t, err} z opisem
+async function accPublish(){
+  const a=accGet();
+  if(!CL.db||!CL.user)return a.pub?{t:'profil widać tylko u Ciebie — zaloguj się w „☁ Chmura”, aby zobaczyli go inni'}:null;
+  const ref=CL.db.collection('pub').doc(CL.user.uid);
+  try{
+    if(a.pub&&(a.nick||a.av)){await ref.set({nick:a.nick||'',av:a.av||'',st:a.st?accSummary():null,bd:a.bd?accOwned().map(x=>x.join('*')):null,t:Date.now()});return{t:'profil publiczny zaktualizowany'}}
+    if(a.pub)return{t:'ustaw nick lub avatar, aby profil pojawił się w „Publiczne”'};
+    await ref.delete();return{t:'profil usunięty z „Publiczne”'};
+  }catch(e){return{err:true,t:'chmura odrzuciła zapis profilu ('+(e.code||e.message)+'). Właściciel strony musi dodać w Firebase → Firestore → Rules: match /pub/{uid} { allow read: if true; allow write: if request.auth.uid == uid; }'}}
+}
+
+// ---------- zakładka „Publiczne” ----------
+function pubCard(p,mine){
+  const s=p.st||null,bd=(p.bd||[]).map(x=>{const[k,n]=String(x).split('*');return[k,+n||1]}).filter(x=>bySlug[x[0]]);
+  const card=el('div',{class:'accban pubc'+(mine?' mine':'')},accAv(p.av,p.nick),el('div',{class:'accbi'},el('div',{class:'accbn'},p.nick||'Bez nicku',mine?el('span',{class:'pubme',text:'Ty'}):null),accStats(s)));
+  const wrap=el('div',{class:'pubw'},card);
+  if(bd.length){
+    let g=null;const b=el('button',{type:'button',class:'mini pubbd',text:'Binder ('+bd.length+') ▼'});
+    b.onclick=()=>{if(g){g.remove();g=null;b.textContent='Binder ('+bd.length+') ▼';return}g=el('div',{class:'pubgrid'},bd.map(([k,n])=>{const c=bySlug[k];const t=el('div',{class:'pubt',title:c.name+(n>1?' ×'+n:'')},thumb(c,{fetch:true}),n>1?el('span',{class:'cc-n',text:'×'+n}):null);t.onclick=()=>colOpen(c);return t}));wrap.append(g);b.textContent='Binder ('+bd.length+') ▲'};
+    card.querySelector('.accbi').append(b);
+  }
+  return wrap;
+}
+let pubTry=0;
+async function renderPublic(){
+  const root=$('pubroot');if(!root)return;root.textContent='';
+  root.append(el('h2',{class:'pubh',text:'Publiczne profile'}),el('p',{class:'sub',text:'Konta kolekcjonerów, którzy włączyli „Konto publiczne” w Konto → Ustawienia konta.'}));
+  const list=el('div',{class:'publist'});root.append(list);
+  const a=accGet(),uid=CL.user&&CL.user.uid;
+  if(a.pub&&(a.nick||a.av))list.append(pubCard({nick:a.nick,av:a.av,st:a.st?accSummary():null,bd:a.bd?accOwned().map(x=>x.join('*')):null},true));
+  const note=el('p',{class:'note'});root.append(note);
+  if(!CL.db){if(pubTry++<6){note.textContent='Łączenie z chmurą…';setTimeout(()=>{if($('tab-public').classList.contains('on'))renderPublic()},1500)}else note.textContent='Brak połączenia z chmurą — widać tylko Twój profil.';return}
+  pubTry=0;note.textContent='Wczytywanie profili…';
+  try{
+    const q=await CL.db.collection('pub').orderBy('t','desc').limit(60).get();let n=0;
+    q.forEach(doc=>{if(doc.id===uid)return;list.append(pubCard(doc.data(),false));n++});
+    note.textContent=n||list.children.length?'':'Nikt jeszcze nie udostępnił profilu. Włącz „Konto publiczne” w Konto → Ustawienia konta.';
+  }catch(e){note.textContent='Nie udało się wczytać profili innych osób ('+(e.code||e.message)+').'}
+}
+document.addEventListener('DOMContentLoaded',()=>{try{accTabBtn()}catch(e){}});

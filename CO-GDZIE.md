@@ -1,4 +1,4 @@
-# CO-GDZIE — główna dokumentacja techniczna (wersja 1.48)
+# CO-GDZIE — główna dokumentacja techniczna (wersja 1.49)
 
 > Przeczytałeś już `START-HERE.md`? Tu jest mapa projektu. Szukaj Ctrl+F po słowie (np. „wykres”, „cena”, `renderBest`). Dokładne numery linii wszystkich funkcji: `docs/INDEKS.md` (generowany: `python3 tools/make_index.py`). Historia zmian: `docs/CHANGELOG.md`.
 
@@ -56,6 +56,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `34-collection-art.js` | **dane**: `COL_BACK_SVG` (`yellow` = zwykła karta, `dark` = Legenda; 1 długa linia — nie otwieraj) |
 | `34-collection.js` | Konto → podzakładka „Kolekcja”: `renderCol`, `colModel`, filtry i sortowanie `colFilt` (Rarity, Typ, Zestaw / box `colSetsOf`, Sortuj `COL_SORTS`), Binder `colBinder`/`bindNameH`, `colOpen(c,{eid,art})` (szczegóły karty + wykres historii + przyciski okładki), kolory kart `COLC`/`colcLoad`, przełączanie podzakładek Konto `ktShow`/`ktVis` (add/col/stat/acc), `colTilt`, domyślny filtr zestawów `setOn` (Retail), rewers `colBackFace(c)` |
 | `35-stats.js` | Konto → podzakładka „Statystyki”: `renderStats` (podsumowanie, paczki, najdroższe, rozkłady, kompletność, duplikaty) |
+| `36-account.js` | Konto → „Ustawienia konta” i zakładka „Publiczne”: `accGet` (`SETT.acc`: nick, av, pub, st, bd), `accRender`, zapis `accPublish` (Firestore `pub/{uid}`), baner profilu `accBanner({fold})` (Statystyki, Kolekcja; zwijanie `COLS.ban`), przycisk zakładki z nickiem `accTabBtn`, `renderPublic`/`pubCard` |
 | `40-scanner.js`, `41-scanner-video.js` | skaner zdjęć/kamery (Tesseract z CDN) i skaner nagrań |
 | `50-scene-pack-video.js` | zakładka „Wideo” (`renderPack`), **rejestr scen `scenes`**, obsługa zakładek (`TT_SUB`, `TAB_KEYS`), pętla `loop` |
 | `51-pack-art.js` | **dane**: `PACK_ART` (grafika paczki jako data-URL, 1 długa linia — nie otwieraj) |
@@ -121,7 +122,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 - **Historia z serwera** (`75-history-srv.js`): `data/price-history.json` = `{d, p:{idProduktu:[[dzień od 1970, €],…]}}`, tylko zmiany ceny. `shPid(slug,zestaw,numer,cena)` zamienia wydanie na `idProduktu` przez `cmList` (zestaw przez `setId`, numer wariantu, najbliższa cena). `shSeries` przedłuża linię do daty ostatniego sprawdzenia `d`. `shHist` = lokalna sprzed serwera + serwer + lokalna nowsza. Kopia pliku w `cp_srv_hist_v1`. `shLoad()` jest wołane na końcu pliku (async; po wczytaniu odświeża The Best i listę).
 - **Wykres bilansu** (`33-chart.js`): punkty wyłącznie z `D.entries` i `pcost`; przyczyny zmian nie są wymyślane.
 - **Sceny**: `scenes.<nazwa>` ma `p` (prefiks id paska eksportu), `cv`, `W/H`, `total()`, `render(t,czysta)`, `read()`, `name()`, opcjonalnie `alpha()` i `sndAt()` (chwila, w której ma wypaść najgłośniejsze miejsce dźwięku — Licznik v2: start „Naliczania ceny”). Prefiksy: `v` Licznik v2, `c` v1, `i` intro, `k` ikony, `w` wideo z paczki.
-- **Zakładki**: `tiktok` (grupa z podmenu `v2`, `intro`, `counter`, `icons`, `secret`), `scan`, `pack`, `best`, `wiedza`, `public` (placeholder „Coming soon”), `data` (w UI „Konto”: podzakładki „Dodaj karty” `#kt-add` i „Kolekcja” `#kt-col`, „Statystyki” `#kt-stat`, „Ustawienia konta” `#kt-acc` — pola `accpub`/`accpubst`/`accpubbd` zapamiętywane w `SETT`; id `tab-data` bez zmian).
+- **Zakładki**: `tiktok` (grupa z podmenu `v2`, `intro`, `counter`, `icons`, `secret`), `scan`, `pack`, `best`, `wiedza`, `public` (profile publiczne, `#pubroot`, `renderPublic`), `data` (w UI „Konto”: podzakładki „Dodaj karty” `#kt-add` i „Kolekcja” `#kt-col`, „Statystyki” `#kt-stat`, „Ustawienia konta” `#kt-acc` — `SETT.acc` zapisywane przyciskiem Zapisz (`36-account.js`); id `tab-data` bez zmian).
 - **Filtr „Zestaw / box”** (The Best `BF.s`, Kolekcja `COLS.sets`): brak wpisu = domyślnie włączone tylko zestawy Retail i „nieznany” (`setOn`).
 - **Binder**: na komputerze 2 strony × 3×3, na telefonie (≤640 px) 2 strony × 2×2 (`bindHalf`, `BIND_MQ`).
 - **Pola z `id`** w formularzach są automatycznie zapamiętywane (`72-settings.js`); wyjątki w `SET_SKIP`.
@@ -160,7 +161,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 
 **Wpis** `D.entries[]`: `{id, pack, name, slug|null, ps ('numer|zestaw'), rar, price (€), p0?, ts}`; kolejność w tablicy = kolejność w paczce.
 **`D.meta[idPaczki]`** = `{type:'pack'|'topper', cost (zł), box, name, gstart, gscene, gfmt}`; `D.meta._boxes[idBoxu]={name,icon}`. Paczka istnieje, gdy ma wpisy lub wpis w `meta`.
-**Chmura** (Firestore): `users/{uid}/e/{id}` (wpisy), `…/a/{klucz}` (okładki), `…/m/packs` (`D.meta`), `…/m/settings` (`SETT`). **Nie synchronizują się:** historia cen, rarity, indeks numerów, kolory.
+**Chmura** (Firestore): `users/{uid}/e/{id}` (wpisy), `…/a/{klucz}` (okładki), `…/m/packs` (`D.meta`), `…/m/settings` (`SETT`). Profile publiczne: `pub/{uid}` (nick, avatar, podsumowanie, binder; reguła: czyta każdy, pisze właściciel). **Nie synchronizują się:** historia cen, rarity, indeks numerów, kolory.
 
 ## 10. Jak dodawać i zmieniać elementy
 - **Nowy plik JS:** utwórz w `js/` (nagłówek `/* NAZWA: opis */`), dopisz do tablicy `F` w `index.html` we właściwym miejscu (po plikach, z których korzysta), zwiększ `APP_VER`, uruchom `python3 tools/make_index.py`.
@@ -187,7 +188,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 - Starsze wpisy, którym `repriceAll` nadpisał cenę przed 1.34, mają puste `p0` (pierwotna cena przepadła).
 - Import „Dołącz” (`71-backup-all.js`) nie scala nazw/kosztów paczek i boxów (tylko „Zastąp”).
 - Skaner nagrań: automatyczny odczyt słaby przy pochylonych kartach/małym tekście. Skanowanie na żywo z aparatu (ramka, auto-łapanie) — niezrobione.
-- „Publiczne” (profile bez konta) — tylko placeholder; „Ustawienia konta” zapisują wybór, ale nic jeszcze nie publikują.
+- „Publiczne”: inni widzą profil dopiero po dodaniu w Firebase reguły dla `pub/{uid}` (bez niej: błąd permission-denied, widać tylko własny profil).
 - WEBM nagrywa się w czasie rzeczywistym (karta przeglądarki musi zostać widoczna); MOV to PNG w QuickTime — czytają go Premiere, DaVinci, Final Cut, After Effects (CapCut może nie czytać). Dźwięk nie działa przy `file://`.
 - Nazwy zestawów Cardmarket 6714, 6717, 6762, 6763 są wnioskowane, nie potwierdzone.
 - Kółko myszy nad wykresem bilansu przybliża (nie przewija strony).

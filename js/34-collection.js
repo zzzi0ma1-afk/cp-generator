@@ -197,8 +197,11 @@ function colOpen(c,opt){   // opt.art = przyciski zmiany okładki pod obrazkiem 
       rv=el('div',{class:'cdrevl'},thumb(cur,{fetch:true}));fl.firstChild.appendChild(rv);
       const at=ev=>{const r=imgBox.getBoundingClientRect();rv.style.setProperty('--cx',((ev.clientX-r.left)/r.width*100).toFixed(0)+'%');rv.style.setProperty('--cy',((ev.clientY-r.top)/r.height*100).toFixed(0)+'%')};
       imgBox.addEventListener('pointerenter',ev=>{if(ev.pointerType==='touch')return;at(ev);rv.classList.add('on')});
-      imgBox.addEventListener('pointerleave',ev=>{if(ev.pointerType==='touch')return;at(ev);rv.classList.remove('on')});
-      imgBox.addEventListener('pointerdown',ev=>{if(ev.pointerType==='touch'&&!rv.classList.contains('on')){at(ev);rv.classList.add('on');rv._tap=1}});
+      // 1.49: po zejściu kursora kolor chowa się powoli z powrotem do punktu, w którym zaczął się rozlewać (środek okręgu się nie zmienia)
+      imgBox.addEventListener('pointerleave',ev=>{if(ev.pointerType==='touch')return;rv.classList.remove('on')});
+      imgBox.addEventListener('pointerdown',ev=>{if(ev.pointerType!=='mouse'&&!rv.classList.contains('on')){at(ev);rv.classList.add('on');rv._tap=1}});
+      // dotyk: stuknięcie w obrazek odsłania kolor od miejsca stuknięcia, stuknięcie poza kartą zaczyna go chować
+      ov.addEventListener('pointerdown',ev=>{if(ev.pointerType!=='mouse'&&!imgBox.contains(ev.target))rv.classList.remove('on')});
       imgBox.addEventListener('focus',()=>rv.classList.add('on'));imgBox.addEventListener('blur',()=>rv.classList.remove('on'));
     }
     imgBox.onclick=()=>{if(rv&&rv._tap){rv._tap=0;return}flip()};   // dotyk: 1. stuknięcie odsłania kolor, kolejne obracają
@@ -300,6 +303,7 @@ function colBuild(){
 }
 function renderCol(){
   if(!colUI)colBuild();
+  {const old=$('kt-col').querySelector(':scope>.accban');if(old)old.remove();const bn=typeof accBanner==='function'&&accBanner({fold:true});if(bn)$('kt-col').prepend(bn)}   // 1.49: baner profilu nad kartami (strzałka chowa)
   const M=colModel(),a=colList(M),g=colUI.grid;g.textContent='';g.className='colgrid'+(COLS.view==='list'?' list':COLS.view==='binder'?' bind':'');
   const ownedU=Object.keys(M.own).length,total=DB.length,pieces=D.entries.length;
   colUI.stat.textContent='Posiadasz '+ownedU+' z '+total+' unikalnych kart ('+pieces+' szt. łącznie). Widoczne: '+a.length+'.';
@@ -314,7 +318,7 @@ function colRefresh(){if(colVisible())renderCol();else if(COLS.kt==='stat'&&$('t
 function ktShow(k){
   COLS.kt=['col','stat','acc'].includes(k)?k:'add';colSave();
   ktVis();
-  if(COLS.kt==='col')renderCol();else if(COLS.kt==='stat'){try{renderStats()}catch(e){console.error(e)}}else{try{renderD()}catch(e){}}
+  if(COLS.kt==='col')renderCol();else if(COLS.kt==='acc'){try{accRender()}catch(e){console.error(e)}}else if(COLS.kt==='stat'){try{renderStats()}catch(e){console.error(e)}}else{try{renderD()}catch(e){}}
   try{dnBtnUpd()}catch(e){}
 }
 document.querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>ktShow(b.dataset.kt));

@@ -2,6 +2,7 @@
    rozkład rarity / typów / kolorów / zestawów, kompletność kolekcji, duplikaty, najdroższe karty, zmiana wartości od dodania. Rysowane przez renderStats(). */
 function renderStats(){
   const root=$('kt-stat');if(!root)return;root.textContent='';
+  {const bn=typeof accBanner==='function'&&accBanner();if(bn)root.append(bn)}   // 1.49: profil (avatar, nick, najważniejsze liczby) na samej górze
   const E=D.entries,RT=rate();
   if(!E.length){root.append(el('div',{class:'empty',text:'Brak kart — dodaj karty w zakładce „Dodaj karty”, a pojawią się tu statystyki.'}));return}
   const zl=v=>(v>=0?'':'−')+Math.abs(v).toFixed(2)+' zł',pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
