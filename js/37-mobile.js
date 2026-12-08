@@ -155,3 +155,8 @@ document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches(QX
 window.addEventListener('load',()=>setTimeout(qxScan,300));
 // 1.79: Rynek — dotknięcie całego wiersza (nazwa, cena) otwiera szczegóły karty, nie tylko miniatura; wykres dalej się powiększa
 document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.bsrow');if(!r||e.target.closest('.bsg,a,button,input,select,.bsth'))return;const th=r.querySelector('.bsth');if(th)th.click()});
+// 1.86: pasek „Brak internetu” — strona działa dalej (dane są w przeglądarce), ale ceny i Chmura nie odświeżą się
+(function(){let bar=null;const upd=()=>{const off=navigator.onLine===false;
+  if(off&&!bar){bar=el('div',{class:'offbar',role:'status',text:'📡 Brak internetu — kolekcja działa, ale ceny i Chmura odświeżą się po powrocie sieci.'});document.body.append(bar)}
+  else if(!off&&bar){bar.remove();bar=null}};
+  window.addEventListener('online',upd);window.addEventListener('offline',upd);window.addEventListener('load',upd)})();
