@@ -49,6 +49,17 @@ function mobBuild(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape')mobSheet(false)});
   mobSync();
 }
+// przesunięcie palcem w lewo/prawo w Koncie przełącza podzakładki (Dodaj ↔ Kolekcja ↔ Statystyki ↔ Profil)
+const MOB_KT=['add','col','stat','acc'];
+function mobSwipe(){
+  const host=$('tab-data');if(!host)return;let sx=0,sy=0,st=0,ok=false;
+  host.addEventListener('touchstart',e=>{const t=e.touches[0];ok=e.touches.length===1&&!e.target.closest('input,textarea,select,canvas,.bsheet,.bpg,.chartbox,.aclist,.subtabs,.ktseg,[draggable],.dh');sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
+  host.addEventListener('touchend',e=>{if(!ok||!MOB_MQ.matches)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Date.now()-st>600||Math.abs(dx)<80||Math.abs(dy)>Math.abs(dx)*.5)return;
+    const i=MOB_KT.indexOf(typeof COLS!=='undefined'&&COLS.kt||'add'),n=i+(dx<0?1:-1);if(n<0||n>=MOB_KT.length)return;
+    ktShow(MOB_KT[n]);window.scrollTo(0,0);
+    const k=document.querySelector('.ktseg');if(k){k.classList.remove('mswl','mswr');void k.offsetWidth;k.classList.add(dx<0?'mswl':'mswr')}},{passive:true});
+}
 // przycisk „Filtry” nad panelami filtrów (Kolekcja i The Best)
 function mobFilt(host,before){
   if(!host||!before||before.previousElementSibling?.classList.contains('mfbtn'))return;
@@ -64,7 +75,7 @@ function mobFilters(){
   const tb=$('tab-best');if(tb)mobFilt(tb,$('bsf'));
 }
 function mobInit(){
-  mobBuild();mobFilters();
+  mobBuild();mobFilters();mobSwipe();
   // pierwsza wizyta na telefonie: start w Kolekcji zamiast w liczniku TikTok
   try{if(MOB_MQ.matches&&!SETT.tab)mobTab('data')}catch(e){}
   for(const id of ['kt-col','bsf','tab-best']){const n=$(id);if(n)new MutationObserver(mobFilters).observe(n,{childList:true})}

@@ -9,6 +9,11 @@ if(!COL_SORTS.some(x=>x[0]===COLS.sort))COLS.sort='def';
 function setOn(st,k){const v=st[k];return v===undefined?(/retail/i.test(k)||k===COL_NOSET):v!==false}
 const colSave=()=>{try{localStorage.setItem(COL_KEY,JSON.stringify(COLS))}catch(e){}};
 const colKey=c=>c.slug||('n:'+c.n);
+// 1.52: lista życzeń (COLS.wish: klucz karty → 1); cena „od” = najtańsze wydanie z MK
+const colWish=()=>COLS.wish||(COLS.wish={});
+const colWished=c=>!!colWish()[colKey(c)];
+function colWishToggle(c){const w=colWish(),k=colKey(c);if(w[k])delete w[k];else w[k]=1;colSave();try{if(colVisible())renderCol()}catch(e){}}
+function colMinPrice(c){const l=c.slug&&MK[c.slug]&&MK[c.slug].l;if(!l)return null;let m=null;for(const x of l)if(x[3]!=null&&(m==null||x[3]<m))m=x[3];return m}
 const colBase=c=>normS(String(c.name).split(' - ')[0]);   // postać: tekst przed „ - ” (np. „Hanako Arasaka”)
 const colVarName=c=>{const p=String(c.name).split(' - ');return p.length>1?p.slice(1).join(' - '):c.name};
 const colRarLabel=k=>{const r=RARS.find(x=>x[0]===k);return r?r[1]:'—'};
@@ -85,7 +90,8 @@ function colModel(){
 function colList(M){
   const q=normS(COLS.q),rk=c=>(c.slug&&RAR[c.slug])||'inne';
   const a=M.cards.filter(c=>{
-    if(!M.own[colKey(c)]&&!COLS.miss)return false;
+    if(COLS.wonly){if(!colWish()[colKey(c)])return false}
+    else if(!M.own[colKey(c)]&&!COLS.miss)return false;
     if(q&&!((c.s||normS(c.name+' '+(c.pl||''))).includes(q)))return false;
     if(COLS.types[c.type||'other']===false)return false;
     if(COLS.rars[rk(c)]===false)return false;
@@ -114,7 +120,7 @@ function colTilt(t,inner,max){
 }
 function colTile(c,M,bind){
   const k=colKey(c),o=M.own[k],nv=(M.vg[k]||[]).length;
-  const inner=el('div',{class:'cc-in'},thumb(c,{fetch:true}),o?el('span',{class:'cc-n',text:'×'+o.n}):null,nv?el('span',{class:'cc-v',title:'Warianty tej postaci: '+nv,text:'◈ '+nv}):null,el('i',{class:'cc-sh'}));
+  const inner=el('div',{class:'cc-in'},thumb(c,{fetch:true}),o?el('span',{class:'cc-n',text:'×'+o.n}):null,colWish()[k]?el('span',{class:'cc-w',title:'Na liście życzeń',text:'♥'}):null,nv?el('span',{class:'cc-v',title:'Warianty tej postaci: '+nv,text:'◈ '+nv}):null,el('i',{class:'cc-sh'}));
   const t=el('div',{class:'cc'+(o?'':' miss')+(bind?' bcell':''),tabindex:'0',role:'button','aria-label':c.name+(o?' — posiadasz '+o.n+' szt.':' — nie posiadasz')},inner,el('div',{class:'cc-nm',text:c.name}));
   colTilt(t,inner);t.onclick=()=>colOpen(c);
   t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();colOpen(c)}};
@@ -126,7 +132,7 @@ function colRow(c,M){
   const k=colKey(c),o=M.own[k],rk=c.slug&&RAR[c.slug],nv=(M.vg[k]||[]).length;
   const r=el('div',{class:'row crow'+(o?'':' miss'),tabindex:'0',role:'button','aria-label':c.name+(o?' — posiadasz '+o.n+' szt.':' — nie posiadasz')},
     thumb(c,{fetch:true}),
-    el('div',{class:'nm'},(rk&&RPATH[rk])?rarEl({rar:rk}):null,c.name,c.pl?el('small',{text:c.pl}):null),
+    el('div',{class:'nm'},(rk&&RPATH[rk])?rarEl({rar:rk}):null,colWish()[k]?el('span',{class:'cc-wl',text:'♥ '}):null,c.name,c.pl?el('small',{text:c.pl}):null),
     el('span',{class:'tl crt',text:(c.type?TYPE_PL[c.type]:'—')+(c.cost!=null?' · '+c.cost:'')+(nv?' · ◈ '+nv:'')}),
     el('b',{class:'crn'+(o?' pos':''),text:o?'×'+o.n:'—'}),
     el('span',{class:'crv',text:o?money(o.sum):''}));
@@ -246,6 +252,7 @@ function colOpen(c,opt){   // opt.art = przyciski zmiany okładki pod obrazkiem 
       info.append(l);
     }
     {const ch=shCardChart(cur,edx);if(ch)info.append(ch)}   // wykres historii ceny (od 1.40, dla każdej karty)
+    {const wb=el('button',{type:'button',class:'mini cdwish'});const wl=()=>{const on=colWished(cur);wb.classList.toggle('on',on);wb.textContent=on?'♥ Na liście życzeń':'♡ Dodaj do listy życzeń'};wl();wb.onclick=()=>{colWishToggle(cur);wl()};info.append(wb)}
     if(cur.slug)info.append(el('a',{class:'cdlink',href:'https://ripperdeck.gg/cards/'+cur.slug,target:'_blank',rel:'noopener',text:'ripperdeck.gg ↗'}));
     box.append(el('button',{type:'button',class:'cdx mini',title:'Zamknij (Esc)',text:'✕',onclick:close}),el('div',{class:'cdbody'},imgCol,info));
   }
@@ -298,7 +305,9 @@ function colBuild(){
   const views=el('div',{class:'colviews',role:'tablist','aria-label':'Widok kolekcji'},...[['cat','Katalog'],['list','Lista'],['binder','Binder']].map(([v,t])=>el('button',{type:'button',class:'mini colview'+(COLS.view===v?' on':''),'data-cv':v,role:'tab','aria-selected':COLS.view===v?'true':'false',text:t,onclick:()=>{COLS.view=v;COLS.page=0;colSave();views.querySelectorAll('.colview').forEach(b=>{b.classList.toggle('on',b.dataset.cv===v);b.setAttribute('aria-selected',b.dataset.cv===v?'true':'false')});renderCol()}})));
   const fbox=el('div',{class:'bsbar colfl'});colFB=fbox;colFilt();
   const stat=el('div',{class:'colstat tl'}),grid=el('div',{class:'colgrid'});
-  root.append(el('div',{class:'colbar'},el('label',{class:'colq'},'Szukaj',q),el('label',{class:'colmiss'},miss,' Pokaż nieposiadane (wyszarzone)')),views,fbox,stat,grid);
+  const wo=el('input',{type:'checkbox'});wo.checked=!!COLS.wonly;
+  wo.onchange=()=>{COLS.wonly=wo.checked;COLS.page=0;colSave();renderCol()};
+  root.append(el('div',{class:'colbar'},el('label',{class:'colq'},'Szukaj',q),el('label',{class:'colmiss'},miss,' Pokaż nieposiadane (wyszarzone)'),el('label',{class:'colmiss colwo'},wo,' ♥ Tylko lista życzeń')),views,fbox,stat,grid);
   colUI={stat,grid};
 }
 // 1.50: pusta kolekcja — powitanie z 3 krokami zamiast suchego komunikatu
@@ -316,6 +325,8 @@ function renderCol(){
   const M=colModel(),a=colList(M),g=colUI.grid;g.textContent='';g.className='colgrid'+(COLS.view==='list'?' list':COLS.view==='binder'?' bind':'');
   const ownedU=Object.keys(M.own).length,total=DB.length,pieces=D.entries.length;
   colUI.stat.textContent='Posiadasz '+ownedU+' z '+total+' unikalnych kart ('+pieces+' szt. łącznie). Widoczne: '+a.length+'.';
+  {const wk=Object.keys(colWish());if(wk.length){const byK={};M.cards.forEach(c=>byK[colKey(c)]=c);let miss=0,sum=0,unk=0;wk.forEach(k=>{const c=byK[k];if(!c||M.own[k])return;miss++;const p=colMinPrice(c);if(p==null)unk++;else sum+=p});
+    colUI.stat.append(el('span',{class:'colwsum',text:' ♥ Lista życzeń: '+wk.length+(wk.length===1?' karta':wk.length%10>=2&&wk.length%10<=4&&(wk.length%100<12||wk.length%100>14)?' karty':' kart')+', brakuje '+miss+(miss?' — razem od '+money(sum)+(unk?' (+'+unk+' bez ceny)':''):'')}))}}
   if(!a.length){
     if(!ownedU&&!COLS.miss){g.append(colWelcome());return}
     g.append(el('div',{class:'empty',text:'Żadna karta nie pasuje do filtrów.'}));return}
