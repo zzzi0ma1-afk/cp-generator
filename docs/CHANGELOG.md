@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **1.85** — Okno „Co nowego” odświeżone (`WN_VER` 1.85): pomocnik wymiany, Do kompletu, wartość i zmiana 7 dni, lista życzeń, wygoda na telefonie, instalacja jako aplikacja — pokaże się raz osobom, które mają karty w spisie.
 - **1.84** — Statystyki: przyciski „📋 Kopiuj listę brakujących” (w „Do kompletu”) i „📋 Kopiuj listę na wymianę” (w „Duplikaty”) — gotowy tekst do wklejenia na grupę/Discord („Szukam…”, „Mam na wymianę… ×N”). Wersje 1.82–1.83 to testy tej zmiany (nie zostały wydane).
 - **1.81** — Publiczne profile: pomocnik wymiany „🔄 Wymiana: N ⇄ M” przy cudzym profilu z Binderem — rozwija dwie listy: karty, które ta osoba ma, a Tobie brakuje, oraz Twoje duplikaty (≥2 szt.), których ona nie ma; w jej Binderze brakujące Ci karty mają zieloną ramkę (`pubMyCnt`).
 - **1.80** — Statystyki: nowa sekcja „Do kompletu” — ile kart brakuje, ile kosztują razem po najniższych ofertach (€ i zł), ile jest tanich (<€1), 5 najtańszych i 3 najdroższe brakujące; klik w kartę otwiera jej szczegóły (`stMissing` w `35-stats.js`).
