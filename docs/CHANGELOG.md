@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **1.94** — Dodaj karty: w podpowiedziach przy wpisywaniu nazwy widać cenę „od €X” (najtańsza oferta) — od razu wiadomo, czy trafiła się droga karta.
 - **1.93** — Telefon: przycisk „↑ do góry” mniejszy i półprzezroczysty (nie zasłania cen przy prawej krawędzi).
 - **1.92** — Telefon: drobne opisy czytelniejsze — szare podpisy min. 13 px, małe teksty 12 px (wcześniej 11–12 px); sprawdzone na 320 px, nic nie wystaje.
 - **1.91** — Link do karty: `?c=slug` otwiera od razu szczegóły tej karty; w szczegółach przycisk „🔗 Udostępnij kartę” (telefon: systemowe udostępnianie, komputer: kopiuje link).

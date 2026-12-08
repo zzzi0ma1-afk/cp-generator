@@ -34,7 +34,7 @@ function acRender(){
   dac.textContent='';
   if(!acItems.length){dac.style.display='none';return}
   acItems.forEach((c,i)=>{
-    const it=el('div',{class:'it'+(i===acIdx?' on':'')},thumb(c,{fetch:false}),el('div',null,c.name,el('small',{text:[acHint[c.slug],c.pl,c.type?TYPE_PL[c.type]:'własna'].filter(Boolean).join(' · ')})));
+    const it=el('div',{class:'it'+(i===acIdx?' on':'')},thumb(c,{fetch:false}),el('div',null,c.name,el('small',{text:[acHint[c.slug],c.pl,c.type?TYPE_PL[c.type]:'własna',(()=>{try{const p=typeof colMinPrice==='function'&&colMinPrice(c);return p!=null&&p!==false?'od '+money(p):''}catch(e){return ''}})()].filter(Boolean).join(' · ')})));
     it.onmousedown=e=>{e.preventDefault();acPick(c)};
     it.onmouseenter=()=>showPrev(c);
     dac.append(it);
