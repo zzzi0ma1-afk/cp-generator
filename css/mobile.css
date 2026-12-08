@@ -64,7 +64,8 @@
   .mfbtn .mfn{background:var(--y);color:#0a0204;padding:1px 8px;font-size:13px}
   .mfbtn::after{content:'▾';font-size:18px;transition:transform .2s}
   .mfwrap.mfopen .mfbtn::after{transform:rotate(180deg)}
-  .mfwrap:not(.mfopen) .colfl,.mfwrap:not(.mfopen) #bsf{display:none!important}
+  .mfwrap:not(.mfopen) .colfl,.mfwrap:not(.mfopen) #bsf,.mfwrap:not(.mfopen) .mfx{display:none!important}
+  .mfx{display:flex;flex-direction:column;gap:10px;margin:0 0 10px;padding:10px;border:1px dashed var(--line)}.mfx .colmiss{margin:0;text-transform:none;letter-spacing:.02em;font-size:15px;display:flex;align-items:center;gap:10px;flex-direction:row!important}
   .colbar{grid-template-columns:1fr!important;gap:8px}
   .colviews{display:grid!important;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 10px}
   .colviews .colview{margin:0 -1px 0 0;clip-path:none}

@@ -62,13 +62,16 @@ function mobSwipe(){
 }
 // przycisk „Filtry” nad panelami filtrów (Kolekcja i The Best)
 function mobFilt(host,before){
-  if(!host||!before||before.previousElementSibling?.classList.contains('mfbtn'))return;
+  if(!host||!before||host.querySelector(':scope>.mfbtn'))return;
   host.classList.add('mfwrap');
   const b=el('button',{type:'button',class:'mfbtn'});
   const n=[...before.querySelectorAll('.bsdd')].filter(d=>!/zestaw/i.test(d.textContent)).filter(d=>{const m=(d.textContent.match(/(\d+)\s*\/\s*(\d+)/));return m&&m[1]!==m[2]}).length;
   b.innerHTML='<span>Filtry i sortowanie</span>'+(n?'<span class="mfn">'+n+' aktywne</span>':'');
   b.onclick=()=>host.classList.toggle('mfopen');
   before.before(b);
+  // Kolekcja na telefonie: „Pokaż nieposiadane” i „Tylko lista życzeń” też w panelu filtrów
+  if(MOB_MQ.matches&&host.id==='kt-col'){const ls=host.querySelectorAll('.colbar .colmiss');if(ls.length){const x=el('div',{class:'mfx'});x.append(...ls);b.after(x)}}
+  else{const x=host.querySelector('.mfx');if(x)b.after(x)}
 }
 function mobFilters(){
   const kc=$('kt-col');if(kc)mobFilt(kc,kc.querySelector('.colfl'));
