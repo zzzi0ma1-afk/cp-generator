@@ -125,7 +125,7 @@ function colTilt(t,inner,max){
 function colTile(c,M,bind){
   const k=colKey(c),o=M.own[k],nv=(M.vg[k]||[]).length;
   const inner=el('div',{class:'cc-in'},thumb(c,{fetch:true}),o?el('span',{class:'cc-n',text:'×'+o.n}):null,colWish()[k]?el('span',{class:'cc-w'+(colWishHit(c)?' hit':''),title:colWishHit(c)?'Lista życzeń: cena docelowa osiągnięta!':'Na liście życzeń',text:'♥'}):null,nv?el('span',{class:'cc-v',title:'Warianty tej postaci: '+nv,text:'◈ '+nv}):null,el('i',{class:'cc-sh'}));
-  const t=el('div',{class:'cc'+(o?'':' miss')+(bind?' bcell':''),tabindex:'0',role:'button','aria-label':c.name+(o?' — posiadasz '+o.n+' szt.':' — nie posiadasz')},inner,el('div',{class:'cc-nm',text:c.name}));
+  const t=el('div',{class:'cc'+(o?'':' miss')+(bind?' bcell':''),tabindex:'0',role:'button','aria-label':c.name+(o?' — posiadasz '+o.n+' szt.':' — nie posiadasz')},inner,el('div',{class:'cc-nm',text:c.name}),(!o&&!bind)?(()=>{const p=colMinPrice(c);return p!=null?el('div',{class:'cc-p',text:'od '+money(p)}):null})():null);
   colTilt(t,inner);t.onclick=()=>colOpen(c);
   t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();colOpen(c)}};
   return t;
