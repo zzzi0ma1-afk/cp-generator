@@ -396,3 +396,4 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .qx{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:34px;height:34px;min-height:0;padding:0;margin:0;border:0;background:none;color:var(--y);font-size:18px;line-height:1;clip-path:none;box-shadow:none;opacity:.8}
 .qx:hover{opacity:1}.qxw>input:placeholder-shown+.qx{display:none}
 .bsrow{cursor:pointer}
+.stmrow{cursor:pointer}.stmrow:hover{background:rgba(252,238,10,.06)}.stsub{margin:10px 0 2px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.6}

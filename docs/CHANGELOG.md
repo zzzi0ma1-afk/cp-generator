@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **1.80** — Statystyki: nowa sekcja „Do kompletu” — ile kart brakuje, ile kosztują razem po najniższych ofertach (€ i zł), ile jest tanich (<€1), 5 najtańszych i 3 najdroższe brakujące; klik w kartę otwiera jej szczegóły (`stMissing` w `35-stats.js`).
 - **1.79** — Rynek (The Best): kliknięcie/dotknięcie w dowolnym miejscu wiersza (nazwa, cena) otwiera szczegóły karty — wcześniej tylko miniatura; wykres w wierszu dalej się powiększa.
 - **1.78** — Pola wyszukiwania (Kolekcja, Rynek „Wykres ceny dowolnej karty”, „Szukaj w spisie”) mają ✕ do wyczyszczenia jednym dotknięciem — widoczny tylko, gdy coś wpisano (`qxAdd` w `37-mobile.js`, działa też na komputerze).
 - **1.77** — Telefon, arkusz „Więcej”: przycisk „📲 Zainstaluj jako aplikację” — na Androidzie/Chrome otwiera systemowe okno instalacji, na iPhonie pokazuje 3 kroki (Udostępnij → Do ekranu początkowego); znika, gdy strona już działa jako aplikacja (`mobInstall`, `beforeinstallprompt`).

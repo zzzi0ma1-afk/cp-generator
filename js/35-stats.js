@@ -22,6 +22,7 @@ function renderStats(){
     tile((sum-sum0>=0?'+':'')+money(sum-sum0).replace('-','−'),'zmiana wartości od dodania kart',sum-sum0>=0?'pos':'neg'));
   root.append(el('h3',{class:'sth',text:'Podsumowanie'}),tiles);
   root.append(stBadges());
+  try{const mc=stMissing(M,RT);if(mc)root.append(mc)}catch(e){console.error(e)}
   // --- paczki: wartość każdej, najlepsza / najgorsza / średnia
   const pv=packs.map(p=>{const v=E.filter(e=>e.pack===p).reduce((s,e)=>s+e.price,0);return{p,v,b:v*RT-pcost(p),n:E.filter(e=>e.pack===p).length}}).sort((a,b)=>b.b-a.b);
   const prow=x=>el('div',{class:'strow'},el('span',{text:plabel(x.p)+((D.meta[x.p]||{}).name?' · '+D.meta[x.p].name:'')}),el('span',{class:'tl',text:x.n+' kart · '+money(x.v)}),el('b',{class:x.b>=0?'pos':'neg',text:(x.b>=0?'+':'')+x.b.toFixed(2)+' zł'}));
@@ -88,4 +89,20 @@ function stBadges(){
   const g=el('div',{class:'stbadges'},...B.map(([i,t,d,v,n])=>{const ok=v>=n,p=Math.min(100,v/n*100);
     return el('div',{class:'stbg'+(ok?' ok':''),title:d+(ok?' — zdobyte':' — '+Math.min(v,n)+' / '+n)},el('span',{class:'stbi',text:i}),el('b',{text:t}),el('small',{text:ok?'zdobyte':Math.min(v,n)+' / '+n}),ok?'':el('span',{class:'stbp'},el('i',{style:'width:'+p.toFixed(0)+'%'})))}));
   return el('div',{class:'stbw'},el('h3',{class:'sth',text:'Odznaki · '+done+' / '+B.length}),g);
+}
+
+// 1.80: „Do kompletu” — ile kart brakuje, ile kosztują razem (najtańsza oferta z rynku), najtańsze i najdroższe brakujące; klik = szczegóły karty
+function stMissing(M,RT){
+  const miss=DB.filter(c=>c.slug&&!M.own[colKey(c)]).map(c=>({c,p:colMinPrice(c)}));
+  if(!miss.length)return el('div',{class:'stcard'},el('div',{class:'stct',text:'Do kompletu'}),el('div',{class:'tl',text:'Masz wszystkie karty z bazy — gratulacje! 🎉'}));
+  const kn=miss.filter(x=>x.p!=null).sort((a,b)=>a.p-b.p),unk=miss.length-kn.length,sum=kn.reduce((s,x)=>s+x.p,0);
+  const cheap=kn.filter(x=>x.p<1),cs=cheap.reduce((s,x)=>s+x.p,0);
+  const row=x=>{const r=el('div',{class:'strow stmrow',role:'button',tabindex:'0'},el('span',{text:x.c.name}),el('span',{class:'tl',text:(typeof RAR!=='undefined'&&RAR[x.c.slug])||''}),el('b',{text:money(x.p)}));
+    r.onclick=()=>colOpen(x.c);r.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();colOpen(x.c)}};return r};
+  const n=miss.length;
+  return el('div',{class:'stcard stmiss'},el('div',{class:'stct',text:'Do kompletu — brakuje '+n+' '+(n===1?'karty':'kart')}),
+    el('div',{class:'tl',text:'Kupując każdą po najniższej ofercie: razem ok. '+money(sum)+' ≈ '+(sum*RT).toFixed(0)+' zł'+(unk?' (+'+unk+' bez ceny — kliknij „Odśwież ceny”)':'')+'.'}),
+    cheap.length?el('div',{class:'tl',text:'Tanie (poniżej €1): '+cheap.length+' — razem tylko '+money(cs)+'. Dobry start!'}):null,
+    el('div',{class:'stsub',text:'Najtańsze brakujące'}),...kn.slice(0,5).map(row),
+    kn.length>5?el('div',{class:'stsub',text:'Najdroższe brakujące'}):null,...(kn.length>5?kn.slice(-3).reverse().map(row):[]));
 }
