@@ -128,9 +128,9 @@ function openCloud(){
           el('button',{type:'button',class:mode==='in'?'on':'',text:'Zaloguj',onclick:()=>{mode='in';info('');draw()}}),
           el('button',{type:'button',class:reg?'on':'',text:'Załóż konto',onclick:()=>{mode='up';info('');draw()}})),
         field('mail','E-mail',em),
-        reg?field('user','Nick',nk):null,
+        reg?field('user','Nick',nk):'',
         field('lock','Hasło',pw,eye),
-        reg?null:el('div',{class:'cl-row'},el('button',{type:'button',class:'cl-link',text:'Nie pamiętam hasła',onclick:async()=>{try{if(!CL.auth)await cloudStart(CL.cfg);await CL.auth.sendPasswordResetEmail(em.value.trim());info('Wysłano e-mail z linkiem do zmiany hasła.')}catch(e){err(fbErr(e))}}})),
+        reg?'':el('div',{class:'cl-row'},el('button',{type:'button',class:'cl-link',text:'Nie pamiętam hasła',onclick:async()=>{try{if(!CL.auth)await cloudStart(CL.cfg);await CL.auth.sendPasswordResetEmail(em.value.trim());info('Wysłano e-mail z linkiem do zmiany hasła.')}catch(e){err(fbErr(e))}}})),
         el('button',{type:'button',id:'cl-submit',class:'primary cl-submit',text:reg?'Utwórz konto':'Zaloguj',onclick:submit}),
         st);
     };
