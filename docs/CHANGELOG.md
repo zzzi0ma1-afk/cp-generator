@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **2.02** — Poprawka 2.01: przycisk „Kopiuj listę…” naprawdę węższy na komputerze (`align-self:flex-start` w kolumnie flex `.stcard`).
 - **2.01** — Statystyki na komputerze: przyciski „📋 Kopiuj listę…” mają naturalną szerokość zamiast całego wiersza.
 - **2.00** — Statystyki: wykres „Wartość kolekcji — 30 dni” (dla każdego dnia suma kart, które były już w spisie, z cenami przeskalowanymi wg historii ceny karty; dzisiejszy punkt = wartość kolekcji; ukryty, dopóki historia ma mniej niż 3 dni) — `stValueHist`. Okno „Co nowego” odświeżone (`WN_VER` 2.00).
 - **1.99** — Kolekcja, widok „Katalog”: pod nazwą karty, której nie masz, mała cena „od €X” (najtańsza oferta) — jak w widoku Lista.
