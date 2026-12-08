@@ -90,9 +90,9 @@ CHT:3, chZoomed:4, chBuild:5, chPrice:13, drawChart:14, chSetView:54, chZoom:55,
 _DANE: rewers karty jako SVG (COL_BACK_SVG: yellow = zwykła karta, dark = odwrócony rewers Legend). Od 1.49 przerysowany czysto: bryły z krawędziami w pionie/poziomie/45°, proste linie, napis z wektorowych konturów liter (Rajdhani). Jedna bardzo długa linia — NIE otwieraj tego pliku w całości. Źródłowe pliki: assets/images/rewers-*.svg. Używa ich 34-collection.js (colBackFace) i 51-pack-open.js (backImg)._
 COL_BACK_SVG:2
 
-## js/34-collection.js  (390 linii)
+## js/34-collection.js  (393 linii)
 _KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB — nic tu nie zmienia kolekcji._
-COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colWished:15, colWishToggle:16, colWishT:18, colWishHit:19, colMinPrice:20, colBase:21, colVarName:22, colRarLabel:23, COL_NOSET:25, colSetsOf:26, colSet:34, colNumC:37, colNum:38, colMkt:42, COLC_KEY:49, COLC:50, colcSave:51, colcSrvD:52, colcLoad:53, colParseColors:60, colCI:67, colcBusy:68, colFetchColors:69, colModel:82, colList:94, colTilt:116, colTile:125, colRow:135, BIND_MQ:147, colBinder:149, bindRO:167, bindNameH:168, COL_BACK:180, colBackFace:182, colCloudNag:186, COL_LAST:193, colOpen:194, colFB:291, colFilt:292, colUI:326, colBuild:327, colWelcome:342, renderCol:350, colVisible:368, colRefresh:369, ktShow:372, ktVis:379, colTrend:385
+COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colWished:15, colWishToggle:16, colWishT:18, colWishHit:19, colMinPrice:20, colBase:21, colVarName:22, colRarLabel:23, COL_NOSET:25, colSetsOf:26, colSet:34, colNumC:37, colNum:38, colMkt:42, COLC_KEY:49, COLC:50, colcSave:51, colcSrvD:52, colcLoad:53, colParseColors:60, colCI:67, colcBusy:68, colFetchColors:69, colModel:82, colList:94, colTilt:116, colTile:125, colRow:135, BIND_MQ:147, colBinder:149, bindRO:167, bindNameH:168, COL_BACK:180, colBackFace:182, colCloudNag:186, COL_LAST:193, colOpen:194, colFB:294, colFilt:295, colUI:329, colBuild:330, colWelcome:345, renderCol:353, colVisible:371, colRefresh:372, ktShow:375, ktVis:382, colTrend:388
 
 ## js/35-stats.js  (121 linii)
 _KONTO → „Statystyki” (od 1.45): podsumowanie kolekcji liczone z D.entries / D.meta (tylko odczyt): wydatki i bilans, paczki (najlepsza / najgorsza),_
@@ -166,7 +166,7 @@ BF_KEY:2, MK:3, BF:4, mkSave:5, mkSet:6, BEST_MAX:7, bestAll:8, bestShort:13, be
 _WIEDZA: poradniki o TCG. Lewy spis jest przyklejony (sticky) i podświetla czytany poradnik._
 KW:5, kwObs:13, renderWiedza:14
 
-## js/99-main.js  (15 linii)
+## js/99-main.js  (17 linii)
 _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli, cloudBoot(), window.__ready. Ładowany ostatni._
 (brak deklaracji na najwyższym poziomie)
 

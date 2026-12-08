@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **1.91** — Link do karty: `?c=slug` otwiera od razu szczegóły tej karty; w szczegółach przycisk „🔗 Udostępnij kartę” (telefon: systemowe udostępnianie, komputer: kopiuje link).
 - **1.90** — Kolekcja, widok „Lista”: przy kartach, których nie masz, zamiast pustego miejsca jest wyszarzona cena „od €X” (najtańsza oferta na rynku) — od razu widać, ile kosztuje uzupełnienie.
 - **1.89** — Publiczne: pole „szukaj nicku” obok sortowania — filtruje profile w trakcie pisania (z ✕ do czyszczenia), „Brak profilu o takim nicku”, gdy nic nie pasuje.
 - **1.88** — Poprawka: w oknie Chmury (logowanie e-mailem) między polami E-mail i Hasło widniał napis „null” (`replaceChildren` dostawał `null`). Sprawdzone wszystkie zakładki, szczegóły karty i Ustawienia — nigdzie nie ma już „null/undefined/NaN”.

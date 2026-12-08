@@ -1,4 +1,4 @@
-# CO-GDZIE — główna dokumentacja techniczna (wersja 1.90)
+# CO-GDZIE — główna dokumentacja techniczna (wersja 1.91)
 
 > Przeczytałeś już `START-HERE.md`? Tu jest mapa projektu. Szukaj Ctrl+F po słowie (np. „wykres”, „cena”, `renderBest`). Dokładne numery linii wszystkich funkcji: `docs/INDEKS.md` (generowany: `python3 tools/make_index.py`). Historia zmian: `docs/CHANGELOG.md`.
 
@@ -72,7 +72,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `76-totop.js` | przycisk „na górę” |
 | `80-best.js` | zakładka „The Best”: `renderBest`, `bestAll`, `bestRow`, `sparkline`, filtry `bestFilters`, `MK` |
 | `82-wiedza.js` | zakładka „Wiedza”: poradniki w tablicy `KW` (gotowe: „Rodzaje ochrony kart” ze schematami SVG, „Rodzaje sleeves’ów”, „Sprzedaż kart: wycena i wysyłka”; style `.kw*` w `features.css`) |
-| `99-main.js` | START: `loadD`, `buildDB`, `restoreSettings`, pętla, `cloudBoot`, `window.__ready` |
+| `99-main.js` | START: `loadD`, `buildDB`, `restoreSettings`, pętla, `cloudBoot`, `window.__ready`; `?c=slug` otwiera szczegóły karty (1.91) |
 
 ## 4. Gdzie jest dana funkcja (najczęstsze)
 | Chcę zmienić / znaleźć | Miejsce |

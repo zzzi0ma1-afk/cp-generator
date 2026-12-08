@@ -275,6 +275,9 @@ function colOpen(c,opt){   // opt.art = przyciski zmiany okładki pod obrazkiem 
      tg();info.append(wb,tw)}
     // 1.63: „+ Dodaj do kolekcji” — przejście do formularza z wybraną kartą (pole Cena i wydania podpowiadają się same)
     if(!opt.art&&!opt.eid&&cur.slug&&typeof acPick==='function')info.append(el('button',{type:'button',class:'mini cdadd',text:'+ Dodaj do kolekcji',onclick:()=>{close();const tb=document.querySelector('.tab[data-tab="data"]');if(tb&&!tb.classList.contains('on'))tb.click();ktShow('add');acPick(cur);setTimeout(()=>{const p=$('dprice');if(p){p.focus();smoothEl($('dcard'),120)}},60)}}));
+    if(cur.slug){const sb=el('button',{type:'button',class:'mini cdshare',text:'🔗 Udostępnij kartę'});sb.onclick=()=>{const u=location.origin+location.pathname+'?c='+encodeURIComponent(cur.slug);
+      if(navigator.share)navigator.share({title:cur.name,text:cur.name+' — Cyberpunk TCG',url:u}).catch(()=>{});
+      else (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{sb.textContent='Skopiowano link ✓';setTimeout(()=>sb.textContent='🔗 Udostępnij kartę',1800)},()=>prompt('Link do karty:',u))};info.append(sb)}
     if(cur.slug)info.append(el('a',{class:'cdlink',href:'https://ripperdeck.gg/cards/'+cur.slug,target:'_blank',rel:'noopener',text:'ripperdeck.gg ↗'}));
     box.append(el('button',{type:'button',class:'cdx mini',title:'Zamknij (Esc)',text:'✕',onclick:close}),el('div',{class:'cdbody'},imgCol,info));
   }
