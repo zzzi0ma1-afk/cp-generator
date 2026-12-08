@@ -52,7 +52,7 @@
   .dform .dfields{grid-column:1;grid-row:1}
   .dform .dpreview{grid-column:2;grid-row:1;width:84px!important;margin:0!important}
   .dform .dpreview .th{width:84px!important;height:118px!important}
-  .dform .dpreview .tl{display:none}
+  .dform .dpreview>:not(.th){display:none}
   .dform .dfields .grid{grid-template-columns:1fr 1fr!important;gap:8px}
   .dform .dfields .grid .acwrap{grid-column:1/-1;order:-1}
   .dform .export{margin:10px 0 0!important}.dform .export .primary{width:100%;min-height:50px;font-size:18px}
@@ -85,6 +85,10 @@
   .bsrow .bst{font-size:15px;line-height:1.15}.bsrow .bsp{font-size:18px!important;line-height:1.15}
   .bsrow .bsg{height:50px}.bsrow .bsspark{height:50px!important}
   .bsgrp{padding:4px!important}
+  /* przyciski eksportu (PNG/MP4/GIF/APNG/WEBM/MOV) w siatce 2 kolumn */
+  [id^="exp-"]>.export{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+  [id^="exp-"]>.export>*{margin:0!important;width:100%;font-size:14px;padding:8px 6px;line-height:1.15;display:flex;align-items:center;justify-content:center;text-align:center}
+  [id^="exp-"]>.export>label:not(.filebtn){grid-column:1/-1;justify-content:flex-start;text-transform:none}
   /* liczniki TikTok: pola w 2 kolumnach zamiast jednej długiej */
   #tab-v2>.grid,#tab-intro>.grid,#tab-counter>.grid{grid-template-columns:1fr 1fr!important;gap:10px 8px}
   #tab-v2>.grid label,#tab-intro>.grid label,#tab-counter>.grid label{font-size:12.5px;min-width:0}

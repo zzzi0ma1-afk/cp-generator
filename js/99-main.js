@@ -7,7 +7,8 @@ loadD();buildDB();$('dpack').value=D.lastPack||1;showPrev(null);renderD();
   restoreSettings();
   readCounter();readIntro();readV2();readIcon();readPack();sizeLabels(scenes.pack);sizeLabels(scenes.counter);sizeLabels(scenes.intro);sizeLabels(scenes.v2);sizeLabels(scenes.icons);
   last=performance.now();requestAnimationFrame(loop);
-  if(SETT.tab){const tb=document.querySelector('.tab[data-tab="'+SETT.tab+'"]');if(tb&&!tb.classList.contains('on'))tb.click()}
+  {const go=new URLSearchParams(location.search).get('u')?'public':SETT.tab;   // ?u=… = link do profilu publicznego (1.54)
+   if(go){const tb=document.querySelector('.tab[data-tab="'+go+'"]');if(tb&&!tb.classList.contains('on'))tb.click()}}
   cloudBoot();
   window.__ready=true;
 })();

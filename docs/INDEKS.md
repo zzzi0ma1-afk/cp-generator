@@ -98,9 +98,9 @@ COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:13, colW
 _KONTO → „Statystyki” (od 1.45): podsumowanie kolekcji liczone z D.entries / D.meta (tylko odczyt): wydatki i bilans, paczki (najlepsza / najgorsza),_
 renderStats:3
 
-## js/36-account.js  (110 linii)
+## js/36-account.js  (125 linii)
 _KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publiczny, przycisk Zapisz), baner profilu (Statystyki, Kolekcja),_
-ACC_DEF:4, accGet:5, accSummary:11, accOwned:16, accAv:17, accStats:18, accBanner:26, accTabBtn:36, accImg:43, accRender:45, accPublish:70, pubCard:82, pubTry:93, renderPublic:94
+ACC_DEF:4, accGet:5, accSummary:11, accOwned:16, accAv:17, accStats:18, accBanner:26, accTabBtn:36, accImg:43, accRender:45, accPublish:70, pubLink:83, pubShare:84, pubCard:87, pubTry:99, renderPublic:100
 
 ## js/37-mobile.js  (86 linii)
 _1.50: wersja na telefon — dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy._
@@ -166,7 +166,7 @@ BF_KEY:2, MK:3, BF:4, mkSave:5, mkSet:6, BEST_MAX:7, bestAll:8, bestShort:13, be
 _WIEDZA: poradniki o TCG. Lewy spis jest przyklejony (sticky) i podświetla czytany poradnik._
 KW:5, kwObs:11, renderWiedza:12
 
-## js/99-main.js  (14 linii)
+## js/99-main.js  (15 linii)
 _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli, cloudBoot(), window.__ready. Ładowany ostatni._
 (brak deklaracji na najwyższym poziomie)
 

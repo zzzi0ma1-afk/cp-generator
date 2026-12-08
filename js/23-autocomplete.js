@@ -26,7 +26,7 @@ function acSearch(q){
 function showPrev(c,doFetch,ps){   // ps = wybrane wydanie (numer|zestaw) → okładka tego wydania (od 1.46)
   const p=$('dprev');p.textContent='';prevCard=c||null;
   if(!c){p.append(el('div',{class:'th'},el('span',{class:'ph',text:'?'})),el('div',{class:'tl',text:'podgląd karty'}));return}
-  p.append(thumb(c,{edit:true,fetch:!!doFetch,ps}),el('div',{class:'tl',text:'kliknij obraz, aby zmienić okładkę'}),el('div',{text:c.name}),c.pl?el('div',{class:'tl',text:c.pl}):null,
+  p.append(thumb(c,{edit:true,fetch:!!doFetch,ps}),el('div',{class:'tl',text:'kliknij obraz, aby zmienić okładkę'}),el('div',{text:c.name}),c.pl?el('div',{class:'tl',text:c.pl}):'',
     el('div',{class:'tl',text:(c.type?TYPE_PL[c.type]:'własna karta')+(c.cost!=null?' · '+c.cost+' €$':'')}),
     c.slug?el('a',{href:'https://ripperdeck.gg/cards/'+c.slug,target:'_blank',rel:'noopener',text:'ripperdeck.gg ↗'}):null);
 }
