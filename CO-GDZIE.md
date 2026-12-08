@@ -53,7 +53,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `32-data-backup.js` | eksport/import samego spisu (JSON/CSV), czyszczenie |
 | `33-chart.js` | wykres bilansu: `drawChart`, `chBuild`, zoom/przesuwanie, panel punktu `chShowPanel` |
 | `34-collection-art.js` | **dane**: `COL_BACK_SVG` (rewers karty, 1 długa linia — nie otwieraj) |
-| `34-collection.js` | Konto → podzakładka „Kolekcja”: `renderCol`, `colModel`, filtry `colFilt`, `colOpen` (szczegóły karty + wykres historii), `colTilt` |
+| `34-collection.js` | Konto → podzakładka „Kolekcja”: `renderCol`, `colModel`, filtry i sortowanie `colFilt` (Rarity, Typ, Zestaw / box `colSetsOf`, Sortuj `COL_SORTS`), Binder `colBinder`/`bindNameH`, `colOpen(c,{eid,art})` (szczegóły karty + wykres historii + przyciski okładki), kolory kart `COLC`/`colcLoad`, przełączanie podzakładek Konto `ktShow`/`ktVis`, `colTilt` |
 | `35-stats.js` | Konto → podzakładka „Statystyki”: `renderStats` (podsumowanie, paczki, najdroższe, rozkłady, kompletność, duplikaty) |
 | `40-scanner.js`, `41-scanner-video.js` | skaner zdjęć/kamery (Tesseract z CDN) i skaner nagrań |
 | `50-scene-pack-video.js` | zakładka „Wideo” (`renderPack`), **rejestr scen `scenes`**, obsługa zakładek (`TT_SUB`, `TAB_KEYS`), pętla `loop` |
@@ -172,8 +172,8 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 1. Znajdź plik w §3/§4; otwórz tylko jego (lub fragment: `grep -n`, `sed -n`). Nie otwieraj w całości plików z długimi liniami: `34-collection-art.js`, `51-pack-art.js`, `73-cm-data.js`, `20-cards-data.js`, `fonts.css`.
 2. Sprawdź, czy kod uruchamiany przy ładowaniu nie woła czegoś z pliku ładowanego później (§6).
 3. Elementy DOM tylko przez `el()`; okienka przez `askConfirm/askAlert/askThree` (nie `confirm/alert`); zapis przez `saveD()`.
-4. Składnia: `cat js/0*.js js/1*.js js/2*.js js/3*.js js/4*.js js/5*.js js/6*.js js/7*.js js/8*.js js/9*.js > /tmp/all.js && node --check /tmp/all.js`.
-5. Test: `NODE_PATH=/opt/npm-tools/node_modules node tools/smoke-test.js http://localhost:PORT/index.html` (strona z `python3 -m http.server`; sprawdza `__ready`, wersję, błędy konsoli i brakujące pliki); `tools/test-boxes-undo-chart.js` (boxy, cofanie, wykres; wymaga pliku `/tmp/ico.png`). Playwright jest w `/opt/npm-tools/node_modules` (tylko w środowisku Claude’a).
+4. Składnia (jeśli jest Node): `cat js/0*.js js/1*.js js/2*.js js/3*.js js/4*.js js/5*.js js/6*.js js/7*.js js/8*.js js/9*.js > /tmp/all.js && node --check /tmp/all.js`.
+5. Test: `NODE_PATH=/opt/npm-tools/node_modules node tools/smoke-test.js http://localhost:PORT/index.html` (strona z `python3 -m http.server`; sprawdza `__ready`, wersję, błędy konsoli i brakujące pliki); `tools/test-boxes-undo-chart.js` (boxy, cofanie, wykres; wymaga pliku `/tmp/ico.png`). Bez Node: uruchom `python -m http.server` w katalogu projektu, otwórz stronę i sprawdź konsolę, `window.__ready`, `APP_VER` oraz zmienioną funkcję.
 6. Zaktualizuj dokumentację (zasady w `START-HERE.md`).
 
 ## 12. Znane ograniczenia i problemy
@@ -188,7 +188,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 - Kółko myszy nad wykresem bilansu przybliża (nie przewija strony).
 
 ## 13. Wdrażanie
-GitHub Pages z gałęzi `main`, folder `/ (root)`. Wgrywanie: **Add file → Upload files** z **zawartością** rozpakowanego ZIP-a (razem z `.github` i `.nojekyll`), zachowując foldery — luźne pliki w katalogu głównym repozytorium (np. `80-best.js`) są ignorowane przez aplikację. Jeśli przeciągnięcie `.github` zawiedzie: **Create new file** z nazwą `.github/workflows/prices.yml`. Po wdrożeniu odśwież Ctrl+F5 (numer wersji w prawym dolnym rogu). Pierwsze uruchomienie automatu: Actions → „Ceny kart” → Run workflow. Adresy URL strony nie zależą od struktury (plik wejściowy: `index.html`).
+GitHub Pages z gałęzi `main`, folder `/ (root)`; publikacja („pages build and deployment”) uruchamia się sama po każdym commicie, ok. 1–2 min. Zalecane: `git pull` → zmiany → `git push origin main`. Ręczne wgrywanie (Add file → Upload files) tylko przeciągając **całe foldery** — luźne pliki trafiają do katalogu głównego i aplikacja ich nie ładuje (tak było przy 1.42 — strona pokazywała nową wersję, ale stary kod). `.github/workflows/prices.yml` i `.nojekyll` przez **Create new file** z pełną ścieżką. Automat „Ceny kart” wymaga Settings → Actions → General → Workflow permissions = **Read and write**; pierwsze uruchomienie: Actions → „Ceny kart” → Run workflow. Przeglądarka i GitHub Pages trzymają pliki do 10 min (`max-age=600`) — po wdrożeniu Ctrl+F5; `?v=APP_VER` w loaderze wymusza nowe JS/CSS po zmianie wersji.
 
 ## 14. Zasady, których AI musi przestrzegać
 - Nie zmieniaj niczego niezwiązanego z zadaniem; nie przepisuj całych plików bez potrzeby; zachowaj styl, wygląd i działanie.

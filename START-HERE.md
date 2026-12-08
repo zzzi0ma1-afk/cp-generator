@@ -1,6 +1,6 @@
 # START-HERE (czytaj pierwszy)
 
-**Projekt:** jednostronicowa aplikacja po polsku (czysty HTML/CSS/JS, bez bundlera, GitHub Pages) — generator banerów/liczników do filmów TikTok z paczek Cyberpunk 2077 TCG, wideo z otwierania paczki, skaner kart, spis i kolekcja kart z cenami, ranking „The Best”, wykresy cen. Dane: `localStorage` + opcjonalnie Firebase; ceny zapisuje codziennie automat GitHub Actions.
+**Projekt:** jednostronicowa aplikacja po polsku (czysty HTML/CSS/JS, bez bundlera, GitHub Pages) — generator banerów/liczników do filmów TikTok z paczek Cyberpunk 2077 TCG, wideo z otwierania paczki, skaner kart, spis i kolekcja kart z cenami, ranking „The Best”, wykresy cen. Dane: `localStorage` + opcjonalnie Firebase; ceny, historię cen, okładki wydań i kolory kart zapisuje codziennie automat GitHub Actions (`data/`, `js/73-cm-data.js` — nie edytować ręcznie).
 
 ## Kolejność pracy (obowiązkowa)
 1. Przeczytaj ten plik.
@@ -16,13 +16,13 @@
 - Wszystkie pliki JS to zwykłe skrypty o wspólnym zasięgu; nowy plik dopisz do listy `F` w `index.html` (kolejność ma znaczenie). Brak `import/export`.
 - Dane zapisuj przez `saveD()`; okienka przez `askConfirm/askAlert`. UI po polsku.
 - Każde wydanie: zwiększ `APP_VER` w `index.html` i dopisz wpis w `docs/CHANGELOG.md`.
-- Po zmianie sprawdź składnię i zależności; uruchom testy z `tools/` (komendy w `CO-GDZIE.md` §11). Nie deklaruj testów, których nie wykonałeś.
+- Po zmianie sprawdź składnię i zależności; sprawdź stronę w przeglądarce (konsola bez błędów, `window.__ready`, numer wersji) i — jeśli jest Node — testy z `tools/` (komendy w `CO-GDZIE.md` §11). Nie deklaruj testów, których nie wykonałeś.
 - Jeśli nie jesteś pewien — sprawdź kod, nie zgaduj.
 
-## Zasady zwracania plików
-- Zwracaj **tylko pliki zmienione lub nowe**, każdy **w całości** (nie fragmenty, nie opis zmian). Najlepiej w jednym ZIP, ze zachowaniem struktury folderów (np. `js/80-best.js`, `docs/CHANGELOG.md`). Pliki bez zmian pomijaj.
+## Jak oddawać zmiany
+- **Z dostępem do repozytorium (git):** commit + `git push origin main` (najpierw `git pull` — automat codziennie commituje dane). Strona aktualizuje się sama; po pushu sprawdź na żywo numer wersji i działanie zmiany.
+- **Bez dostępu (np. czat):** zwracaj **tylko pliki zmienione lub nowe**, każdy **w całości**, w jednym ZIP z zachowaniem folderów (np. `js/80-best.js`, `docs/CHANGELOG.md`). Właściciel wgrywa je przeciągając **foldery** (patrz `README.md`).
 - Na końcu podaj krótką listę: zmienione pliki, nowe pliki, najważniejsze zmiany, wynik sprawdzenia, nierozwiązane problemy.
-- (Wyjątek: jednorazowa reorganizacja 1.41 zwróciła cały projekt. Odtąd obowiązuje zasada powyżej.)
 
 ## Aktualizacja dokumentacji
 Aktualizuj `CO-GDZIE.md` tylko wtedy, gdy zmiana wpływa na informacje w nim zawarte:
