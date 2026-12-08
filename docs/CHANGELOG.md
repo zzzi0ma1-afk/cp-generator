@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **1.61** — Telefon: pierwsza wizyta z pustą kolekcją otwiera od razu Kolekcję z powitaniem (3 kroki) zamiast formularza „Dodaj”.
 - **1.60** — Odznaki w profilu: baner (Statystyki, Kolekcja) i profil publiczny pokazują „🏅 X/13 odznak” (`accSummary` liczy `bgn`/`bgt` z `stBadgeData` w `35-stats.js`; do Publicznych trafia po zapisaniu profilu). Publiczne: nowe sortowanie „Najwięcej odznak”.
 - **1.59** — Telefon, Kolekcja: „Pokaż nieposiadane” i „♥ Tylko lista życzeń” przeniesione do panelu „Filtry i sortowanie” (`.mfx` w `mobFilt`), więc karty zaczynają się wyżej. Poprawka: przycisk „Filtry” nie dubluje się po zmianie filtra.
 - **1.58** — PWA: `sw.js` (service worker) — telefon proponuje „Zainstaluj aplikację”, a strona otwiera się też bez internetu. Zawsze najpierw sieć (świeże wersje), kopia tylko gdy sieci brak; jedna kopia na plik (bez `?v=`), stare kopie kasowane przy zmianie nazwy `C`. Rejestracja w `37-mobile.js` (tylko http/https). Telefon: krótka wibracja po „+ Dodaj kartę”.

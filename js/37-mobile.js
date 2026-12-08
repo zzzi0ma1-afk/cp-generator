@@ -80,7 +80,7 @@ function mobFilters(){
 function mobInit(){
   mobBuild();mobFilters();mobSwipe();
   // pierwsza wizyta na telefonie: start w Kolekcji zamiast w liczniku TikTok
-  try{if(MOB_MQ.matches&&!SETT.tab)mobTab('data')}catch(e){}
+  try{if(MOB_MQ.matches&&!SETT.tab){mobTab('data');if(!D.entries.length)ktShow('col')}}catch(e){}   // pusta kolekcja → powitanie z 3 krokami
   for(const id of ['kt-col','bsf','tab-best']){const n=$(id);if(n)new MutationObserver(mobFilters).observe(n,{childList:true})}
   // opisy pod zakładkami: stuknięcie rozwija / zwija
   document.addEventListener('click',e=>{const p=e.target.closest('.panel>p.sub,.ktp>p.sub');if(p&&MOB_MQ.matches)p.classList.toggle('mopen')});
