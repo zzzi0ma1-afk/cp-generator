@@ -139,7 +139,7 @@ function colRow(c,M){
     el('div',{class:'nm'},(rk&&RPATH[rk])?rarEl({rar:rk}):null,colWish()[k]?el('span',{class:'cc-wl',text:'♥ '}):null,c.name,c.pl?el('small',{text:c.pl}):null),
     el('span',{class:'tl crt',text:(c.type?TYPE_PL[c.type]:'—')+(c.cost!=null?' · '+c.cost:'')+(nv?' · ◈ '+nv:'')}),
     el('b',{class:'crn'+(o?' pos':''),text:o?'×'+o.n:'—'}),
-    el('span',{class:'crv',text:o?money(o.sum):''}));
+    o?el('span',{class:'crv',text:money(o.sum)}):(()=>{const p=colMinPrice(c);return el('span',{class:'crv crvm',title:'najtańsza oferta na rynku',text:p!=null?'od '+money(p):''})})());
   r.onclick=()=>colOpen(c);r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();colOpen(c)}};
   return r;
 }
