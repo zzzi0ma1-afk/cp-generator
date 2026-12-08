@@ -19,7 +19,7 @@ function cloudStop(){CL.on=false;(CL.unsub||[]).forEach(f=>f());CL.unsub=[]}
 async function cloudStart(cfg){
   await fbLoad();if(!firebase.apps.length)firebase.initializeApp(cfg);
   CL.auth=firebase.auth();CL.db=firebase.firestore();
-  CL.auth.onAuthStateChanged(u=>{CL.user=u;if(u)cloudListen();else{cloudStop();cmsg('Niezalogowano w chmurze.')}});
+  CL.auth.onAuthStateChanged(u=>{CL.user=u;try{if(u)localStorage.setItem('cp_cl_u','1');else localStorage.removeItem('cp_cl_u')}catch(e){}const ng=document.querySelector('.clnag');if(u&&ng)ng.remove();if(u)cloudListen();else{cloudStop();cmsg('Niezalogowano w chmurze.')}});
 }
 function cloudListen(){
   cloudStop();CL.root=CL.db.collection('users').doc(CL.user.uid);CL.on=true;CL.snap={};CL.synced=false;CL.dirty=false;CL.pushing=false;CL.last={e:{},a:{},m:null,s:null};CL.unsub=[];

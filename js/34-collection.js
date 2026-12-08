@@ -179,6 +179,14 @@ const COL_BACK='',COL_BACK_VARIANT='yellow';   // 1.47: zwykłe karty = żółty
 function colBackFace(c){const w=el('div',{class:'cdbkf'});w.innerHTML=COL_BACK_SVG[c&&c.type==='legends'?'dark':COL_BACK_VARIANT]||COL_BACK_SVG.yellow;return w}
 
 // widok szczegółów + przełączanie wariantów
+// 1.62: kolekcja tylko w przeglądarce (≥5 kart, bez logowania) → prośba o zalogowanie w Chmurze; „✕” chowa na 14 dni
+function colCloudNag(){
+  if(D.entries.length<5||(typeof CL!=='undefined'&&CL.user)||localStorage.getItem('cp_cl_u')||(COLS.nag&&Date.now()-COLS.nag<14*864e5))return null;
+  const x=el('button',{type:'button',class:'clnx',title:'Przypomnij za 2 tygodnie','aria-label':'Zamknij',text:'✕',onclick:()=>{COLS.nag=Date.now();colSave();n.remove()}});
+  const n=el('div',{class:'clnag'},el('span',{class:'clni',text:'☁'}),el('div',{},el('b',{text:'Twoja kolekcja jest tylko w tej przeglądarce'}),el('p',{text:'Wyczyszczenie danych lub zmiana telefonu = utrata kart. Zaloguj się w Chmurze — kolekcja zapisze się na koncie i będzie też na komputerze.'}),
+    el('button',{type:'button',class:'mini',text:'☁ Zaloguj się w Chmurze',onclick:()=>$('cloudbtn').click()})),x);
+  return n;
+}
 let COL_LAST=[];   // 1.52: karty widoczne w Kolekcji (kolejność jak na ekranie) — do przewijania szczegółów palcem
 function colOpen(c,opt){   // opt.art = przyciski zmiany okładki pod obrazkiem (z „Dodaj karty”), opt.eid = wpis w spisie (okładka tylko dla niego)
   opt=opt||{};const M=colModel();let cur=c,ed=null,art=null,artMsg=null;   // ed = klucz wydania (numer|zestaw) albo null = widok całej karty
@@ -337,6 +345,7 @@ function colWelcome(){
 function renderCol(){
   if(!colUI)colBuild();
   {const old=$('kt-col').querySelector(':scope>.accban');if(old)old.remove();const bn=typeof accBanner==='function'&&accBanner({fold:true});if(bn)$('kt-col').prepend(bn)}   // 1.49: baner profilu nad kartami (strzałka chowa)
+  {const o=$('kt-col').querySelector(':scope>.clnag');if(o)o.remove();const n=colCloudNag();if(n)$('kt-col').prepend(n)}   // 1.62: przypomnienie o Chmurze
   const M=colModel(),a=colList(M),g=colUI.grid;COL_LAST=a;g.textContent='';g.className='colgrid'+(COLS.view==='list'?' list':COLS.view==='binder'?' bind':'');
   const ownedU=Object.keys(M.own).length,total=DB.length,pieces=D.entries.length;
   colUI.stat.textContent='Posiadasz '+ownedU+' z '+total+' unikalnych kart ('+pieces+' szt. łącznie). Widoczne: '+a.length+'.';

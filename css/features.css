@@ -379,3 +379,7 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 @media(max-width:640px){.stbadges{grid-template-columns:repeat(3,1fr);gap:6px}.stbg{padding:8px 4px}.stbi{font-size:22px}.stbg b{font-size:12.5px;line-height:1.15}.stbg small{font-size:11px}}
 .cc-w.hit{color:#39ff6a;text-shadow:0 0 6px rgba(0,0,0,.9),0 0 12px rgba(57,255,106,.8)}
 .cdwt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:#9d946f;flex-direction:row!important}.cdwt input{width:100px}.cdwt .tl{margin:0;text-transform:none}
+/* 1.62: przypomnienie o Chmurze w Kolekcji */
+.clnag{position:relative;display:flex;gap:14px;align-items:flex-start;margin:0 0 14px;padding:12px 40px 12px 14px;border:1px solid #39c2ff;background:linear-gradient(135deg,rgba(57,194,255,.1),rgba(10,2,4,0) 70%)}
+.clni{font-size:28px;line-height:1;color:#39c2ff}.clnag b{color:#9fe1ff;font-size:16px}.clnag p{margin:3px 0 8px;font-size:14px;opacity:.75;line-height:1.35}
+.clnx{position:absolute;top:6px;right:6px;width:30px;height:30px;min-height:0!important;padding:0;background:transparent;border:0;color:#9fe1ff;font-size:16px;clip-path:none}
