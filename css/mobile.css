@@ -86,6 +86,8 @@
   .bsrow .bst{font-size:15px;line-height:1.15}.bsrow .bsp{font-size:18px!important;line-height:1.15}
   .bsrow .bsg{height:50px}.bsrow .bsspark{height:50px!important}
   .bsgrp{padding:4px!important}
+  /* pasek odtwarzania: czas nie wypycha strony na małych telefonach */
+  .bar{gap:8px}.bar input[type=range]{min-width:0}.bar .tm{min-width:0;font-size:13px;white-space:nowrap}.bar button{padding:6px 10px}
   /* przyciski eksportu (PNG/MP4/GIF/APNG/WEBM/MOV) w siatce 2 kolumn */
   [id^="exp-"]>.export{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
   [id^="exp-"]>.export>*{margin:0!important;width:100%;font-size:14px;padding:8px 6px;line-height:1.15;display:flex;align-items:center;justify-content:center;text-align:center}
