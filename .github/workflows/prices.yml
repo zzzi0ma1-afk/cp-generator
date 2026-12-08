@@ -36,6 +36,9 @@ jobs:
       - name: Dopisz historię cen
         run: python3 tools/update_history.py js/73-cm-data.js data/price-history.json
 
+      - name: Ceny The Best z ripperdeck.gg
+        run: python3 tools/update_market.py js/20-cards-data.js data/market-rd.json || echo "ripperdeck.gg - pominięto (strona nie odpowiada)"
+
       - name: Uzupełnij kolory kart
         run: python3 tools/update_colors.py js/20-cards-data.js data/card-colors.json || echo "Kolory - pominięto (strona nie odpowiada)"
 
@@ -43,7 +46,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add js/73-cm-data.js data/price-history.json data/card-colors.json
+          git add js/73-cm-data.js data/price-history.json data/card-colors.json data/market-rd.json
           if git diff --cached --quiet; then
             echo "Bez zmian cen - nic do zapisania"
           else

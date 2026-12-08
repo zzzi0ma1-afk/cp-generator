@@ -1,4 +1,4 @@
-# CO-GDZIE — główna dokumentacja techniczna (wersja 1.43)
+# CO-GDZIE — główna dokumentacja techniczna (wersja 1.44)
 
 > Przeczytałeś już `START-HERE.md`? Tu jest mapa projektu. Szukaj Ctrl+F po słowie (np. „wykres”, „cena”, `renderBest`). Dokładne numery linii wszystkich funkcji: `docs/INDEKS.md` (generowany: `python3 tools/make_index.py`). Historia zmian: `docs/CHANGELOG.md`.
 
@@ -23,9 +23,10 @@ CO-GDZIE.md                ten plik (główna dokumentacja)
 assets/images/             rewers-ciemny.svg, rewers-zolty.svg (grafiki referencyjne; kod ich NIE ładuje — te same rewersy są wbudowane w js/34-collection-art.js)
 css/                       fonts.css (base64, nie edytować), base.css, features.css
 data/price-history.json    historia cen (zapisuje automat; nie edytować ręcznie)
+data/market-rd.json        ceny wydań z ripperdeck.gg {d, m:{slug:[[zestaw,numer,rarity,€],…]}} dla The Best (zapisuje automat; nie edytować ręcznie)
 data/card-colors.json      kolory kart {d, c:{slug:[kolory]}} (uzupełnia automat; nie edytować ręcznie)
 docs/                      INDEKS.md (generowany), CHANGELOG.md
-tools/                     make_cm_data.py, update_history.py, update_colors.py, make_index.py, smoke-test.js, test-boxes-undo-chart.js
+tools/                     make_cm_data.py, update_history.py, update_colors.py, update_market.py, make_index.py, smoke-test.js, test-boxes-undo-chart.js
 js/                        kod aplikacji (tabela niżej)
 js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 ```
@@ -121,7 +122,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 |---|---|
 | lista kart, typy, koszty | wbudowane `CARDS_RAW` (`20-cards-data.js`) + karty własne (`cp_cards_extra`) |
 | okładki | własne → `ARTS` (Supabase storage, adres `ART` w `20-cards-data.js`) → strona karty na ripperdeck.gg |
-| ceny, wydania, rarity (tryb `rd`) | strony `ripperdeck.gg/cards/<slug>`; `fetchHtml` próbuje bezpośrednio, potem proxy `api.allorigins.win`, `corsproxy.io` |
+| ceny, wydania, rarity (tryb `rd`) | The Best: `data/market-rd.json` (automat, `mkSrvLoad`), ręcznie i przy dodawaniu karty: strony `ripperdeck.gg/cards/<slug>`; `fetchHtml` próbuje bezpośrednio, potem proxy `api.allorigins.win`, `corsproxy.io` |
 | ceny (tryb `cm`) | `downloads.s3.cardmarket.com/productCatalog/` (`price_guide_23.json`, `products_singles_23.json`); wbudowany stan `73-cm-data.js` + próba świeżego pobrania (`cmLiveStart`) |
 | historia cen | `data/price-history.json` (automat) + lokalnie `PH` |
 | kolory kart | `data/card-colors.json` (automat, `tools/update_colors.py` z `cyberpunktcg.com/cards/<slug>`) wczytywany przez `colcLoad` (`34-collection.js`) → `cp_colors_v1`; brakujące ręcznie: ⚙ Ustawienia → „Pobierz brakujące kolory kart” (`colFetchColors`) |
@@ -129,7 +130,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | OCR | Tesseract.js 5.1.1 z `cdn.jsdelivr.net` (`40-scanner.js`) |
 | konta/chmura | Firebase (SDK z `gstatic.com`; projekt `zzzi0ma1-cp-generator`; konfiguracja `FB_DEFAULT` w `70-cloud.js`) |
 
-**Automat** `.github/workflows/prices.yml` (codziennie 05:30 UTC, ręcznie: Actions → „Ceny kart” → Run workflow): pobiera 2 pliki Cardmarket → `tools/make_cm_data.py` zapisuje `js/73-cm-data.js` → `tools/update_history.py` dopisuje `data/price-history.json` → `tools/update_colors.py` uzupełnia `data/card-colors.json` (tylko brakujące karty) → commit. Wymaga: Settings → Actions → General → Workflow permissions = **Read and write**.
+**Automat** `.github/workflows/prices.yml` (codziennie 05:30 UTC, ręcznie: Actions → „Ceny kart” → Run workflow): pobiera 2 pliki Cardmarket → `tools/make_cm_data.py` zapisuje `js/73-cm-data.js` → `tools/update_history.py` dopisuje `data/price-history.json` → `tools/update_market.py` zapisuje `data/market-rd.json` (ceny The Best z ripperdeck.gg) → `tools/update_colors.py` uzupełnia `data/card-colors.json` (tylko brakujące karty) → commit. Wymaga: Settings → Actions → General → Workflow permissions = **Read and write**.
 
 ## 9. Model danych (localStorage)
 | Klucz | Zawartość |

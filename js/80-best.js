@@ -78,7 +78,7 @@ function renderBest(){
   if(typeof shStatus==='function')shStatus();
   if(typeof cmEnsureMK==='function')cmEnsureMK();{const s=$('bssrc');if(s)s.textContent=psrcName()}
   const all=bestAll(),items=bestItems(all),list=$('bslist');list.textContent='';bestFilters(all);
-  if(!Object.keys(MK).length){list.append(el('p',{class:'tl',text:'Brak cen kart. Kliknij „Pobierz ceny wszystkich kart” (ok. 150 stron, potrwa kilka minut; robisz to raz, potem wystarczy „Odśwież ceny kart”).'}));$('bsmore').style.display='none';return}
+  if(!Object.keys(MK).length){list.append(el('p',{class:'tl',text:mkSrvD?'Brak cen kart. Kliknij „Pobierz ceny wszystkich kart”.':'Wczytuję ceny kart z serwera… (jeśli się nie pojawią, kliknij „Pobierz ceny wszystkich kart”)'}));$('bsmore').style.display='none';return}
   const n=Math.min(BF.n,BEST_MAX,items.length);
   if(n){const bx=el('div',{class:'bsbox'});for(let g=0;g<n;g+=BEST_STEP){const grp=el('div',{class:'bsgrp'});items.slice(g,Math.min(g+BEST_STEP,n)).forEach((it,j)=>grp.append(bestRow(it,g+j)));bx.append(grp)}list.append(bx)}
   if(!items.length)list.append(el('p',{class:'tl',text:'Żadna karta nie pasuje do filtrów.'}));
@@ -97,3 +97,27 @@ $('bsref').onclick=()=>{
   bestFetch(slugs.map(s=>bySlug[s]),'Odświeżam ceny');
 };
 $('bsmore').onclick=()=>{BF.n=Math.min(BEST_MAX,BF.n+BEST_STEP);renderBest()};
+// --- 1.44: ceny The Best (tryb ripperdeck.gg) z serwera: data/market-rd.json zapisuje automat raz dziennie (tools/update_market.py),
+// więc ranking jest od razu, także po wyczyszczeniu pamięci przeglądarki; przyciski „Pobierz/Odśwież” zostają do ręcznego odświeżenia.
+// Lokalne dane nowsze niż plik (ręczne odświeżenie) nie są nadpisywane. Plik zasila też rarity w trybie Cardmarket (rdMk).
+var mkSrvD='';   // var: renderBest może go czytać zanim ta linia się wykona
+async function mkSrvLoad(){
+  if(location.protocol==='file:')return false;
+  let j;try{const r=await fetch('data/market-rd.json?v='+APP_VER+'&h='+Math.floor(Date.now()/36e5),{cache:'no-cache'});if(!r.ok)return false;j=await r.json()}catch(e){return false}
+  if(!j||!j.m||!j.d)return false;
+  const T=Date.parse(j.d+'T06:00:00Z')||Date.now(),rd=psrc()==='rd',store=rd?MK:(()=>{try{return JSON.parse(localStorage.getItem(MK_KEYS.rd)||'{}')||{}}catch(e){return{}}})();
+  let n=0;
+  for(const[slug,l]of Object.entries(j.m)){
+    if(!bySlug[slug]||!Array.isArray(l)||!l.length)continue;
+    const cur=store[slug];if(cur&&cur.t>=T)continue;
+    store[slug]={t:T,l};n++;
+    const ll=l.map(x=>({set:x[0],num:x[1],rar:x[2],eur:x[3]}));
+    try{numIdxAdd(slug,ll)}catch(e){}
+    {const d=pickDefaultPrinting(ll),k=d&&rarKey(d.rar);if(k)setRar(slug,k)}
+  }
+  mkSrvD=j.d;
+  if(n){if(rd)mkSave();else{try{localStorage.setItem(MK_KEYS.rd,JSON.stringify(store))}catch(e){}if(typeof _rdm!=='undefined')_rdm=null;try{cmFillMK()}catch(e){}}}   // tryb Cardmarket: rarity z nowych danych ripperdeck
+  try{renderBest()}catch(e){}
+  return true;
+}
+mkSrvLoad();
