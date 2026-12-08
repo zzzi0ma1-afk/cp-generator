@@ -85,6 +85,7 @@ function renderBest(){
   if(!Object.keys(MK).length){list.append(el('p',{class:'tl',text:mkSrvD?'Brak cen kart. Kliknij „Pobierz ceny wszystkich kart”.':'Wczytuję ceny kart z serwera… (jeśli się nie pojawią, kliknij „Pobierz ceny wszystkich kart”)'}));$('bsmore').style.display='none';return}
   const n=Math.min(BF.n,BEST_MAX,items.length);
   if(n){const bx=el('div',{class:'bsbox'});for(let g=0;g<n;g+=BEST_STEP){const grp=el('div',{class:'bsgrp'});items.slice(g,Math.min(g+BEST_STEP,n)).forEach((it,j)=>grp.append(bestRow(it,g+j)));bx.append(grp)}list.append(bx)}
+  try{const mv=bestMovers(items);if(mv)list.append(mv)}catch(e){console.error(e)}
   if(!items.length)list.append(el('p',{class:'tl',text:'Żadna karta nie pasuje do filtrów.'}));
   const more=$('bsmore');more.style.display=(n<items.length&&n<BEST_MAX)?'':'none';more.textContent='Pokaż więcej ('+n+'/'+Math.min(BEST_MAX,items.length)+')';
 }
@@ -125,3 +126,14 @@ async function mkSrvLoad(){
   return true;
 }
 mkSrvLoad();
+
+// 2.06: „Ruchy cen — 7 dni”: karty (z bieżących filtrów, od €0.50), które najbardziej podrożały / potaniały; klik = szczegóły karty
+function bestMovers(items){
+  const cut=Date.now()-7*864e5,res=[];
+  items.forEach(it=>{if(it.eur<.5)return;const h=shHist(it.slug,it.set,it.num,it.eur,PH[it.slug+'|'+it.num+'|'+it.set])||[];if(h.length<2)return;
+    let o=null;for(const x of h){if(x[0]<=cut)o=x[1];else break}if(o==null)o=h[0][1];const l=h[h.length-1][1];if(!(o>0)||o===l)return;res.push({it,o,l,pc:(l-o)/o*100})});
+  if(!res.length)return null;
+  const up=res.filter(x=>x.pc>0).sort((a,b)=>b.pc-a.pc).slice(0,3),dn=res.filter(x=>x.pc<0).sort((a,b)=>a.pc-b.pc).slice(0,3);
+  const row=x=>{const r=el('div',{class:'strow stmrow',role:'button',tabindex:'0'},el('span',{text:x.it.c.name}),el('span',{class:'tl',text:money(x.o)+' → '+money(x.l)}),el('b',{class:x.pc>0?'pos':'neg',text:(x.pc>0?'▲ +':'▼ −')+Math.abs(x.pc).toFixed(0)+'%'}));r.onclick=()=>colOpen(x.it.c);return r};
+  return el('div',{class:'stcard bsmov'},el('div',{class:'stct',text:'Ruchy cen — 7 dni'}),el('div',{class:'tl',text:'Karty z bieżących filtrów (od €0.50), wg historii cen z serwera.'}),
+    up.length?el('div',{class:'stsub',text:'Najbardziej podrożały'}):null,...up.map(row),dn.length?el('div',{class:'stsub',text:'Najbardziej potaniały'}):null,...dn.map(row))}

@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **2.06** — Rynek: pod rankingiem karta „Ruchy cen — 7 dni” — 3 karty, które najbardziej podrożały, i 3, które najbardziej potaniały (z bieżących filtrów, od €0.50, wg historii z serwera); klik = szczegóły (`bestMovers`).
 - **2.05** — Profil: gdy konto jest publiczne i zalogowane w Chmurze, pod „Konto publiczne” przycisk „🔗 Udostępnij mój profil” (link `?u=`; telefon: systemowe udostępnianie).
 - **2.04** — Telefon: przycisk „Szukaj” na klawiaturze w wyszukiwarkach Kolekcji, Publicznych i spisu chowa klawiaturę (wyniki filtrują się już w trakcie pisania).
 - **2.03** — Rynek: przy kartach, których nie masz, przycisk „♡ do listy życzeń” (drugi klik usuwa) — dopisanie do listy prosto z rankingu.
