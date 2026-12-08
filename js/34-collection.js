@@ -326,7 +326,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&colDD&&!document.qu
 let colUI=null;
 function colBuild(){
   const root=$('kt-col');root.textContent='';
-  const q=el('input',{type:'text',placeholder:'szukaj karty (nazwa)',value:COLS.q,'aria-label':'Szukaj w kolekcji'});
+  const q=el('input',{type:'text',autocapitalize:'off',spellcheck:'false',enterkeyhint:'search',placeholder:'szukaj karty (nazwa)',value:COLS.q,'aria-label':'Szukaj w kolekcji'});
   q.addEventListener('input',()=>{COLS.q=q.value;COLS.page=0;colSave();renderCol()});
   const miss=el('input',{type:'checkbox'});miss.checked=!!COLS.miss;
   miss.onchange=()=>{COLS.miss=miss.checked;COLS.page=0;colSave();renderCol()};

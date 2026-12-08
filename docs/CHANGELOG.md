@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **1.74** — Telefon: klawiatura pokazuje „Dalej” w polu Karta, „Gotowe” w polu Cena i „Szukaj” w wyszukiwarkach; nazwy kart nie są poprawiane przez autokorektę ani zaczynane wielką literą.
 - **1.73** — Telefon, „Dodaj karty”: tytuł wykresu bilansu nie nachodzi na wartość (krótki napis przy wąskim ekranie), podpowiedź pod wykresem mówi o dotyku zamiast o kółku myszy, przyciski widoku spisu (Wg boxów / paczek / Lista / Wg kart) w równej siatce 2×2.
 - **1.72** — Telefon: systemowy przycisk/gest „Wstecz” zamyka otwarte okno (szczegóły karty, ustawienia, Chmura, wykres ceny…) i arkusz „Więcej”, zamiast wychodzić ze strony; przesuwanie między kartami nie dokłada kroków historii (`history.pushState` + `popstate` w `37-mobile.js`).
 - **1.71** — Poprawka: po ponownym otwarciu strony na podzakładce „Profil” ekran był pusty (Profil nie rysował się przy starcie; `colRefresh` obsługuje teraz też `acc`).
