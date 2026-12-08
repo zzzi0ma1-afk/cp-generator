@@ -17,7 +17,7 @@ function drawChart(){
   const A=$('chA').checked,R=$('chR').checked,B0=chBuild(),RT=B0.RT,marks=B0.marks;
   const series=B0.all.filter(S=>S.m==='a'?A:R);CHT.S=B0.all;CHT.meta=B0.meta;CHT.geo=null;
   const rb=$('chreset');
-  x.font='13px Rajdhani,sans-serif';x.fillStyle='#f3ecd0';x.fillText('Bilans sesji (zł): paczka spada o swój koszt, każda karta podnosi o swoją cenę'+(A&&R?' · ciągła: z dodania, przerywana: po odświeżeniu':R?' · ceny po odświeżeniu':''),10,16);
+  x.font='13px Rajdhani,sans-serif';x.fillStyle='#f3ecd0';x.fillText(W<560?'Bilans sesji (zł)':'Bilans sesji (zł): paczka spada o swój koszt, każda karta podnosi o swoją cenę'+(A&&R?' · ciągła: z dodania, przerywana: po odświeżeniu':R?' · ceny po odświeżeniu':''),10,16);
   if(!series.length||D.entries.length<1){x.globalAlpha=.6;x.fillText(series.length?'Dodaj karty, aby zobaczyć wykres.':'Zaznacz, które ceny pokazać na wykresie.',10,40);CHT.sel=null;CHT.N=0;chClosePanel();if(rb)rb.style.display='none';return}
   const N=series[0].pts.length;
   if(CHT.N!==N){CHT.N=N;CHT.v0=0;CHT.v1=N-1;CHT.sel=CHT.sel&&CHT.meta.some(m=>m.key===CHT.sel.key)?CHT.sel:null}

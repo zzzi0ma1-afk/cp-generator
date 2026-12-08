@@ -107,3 +107,7 @@
   #kwnav::-webkit-scrollbar{display:none}
 }
 @keyframes mswl{from{transform:translateX(-30%);opacity:.4}}@keyframes mswr{from{transform:translateX(30%);opacity:.4}}
+
+/* 1.73: podpowiedź wykresu bilansu — wersja dotykowa */
+@media(max-width:640px){.chhint{font-size:0!important}.chhint::after{content:'szczypnij: przybliż · przeciągnij: przesuń · dotknij punktu: szczegóły';font-size:13px}}
+@media(max-width:640px){.seg:has(>[data-dv]){display:grid!important;grid-template-columns:1fr 1fr;gap:6px}.seg:has(>[data-dv])>button{margin:0;width:100%;padding-left:4px;padding-right:4px;white-space:nowrap;font-size:14px}}
