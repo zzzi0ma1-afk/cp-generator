@@ -83,3 +83,6 @@ function mobInit(){
   document.addEventListener('click',e=>{const p=e.target.closest('.panel>p.sub,.ktp>p.sub');if(p&&MOB_MQ.matches)p.classList.toggle('mopen')});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mobInit);else mobInit();
+// PWA: rejestracja service workera (tylko http/https, nie z dysku) + krótka wibracja po dodaniu karty na telefonie
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+document.addEventListener('click',e=>{if(e.target.closest('#dadd')&&MOB_MQ.matches&&navigator.vibrate)try{navigator.vibrate(12)}catch(x){}});

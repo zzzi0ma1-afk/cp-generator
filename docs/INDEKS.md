@@ -102,7 +102,7 @@ renderStats:3, stBadges:64
 _KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publiczny, przycisk Zapisz), baner profilu (Statystyki, Kolekcja),_
 ACC_DEF:4, accGet:5, accSummary:11, accOwned:16, accAv:17, accStats:18, accProg:27, accBanner:30, accTabBtn:40, accImg:47, accRender:49, accPublish:74, pubLink:87, pubShare:88, pubCard:91, pubTry:103, renderPublic:104
 
-## js/37-mobile.js  (86 linii)
+## js/37-mobile.js  (89 linii)
 _1.50: wersja na telefon — dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy._
 MOB_MQ:4, MOB_IC:5, MOB_TABS:12, MOB_TOOLS:13, mobTab:14, mobCur:15, mobSync:16, mobSheet:27, mobBuild:28, MOB_KT:53, mobSwipe:54, mobFilt:64, mobFilters:73, mobInit:77
 

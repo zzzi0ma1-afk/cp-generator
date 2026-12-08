@@ -1,4 +1,4 @@
-# CO-GDZIE — główna dokumentacja techniczna (wersja 1.57)
+# CO-GDZIE — główna dokumentacja techniczna (wersja 1.58)
 
 > Przeczytałeś już `START-HERE.md`? Tu jest mapa projektu. Szukaj Ctrl+F po słowie (np. „wykres”, „cena”, `renderBest`). Dokładne numery linii wszystkich funkcji: `docs/INDEKS.md` (generowany: `python3 tools/make_index.py`). Historia zmian: `docs/CHANGELOG.md`.
 
@@ -105,7 +105,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 - Układ strony, zakładki, panele, pola, scena: `css/base.css`.
 - Style funkcji (boxy, rarity, skaner, The Best `.bs*`, Kolekcja `.col*`/`.cd*`, wykres `.chpanel`, okno Chmura `.cl-*`, stopka): `css/features.css`.
 - Wygląd na telefonie (dolny pasek, arkusz Więcej, zwijane filtry, nadpisania układu): `css/mobile.css` + `js/37-mobile.js`.
-- PWA: `manifest.webmanifest`, ikony `assets/images/icon-192.png`/`icon-512.png` (meta w `<head>` `index.html`).
+- PWA: `sw.js` (service worker: najpierw sieć, kopia offline; przy zmianie strategii zmień nazwę cache `C`), `manifest.webmanifest`, ikony `assets/images/icon-192.png`/`icon-512.png` (meta w `<head>` `index.html`).
 - Czcionki: `css/fonts.css` (nie ruszać).
 - Wygląd na canvasie (liczniki, intro, ikony, paczka): kod rysujący w `10…14-scene-*.js`, `50-scene-pack-video.js`, `51-pack-open.js` (nie CSS).
 - Wygląd wiersza karty: `entryRow` + `features.css`.
