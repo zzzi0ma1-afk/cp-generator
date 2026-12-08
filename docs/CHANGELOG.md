@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **1.64** — Binder: przesunięcie palcem po stronie zmienia stronę (lewo = następna, prawo = poprzednia), jak kartkowanie prawdziwego bindera; przyciski ◀ ▶ zostają.
 - **1.63** — Szczegóły karty (otwarte z Kolekcji / Rynku): przycisk „+ Dodaj do kolekcji” — przechodzi do „Dodaj karty” z tą kartą już wybraną (cena i wydania podpowiadają się same, kursor w polu Cena; `acPick`).
 - **1.62** — Kolekcja: gdy masz ≥5 kart i nie jesteś zalogowany w Chmurze, nad kartami pojawia się niebieska prośba „Twoja kolekcja jest tylko w tej przeglądarce” z przyciskiem „☁ Zaloguj się w Chmurze”; ✕ chowa ją na 14 dni (`colCloudNag`, `COLS.nag`). Po zalogowaniu znika od razu i nie pojawia się (znacznik `cp_cl_u` w `70-cloud.js`).
 - **1.61** — Telefon: pierwsza wizyta z pustą kolekcją otwiera od razu Kolekcję z powitaniem (3 kroki) zamiast formularza „Dodaj”.

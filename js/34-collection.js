@@ -159,6 +159,9 @@ function colBinder(a,M,g){
   const bd=el('div',{class:'binder'},el('div',{class:'bsheet'},half(part.slice(0,HP),'l'),el('div',{class:'bgap'}),half(part.slice(HP,BIND_PER),'r')),
     el('div',{class:'bfoot'},prev,el('span',{class:'bpn',text:'Strona '+(COLS.page+1)+' / '+pages}),next));
   g.append(bd);bindNameH(bd,M.cards);
+  // 1.64: przesunięcie palcem po stronie Bindera = następna / poprzednia strona
+  {const sh=bd.querySelector('.bsheet');let sx=0,sy=0,st=0;sh.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
+   sh.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st<600&&Math.abs(dx)>60&&Math.abs(dy)<Math.abs(dx)*.5){e.stopPropagation();go(dx<0?1:-1)}})}
 }
 // wysokość pola tytułu w Binderze = wysokość najdłuższej nazwy (ze wszystkich kart, więc nie skacze między stronami); liczona ponownie przy zmianie szerokości
 let bindRO=null,bindW=0;
