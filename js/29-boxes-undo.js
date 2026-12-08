@@ -5,7 +5,7 @@ function pushUndo(label){UNDO.push({label,e:JSON.stringify(D.entries),m:JSON.str
 function updUndo(){const b=$('dundo');if(b){b.disabled=!UNDO.length;b.title=UNDO.length?'Cofnij: '+UNDO[UNDO.length-1].label:'Nic do cofnięcia'}}
 function undo(){const u=UNDO.pop();if(!u)return;D.entries=JSON.parse(u.e);D.meta=JSON.parse(u.m);saveD();renderD();updUndo();dMsg('Cofnięto: '+u.label)}
 $('dundo').onclick=undo;
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='z'||e.key==='Z')&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||'')&&document.querySelector('#tab-data.on')){e.preventDefault();undo()}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='z'||e.key==='Z')&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||'')&&document.querySelector('#tab-data.on')&&!$('kt-add').hidden){e.preventDefault();undo()}});
 const bxs=()=>D.meta._boxes||(D.meta._boxes={}),isPk=k=>/^\d+$/.test(k);
 const allPackIds=()=>[...new Set([...D.entries.map(e=>e.pack),...Object.keys(D.meta).filter(isPk).map(Number)])].sort((a,b)=>a-b);
 const boxOf=p=>{const b=(D.meta[p]||{}).box;return b!=null&&bxs()[b]?String(b):null};

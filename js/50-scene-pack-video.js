@@ -143,5 +143,6 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
   $('subtabs').hidden=grp!=='tiktok';
   for(const k of TAB_KEYS)$('tab-'+k).classList.toggle('on',k===active);
   if(active==='best')renderBest();
+  if(active==='data'){try{colRefresh()}catch(e){}}
   const sc=scenes[active];if(sc){sc.tpos=0;sc.playing=true;$(sc.p+'play').textContent='⏸ Pauza'}
 });

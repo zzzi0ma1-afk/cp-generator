@@ -54,17 +54,17 @@ PRC_KEY:3, prcCache:4, savePrc:5, PRC_PROXIES:7, fetchHtml:8, parsePrintingsText
 _Własne okienka potwierdzeń askConfirm/askAlert (zamiast confirm/alert przeglądarki)._
 askConfirm:3, askAlert:11, askThree:13
 
-## js/26-price-history.js  (44 linii)
+## js/26-price-history.js  (54 linii)
 _HISTORIA CEN: zapis pobrań (recSnap), plakietka stara→obecna (deltaBadge), wykres zmiany ceny, odświeżanie cen._
-HK:3, savePH:4, pkey:5, recSnap:6, deltaBadge:10, refreshCard:15, openPriceChart:24
+HK:3, savePH:4, pkey:5, basePrice:7, histOf:9, recSnap:10, deltaBadge:16, refreshCard:25, openPriceChart:34
 
 ## js/27-drag.js  (32 linii)
 _Przeciąganie wpisów uchwytem ⠿ (zmiana kolejności w obrębie paczki), mysz i dotyk._
 dragOK:3, dragHandle:4, drag:5, dragEnd:6
 
-## js/28-rarity.js  (42 linii)
+## js/28-rarity.js  (39 linii)
 _RARITY: ikony SVG, mapa slug→rarity (RAR), ściągawka po najechaniu (rarShow), rarEl()._
-RARS:3, RPATH:5, RVB:13, rarKey:15, RAR:16, setRar:17, rarIcon:18, rtTimer:19, rarHide:20, rarShow:21, rarTip:34, rarEl:39
+RARS:3, RPATH:5, RVB:13, rarKey:15, RAR:16, setRar:17, rarIcon:18, rtTimer:19, rarHide:20, rarShow:21, rarEl:33
 
 ## js/29-boxes-undo.js  (54 linii)
 _BOXY (nazwa setu, ikonka, numeracja topper/paczki w boxie), widok „wg boxów” (renderBoxes) i COFANIE (pushUndo/undo)._
@@ -86,15 +86,19 @@ csvCell:3, importEntriesJson:7, parseCardList:19
 _WYKRES BILANSU (zakładka Dane): rysowanie, przybliżanie (kółko myszy / szczypanie), przesuwanie, wybór punktu i panel szczegółów._
 CHT:3, chZoomed:4, chBuild:5, chPrice:13, drawChart:14, chSetView:54, chZoom:55, chReset:56, chPick:58, chClosePanel:64, chShowPanel:65
 
-## js/40-scanner.js  (136 linii)
+## js/34-collection.js  (150 linii)
+_KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB — nic tu nie zmienia kolekcji._
+COL_KEY:2, COLS:3, colSave:5, colKey:6, colBase:7, colVarName:8, colRarLabel:9, colSet:10, colModel:13, colList:25, colTilt:43, colTile:52, colOpen:62, colUI:111, colBuild:112, renderCol:129, colVisible:137, colRefresh:138, ktShow:141
+
+## js/40-scanner.js  (117 linii)
 _SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki._
-NK:5, saveNum:6, numIdxAdd:7, numFromFiles:8, lev:9, simil:10, scoreName:11, analyzeOCR:12, tessP:26, loadTess:27, tw:29, ocrCanvas:30, convexHull:31, readNumber:36, SCN:58, skmsg:59, scanSource:60, findCardByText:72, cardZoom:74, cardArtSrc:85, renderScan:90, scanTargetBox:113, addScanned:114, guard:127
+NK:5, saveNum:6, numIdxAdd:7, numFromFiles:8, lev:9, simil:10, scoreName:11, analyzeOCR:12, tessP:26, loadTess:27, tw:29, ocrCanvas:30, convexHull:31, readNumber:36, SCN:58, skmsg:59, scanSource:60, findCardByText:72, renderScan:73, scanTargetBox:94, addScanned:95, guard:108
 
 ## js/41-scanner-video.js  (114 linii)
 _SKANER – nagrania: tryb ręczny (podgląd po pauzie, zoom, suwak klatek, ręczne dodawanie) i tryb auto (pula silników OCR, buildItems)._
 PV:3, pvDims:4, pvRect:5, pvDraw:6, pvOpen:15, pvClose:16, pvSeek:17, pvStep:22, addManualCard:41, POOL:58, poolInit:59, poolPump:60, ocrPool:61, analyzeFrame:62, buildItems:73
 
-## js/50-scene-pack-video.js  (148 linii)
+## js/50-scene-pack-video.js  (149 linii)
 _ZAKŁADKA „Wideo” (wideo z paczki) + REJESTR SCEN (const scenes), przełączanie zakładek, pętla animacji (loop)._
 cv5:3, buildBg:4, packImg:22, readPack:28, wrapText:47, drawFace:48, renderPack:56, scenes:94, active:105, sizeLabels:106, loop:109, TT_SUB:129, TAB_KEYS:130, ttLast:131
 
@@ -118,9 +122,9 @@ SET_KEY:3, SET_SKIP:4, setOK:5, SETT:6, persistSettings:7, restoreSettings:8, on
 _DANE CARDMARKET (wygenerowane: tools/make_cm_data.py). Wiersz: [nazwa, idZestawu, idProduktu, trend, najniższa, trend foil, najniższa foil]._
 CMS:2
 
-## js/74-pricesrc.js  (153 linii)
+## js/74-pricesrc.js  (155 linii)
 _ŹRÓDŁO CEN: ripperdeck.gg albo Cardmarket (oficjalny plik cen), ikona ⚙ „Ustawienia”, aktualizacja cen dodanych kart po zmianie źródła._
-CM_BASE:3, CM_EXP:5, CM_NOVA:6, MK_KEYS:7, CMD:8, psrc:9, psrcName:10, cmEur:11, cmIsLow:12, cmLabel:13, cmIndex:14, _rdm:16, rdMk:17, cmRarFor:18, cmList:24, cmLoadCache:36, cmLiveStart:37, setId:51, pickFor:56, repriceAll:61, readJ:75, loadStores:76, setSrc:77, phPut:84, cmRecord:85, cmSnapAll:93, cmFillMK:99, cmEnsureMK:108, cmAfterData:109, openSettings:110
+CM_BASE:3, CM_EXP:5, CM_NOVA:6, MK_KEYS:7, CMD:8, psrc:9, psrcName:10, cmEur:11, cmIsLow:12, cmLabel:13, cmIndex:14, _rdm:16, rdMk:17, cmRarFor:18, cmList:24, cmLoadCache:36, cmLiveStart:37, setId:51, pickFor:56, pickForHist:62, repriceAll:63, readJ:77, loadStores:78, setSrc:79, phPut:86, cmRecord:87, cmSnapAll:95, cmFillMK:101, cmEnsureMK:110, cmAfterData:111, openSettings:112
 
 ## js/76-totop.js  (10 linii)
 _Przycisk „na górę” (prawy dolny róg): pokazuje się po przewinięciu strony, strzałka z ikony Uncommon._
@@ -162,4 +166,4 @@ _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli,
 
 **tab-public:** tab-public
 
-**tab-data:** tab-data, dprev, dpack, dpackhint, dcard, dac, dprice, dpsug, dadd, dnote, dmsg, dpackcost, drate, drfetch, drefr, dstats, chA, chR, chreset, dchart, dundo, dfilter, dwrap, dnav, dlist, dexj, dexc, dimj, dclr, dimc, dclrc, dbinfo
+**tab-data:** tab-data, kt-add, dprev, dpack, dpackhint, dcard, dac, dprice, dpsug, dadd, dnote, dmsg, dpackcost, drate, drfetch, drefr, dstats, chA, chR, chreset, dchart, dundo, dfilter, dwrap, dnav, dlist, dexj, dexc, dimj, dclr, dimc, dclrc, dbinfo, kt-col

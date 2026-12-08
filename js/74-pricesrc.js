@@ -58,13 +58,15 @@ function pickFor(l,e){
   const c=l.filter(x=>setId(x.set)===want);if(!c.length)return null;
   return c.reduce((b,x)=>Math.abs(x.eur-e.price)<Math.abs(b.eur-e.price)?x:b);
 }
+// do historii/plakietki: to samo wydanie, a gdy go brak na liście — pozycja o najbliższej cenie (żeby wpis nie został bez historii)
+function pickForHist(l,e){const x=pickFor(l,e);if(x)return x;if(!l.length)return null;return l.reduce((b,y)=>Math.abs(y.eur-basePrice(e))<Math.abs(b.eur-basePrice(e))?y:b)}
 async function repriceAll(say){
   try{pushUndo('zmiana źródła cen')}catch(e){}
   const rd=psrc()==='rd',groups={};
   D.entries.forEach(e=>{const c=cardOf(e);if(!c||(rd&&!c.slug))return;const k=c.slug||normS(c.name);(groups[k]=groups[k]||{c,es:[]}).es.push(e)});
   const gl=Object.values(groups);let ok=0,skip=D.entries.length-gl.reduce((s,g)=>s+g.es.length,0),fail=0,done=0,i=0;
   const worker=async()=>{while(i<gl.length){const g=gl[i++];
-    try{const l=await getPrices(g.c);for(const e of g.es){const x=pickFor(l,e);if(x){e.price=x.eur;e.ps=pkey(x);const k=rarKey(x.rar);if(k)e.rar=k;ok++}else skip++}}
+    try{const l=await getPrices(g.c);for(const e of g.es){const x=pickFor(l,e);if(x){if(e.p0==null&&Math.abs(e.price-x.eur)>=.005)e.p0=e.price;e.price=x.eur;e.ps=pkey(x);const k=rarKey(x.rar);if(k)e.rar=k;ok++}else skip++}}
     catch(er){fail+=g.es.length}
     done++;say&&say('Aktualizuję ceny… '+done+'/'+gl.length)}};
   await Promise.all([worker(),worker(),worker(),worker()]);
@@ -87,7 +89,7 @@ function cmRecord(c,l){
   l.forEach(x=>phPut(c.slug+'|'+pkey(x),x.eur));
   const d=pickDefaultPrinting(l);if(d)phPut(c.slug+'|def',d.eur);
   let chg=false;
-  D.entries.forEach(e=>{if(e.slug===c.slug){const x=pickFor(l,e);if(x){phPut(hkey(e),x.eur);if(!e.rar){const k=rarKey(x.rar);if(k){e.rar=k;chg=true}}}}});
+  D.entries.forEach(e=>{if(e.slug===c.slug){const x=pickFor(l,e),y=x||pickForHist(l,e);if(y)phPut(hkey(e),y.eur);if(x&&!e.rar){const k=rarKey(x.rar);if(k){e.rar=k;chg=true}}}});
   savePH();return chg;
 }
 function cmSnapAll(){ // aktualna cena każdej dodanej karty trafia do historii (wykres, plakietka „stara → obecna”)

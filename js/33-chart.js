@@ -10,7 +10,7 @@ function chBuild(){
   const a=build('a'),r=build('r');
   return{RT,marks,meta,all:[{m:'r',pts:r,lw:2,dash:[6,4],al:.95},{m:'a',pts:a,lw:2.8,dash:[],al:1}]};
 }
-function chPrice(e,m){if(m==='a')return e.price;const h=e.slug&&PH[hkey(e)];return h&&h.length?h[h.length-1][1]:e.price}
+function chPrice(e,m){if(m==='a')return basePrice(e);const h=histOf(e);return h&&h.length?h[h.length-1][1]:e.price}
 function drawChart(){
   const cv=$('dchart'),W=cv.clientWidth||600,H=240,dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;
   const x=cv.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,W,H);
@@ -76,7 +76,7 @@ function chShowPanel(i,m){
     const e=mt.e,c=cardOf(e),eur=chPrice(e,m),rk=e.rar||RAR[e.slug],rl=rk&&RARS.find(r=>r[0]===rk);
     lines.push(ln('przyczyna','zdobycie karty w '+plabel(e.pack)));
     lines.push(ln('karta',el('b',{text:c?c.name:e.name})));
-    lines.push(ln('cena',money(eur)+' ≈ '+(eur*RT).toFixed(2)+' zł'+(m==='r'&&Math.abs(eur-e.price)>=.005?' (przy dodaniu '+money(e.price)+')':'')));
+    lines.push(ln('cena',money(eur)+' ≈ '+(eur*RT).toFixed(2)+' zł'+(m==='r'&&Math.abs(eur-basePrice(e))>=.005?' (przy dodaniu '+money(basePrice(e))+')':'')));
     if(rl)lines.push(ln('rzadkość',rarIcon(rk),rl[1]));
     const pm=e.ps&&String(e.ps).split('|');if(pm&&pm[1])lines.push(ln('wydanie',(typeof bestShort==='function'?bestShort(pm[1]):pm[1])+(pm[0]?' · #'+pm[0]:'')));
     card=thumb(c||{name:e.name},{fetch:true,eid:e.id});card.classList.add('chpth');

@@ -102,7 +102,7 @@ async function addScanned(pack){
   await Promise.all([w(),w(),w()]);
   items.forEach((it,k)=>D.entries.push({id:uid(),pack,name:it.card.name,slug:it.card.slug||null,ps:res[k].ps,rar:res[k].rar,price:res[k].price,ts:Date.now()}));
   D.lastPack=pack;saveD();renderD();const miss=res.filter(r=>!r.price).length;
-  SCN.items=[];renderScan();skmsg('');document.querySelector('.tab[data-tab="data"]').click();
+  SCN.items=[];renderScan();skmsg('');document.querySelector('.tab[data-tab="data"]').click();try{ktShow('add')}catch(e){}
   dMsg('Dodano '+items.length+' kart do: '+plabel(pack)+(miss?' ('+miss+' bez ceny — uzupełnij ręcznie)':'')+'.',!!miss);
 }
 async function guard(fn){if(SCN.busy)return;SCN.busy=true;SCN.stop=false;$('skstop').style.display='';try{await fn()}catch(e){skmsg(e.message||String(e),true)}SCN.busy=false;$('skstop').style.display='none';renderScan()}

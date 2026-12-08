@@ -10,8 +10,8 @@ function parseCfg(t){
   const j=m[0].replace(/'/g,'"').replace(/([{,]\s*)([A-Za-z_]\w*)\s*:/g,'$1"$2":').replace(/,\s*\}/g,'}'),o=JSON.parse(j);
   if(!o.apiKey||!o.projectId)throw new Error('W konfiguracji brakuje apiKey lub projectId.');return o;
 }
-const ser=(e,o)=>JSON.stringify([e.id,e.pack,e.name,e.slug||null,e.ps||null,e.price,e.ts,o,e.rar||null]);
-const eDoc=(e,o)=>({id:e.id,pack:e.pack,name:e.name,slug:e.slug||null,ps:e.ps||null,price:e.price,ts:e.ts,o,rar:e.rar||null});
+const ser=(e,o)=>JSON.stringify([e.id,e.pack,e.name,e.slug||null,e.ps||null,e.price,e.ts,o,e.rar||null,e.p0==null?null:e.p0]);
+const eDoc=(e,o)=>({id:e.id,pack:e.pack,name:e.name,slug:e.slug||null,ps:e.ps||null,price:e.price,ts:e.ts,o,rar:e.rar||null,...(e.p0!=null?{p0:e.p0}:{})});
 function cmsg(t,err){CL.msg=t;CL.err=!!err;const e=$('cloudstat');if(e){e.textContent=t;e.style.color=err?'#ff5a7e':''}const b=$('cloudbtn');if(b)b.textContent='☁ Chmura'+(CL.on&&!err?' ✓':err?' ⚠':'')}
 function cloudDirty(){if(!CL.on||CL.applying)return;CL.dirty=true;clearTimeout(CL.t);CL.t=setTimeout(cloudPush,900)}
 function localSave(){try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){}}

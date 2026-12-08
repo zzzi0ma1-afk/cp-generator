@@ -6,7 +6,7 @@ $('dexc').onclick=()=>{const rows=[['Paczka','Karta','Cena (€)','Data']].conca
   download(new Blob(['\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'cyberpunk_tcg_dane_'+stampName()+'.csv')};
 async function importEntriesJson(j){
     const arr=Array.isArray(j)?j:j.entries;if(!Array.isArray(arr))throw new Error('To nie wygląda na kopię spisu.');
-    const clean=arr.map(x=>({pack:Math.max(1,parseInt(x.pack,10)||1),name:String(x.name||x.card||'').trim(),slug:x.slug||null,price:parsePrice(x.price)??0,ts:x.ts||Date.now()})).filter(x=>x.name);
+    const clean=arr.map(x=>({pack:Math.max(1,parseInt(x.pack,10)||1),name:String(x.name||x.card||'').trim(),slug:x.slug||null,ps:x.ps||null,rar:x.rar||null,...(parsePrice(x.p0)!=null?{p0:parsePrice(x.p0)}:{}),price:parsePrice(x.price)??0,ts:x.ts||Date.now()})).filter(x=>x.name);
     const replace=D.entries.length?await askConfirm('Wczytać '+clean.length+' wpisów.\nZastąp obecny spis albo dołącz do obecnego?','Zastąp','Dołącz'):true;
     if(replace)D.entries=[];
     clean.forEach(x=>D.entries.push({id:uid(),...x}));

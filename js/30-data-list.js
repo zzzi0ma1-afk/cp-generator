@@ -13,9 +13,9 @@ function movePack(e,dir){
 function entryRow(e){
   const c=cardOf(e);
   const pr=el('input',{type:'text',inputmode:'decimal',value:e.price.toFixed(2),title:'cena €'});
-  pr.onchange=()=>{const v=parsePrice(pr.value);if(v!=null){e.price=v;saveD()}renderD()};
+  pr.onchange=()=>{const v=parsePrice(pr.value);if(v!=null){e.price=v;delete e.p0;saveD()}renderD()};
   const idx=D.entries.filter(x=>x.pack===e.pack).indexOf(e)+1;
-  const dup=el('button',{class:'mini',type:'button',title:'Duplikuj (dodaj kolejną sztukę)',text:'⧉',onclick:()=>{pushUndo('duplikat karty');const i=D.entries.indexOf(e),nid=uid();if(artCustom['e:'+e.id]){artCustom['e:'+nid]=artCustom['e:'+e.id];saveArtCustom()}D.entries.splice(i+1,0,{id:nid,pack:e.pack,name:e.name,slug:e.slug,ps:e.ps,rar:e.rar||null,price:e.price,ts:Date.now()});saveD();renderD()}});
+  const dup=el('button',{class:'mini',type:'button',title:'Duplikuj (dodaj kolejną sztukę)',text:'⧉',onclick:()=>{pushUndo('duplikat karty');const i=D.entries.indexOf(e),nid=uid();if(artCustom['e:'+e.id]){artCustom['e:'+nid]=artCustom['e:'+e.id];saveArtCustom()}D.entries.splice(i+1,0,{id:nid,pack:e.pack,name:e.name,slug:e.slug,ps:e.ps,rar:e.rar||null,price:e.price,...(e.p0!=null?{p0:e.p0}:{}),ts:Date.now()});saveD();renderD()}});
   const del=el('button',{class:'mini',type:'button',title:'Usuń',text:'✕',onclick:async()=>{if(await askConfirm('Usunąć: '+e.name+' (paczka '+e.pack+', '+money(e.price)+')?','Usuń','Anuluj')){pushUndo('usunięcie karty „'+e.name+'”');D.entries.splice(D.entries.indexOf(e),1);if(artCustom['e:'+e.id]){delete artCustom['e:'+e.id];saveArtCustom()}saveD();renderD()}}});
   const ctl=el('div',{class:'packctl'},el('button',{class:'mini',type:'button',title:'Przenieś do poprzedniej paczki',text:'−',onclick:()=>movePack(e,-1)}),el('span',{class:'tl',text:(ptype(e.pack)==='topper'?'TOPPER ':'PACZKA ')+packOrd(e.pack)}),el('button',{class:'mini',type:'button',title:'Przenieś do następnej paczki (na końcu: nowa paczka)',text:'+',onclick:()=>movePack(e,1)}));
   return el('div',{class:'row erow','data-id':e.id},dragHandle()||el('span'),el('span',{class:'idx',text:idx+'.'}),thumb(c||{name:e.name},{edit:true,fetch:true,eid:e.id}),el('div',{class:'nm'},rarEl(e),e.name,c&&c.pl?el('small',{text:c.pl}):null),ctl,el('label',{class:'pricebox'},'€',pr),deltaBadge(e)||el('span'),dup,del);
@@ -65,7 +65,7 @@ function buildDNav(){
     const r=l.getBoundingClientRect(),n=inner.getBoundingClientRect();if(r.top<n.top)inner.scrollTop-=n.top-r.top+8;else if(r.bottom>n.bottom)inner.scrollTop+=r.bottom-n.bottom+8}}),{rootMargin:'-10% 0px -75% 0px'});
   items.forEach(([t])=>dnObs.observe(t));
 }
-function renderD(){try{renderD0()}finally{try{buildDNav()}catch(e){}try{drawChart()}catch(e){}try{updPackHint();updUndo()}catch(e){}}}
+function renderD(){try{renderD0()}finally{try{buildDNav()}catch(e){}try{drawChart()}catch(e){}try{updPackHint();updUndo()}catch(e){}try{colRefresh()}catch(e){}}}
 function renderD0(){
   const ents=D.entries,n=ents.length,sum=ents.reduce((s,e)=>s+e.price,0);
   const packs=new Set(ents.map(e=>e.pack)).size,top=ents.reduce((m,e)=>(!m||e.price>m.price)?e:m,null);
