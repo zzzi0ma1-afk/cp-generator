@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **1.76** — Kolekcja: linia „♥ Lista życzeń: …” jest klikalna — pokazuje tylko karty z listy życzeń (to samo co filtr „♥ Tylko lista życzeń”), drugi klik „✕ pokaż wszystkie” wraca.
 - **1.75** — Telefon, szczegóły karty: miejsce na dole okna, żeby znacznik „‹ 9 / 152 ›” nie zasłaniał ostatnich linii (link do ripperdeck, przyciski).
 - **1.74** — Telefon: klawiatura pokazuje „Dalej” w polu Karta, „Gotowe” w polu Cena i „Szukaj” w wyszukiwarkach; nazwy kart nie są poprawiane przez autokorektę ani zaczynane wielką literą.
 - **1.73** — Telefon, „Dodaj karty”: tytuł wykresu bilansu nie nachodzi na wartość (krótki napis przy wąskim ekranie), podpowiedź pod wykresem mówi o dotyku zamiast o kółku myszy, przyciski widoku spisu (Wg boxów / paczek / Lista / Wg kart) w równej siatce 2×2.

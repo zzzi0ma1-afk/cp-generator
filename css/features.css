@@ -390,3 +390,4 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .wnic{flex:none;width:30px;font-size:22px;text-align:center}.wni b{color:var(--y);font-size:16px}.wni p{margin:1px 0 0;font-size:14px;opacity:.75;line-height:1.3}
 .wnbox .primary{width:100%}
 .colvsum{display:block;margin-top:2px}.colvsum b{color:var(--y)}.colvsum b.pos{color:#3ee07a}.colvsum b.neg{color:#ff5470}
+.colwsum{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.colwsum.on{color:#fff;background:rgba(255,122,154,.18);padding:0 4px}

@@ -336,7 +336,7 @@ function colBuild(){
   const wo=el('input',{type:'checkbox'});wo.checked=!!COLS.wonly;
   wo.onchange=()=>{COLS.wonly=wo.checked;COLS.page=0;colSave();renderCol()};
   root.append(el('div',{class:'colbar'},el('label',{class:'colq'},'Szukaj',q),el('label',{class:'colmiss'},miss,' Pokaż nieposiadane (wyszarzone)'),el('label',{class:'colmiss colwo'},wo,' ♥ Tylko lista życzeń')),views,fbox,stat,grid);
-  colUI={stat,grid};
+  colUI={stat,grid,wo};
 }
 // 1.50: pusta kolekcja — powitanie z 3 krokami zamiast suchego komunikatu
 function colWelcome(){
@@ -358,7 +358,7 @@ function renderCol(){
     if(t.n&&Math.abs(t.d)>=.01){const pc=t.now-t.d>0?t.d/(t.now-t.d)*100:0;sp.append(' · 7 dni: ',el('b',{class:t.d>0?'pos':'neg',text:(t.d>0?'▲ +':'▼ −')+money(Math.abs(t.d))+(Math.abs(pc)>=.05?' ('+(t.d>0?'+':'−')+Math.abs(pc).toFixed(1)+'%)':'')}))}
     colUI.stat.append(sp)}}
   {const wk=Object.keys(colWish());if(wk.length){const byK={};M.cards.forEach(c=>byK[colKey(c)]=c);let miss=0,sum=0,unk=0,hit=0;wk.forEach(k=>{const c=byK[k];if(!c||M.own[k])return;miss++;if(colWishHit(c))hit++;const p=colMinPrice(c);if(p==null)unk++;else sum+=p});
-    colUI.stat.append(el('span',{class:'colwsum',text:' ♥ Lista życzeń: '+wk.length+(wk.length===1?' karta':wk.length%10>=2&&wk.length%10<=4&&(wk.length%100<12||wk.length%100>14)?' karty':' kart')+', brakuje '+miss+(miss?' — razem od '+money(sum)+(unk?' (+'+unk+' bez ceny)':''):'')+(hit?' · ✓ '+hit+' w cenie docelowej!':'')}))}}
+    colUI.stat.append(el('span',{class:'colwsum'+(COLS.wonly?' on':''),role:'button',tabindex:'0',title:COLS.wonly?'Pokaż wszystkie karty':'Pokaż tylko listę życzeń',onclick:()=>{COLS.wonly=!COLS.wonly;if(colUI.wo)colUI.wo.checked=COLS.wonly;COLS.page=0;colSave();renderCol()},onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}},text:(COLS.wonly?'✕ pokaż wszystkie · ':'')+' ♥ Lista życzeń: '+wk.length+(wk.length===1?' karta':wk.length%10>=2&&wk.length%10<=4&&(wk.length%100<12||wk.length%100>14)?' karty':' kart')+', brakuje '+miss+(miss?' — razem od '+money(sum)+(unk?' (+'+unk+' bez ceny)':''):'')+(hit?' · ✓ '+hit+' w cenie docelowej!':'')}))}}
   if(!a.length){
     if(!ownedU&&!COLS.miss){g.append(colWelcome());return}
     g.append(el('div',{class:'empty',text:'Żadna karta nie pasuje do filtrów.'}));return}
