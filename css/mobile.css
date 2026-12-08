@@ -119,3 +119,4 @@
 .cdensebtn{display:none}
 @media(max-width:640px){.cdensebtn{display:block;width:100%;margin:8px 0 0}#kt-col.cdense .colgrid:not(.binder){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px 6px!important}#kt-col.cdense .cc-nm{font-size:12px;line-height:1.15}#kt-col.cdense .cc-p{font-size:11px}#kt-col:not(.cdense) .cdensebtn,#kt-col .cdensebtn{}}
 @media(max-width:640px){#kt-col .colbar{position:sticky;top:53px;z-index:6;background:rgb(10,2,4);padding-top:6px;padding-bottom:6px;box-shadow:0 6px 10px -6px rgba(0,0,0,.8)}}
+@media(max-width:640px){#kt-col .colbar .colq{font-size:0;gap:0;margin:0}#kt-col .colbar .colq input{font-size:16px}#kt-col .colbar .colq .qx{font-size:16px}}
