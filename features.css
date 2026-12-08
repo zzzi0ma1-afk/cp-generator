@@ -277,3 +277,4 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .cdbk{position:absolute;inset:0;transform:rotateY(180deg);border:1px solid var(--line);background:#0a0204;overflow:hidden}.cdbk img{width:100%;height:100%;object-fit:cover;display:block}
 .cdbkf,.cdbkf svg{width:100%;height:100%;display:block}
 @media(prefers-reduced-motion:reduce){.cdflip{transition:none}}
+.colviews{align-items:center;flex-wrap:wrap}.colcbtn{margin-left:auto}.colmsg{min-width:0}.cdcol{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:2px}
