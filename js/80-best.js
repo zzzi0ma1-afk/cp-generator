@@ -2,7 +2,7 @@
 const BF_KEY='cp_best_filter',mkKey=()=>MK_KEYS[psrc()];
 let MK={};try{MK=JSON.parse(localStorage.getItem(mkKey())||'{}')||{}}catch(e){}
 let BF={r:{},s:{},n:5};try{const j=JSON.parse(localStorage.getItem(BF_KEY)||'null');if(j)BF=Object.assign(BF,j,{n:5})}catch(e){}
-const mkSave=()=>{try{localStorage.setItem(mkKey(),JSON.stringify(MK))}catch(e){}},bfSave=()=>{try{localStorage.setItem(BF_KEY,JSON.stringify({r:BF.r,s:BF.s}))}catch(e){}};
+const mkSave=()=>{try{localStorage.setItem(mkKey(),JSON.stringify(MK))}catch(e){}},bfSave=()=>{try{localStorage.setItem(BF_KEY,JSON.stringify({r:BF.r,s:BF.s,o:BF.o||""}))}catch(e){}};
 function mkSet(slug,l){MK[slug]={t:Date.now(),l:l.map(x=>[x.set,x.num,x.rar,x.eur])};mkSave()}
 const BEST_MAX=25,BEST_STEP=5;
 function bestAll(){
@@ -11,7 +11,7 @@ function bestAll(){
   return out;
 }
 const bestShort=s=>s.replace(/^Welcome to Night City — /,'');
-function bestItems(all){return all.filter(x=>BF.r[x.rk]!==false&&setOn(BF.s,x.set)).sort((a,b)=>b.eur-a.eur)}
+function bestItems(all){const own={};if(BF.o)D.entries.forEach(e=>{if(e.slug)own[e.slug]=1});return all.filter(x=>BF.r[x.rk]!==false&&setOn(BF.s,x.set)&&(!BF.o||(BF.o==='y')===!!own[x.slug])).sort((a,b)=>b.eur-a.eur)}
 function sparkline(cv,pts){
   const W=cv.clientWidth||260,H=cv.clientHeight||80,dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);
   x.font='12px Rajdhani,sans-serif';
@@ -67,6 +67,9 @@ function bestFilters(all){
     const sBody=el('div',{class:'bscols'},col('Retail',left),col('Pre-release / Beta / Demo',right));
     box.append(dd('s','Zestaw / box',sets,BF.s,sBody));
   }
+  {const seg=el('div',{class:'seg bsown',role:'group','aria-label':'Posiadanie'});   // 1.97: Wszystkie / Mam / Nie mam
+   [['','Wszystkie'],['y','Mam'],['n','Nie mam']].forEach(([v,t])=>{const b=el('button',{type:'button',class:(BF.o||'')===v?'on':'',text:t});b.onclick=()=>{BF.o=v;bfSave();renderBest()};seg.append(b)});
+   box.append(seg)}
 }
 // zamykanie dropdownów: klik poza nimi albo Escape (composedPath, bo klikany kafelek bywa już odpięty po przerysowaniu)
 document.addEventListener('click',e=>{

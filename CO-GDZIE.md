@@ -1,4 +1,4 @@
-# CO-GDZIE — główna dokumentacja techniczna (wersja 1.96)
+# CO-GDZIE — główna dokumentacja techniczna (wersja 1.97)
 
 > Przeczytałeś już `START-HERE.md`? Tu jest mapa projektu. Szukaj Ctrl+F po słowie (np. „wykres”, „cena”, `renderBest`). Dokładne numery linii wszystkich funkcji: `docs/INDEKS.md` (generowany: `python3 tools/make_index.py`). Historia zmian: `docs/CHANGELOG.md`.
 
@@ -70,7 +70,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `74-pricesrc.js` | źródło cen `psrc()` (`rd`/`cm`), ⚙ Ustawienia, `cmList`, `cmLiveStart`, `repriceAll`, `setSrc`, `CM_EXP` |
 | `75-history-srv.js` | historia cen z serwera: `shLoad`, `shHist`, `shPid`, `shCardChart`, wyszukiwarka `#bsq` |
 | `76-totop.js` | przycisk „na górę” |
-| `80-best.js` | zakładka „The Best”: `renderBest`, `bestAll`, `bestRow`, `sparkline`, filtry `bestFilters`, `MK` |
+| `80-best.js` | zakładka „The Best”: `renderBest`, `bestAll`, `bestRow`, `sparkline`, filtry `bestFilters`, `MK`; filtr posiadania Wszystkie/Mam/Nie mam (`BF.o`, `.bsown`) |
 | `82-wiedza.js` | zakładka „Wiedza”: poradniki w tablicy `KW` (gotowe: „Rodzaje ochrony kart” ze schematami SVG, „Rodzaje sleeves’ów”, „Sprzedaż kart: wycena i wysyłka”; style `.kw*` w `features.css`) |
 | `99-main.js` | START: `loadD`, `buildDB`, `restoreSettings`, pętla, `cloudBoot`, `window.__ready`; `?c=slug` otwiera szczegóły karty (1.91) |
 

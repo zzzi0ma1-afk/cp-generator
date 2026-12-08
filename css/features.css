@@ -404,3 +404,5 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .pubtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}.pubtools .pubsort{margin:0}.pubq{flex:1 1 200px}.pubq input{width:100%}.pubw[hidden]{display:none}
 .crv.crvm{opacity:.55;font-weight:400;font-size:.9em}
 .cdshare{margin:6px 8px 0 0}
+.bsown{display:inline-flex;gap:0;margin:0}.bsown button{margin:0}
+@media(max-width:640px){.bsown{display:grid!important;grid-template-columns:repeat(3,1fr);width:100%}}
