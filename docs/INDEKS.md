@@ -38,9 +38,9 @@ CARDS_RAW:3, ART:4, ARTS:5
 _Baza kart w pamięci (DB, bySlug, byNorm), buildDB() łączy CARDS_RAW + karty własne (cp_cards_extra)._
 DB:2, buildDB:3
 
-## js/22-art.js  (174 linii)
+## js/22-art.js  (177 linii)
 _OKŁADKI (własna → ARTS → pobrana z ripperdeck.gg), thumb(), okno „Zmień okładkę”, getPage; ORAZ STAN DANYCH: D, loadD, saveD, dMsg, parsePrice, cardOf, Wv (stan wideo)._
-ART_KEY:3, artCache:4, artCustom:5, saveArt:6, saveArtCustom:7, ckey:8, prevCard:9, pageCache:10, getPage:11, parseArtFile:19, artPending:30, artPump:31, resolveArt:32, artUrl:55, PA_KEY:58, paFile:59, paLoad:60, imgToDataUrl:66, thumb:75, openArtDialog:100, cardOf:158, D:160, LS:161, pmeta:162, pcost:163, plabel:164, dNote:165, dMsg:166, loadD:167, CL:168, Wv:169, saveD:170, parsePrice:171, parseSigned:172
+ART_KEY:3, artCache:4, artCustom:5, saveArt:6, saveArtCustom:7, ckey:8, prevCard:9, pageCache:10, getPage:11, parseArtFile:19, artPending:30, artPump:31, resolveArt:32, artUrl:55, PA_KEY:58, paFile:59, paLoad:60, imgToDataUrl:66, THQ:76, thLazy:77, thumb:78, openArtDialog:103, cardOf:161, D:163, LS:164, pmeta:165, pcost:166, plabel:167, dNote:168, dMsg:169, loadD:170, CL:171, Wv:172, saveD:173, parsePrice:174, parseSigned:175
 
 ## js/23-autocomplete.js  (56 linii)
 _Pole „Karta” w formularzu dodawania: podpowiedzi (acSearch/acRender/acPick) i podgląd (showPrev)._

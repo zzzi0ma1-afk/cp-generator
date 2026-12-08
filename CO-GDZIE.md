@@ -1,4 +1,4 @@
-# CO-GDZIE — główna dokumentacja techniczna (wersja 1.47)
+# CO-GDZIE — główna dokumentacja techniczna (wersja 1.48)
 
 > Przeczytałeś już `START-HERE.md`? Tu jest mapa projektu. Szukaj Ctrl+F po słowie (np. „wykres”, „cena”, `renderBest`). Dokładne numery linii wszystkich funkcji: `docs/INDEKS.md` (generowany: `python3 tools/make_index.py`). Historia zmian: `docs/CHANGELOG.md`.
 
@@ -69,7 +69,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `75-history-srv.js` | historia cen z serwera: `shLoad`, `shHist`, `shPid`, `shCardChart`, wyszukiwarka `#bsq` |
 | `76-totop.js` | przycisk „na górę” |
 | `80-best.js` | zakładka „The Best”: `renderBest`, `bestAll`, `bestRow`, `sparkline`, filtry `bestFilters`, `MK` |
-| `82-wiedza.js` | zakładka „Wiedza”: poradniki w tablicy `KW` |
+| `82-wiedza.js` | zakładka „Wiedza”: poradniki w tablicy `KW` (gotowy: „Rodzaje ochrony kart” ze schematami SVG; style `.kw*` w `features.css`) |
 | `99-main.js` | START: `loadD`, `buildDB`, `restoreSettings`, pętla, `cloudBoot`, `window.__ready` |
 
 ## 4. Gdzie jest dana funkcja (najczęstsze)
@@ -79,7 +79,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | szukanie karty po numerze (#040) | `acNumSearch`, `acNumWant` (`23-autocomplete.js`, `suggestPrice` w `24-prices.js`) |
 | pobieranie/parsowanie cen ripperdeck | `fetchHtml`, `parsePrintings`, `getPrices` (`24-prices.js`) |
 | ceny Cardmarket, przełącznik źródła | `74-pricesrc.js` (`cmList`, `psrc`, `setSrc`) |
-| okładki kart | `22-art.js` (okładki wydań: `PA`, `paFile`, `paLoad`, `thumb(c,{ps})`; `openArtDialog`; od 1.43 kliknięcie miniatury w spisie otwiera `colOpen(c,{eid,art:true})` — szczegóły karty z przyciskami okładki pod obrazkiem) |
+| okładki kart | `22-art.js` (leniwe ładowanie `thLazy`; okładki wydań: `PA`, `paFile`, `paLoad`, `thumb(c,{ps})`; `openArtDialog`; od 1.43 kliknięcie miniatury w spisie otwiera `colOpen(c,{eid,art:true})` — szczegóły karty z przyciskami okładki pod obrazkiem) |
 | wiersz karty w spisie | `entryRow` (`30-data-list.js`) |
 | widok „wg boxów” | `renderBoxes`, `boxBlock`, `packBlock2` (`29-boxes-undo.js`) |
 | plakietka „stara → obecna cena” | `deltaBadge` (`26-price-history.js`) |

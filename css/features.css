@@ -315,3 +315,13 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .accsub{display:flex;flex-direction:column;gap:10px;max-height:0;opacity:0;overflow:hidden;margin-left:32px;padding-left:14px;border-left:2px solid var(--y);transition:max-height .35s ease,opacity .3s,margin .35s}
 #kt-acc:has(#accpub:checked) .accsub{max-height:200px;opacity:1;margin-top:14px}
 .acct{font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+/* 1.48: artykuły Wiedzy — schematy, kafelki, tabela, ranking, przypis */
+.kwlead{font-size:19px;color:#f3ecd0}
+.kwfig{margin:14px 0 18px;padding:12px;border:1px solid var(--line);background:rgba(20,6,10,.6)}.kwfig svg{width:100%;height:auto;display:block}.kwfig figcaption{margin-top:8px;font-size:14px;opacity:.7}
+.kwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:8px 0 6px}
+.kwcard{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--y);background:var(--panel);font-size:16px;line-height:1.4}.kwcard b{color:var(--y);text-transform:uppercase;letter-spacing:.04em}.kwcard em{font-style:normal;font-size:14px;opacity:.7;margin-top:auto}
+.kwtab{width:100%;border-collapse:collapse;font-size:16px;margin:6px 0}.kwtab th,.kwtab td{border:1px solid var(--line);padding:7px 10px;text-align:left}.kwtab th{background:rgba(252,238,10,.12);color:var(--y);text-transform:uppercase;letter-spacing:.05em;font-size:14px}
+.kwtop{list-style:none;padding:0;margin:8px 0;counter-reset:kt;display:grid;gap:10px}.kwtop li{counter-increment:kt;display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto;column-gap:12px;padding:12px;border:1px solid var(--line);background:var(--panel)}
+.kwtop li::before{content:counter(kt);grid-row:1/3;display:grid;place-items:center;background:var(--y);color:#0a0204;font-size:28px;font-weight:700;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}.kwtop b{color:var(--y);font-size:19px;text-transform:uppercase;letter-spacing:.04em}.kwtop span{font-size:16px;line-height:1.4}
+.kwfoot{margin-top:22px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;opacity:.65;line-height:1.4}
+@media(max-width:640px){.kwtab{font-size:14px}.kwtab th,.kwtab td{padding:5px 6px}.kwlead{font-size:17px}}

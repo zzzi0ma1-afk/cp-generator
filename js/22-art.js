@@ -72,13 +72,16 @@ async function imgToDataUrl(blob){
   if(!u.startsWith('data:image/webp')){x.globalCompositeOperation='destination-over';x.fillStyle='#14060a';x.fillRect(0,0,cv.width,cv.height);u=cv.toDataURL('image/jpeg',.88)}
   return u;
 }
+// 1.48: okładki ładują się dopiero, gdy miniatura zbliża się do ekranu (Katalog/Binder/spis mają po kilkadziesiąt–150 obrazków)
+const THQ=new Map(),THIO='IntersectionObserver' in window?new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){THIO.unobserve(x.target);const f=THQ.get(x.target);THQ.delete(x.target);if(f)f()}})},{rootMargin:'500px 0px'}):null;
+function thLazy(w,f){if(!THIO){f();return}THQ.set(w,f);THIO.observe(w)}
 function thumb(c,o){   // o.eid = id wpisu w spisie → własna okładka tylko dla tego wpisu (klucz 'e:ID'), inaczej dla karty
   o=o||{};
   const w=el('div',{class:'th'});
   const ph=()=>{w.textContent='';w.append(el('span',{class:'ph',text:c&&c.type?TYPE_L[c.type]:'?'}))};
   ph();if(!c)return w;
   const og=c.slug?'https://ripperdeck.gg/cards/'+c.slug+'/opengraph-image':null;
-  const show=(src,next)=>{const im=new Image();im.referrerPolicy='no-referrer';im.alt=c.name;im.onerror=()=>{next?next():0};im.onload=()=>{w.textContent='';w.append(im)};im.src=src};
+  const show=(src,next)=>{const im=new Image();im.referrerPolicy='no-referrer';im.decoding='async';im.alt=c.name;im.onerror=()=>{next?next():0};im.onload=()=>{w.textContent='';w.append(im)};if(w._seen)im.src=src;else thLazy(w,()=>{w._seen=1;im.src=src})};
   const tryOg=()=>{if(og)show(og)};
   const ec=o.eid?artCustom['e:'+o.eid]:null,custom=ec==='rd'?null:ec;
   const ps=o.ps||(o.eid?((D.entries.find(e=>e.id===o.eid)||{}).ps):null),pf=paFile(c.slug,ps),cc=ec==='rd'?null:artCustom[ckey(c)];
