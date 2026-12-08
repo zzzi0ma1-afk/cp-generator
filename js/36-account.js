@@ -69,7 +69,7 @@ function accRender(){
   };
   root.append(el('div',{class:'accbox'},el('h3',{class:'acch',text:'Ustawienia konta'}),
     el('div',{class:'accprof'},avBox,el('div',{class:'accpf'},el('label',null,'Nick',nick),el('div',{class:'accavb'},pick,rm))),
-    pub,el('p',{class:'note accnote',text:'Twój profil (nick, avatar i wybrane niżej rzeczy) pojawi się w zakładce „Publiczne”. Żeby widzieli go inni, zaloguj się w „☁ Chmura”.'}),sub,
+    pub,el('p',{class:'note accnote',text:'Twój profil (nick, avatar i wybrane niżej rzeczy) pojawi się w zakładce „Publiczne”. Żeby widzieli go inni, zaloguj się w „☁ Chmura”.'}),(()=>{const uid=CL.user&&CL.user.uid;if(!(d.pub&&uid))return '';const b=el('button',{type:'button',class:'mini pubsh accsh',text:'🔗 Udostępnij mój profil'});b.onclick=()=>pubShare(uid,d.nick,b);return b})(),sub,
     el('div',{class:'accfoot'},msg,save)));
 }
 // wysyłka profilu do Firestore (pub/{uid}); zwraca {t, err} z opisem
