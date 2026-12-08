@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **2.11** — Poprawka 2.08: usunięta stara wibracja z 1.5x (na każde kliknięcie „Dodaj”, także przy błędzie) — została tylko wibracja po udanym dodaniu, więc telefon nie wibruje podwójnie.
 - **2.10** — Telefon, Kolekcja: przyklejony pasek wyszukiwania niższy (78 → 56 px) — bez napisu „Szukaj” nad polem (podpowiedź jest w polu).
 - **2.09** — Telefon, Kolekcja: pasek wyszukiwania przykleja się pod zakładkami przy przewijaniu — nie trzeba wracać na górę długiej listy, żeby szukać (`.colbar` sticky).
 - **2.08** — Telefon: po dodaniu karty krótka wibracja (Android) — potwierdzenie bez patrzenia na ekran przy wpisywaniu całej paczki.

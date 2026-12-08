@@ -98,7 +98,6 @@ function mobInit(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mobInit);else mobInit();
 // PWA: rejestracja service workera (tylko http/https, nie z dysku) + krótka wibracja po dodaniu karty na telefonie
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-document.addEventListener('click',e=>{if(e.target.closest('#dadd')&&MOB_MQ.matches&&navigator.vibrate)try{navigator.vibrate(12)}catch(x){}});
 // 1.69: „Co nowego” — raz po aktualizacji, tylko dla osób, które już wcześniej korzystały ze strony (mają zapisany spis kart)
 const WN_VER='2.00',WN=[
   ['📈','Wykres wartości kolekcji','Statystyki → „Wartość kolekcji — 30 dni” (pojawi się, gdy masz karty dodane w różnych dniach)'],
