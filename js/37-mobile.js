@@ -153,3 +153,5 @@ const QX_SEL='#bsq, .colq input, #dfilter';
 function qxScan(){document.querySelectorAll(QX_SEL).forEach(qxAdd)}
 document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches(QX_SEL))qxAdd(e.target)});
 window.addEventListener('load',()=>setTimeout(qxScan,300));
+// 1.79: Rynek — dotknięcie całego wiersza (nazwa, cena) otwiera szczegóły karty, nie tylko miniatura; wykres dalej się powiększa
+document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.bsrow');if(!r||e.target.closest('.bsg,a,button,input,select,.bsth'))return;const th=r.querySelector('.bsth');if(th)th.click()});
