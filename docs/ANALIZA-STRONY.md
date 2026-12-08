@@ -74,6 +74,4 @@ Problemy widoczne na 375 px:
 - Powiadomienia push o cenie docelowej (wymaga serwera).
 - Kalkulator opłacalności boxa.
 - Wersja angielska.
-- Wyszukiwanie po nicku w Publicznych (gdy profili będzie kilkadziesiąt).
-- Licznik TikTok na telefonie: zwijane sekcje ustawień (formularz jest długi).
 - Kolejność zakładek na komputerze (Kolekcja pierwsza) i zmiana nazwy „Generator banera” — wymaga Twojej decyzji.

@@ -93,7 +93,7 @@ function pubShare(id,nick,b){const u=pubLink(id),done=t=>{b.textContent=t;setTim
 function pubCard(p,mine,id){
   const s=p.st||null,bd=(p.bd||[]).map(x=>{const[k,n]=String(x).split('*');return[k,+n||1]}).filter(x=>bySlug[x[0]]);
   const card=el('div',{class:'accban pubc'+(mine?' mine':'')},accAv(p.av,p.nick),el('div',{class:'accbi'},el('div',{class:'accbn'},p.nick||'Bez nicku',mine?el('span',{class:'pubme',text:'Ty'}):null),accStats(s)));
-  const wrap=el('div',{class:'pubw'},card);
+  const wrap=el('div',{class:'pubw'},card);wrap.dataset.n=normS(p.nick||'');
   if(bd.length){
     let g=null;const b=el('button',{type:'button',class:'mini pubbd',text:'Binder ('+bd.length+') ▼'});
     b.onclick=()=>{if(g){g.remove();g=null;b.textContent='Binder ('+bd.length+') ▼';return}g=el('div',{class:'pubgrid'},bd.map(([k,n])=>{const c=bySlug[k];const t=el('div',{class:'pubt',title:c.name+(n>1?' ×'+n:'')},thumb(c,{fetch:true}),n>1?el('span',{class:'cc-n',text:'×'+n}):null);t.onclick=()=>colOpen(c);if(!mine&&!pubMyCnt()[k])t.classList.add('pubneed');return t}));wrap.append(g);b.textContent='Binder ('+bd.length+') ▲'};
@@ -119,7 +119,11 @@ async function renderPublic(){
   const PS=[['t','Najnowsze'],['v','Największa wartość'],['u','Najwięcej unikalnych'],['bal','Najlepszy bilans'],['bgn','Najwięcej odznak']];
   const sel=el('select',{'aria-label':'Sortuj profile'},...PS.map(([k,t])=>{const o=el('option',{value:k,text:t});if(k===(window.PUB_SORT||'t'))o.selected=true;return o}));
   sel.onchange=()=>{window.PUB_SORT=sel.value;renderPublic()};
-  root.append(el('label',{class:'pubsort'},'Sortuj ',sel));
+  const pq=el('input',{type:'text',placeholder:'szukaj nicku',autocapitalize:'off',spellcheck:'false',enterkeyhint:'search','aria-label':'Szukaj profilu po nicku',value:window.PUB_Q||''});
+  const pqf=()=>{window.PUB_Q=pq.value;const q=normS(pq.value);let n=0;root.querySelectorAll('.pubw').forEach(w=>{const ok=!q||(w.dataset.n||'').includes(q);w.hidden=!ok;if(ok)n++});const e=root.querySelector('.pubnone');if(e)e.hidden=!!n||!q};
+  pq.addEventListener('input',pqf);
+  root.append(el('div',{class:'pubtools'},el('label',{class:'pubsort'},'Sortuj ',sel),el('label',{class:'pubq'},pq)),el('p',{class:'tl pubnone',hidden:'',text:'Brak profilu o takim nicku.'}));
+  setTimeout(pqf,0);window.PUB_F=pqf;
   const list=el('div',{class:'publist'});root.append(list);
   const a=accGet(),uid=CL.user&&CL.user.uid;
   if(a.pub&&(a.nick||a.av))list.append(pubCard({nick:a.nick,av:a.av,st:a.st?accSummary():null,bd:a.bd?accOwned().map(x=>x.join('*')):null},true,uid));
@@ -132,7 +136,7 @@ async function renderPublic(){
     const k=window.PUB_SORT||'t';if(k!=='t')arr.sort((x,y)=>((y[1].st||{})[k]??-1e9)-((x[1].st||{})[k]??-1e9));
     const want=new URLSearchParams(location.search).get('u');
     if(want&&want!==uid&&!arr.some(x=>x[0]===want)){try{const d=await CL.db.collection('pub').doc(want).get();if(d.exists)arr.unshift([want,d.data()])}catch(e){}}
-    arr.forEach(([id,d])=>{list.append(pubCard(d,false,id));n++});
+    arr.forEach(([id,d])=>{list.append(pubCard(d,false,id));n++});try{window.PUB_F&&window.PUB_F()}catch(e){}
     if(want){const w=list.querySelector('[data-u="'+CSS.escape(want)+'"]');if(w){w.classList.add('pubhi');setTimeout(()=>smoothEl?smoothEl(w,80):w.scrollIntoView(),100)}}
     note.textContent=n||list.children.length?'':'Nikt jeszcze nie udostępnił profilu. Włącz „Konto publiczne” w Konto → Ustawienia konta.';
   }catch(e){note.textContent='Nie udało się wczytać profili innych osób ('+(e.code||e.message)+').'}
