@@ -27,7 +27,7 @@ function bestRow(it,i){
   const open=()=>openPriceChart({name:it.c.name+' ('+bestShort(it.set)+' #'+it.num+')',slug:it.slug,ps:it.num+'|'+it.set,price:first?first[1]:it.eur,_eur:it.eur,ts:first?first[0]:Date.now()});
   const row=el('div',{class:'bsrow'},el('span',{class:'bsn',text:'#'+(i+1)}),(()=>{const th=thumb(it.c,{fetch:true,ps:it.num+'|'+it.set});th.classList.add('bsth');th.title='Kliknij, aby zobaczyć szczegóły karty';th.onclick=()=>colOpen(it.c);return th})(),
     el('div',{class:'bsi'},el('div',{class:'bst'},rk?rarIcon(rk):null,it.c.name),el('div',{class:'tl',text:bestShort(it.set)+' · #'+it.num+(it.rar?' · '+it.rar:'')}),
-      el('div',{class:'bsp',text:money(it.eur)+'  ≈ '+(it.eur*rate()).toFixed(2)+' zł'}),own?el('div',{class:'tl',text:'W Twojej kolekcji: '+own+' szt.'}):null),
+      el('div',{class:'bsp',text:money(it.eur)+'  ≈ '+(it.eur*rate()).toFixed(2)+' zł'}),own?el('div',{class:'tl',text:'W Twojej kolekcji: '+own+' szt.'}):(()=>{const on=typeof colWished==='function'&&colWished(it.c),b=el('button',{type:'button',class:'mini bswish'+(on?' on':''),text:on?'♥ na liście życzeń':'♡ do listy życzeń'});b.onclick=e=>{e.stopPropagation();colWishToggle(it.c);const o=colWished(it.c);b.classList.toggle('on',o);b.textContent=o?'♥ na liście życzeń':'♡ do listy życzeń';try{mobSync()}catch(x){}};return b})()),
     el('div',{class:'bsg',title:'Kliknij, aby powiększyć wykres',onclick:open},cv));
   requestAnimationFrame(()=>sparkline(cv,hist));return row;
 }

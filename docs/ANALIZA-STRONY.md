@@ -56,7 +56,7 @@ Problemy widoczne na 375 px:
 6. Pola „liczbowe” licznika (TikTok) w jednej kolumnie, czyli bardzo długie przewijanie.
 7. Przyciski i pola są małe względem palca w niektórych miejscach (chipy, strzałki).
 
-## Zrobione 8/9.12.2026 (wersje 1.50–2.00)
+## Zrobione 8/9.12.2026 (wersje 1.50–2.03)
 
 - Telefon: dolny pasek (Kolekcja z avatarem, Rynek, Publiczne, Wiedza, Więcej), arkusz „Więcej” (TikTok, Wideo, Skaner, Ustawienia, Chmura, eksport/import), niski nagłówek z nazwą sekcji, podzakładki Konta w jednej linii + przesuwanie palcem, Dodaj karty z polem „Karta” na górze, filtry pod jednym przyciskiem (Kolekcja, Rynek), karty 2 w rzędzie, niższy ranking Rynku, szczegóły karty na pełnym ekranie z przewijaniem palcem między kartami, skaner i eksport w siatce, pola licznika w 2 kolumnach, większe pola dotyku, opisy skrócone do 2 linii.
 - Wszędzie: PWA (instalacja na ekranie głównym), nowy tytuł i opis strony, powitanie w pustej kolekcji (3 kroki), lista życzeń (♥), Publiczne: sortowanie i link do profilu, usunięty baner „Coming soon” w Wiedzy, poprawka „null” w podglądzie karty.
@@ -67,7 +67,7 @@ Problemy widoczne na 375 px:
 - 1.73–1.79: wykres bilansu i przyciski spisu na telefonie, klawiatura „Dalej/Gotowe/Szukaj” bez autokorekty, znacznik pozycji karty nie zasłania treści, klikalna linia listy życzeń (filtr), „Zainstaluj jako aplikację” w Więcej (Android + instrukcja iPhone), ✕ w wyszukiwarkach, cały wiersz Rynku otwiera kartę.
 - 1.80–1.87: Statystyki „Do kompletu” (koszt brakujących, najtańsze), pomocnik wymiany w Publicznych (co ktoś ma, a Tobie brakuje ⇄ Twoje duplikaty), kopiowanie list „Szukam…”/„Mam na wymianę…”, odświeżone „Co nowego”, pasek „Brak internetu”, poradnik „Jak korzystać z CP Generatora”.
 - 1.88–1.93: usunięty napis „null” w oknie Chmury (sprawdzone wszystkie zakładki), szukanie po nicku w Publicznych, cena „od €X” przy brakujących kartach w Liście, link do karty `?c=` + „Udostępnij kartę”, czytelniejszy drobny tekst na telefonie, mniejszy przycisk „do góry”.
-- 1.94–1.97: cena „od €X” w podpowiedziach przy dodawaniu karty, bieżący wynik paczki pod „Paczka nr” (karty, wartość, bilans), zielona kropka na „Kolekcja” gdy karta z listy życzeń jest w cenie docelowej, filtr Rynku „Wszystkie / Mam / Nie mam”; 1.98–1.99: zaproszenie do profilu publicznego, cena „od €X” na kafelkach brakujących kart; 2.00: wykres wartości kolekcji z 30 dni w Statystykach.
+- 1.94–1.97: cena „od €X” w podpowiedziach przy dodawaniu karty, bieżący wynik paczki pod „Paczka nr” (karty, wartość, bilans), zielona kropka na „Kolekcja” gdy karta z listy życzeń jest w cenie docelowej, filtr Rynku „Wszystkie / Mam / Nie mam”; 1.98–1.99: zaproszenie do profilu publicznego, cena „od €X” na kafelkach brakujących kart; 2.00: wykres wartości kolekcji z 30 dni w Statystykach; 2.03: „♡ do listy życzeń” w Rynku.
 - Podgląd przed/po: `docs/podglad-mobile/index.html` (lokalnie, poza repozytorium).
 
 ## Zostało (propozycje na kolejne kroki)
