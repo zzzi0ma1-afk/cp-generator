@@ -383,3 +383,4 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .clnag{position:relative;display:flex;gap:14px;align-items:flex-start;margin:0 0 14px;padding:12px 40px 12px 14px;border:1px solid #39c2ff;background:linear-gradient(135deg,rgba(57,194,255,.1),rgba(10,2,4,0) 70%)}
 .clni{font-size:28px;line-height:1;color:#39c2ff}.clnag b{color:#9fe1ff;font-size:16px}.clnag p{margin:3px 0 8px;font-size:14px;opacity:.75;line-height:1.35}
 .clnx{position:absolute;top:6px;right:6px;width:30px;height:30px;min-height:0!important;padding:0;background:transparent;border:0;color:#9fe1ff;font-size:16px;clip-path:none}
+.cdadd{display:block;margin-top:10px;background:var(--y);color:#0a0204}

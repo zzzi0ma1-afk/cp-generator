@@ -270,6 +270,8 @@ function colOpen(c,opt){   // opt.art = przyciski zmiany okładki pod obrazkiem 
      const tg=()=>{const on=colWished(cur);tw.hidden=!on;const t=colWishT(cur),m=colMinPrice(cur);ti.value=t!=null?String(t):'';tw.lastChild.textContent=m!=null?'teraz od '+money(m)+(t!=null&&m<=t?' — osiągnięta ✓':''):''};
      ti.onchange=()=>{const v=parseFloat(String(ti.value).replace(',','.'));const w=colWish(),k=colKey(cur);if(!w[k])return;w[k]=v>0?{t:+v.toFixed(2)}:1;try{persistSettings()}catch(e){}tg();if(colVisible())renderCol()};
      tg();info.append(wb,tw)}
+    // 1.63: „+ Dodaj do kolekcji” — przejście do formularza z wybraną kartą (pole Cena i wydania podpowiadają się same)
+    if(!opt.art&&!opt.eid&&cur.slug&&typeof acPick==='function')info.append(el('button',{type:'button',class:'mini cdadd',text:'+ Dodaj do kolekcji',onclick:()=>{close();const tb=document.querySelector('.tab[data-tab="data"]');if(tb&&!tb.classList.contains('on'))tb.click();ktShow('add');acPick(cur);setTimeout(()=>{const p=$('dprice');if(p){p.focus();smoothEl($('dcard'),120)}},60)}}));
     if(cur.slug)info.append(el('a',{class:'cdlink',href:'https://ripperdeck.gg/cards/'+cur.slug,target:'_blank',rel:'noopener',text:'ripperdeck.gg ↗'}));
     box.append(el('button',{type:'button',class:'cdx mini',title:'Zamknij (Esc)',text:'✕',onclick:close}),el('div',{class:'cdbody'},imgCol,info));
   }
