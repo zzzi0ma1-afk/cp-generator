@@ -175,6 +175,7 @@ const COL_BACK='',COL_BACK_VARIANT='yellow';   // 1.47: zwykłe karty = żółty
 function colBackFace(c){const w=el('div',{class:'cdbkf'});w.innerHTML=COL_BACK_SVG[c&&c.type==='legends'?'dark':COL_BACK_VARIANT]||COL_BACK_SVG.yellow;return w}
 
 // widok szczegółów + przełączanie wariantów
+let COL_LAST=[];   // 1.52: karty widoczne w Kolekcji (kolejność jak na ekranie) — do przewijania szczegółów palcem
 function colOpen(c,opt){   // opt.art = przyciski zmiany okładki pod obrazkiem (z „Dodaj karty”), opt.eid = wpis w spisie (okładka tylko dla niego)
   opt=opt||{};const M=colModel();let cur=c,ed=null,art=null,artMsg=null;   // ed = klucz wydania (numer|zestaw) albo null = widok całej karty
   const ov=el('div',{class:'artov cdv'}),box=el('div',{class:'artbox cdbox',tabindex:'-1'});
@@ -256,6 +257,12 @@ function colOpen(c,opt){   // opt.art = przyciski zmiany okładki pod obrazkiem 
     if(cur.slug)info.append(el('a',{class:'cdlink',href:'https://ripperdeck.gg/cards/'+cur.slug,target:'_blank',rel:'noopener',text:'ripperdeck.gg ↗'}));
     box.append(el('button',{type:'button',class:'cdx mini',title:'Zamknij (Esc)',text:'✕',onclick:close}),el('div',{class:'cdbody'},imgCol,info));
   }
+  // telefon: przesunięcie palcem w lewo/prawo = następna/poprzednia karta z listy Kolekcji
+  {const li=opt.eid||opt.art?-1:COL_LAST.indexOf(c);let sx=0,sy=0,st=0,okk=false;
+   if(li>=0){box.addEventListener('touchstart',e=>{const t=e.touches[0];okk=e.touches.length===1&&!e.target.closest('canvas,.chartbox,.cdvrow,input,button');sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
+    box.addEventListener('touchend',e=>{if(!okk)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st>600||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.5)return;
+      const n=COL_LAST[li+(dx<0?1:-1)];if(!n)return;close();colOpen(n);const b=document.querySelector('.cdbox');if(b)b.classList.add(dx<0?'cdinl':'cdinr')},{passive:true});
+    ov.append(el('div',{class:'cdpos',text:'‹ '+(li+1)+' / '+COL_LAST.length+' ›'}))}}
   draw();ov.append(box);ov.onmousedown=e=>{if(e.target===ov)close()};document.addEventListener('keydown',kk);document.body.append(ov);box.focus();
 }
 
@@ -322,7 +329,7 @@ function colWelcome(){
 function renderCol(){
   if(!colUI)colBuild();
   {const old=$('kt-col').querySelector(':scope>.accban');if(old)old.remove();const bn=typeof accBanner==='function'&&accBanner({fold:true});if(bn)$('kt-col').prepend(bn)}   // 1.49: baner profilu nad kartami (strzałka chowa)
-  const M=colModel(),a=colList(M),g=colUI.grid;g.textContent='';g.className='colgrid'+(COLS.view==='list'?' list':COLS.view==='binder'?' bind':'');
+  const M=colModel(),a=colList(M),g=colUI.grid;COL_LAST=a;g.textContent='';g.className='colgrid'+(COLS.view==='list'?' list':COLS.view==='binder'?' bind':'');
   const ownedU=Object.keys(M.own).length,total=DB.length,pieces=D.entries.length;
   colUI.stat.textContent='Posiadasz '+ownedU+' z '+total+' unikalnych kart ('+pieces+' szt. łącznie). Widoczne: '+a.length+'.';
   {const wk=Object.keys(colWish());if(wk.length){const byK={};M.cards.forEach(c=>byK[colKey(c)]=c);let miss=0,sum=0,unk=0;wk.forEach(k=>{const c=byK[k];if(!c||M.own[k])return;miss++;const p=colMinPrice(c);if(p==null)unk++;else sum+=p});

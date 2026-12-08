@@ -90,9 +90,9 @@ CHT:3, chZoomed:4, chBuild:5, chPrice:13, drawChart:14, chSetView:54, chZoom:55,
 _DANE: rewers karty jako SVG (COL_BACK_SVG: yellow = zwykła karta, dark = odwrócony rewers Legend). Od 1.49 przerysowany czysto: bryły z krawędziami w pionie/poziomie/45°, proste linie, napis z wektorowych konturów liter (Rajdhani). Jedna bardzo długa linia — NIE otwieraj tego pliku w całości. Źródłowe pliki: assets/images/rewers-*.svg. Używa ich 34-collection.js (colBackFace) i 51-pack-open.js (backImg)._
 COL_BACK_SVG:2
 
-## js/34-collection.js  (351 linii)
+## js/34-collection.js  (358 linii)
 _KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB — nic tu nie zmienia kolekcji._
-COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:13, colWished:14, colWishToggle:15, colMinPrice:16, colBase:17, colVarName:18, colRarLabel:19, COL_NOSET:21, colSetsOf:22, colSet:30, colNumC:33, colNum:34, colMkt:38, COLC_KEY:45, COLC:46, colcSave:47, colcSrvD:48, colcLoad:49, colParseColors:56, colCI:63, colcBusy:64, colFetchColors:65, colModel:78, colList:90, colTilt:112, colTile:121, colRow:131, BIND_MQ:143, colBinder:145, bindRO:160, bindNameH:161, COL_BACK:173, colBackFace:175, colOpen:178, colFB:263, colFilt:264, colUI:298, colBuild:299, colWelcome:314, renderCol:322, colVisible:336, colRefresh:337, ktShow:340, ktVis:347
+COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:13, colWished:14, colWishToggle:15, colMinPrice:16, colBase:17, colVarName:18, colRarLabel:19, COL_NOSET:21, colSetsOf:22, colSet:30, colNumC:33, colNum:34, colMkt:38, COLC_KEY:45, COLC:46, colcSave:47, colcSrvD:48, colcLoad:49, colParseColors:56, colCI:63, colcBusy:64, colFetchColors:65, colModel:78, colList:90, colTilt:112, colTile:121, colRow:131, BIND_MQ:143, colBinder:145, bindRO:160, bindNameH:161, COL_BACK:173, colBackFace:175, COL_LAST:178, colOpen:179, colFB:270, colFilt:271, colUI:305, colBuild:306, colWelcome:321, renderCol:329, colVisible:343, colRefresh:344, ktShow:347, ktVis:354
 
 ## js/35-stats.js  (61 linii)
 _KONTO → „Statystyki” (od 1.45): podsumowanie kolekcji liczone z D.entries / D.meta (tylko odczyt): wydatki i bilans, paczki (najlepsza / najgorsza),_

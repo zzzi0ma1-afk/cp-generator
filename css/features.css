@@ -357,3 +357,7 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .cc-wl{color:#ff3c6e}
 .cdwish{display:block;margin-top:12px}.cdwish.on{background:#ff3c6e;border-color:#ff3c6e;color:#0a0204}
 .colwsum{color:#ff7a9a;opacity:1}
+.cdpos{display:none}
+@media(max-width:640px){.cdpos{display:block;position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;background:rgba(10,2,4,.85);border:1px solid var(--line);padding:4px 12px;font-size:13px;letter-spacing:.08em;color:#cfc7a8;pointer-events:none}
+.cdbox.cdinl{animation:cdinl .22s ease-out}.cdbox.cdinr{animation:cdinr .22s ease-out}}
+@keyframes cdinl{from{transform:translateX(40px);opacity:.3}}@keyframes cdinr{from{transform:translateX(-40px);opacity:.3}}
