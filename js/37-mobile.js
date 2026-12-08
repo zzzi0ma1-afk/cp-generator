@@ -164,3 +164,5 @@ document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest
   if(off&&!bar){bar=el('div',{class:'offbar',role:'status',text:'📡 Brak internetu — kolekcja działa, ale ceny i Chmura odświeżą się po powrocie sieci.'});document.body.append(bar)}
   else if(!off&&bar){bar.remove();bar=null}};
   window.addEventListener('online',upd);window.addEventListener('offline',upd);window.addEventListener('load',upd)})();
+// 1.104 (2.04): „Szukaj” na klawiaturze telefonu chowa klawiaturę (wyniki są już przefiltrowane w trakcie pisania)
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!MOB_MQ.matches)return;const t=e.target;if(t&&t.matches&&t.matches('.colq input, .pubq input, #dfilter'))t.blur()});

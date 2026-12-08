@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **2.04** — Telefon: przycisk „Szukaj” na klawiaturze w wyszukiwarkach Kolekcji, Publicznych i spisu chowa klawiaturę (wyniki filtrują się już w trakcie pisania).
 - **2.03** — Rynek: przy kartach, których nie masz, przycisk „♡ do listy życzeń” (drugi klik usuwa) — dopisanie do listy prosto z rankingu.
 - **2.02** — Poprawka 2.01: przycisk „Kopiuj listę…” naprawdę węższy na komputerze (`align-self:flex-start` w kolumnie flex `.stcard`).
 - **2.01** — Statystyki na komputerze: przyciski „📋 Kopiuj listę…” mają naturalną szerokość zamiast całego wiersza.
