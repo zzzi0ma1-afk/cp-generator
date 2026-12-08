@@ -10,9 +10,10 @@ function setOn(st,k){const v=st[k];return v===undefined?(/retail/i.test(k)||k===
 const colSave=()=>{try{localStorage.setItem(COL_KEY,JSON.stringify(COLS))}catch(e){}};
 const colKey=c=>c.slug||('n:'+c.n);
 // 1.52: lista życzeń (COLS.wish: klucz karty → 1); cena „od” = najtańsze wydanie z MK
-const colWish=()=>COLS.wish||(COLS.wish={});
+// lista życzeń trzymana w SETT.wish (zapis w przeglądarce i w Chmurze); starsze COLS.wish przenoszone raz
+function colWish(){if(!SETT.wish){SETT.wish=Object.assign({},COLS.wish||{});if(COLS.wish){delete COLS.wish;colSave();try{persistSettings()}catch(e){}}}return SETT.wish}
 const colWished=c=>!!colWish()[colKey(c)];
-function colWishToggle(c){const w=colWish(),k=colKey(c);if(w[k])delete w[k];else w[k]=1;colSave();try{if(colVisible())renderCol()}catch(e){}}
+function colWishToggle(c){const w=colWish(),k=colKey(c);if(w[k])delete w[k];else w[k]=1;try{persistSettings()}catch(e){}try{if(colVisible())renderCol()}catch(e){}}
 function colMinPrice(c){const l=c.slug&&MK[c.slug]&&MK[c.slug].l;if(!l)return null;let m=null;for(const x of l)if(x[3]!=null&&(m==null||x[3]<m))m=x[3];return m}
 const colBase=c=>normS(String(c.name).split(' - ')[0]);   // postać: tekst przed „ - ” (np. „Hanako Arasaka”)
 const colVarName=c=>{const p=String(c.name).split(' - ');return p.length>1?p.slice(1).join(' - '):c.name};

@@ -55,3 +55,19 @@ Problemy widoczne na 375 px:
 5. The Best: 2 przyciski, wyszukiwarka i 2 filtry zajmują cały pierwszy ekran.
 6. Pola „liczbowe” licznika (TikTok) w jednej kolumnie, czyli bardzo długie przewijanie.
 7. Przyciski i pola są małe względem palca w niektórych miejscach (chipy, strzałki).
+
+## Zrobione 8/9.12.2026 (wersje 1.50–1.54)
+
+- Telefon: dolny pasek (Kolekcja z avatarem, Rynek, Publiczne, Wiedza, Więcej), arkusz „Więcej” (TikTok, Wideo, Skaner, Ustawienia, Chmura, eksport/import), niski nagłówek z nazwą sekcji, podzakładki Konta w jednej linii + przesuwanie palcem, Dodaj karty z polem „Karta” na górze, filtry pod jednym przyciskiem (Kolekcja, Rynek), karty 2 w rzędzie, niższy ranking Rynku, szczegóły karty na pełnym ekranie z przewijaniem palcem między kartami, skaner i eksport w siatce, pola licznika w 2 kolumnach, większe pola dotyku, opisy skrócone do 2 linii.
+- Wszędzie: PWA (instalacja na ekranie głównym), nowy tytuł i opis strony, powitanie w pustej kolekcji (3 kroki), lista życzeń (♥), Publiczne: sortowanie i link do profilu, usunięty baner „Coming soon” w Wiedzy, poprawka „null” w podglądzie karty.
+- Podgląd przed/po: `docs/podglad-mobile/index.html` (lokalnie, poza repozytorium).
+
+## Zostało (propozycje na kolejne kroki)
+
+- Pulpit/strona startowa z wartością kolekcji i zmianą od wczoraj (gdy historia cen na serwerze urośnie do kilku dni).
+- Alerty cenowe i cena docelowa na liście życzeń.
+- Cele i odznaki kolekcji, ranking Publicznych z odznakami.
+- Kalkulator opłacalności boxa.
+- Lista życzeń w Chmurze (teraz tylko w przeglądarce).
+- Wersja angielska.
+- Kolejność zakładek na komputerze (Kolekcja pierwsza) i zmiana nazwy „Generator banera” — wymaga Twojej decyzji.

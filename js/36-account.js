@@ -20,8 +20,12 @@ function accStats(s){
   const it=(v,l)=>el('span',null,el('b',{text:v}),' '+l);
   return el('div',{class:'accbs'},it(String(s.n),'kart'),it(s.u+'/'+s.tot,'unikalnych'),it(money(s.v),'wartość'),it(String(s.p),'paczek'),
     el('span',null,el('b',{class:s.bal>=0?'pos':'neg',text:(s.bal>=0?'+':'')+s.bal.toFixed(2)+' zł'}),' bilans'),
-    s.best?el('span',null,'najdroższa: ',el('b',{text:s.best[0]+' ('+money(s.best[1])+')'})):null);
+    s.best?el('span',null,'najdroższa: ',el('b',{text:s.best[0]+' ('+money(s.best[1])+')'})):null,
+    s.tot?accProg(s.u,s.tot):null);
 }
+// 1.55: pasek postępu kolekcji (unikalne / wszystkie karty)
+function accProg(u,t){const p=Math.max(0,Math.min(100,u/t*100));const b=el('span',{class:'accpg',title:'Komplet kolekcji: '+u+' z '+t},el('i',{style:'width:'+p.toFixed(1)+'%'}));
+  return el('span',{class:'accpw'},b,el('em',{text:p.toFixed(p<10?1:0)+'% kompletu'}))}
 // baner profilu; opt.fold = strzałka w prawym górnym rogu (Kolekcja), stan w COLS.ban
 function accBanner(opt){
   const a=accGet();if(!a.nick&&!a.av)return null;

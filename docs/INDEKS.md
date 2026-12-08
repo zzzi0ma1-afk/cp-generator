@@ -90,17 +90,17 @@ CHT:3, chZoomed:4, chBuild:5, chPrice:13, drawChart:14, chSetView:54, chZoom:55,
 _DANE: rewers karty jako SVG (COL_BACK_SVG: yellow = zwykła karta, dark = odwrócony rewers Legend). Od 1.49 przerysowany czysto: bryły z krawędziami w pionie/poziomie/45°, proste linie, napis z wektorowych konturów liter (Rajdhani). Jedna bardzo długa linia — NIE otwieraj tego pliku w całości. Źródłowe pliki: assets/images/rewers-*.svg. Używa ich 34-collection.js (colBackFace) i 51-pack-open.js (backImg)._
 COL_BACK_SVG:2
 
-## js/34-collection.js  (358 linii)
+## js/34-collection.js  (359 linii)
 _KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB — nic tu nie zmienia kolekcji._
-COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:13, colWished:14, colWishToggle:15, colMinPrice:16, colBase:17, colVarName:18, colRarLabel:19, COL_NOSET:21, colSetsOf:22, colSet:30, colNumC:33, colNum:34, colMkt:38, COLC_KEY:45, COLC:46, colcSave:47, colcSrvD:48, colcLoad:49, colParseColors:56, colCI:63, colcBusy:64, colFetchColors:65, colModel:78, colList:90, colTilt:112, colTile:121, colRow:131, BIND_MQ:143, colBinder:145, bindRO:160, bindNameH:161, COL_BACK:173, colBackFace:175, COL_LAST:178, colOpen:179, colFB:270, colFilt:271, colUI:305, colBuild:306, colWelcome:321, renderCol:329, colVisible:343, colRefresh:344, ktShow:347, ktVis:354
+COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colWished:15, colWishToggle:16, colMinPrice:17, colBase:18, colVarName:19, colRarLabel:20, COL_NOSET:22, colSetsOf:23, colSet:31, colNumC:34, colNum:35, colMkt:39, COLC_KEY:46, COLC:47, colcSave:48, colcSrvD:49, colcLoad:50, colParseColors:57, colCI:64, colcBusy:65, colFetchColors:66, colModel:79, colList:91, colTilt:113, colTile:122, colRow:132, BIND_MQ:144, colBinder:146, bindRO:161, bindNameH:162, COL_BACK:174, colBackFace:176, COL_LAST:179, colOpen:180, colFB:271, colFilt:272, colUI:306, colBuild:307, colWelcome:322, renderCol:330, colVisible:344, colRefresh:345, ktShow:348, ktVis:355
 
 ## js/35-stats.js  (61 linii)
 _KONTO → „Statystyki” (od 1.45): podsumowanie kolekcji liczone z D.entries / D.meta (tylko odczyt): wydatki i bilans, paczki (najlepsza / najgorsza),_
 renderStats:3
 
-## js/36-account.js  (125 linii)
+## js/36-account.js  (129 linii)
 _KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publiczny, przycisk Zapisz), baner profilu (Statystyki, Kolekcja),_
-ACC_DEF:4, accGet:5, accSummary:11, accOwned:16, accAv:17, accStats:18, accBanner:26, accTabBtn:36, accImg:43, accRender:45, accPublish:70, pubLink:83, pubShare:84, pubCard:87, pubTry:99, renderPublic:100
+ACC_DEF:4, accGet:5, accSummary:11, accOwned:16, accAv:17, accStats:18, accProg:27, accBanner:30, accTabBtn:40, accImg:47, accRender:49, accPublish:74, pubLink:87, pubShare:88, pubCard:91, pubTry:103, renderPublic:104
 
 ## js/37-mobile.js  (86 linii)
 _1.50: wersja na telefon — dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy._
