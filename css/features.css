@@ -257,8 +257,8 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .crow .crn{text-align:right}.crow .crn.pos{color:var(--y)}.crow .crv{text-align:right;font-variant-numeric:tabular-nums}.crow .nm .rar{margin-right:6px}
 .binder{max-width:1040px;margin:0 auto}.bsheet{display:grid;grid-template-columns:1fr 34px 1fr;align-items:start;padding:14px;background:rgba(20,6,10,.7);border:1px solid var(--line)}
 .bpg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.bgap{align-self:stretch;margin:0 auto;width:2px;background:linear-gradient(transparent,rgba(252,238,10,.3),transparent)}
-.bslot{aspect-ratio:5/7;border:1px dashed rgba(252,238,10,.14);background:rgba(0,0,0,.2)}
-.bcell .cc-nm{font-size:13px;margin-top:4px}.bcell .cc-n{font-size:13px;padding:3px 5px}.bcell .cc-v{font-size:11px;padding:3px 5px}
+.bslot{display:flex;flex-direction:column}.bslc{aspect-ratio:5/7;border:1px solid rgba(252,238,10,.22);border-radius:6px;background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 4px rgba(10,2,4,.6),inset 0 0 0 5px rgba(252,238,10,.08)}.bslt{margin-top:4px;height:var(--bnh,0);border:2px dotted rgba(252,238,10,.22);border-radius:3px;box-sizing:border-box}.bcell .cc-nm,.binder .bnmprobe{display:block;-webkit-line-clamp:unset;overflow:hidden;font-size:13px;margin-top:4px;line-height:1.15}.bcell .cc-nm{height:var(--bnh,auto)}.binder .bnmprobe{position:absolute;left:-9999px;top:0;visibility:hidden;height:auto;overflow:visible}
+.bcell .cc-n{font-size:13px;padding:3px 5px}.bcell .cc-v{font-size:11px;padding:3px 5px}
 .bfoot{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:12px}.bnav{min-width:52px;font-size:20px}.bnav:disabled{opacity:.35;cursor:default}.bpn{font-size:18px;letter-spacing:.06em;text-transform:uppercase;min-width:130px;text-align:center}
 .cdimg.miss{cursor:pointer}
 .cdrevl{position:absolute;inset:0;z-index:1;clip-path:circle(0% at var(--cx,50%) var(--cy,50%));transition:clip-path 3.2s cubic-bezier(.3,.1,.3,1);pointer-events:none}
@@ -266,11 +266,11 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .cdlk{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}.cdlk:hover{color:var(--y)}
 .cded{cursor:pointer}.cdrow.cded:hover,.cdrow.cded.on{background:rgba(252,238,10,.1)}.cdrow.cded.on .cdedl{color:var(--y);font-weight:700}
 .cdedn{display:flex;flex-wrap:wrap;gap:0 8px;min-width:0}.cdedc{opacity:.8}.cdedl{text-decoration:underline dotted;text-underline-offset:3px}.cdrow .tl.cded:hover{color:var(--y);text-decoration:underline}
-@media(max-width:640px){.crow{grid-template-columns:44px minmax(0,1fr) 48px 70px}.crow .crt{display:none}.bsheet{grid-template-columns:1fr 12px 1fr;padding:6px}.bpg{gap:5px}.bcell .cc-nm{display:none}.bcell .cc-v{display:none}}
+@media(max-width:640px){.crow{grid-template-columns:44px minmax(0,1fr) 48px 70px}.crow .crt{display:none}.bsheet{grid-template-columns:1fr 12px 1fr;padding:6px}.bpg{gap:5px}.bcell .cc-nm{display:none}.bslt{display:none}.bcell .cc-v{display:none}}
 @media(prefers-reduced-motion:reduce){.cdrevl{transition:none}}
 /* Kolekcja 1.37: filtry jak w The Best, obracanie karty */
 .colfl{margin:0 0 12px;z-index:30}.bschip.tt{justify-content:flex-start}
-.colbar{grid-template-columns:minmax(180px,2fr) minmax(190px,1fr) auto}
+.colbar{grid-template-columns:minmax(180px,1fr) auto}
 .cdimg.own{cursor:pointer;outline:none}.cdimg.own:focus-visible .cc-in{outline:2px solid var(--y)}
 .cdflip{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.1,.2,1)}.cdflip.back{transform:rotateY(180deg)}
 .cdfr,.cdbk{backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -278,3 +278,13 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .cdbkf,.cdbkf svg{width:100%;height:100%;display:block}
 @media(prefers-reduced-motion:reduce){.cdflip{transition:none}}
 .colviews{align-items:center;flex-wrap:wrap}.colcbtn{margin-left:auto}.colmsg{min-width:0}.cdcol{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:2px}
+
+/* 1.42: Kolekcja — 4 rozwijane panele w jednym rzędzie: Rarity, Typ, Zestaw / box, Sortuj (skrajnie po prawej) */
+.colfl{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.colfl .bshead{padding:10px 12px;gap:8px;font-size:15px}.colfl .bshead>span:first-child{white-space:nowrap}.colfl .bsbadge.bssort{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}.colfl .bspanel.o{left:auto;right:0;width:max(100%,300px)}.colfl .bsdd.dd-s{position:static}.colfl .bspanel.s{left:0;right:0;width:auto;min-width:0}.bschip.so{justify-content:flex-start}
+@media(max-width:900px){.colfl{grid-template-columns:1fr 1fr}.colfl .bspanel.r,.colfl .bspanel.t{left:0;right:auto}}
+@media(max-width:640px){.colfl{grid-template-columns:1fr}.colfl .bspanel.o,.colfl .bspanel.s{left:0;right:0;width:auto}}
+/* 1.43: szczegóły karty z „Dodaj karty” — przyciski zmiany okładki pod obrazkiem; The Best — miniatura otwiera szczegóły */
+.cdimgc{display:flex;flex-direction:column;gap:12px;min-width:0}.cdart .btns.artbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.cdart .artbtns button{padding:8px 10px;font-size:14px}
+.cdart .msg{margin-top:8px;font-size:14px}.cdart .hint{margin:8px 0 0;font-size:13px}.cdimg.drag{outline:2px dashed var(--y);outline-offset:4px}
+.bsth{cursor:pointer}.bsth:hover{outline:2px solid var(--y)}
+@media(max-width:640px){.cdimgc{max-width:280px;margin:0 auto;width:100%}}

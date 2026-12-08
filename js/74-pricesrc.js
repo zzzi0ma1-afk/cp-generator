@@ -128,6 +128,13 @@ function openSettings(){
       dnote.textContent='Gotowe: zaktualizowano '+r.ok+(r.skip?', pominięto '+r.skip:'')+(r.fail?', błędy: '+r.fail:'')+'.';
     }
   };
+  // kolory kart (od 1.42 tutaj; wcześniej przycisk w Kolekcji) — wczytują się same z data/card-colors.json, przycisk pobiera tylko brakujące
+  const ccnt=()=>DB.filter(c=>c.slug&&COLC[c.slug]&&COLC[c.slug].length).length,ctot=()=>DB.filter(c=>c.slug).length;
+  const cnote=el('p',{class:'hint',style:'margin:8px 0 0'}),cupd=()=>{cnote.textContent='Kolory kart: '+ccnt()+'/'+ctot()+'. Wczytują się same z repozytorium (automat'+(colcSrvD?', stan z '+colcSrvD:'')+'); po wyczyszczeniu pamięci przeglądarki nic nie trzeba klikać.'};
+  const cbtn2=el('button',{type:'button',class:'mini',text:'↻ Pobierz brakujące kolory kart'});
+  cbtn2.onclick=async()=>{cbtn2.disabled=true;cnote.textContent='Sprawdzam plik z repozytorium…';await colcLoad();
+    if(ccnt()>=ctot()){cbtn2.disabled=false;cupd();return}
+    await colFetchColors(cnote);cbtn2.disabled=false;const t=cnote.textContent;cupd();cnote.textContent=t+' '+cnote.textContent};
   const upd=()=>{lr.classList.toggle('on',!cb.checked);lc.classList.toggle('on',cb.checked);
     note.textContent=cb.checked?'Cardmarket: oficjalny plik cen (cena trend, dla kart foil trend foil). Stan danych: '+CMD.d+'.':'ripperdeck.gg: cena trend Cardmarket odczytana ze strony karty.'};
   cb.onchange=async()=>{
@@ -147,8 +154,9 @@ function openSettings(){
     el('p',{class:'note',style:'margin:0 0 8px',text:'Źródło cen kart'}),
     el('label',{class:'sw'},lr,cb,el('span',{class:'trk'}),lc),note,
     el('p',{class:'note',style:'margin:18px 0 8px',text:'Dane Cardmarket'}),dbtn,dnote,
+    el('p',{class:'note',style:'margin:18px 0 8px',text:'Kolory kart'}),cbtn2,cnote,
     el('div',{class:'btns',style:'margin-top:16px'},el('button',{type:'button',class:'primary',text:'Zamknij',onclick:close})));
-  upd();dupd();ov.append(box);ov.onmousedown=e=>{if(e.target===ov)close()};document.addEventListener('keydown',kk);document.body.append(ov);box.focus();
+  upd();dupd();cupd();ov.append(box);ov.onmousedown=e=>{if(e.target===ov)close()};document.addEventListener('keydown',kk);document.body.append(ov);box.focus();
 }
 $('setbtn').onclick=openSettings;
 cmLoadCache();if(psrc()==='cm'){PH=readJ(HKC);cmLiveStart();setTimeout(()=>{if(cmSnapAll())try{renderD()}catch(e){}},0)}

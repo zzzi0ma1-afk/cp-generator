@@ -56,8 +56,9 @@ function drawBackOld(c,cw,ch){
 }
 function drawOpening(c,t,w,h,u,cw,ch,cx,cy,cards){
   const ph=ch*1.2,pw=ph*packAsp(),fh=ph*.075,n=Math.min(6,Math.max(2,cards.length)),seg=(a,b)=>clamp((t-a)/(b-a));
-  const enter=eo(seg(0,.7)),tens=seg(.7,1.3),cutp=seg(1.3,1.75),rise=eo(seg(1.75,2.55)),fall=eo(seg(2.55,3.1)),conv=eo(seg(2.55,3.2)),flip=seg(3.0,3.6),fp=eo(seg(1.75,2.35));
-  const py=cy+(1-enter)*h*.12+fall*h*.55,pa=enter*(1-fall),ps=.78+.22*enter,rot=(t>.7&&t<1.3)?Math.sin(t*38)*.02*Math.sin(Math.PI*tens):0;
+  const enter=eo(seg(0,.7)),tens=seg(.7,1.3),cutp=Math.pow(seg(1.3,1.55),2.2),rise=eo(seg(1.75,2.55)),fall=eo(seg(2.55,3.1)),conv=eo(seg(2.55,3.2)),flip=seg(3.0,3.6),fp=eo(seg(1.55,1.95));   // 1.43: cięcie szybsze i przyspieszające (laser 0,25 s), pasek odlatuje od razu
+  const hitT=seg(1.55,1.95),shake=t>=1.3&&t<1.95?(t<1.55?.35*seg(1.3,1.55):1-hitT)*u*ch*.03:0,shx=shake*Math.sin(t*97),shy=shake*Math.cos(t*83);
+  const py=cy+(1-enter)*h*.12+fall*h*.55+shy,pa=enter*(1-fall),ps=.78+.22*enter,rot=(t>.7&&t<1.3)?Math.sin(t*38)*.02*Math.sin(Math.PI*tens):0;
   const topY=py-ph*ps/2;
   // poświata za paczką (rośnie w napięciu)
   if(t<2.8){const gl=c.createRadialGradient(cx,py,pw*.1,cx,py,pw*1.1);const ga=(.15+.35*tens)*pa;gl.addColorStop(0,'rgba(0,240,255,'+ga+')');gl.addColorStop(1,'rgba(0,240,255,0)');c.fillStyle=gl;c.fillRect(0,0,w,h)}
@@ -67,9 +68,9 @@ function drawOpening(c,t,w,h,u,cw,ch,cx,cy,cards){
   if(t>=1.3){
     const first=cards[0];
     for(let i=0;i<n;i++){
-      const top=i===n-1,lift=rise*(.55+.45*(i/(n-1))),o=(i-(n-1)/2)*(1-conv);
+      const top=i===n-1,lift=rise*(.9+.1*(i/(n-1)));   // 1.43: zwarty stos wysuwa się prosto do góry (bez rozchodzenia na boki)
       c.save();c.globalAlpha=top?1:1-seg(3.0,3.3);
-      c.translate(cx+o*cw*.05*rise,cy-ch*.4*lift*(1-conv));c.rotate(o*.03*rise);
+      c.translate(cx,cy-ch*.42*lift*(1-conv)-i*ch*.012*(1-conv));
       if(top){
         const sc=1+.06*Math.sin(Math.PI*flip),xs=Math.cos(Math.PI*flip);c.scale(sc*(Math.abs(xs)<.03?.03:Math.abs(xs)),sc);
         if(flip>0){c.shadowColor=first.hit?'#ffd23c':'#00f0ff';c.shadowBlur=40*u*Math.sin(Math.PI*flip)}
@@ -81,16 +82,26 @@ function drawOpening(c,t,w,h,u,cw,ch,cx,cy,cards){
   // paczka: korpus, a nad nim pasek, który odpada po rozcięciu
   if(pa>0){
     const label=plabel(Wv.pack);
-    c.save();c.globalAlpha=pa;c.translate(cx,py);c.rotate(rot);c.scale(ps,ps);
+    c.save();c.globalAlpha=pa;c.translate(cx+shx,py);c.rotate(rot+(t>=1.55&&t<1.95?.05*(1-hitT)*Math.sin(t*61):0));c.scale(ps,ps);
     c.shadowColor='#00f0ff';c.shadowBlur=(10+30*tens)*u;drawPack(c,pw,ph,fh,'body',label);c.shadowBlur=0;
     const fy=-ph/2+fh/2;
     c.save();c.globalAlpha=pa*(1-fp);c.translate(fp*pw*.7,-fp*h*.2/ps);c.translate(0,fy);c.rotate(fp*.9);c.translate(0,-fy);drawPack(c,pw,ph,fh,'flap',label);c.restore();
     // laser rozcinający pasek od lewej do prawej
-    if(cutp>0&&cutp<1){const ys=-ph/2+fh,xe=-pw/2+pw*cutp;c.strokeStyle='#fff';c.shadowColor='#00f0ff';c.shadowBlur=pw*.06;c.lineWidth=pw*.014;c.beginPath();c.moveTo(-pw/2,ys);c.lineTo(xe,ys);c.stroke();c.shadowBlur=0;c.fillStyle='#fff';c.beginPath();c.arc(xe,ys,pw*.025,0,7);c.fill()}
+    if(cutp>0&&t<1.6){const ys=-ph/2+fh,xe=-pw/2+pw*1.1*Math.min(1,cutp),la=t<1.55?1:1-seg(1.55,1.6);c.globalAlpha=pa*la;
+      c.strokeStyle='#fff';c.shadowColor='#00f0ff';c.shadowBlur=pw*.09;c.lineWidth=pw*.02;c.beginPath();c.moveTo(-pw*.55,ys);c.lineTo(xe,ys);c.stroke();
+      c.lineWidth=pw*.006;c.strokeStyle='#00f0ff';c.beginPath();c.moveTo(-pw*.55,ys-pw*.012);c.lineTo(xe,ys-pw*.012);c.stroke();c.shadowBlur=0;
+      c.fillStyle='#fff';c.beginPath();c.arc(xe,ys,pw*.035,0,7);c.fill();
+      // iskry z końca lasera (deterministyczne, żeby eksport był powtarzalny)
+      for(let i=0;i<14;i++){const r=Math.sin(i*12.9898+Math.floor(t*30)*78.233)*43758.5453,f=r-Math.floor(r),an=-Math.PI*.15-f*Math.PI*.9,len=pw*(.05+.12*((i*7%5)/5));
+        c.strokeStyle=i%3?'#fcee0a':'#fff';c.lineWidth=pw*.006;c.beginPath();c.moveTo(xe,ys);c.lineTo(xe-Math.cos(an)*len,ys+Math.sin(an)*len);c.stroke()}
+      c.globalAlpha=pa}
     c.restore();
   }
   // błysk w chwili rozcięcia
-  if(t>=1.7&&t<2){c.globalAlpha=.5*(1-seg(1.7,2));c.fillStyle='#fff';c.fillRect(0,0,w,h);c.globalAlpha=1}
+  if(t>=1.55&&t<1.9){const f=seg(1.55,1.9);c.globalAlpha=.8*(1-f)*(1-f);c.fillStyle='#fff';c.fillRect(0,0,w,h);c.globalAlpha=1}
+  // smuga cięcia przez cały ekran (ukośny błysk w chwili przecięcia)
+  if(t>=1.5&&t<1.75){const f=seg(1.5,1.75),y0=cy-ch*.6*1.2*.5+ch*.09,sw=w*1.6*eo(Math.min(1,f*2.2));c.save();c.translate(w/2,y0);c.rotate(-.12);c.globalAlpha=1-f;
+    const gr=c.createLinearGradient(-sw/2,0,sw/2,0);gr.addColorStop(0,'rgba(0,240,255,0)');gr.addColorStop(.5,'#fff');gr.addColorStop(1,'rgba(0,240,255,0)');c.fillStyle=gr;c.shadowColor='#00f0ff';c.shadowBlur=30*u;c.fillRect(-sw/2,-6*u,sw,12*u);c.restore();c.globalAlpha=1}
   if(t<2.4){c.globalAlpha=(.55+.45*Math.sin(t*9))*(1-seg(2,2.4));glow2(c,'OTWIERAMY…',w/2,h*.9,58*u,'#00f0ff');c.globalAlpha=1}
 }
 function glow2(c,s,x,y,size,col){c.font='700 '+size+'px Rajdhani';c.textAlign='center';c.shadowColor=col;c.shadowBlur=size*.4;c.fillStyle=col;c.fillText(s,x,y);c.shadowBlur=0}

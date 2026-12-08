@@ -38,9 +38,9 @@ CARDS_RAW:3, ART:4, ARTS:5
 _Baza kart w pamięci (DB, bySlug, byNorm), buildDB() łączy CARDS_RAW + karty własne (cp_cards_extra)._
 DB:2, buildDB:3
 
-## js/22-art.js  (151 linii)
+## js/22-art.js  (160 linii)
 _OKŁADKI (własna → ARTS → pobrana z ripperdeck.gg), thumb(), okno „Zmień okładkę”, getPage; ORAZ STAN DANYCH: D, loadD, saveD, dMsg, parsePrice, cardOf, Wv (stan wideo)._
-ART_KEY:3, artCache:4, artCustom:5, saveArt:6, saveArtCustom:7, ckey:8, prevCard:9, pageCache:10, getPage:11, parseArtFile:19, artPending:30, artPump:31, resolveArt:32, artUrl:55, imgToDataUrl:56, thumb:65, openArtDialog:86, cardOf:136, D:138, LS:139, pmeta:140, pcost:141, plabel:142, dNote:143, dMsg:144, loadD:145, CL:146, Wv:147, saveD:148, parsePrice:149, parseSigned:150
+ART_KEY:3, artCache:4, artCustom:5, saveArt:6, saveArtCustom:7, ckey:8, prevCard:9, pageCache:10, getPage:11, parseArtFile:19, artPending:30, artPump:31, resolveArt:32, artUrl:55, imgToDataUrl:56, thumb:65, openArtDialog:87, cardOf:145, D:147, LS:148, pmeta:149, pcost:150, plabel:151, dNote:152, dMsg:153, loadD:154, CL:155, Wv:156, saveD:157, parsePrice:158, parseSigned:159
 
 ## js/23-autocomplete.js  (40 linii)
 _Pole „Karta” w formularzu dodawania: podpowiedzi (acSearch/acRender/acPick) i podgląd (showPrev)._
@@ -90,9 +90,9 @@ CHT:3, chZoomed:4, chBuild:5, chPrice:13, drawChart:14, chSetView:54, chZoom:55,
 _DANE: awersy rewersu karty jako SVG (COL_BACK_SVG: dark/yellow). Jedna bardzo długa linia — NIE otwieraj tego pliku w całości, nie ma tu logiki. Źródłowe pliki: assets/images/rewers-*.svg. Używa ich 34-collection.js (colBackFace)._
 COL_BACK_SVG:2
 
-## js/34-collection.js  (261 linii)
+## js/34-collection.js  (315 linii)
 _KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB — nic tu nie zmienia kolekcji._
-COL_KEY:2, COLS:3, colSave:6, colKey:7, colBase:8, colVarName:9, colRarLabel:10, colSet:11, colNumC:14, colNum:15, colMkt:19, COLC_KEY:25, COLC:26, colcSave:27, colParseColors:28, colCI:35, colcBusy:36, colFetchColors:37, colModel:50, colList:62, colTilt:82, colTile:91, colRow:101, BIND_PER:113, colBinder:114, COL_BACK:128, colBackFace:130, colOpen:133, colFB:201, colFilt:202, colUI:222, colBuild:223, renderCol:239, colVisible:248, colRefresh:249, ktShow:252
+COL_KEY:2, COLS:3, COL_SORTS:6, colSave:8, colKey:9, colBase:10, colVarName:11, colRarLabel:12, COL_NOSET:14, colSetsOf:15, colSet:23, colNumC:26, colNum:27, colMkt:31, COLC_KEY:38, COLC:39, colcSave:40, colcSrvD:41, colcLoad:42, colParseColors:49, colCI:56, colcBusy:57, colFetchColors:58, colModel:71, colList:83, colTilt:104, colTile:113, colRow:123, BIND_PER:135, colBinder:136, bindRO:151, bindNameH:152, COL_BACK:164, colBackFace:166, colOpen:169, colFB:245, colFilt:246, colUI:279, colBuild:280, renderCol:292, colVisible:301, colRefresh:302, ktShow:305
 
 ## js/40-scanner.js  (117 linii)
 _SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki._
@@ -102,17 +102,17 @@ NK:5, saveNum:6, numIdxAdd:7, numFromFiles:8, lev:9, simil:10, scoreName:11, ana
 _SKANER – nagrania: tryb ręczny (podgląd po pauzie, zoom, suwak klatek, ręczne dodawanie) i tryb auto (pula silników OCR, buildItems)._
 PV:3, pvDims:4, pvRect:5, pvDraw:6, pvOpen:15, pvClose:16, pvSeek:17, pvStep:22, addManualCard:41, POOL:58, poolInit:59, poolPump:60, ocrPool:61, analyzeFrame:62, buildItems:73
 
-## js/50-scene-pack-video.js  (150 linii)
+## js/50-scene-pack-video.js  (155 linii)
 _ZAKŁADKA „Wideo” (wideo z paczki) + REJESTR SCEN (const scenes), przełączanie zakładek, pętla animacji (loop)._
-cv5:3, buildBg:4, packImg:22, readPack:28, wrapText:47, drawFace:48, renderPack:56, scenes:95, active:106, sizeLabels:107, loop:110, TT_SUB:130, TAB_KEYS:131, ttLast:132
+cv5:3, buildBg:4, packImg:22, readPack:28, wrapText:47, drawFace:48, renderPack:56, scenes:100, active:111, sizeLabels:112, loop:115, TT_SUB:135, TAB_KEYS:136, ttLast:137
 
 ## js/51-pack-art.js  (3 linii)
 _DANE: grafika paczki (PACK_ART, WebP jako data-URL, żeby canvas nie był „skażony” przy eksporcie wideo). Jedna bardzo długa linia — NIE otwieraj tego pliku w całości, nie ma tu logiki. Używa jej 51-pack-open.js (drawPack)._
 PACK_ART:2
 
-## js/51-pack-open.js  (97 linii)
+## js/51-pack-open.js  (108 linii)
 _ANIMACJA OTWIERANIA PACZKI (od 1.35) na początku filmu w zakładce „Wideo”: zamknięta paczka → rozcięcie od góry → karty wysuwają się rewersami do kamery → obrót → pierwsza karta._
-OPEN_T:3, packOK:6, BACK_IMG:8, backImg:9, backVar:13, packShape:16, drawPack:23, drawPackOld:30, drawBack:43, drawBackOld:48, drawOpening:57, glow2:96
+OPEN_T:3, packOK:6, BACK_IMG:8, backImg:9, backVar:13, packShape:16, drawPack:23, drawPackOld:30, drawBack:43, drawBackOld:48, drawOpening:57, glow2:107
 
 ## js/60-export.js  (114 linii)
 _EKSPORT PNG/MP4/GIF/APNG (exportPNG, exportMP4, exportGIF, exportAPNG), download()._
@@ -134,7 +134,7 @@ SET_KEY:3, SET_SKIP:4, setOK:5, SETT:6, persistSettings:7, restoreSettings:8, on
 _DANE CARDMARKET (wygenerowane: tools/make_cm_data.py). Wiersz: [nazwa, idZestawu, idProduktu, trend, najniższa, trend foil, najniższa foil]._
 CMS:2
 
-## js/74-pricesrc.js  (155 linii)
+## js/74-pricesrc.js  (163 linii)
 _ŹRÓDŁO CEN: ripperdeck.gg albo Cardmarket (oficjalny plik cen), ikona ⚙ „Ustawienia”, aktualizacja cen dodanych kart po zmianie źródła._
 CM_BASE:3, CM_EXP:5, CM_NOVA:6, MK_KEYS:7, CMD:8, psrc:9, psrcName:10, cmEur:11, cmIsLow:12, cmLabel:13, cmIndex:14, _rdm:16, rdMk:17, cmRarFor:18, cmList:24, cmLoadCache:36, cmLiveStart:37, setId:51, pickFor:56, pickForHist:62, repriceAll:63, readJ:77, loadStores:78, setSrc:79, phPut:86, cmRecord:87, cmSnapAll:95, cmFillMK:101, cmEnsureMK:110, cmAfterData:111, openSettings:112
 

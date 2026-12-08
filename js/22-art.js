@@ -80,17 +80,19 @@ function thumb(c,o){   // o.eid = id wpisu w spisie → własna okładka tylko d
       if('IntersectionObserver' in window){const io=new IntersectionObserver(en=>{if(en.some(x=>x.isIntersecting)){io.disconnect();go()}});io.observe(w)}else go();
     }
   }
-  if(o.edit){w.classList.add('edit');w.title='Kliknij, aby zmienić okładkę';w.onclick=ev=>{ev.stopPropagation();openArtDialog(c,o.eid)}}
+  if(o.edit){w.classList.add('edit');const det=(c.slug||c.n)&&typeof colOpen==='function';   // 1.43: najpierw szczegóły karty, zmiana okładki — przyciskami pod obrazkiem
+    w.title=det?'Kliknij, aby zobaczyć szczegóły karty (tam też zmiana okładki)':'Kliknij, aby zmienić okładkę';w.onclick=ev=>{ev.stopPropagation();det?colOpen(c,{eid:o.eid,art:true}):openArtDialog(c,o.eid)}}
   return w;
 }
-function openArtDialog(c,eid){
+function openArtDialog(c,eid,host){   // host={mount,onChange}: same przyciski wstawione w inne okno (szczegóły karty), bez własnego okienka
   const key=eid?'e:'+eid:ckey(c),cardKey=ckey(c);
   const ov=el('div',{class:'artov'}),box=el('div',{class:'artbox',tabindex:'-1'}),prev=el('div',{class:'artprev'}),msg=el('div',{class:'msg'});
   const fi=el('input',{type:'file',accept:'image/*'});fi.hidden=true;
-  const paint=()=>{prev.textContent='';prev.append(thumb(c,{fetch:true,eid}))};
+  const paint=()=>{if(host){host.onChange&&host.onChange();return}prev.textContent='';prev.append(thumb(c,{fetch:true,eid}))};
   const refreshAll=()=>{paint();renderD();if(prevCard&&ckey(prevCard)===cardKey)showPrev(prevCard,true);delBtn.style.display=(artCustom[key]&&artCustom[key]!=='rd')?'':'none'};
   const say=(t,err)=>{msg.className='msg'+(err?' err':'');msg.textContent=t};
   function close(){document.removeEventListener('keydown',onKey);document.removeEventListener('paste',onPaste);ov.remove()}
+  const hint=()=>'Możesz też przeciągnąć obraz '+(host?'na obrazek':'na to okno')+' albo wcisnąć Ctrl+V. '+(eid?'Zmiana dotyczy tylko tej jednej karty w spisie — inne sztuki i wydania tej karty zostają bez zmian.':'Własny obraz zapisuje się przy karcie na stałe.');
   const onKey=e=>{if(e.key==='Escape')close()};
   const onPaste=e=>{const it=[...((e.clipboardData&&e.clipboardData.items)||[])].find(x=>x.kind==='file'&&x.type.startsWith('image/'));if(it){e.preventDefault();useBlob(it.getAsFile())}};
   async function useBlob(b){
@@ -123,8 +125,15 @@ function openArtDialog(c,eid){
     refreshAll();
   }});
   const delBtn=el('button',{type:'button',text:'🗑 Usuń własną',onclick:()=>{delete artCustom[key];saveArtCustom();say('Usunięto własną okładkę.');refreshAll()}});
+  if(host){   // wersja wbudowana: przyciski pod obrazkiem w szczegółach karty
+    const m=host.mount,dz=host.drop||m;m.append(el('div',{class:'btns artbtns'},bFile,bClip,bNet,delBtn),msg,el('p',{class:'hint',text:hint()}),fi);
+    dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag')});dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));
+    dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag');const f=[...e.dataTransfer.files].find(x=>x.type.startsWith('image/'));if(f)useBlob(f);else say('To nie jest obraz.',true)});
+    document.addEventListener('paste',onPaste);delBtn.style.display=(artCustom[key]&&artCustom[key]!=='rd')?'':'none';
+    host.cleanup=()=>document.removeEventListener('paste',onPaste);host.say=say;return host;
+  }
   box.append(el('h3',{text:c.name}),prev,msg,el('div',{class:'btns'},bFile,bClip,bNet,delBtn,el('button',{type:'button',text:'Zamknij',onclick:close})),
-    el('p',{class:'hint',text:'Możesz też przeciągnąć obraz na to okno albo wcisnąć Ctrl+V. '+(eid?'Zmiana dotyczy tylko tej jednej karty w spisie — inne sztuki i wydania tej karty zostają bez zmian.':'Własny obraz zapisuje się przy karcie na stałe.')}),fi);
+    el('p',{class:'hint',text:hint()}),fi);
   ov.append(box);
   ov.onmousedown=e=>{if(e.target===ov)close()};
   ov.addEventListener('dragover',e=>{e.preventDefault();box.classList.add('drag')});

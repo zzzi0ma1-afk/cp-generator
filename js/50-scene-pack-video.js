@@ -69,11 +69,16 @@ function renderPack(t,clean){
   if(k>=0&&t<Wv.sumS+.2){
     glow(money(run)+'  ≈ '+(run*RT).toFixed(2)+' zł',w/2,h*.158,52*u,'#f3ecd0');
     const q=cards[k],p=t-q.s,pq=k>0?cards[k-1]:null;
-    if(pq&&p<.4){c.save();c.globalAlpha=1-eo(p/.4);c.translate(cx-eo(p/.4)*w*.9,cy);drawFace(c,pq,cw,ch);c.restore()}
+    // 1.43: stos — za bieżącą kartą widać rewersy kolejnych; poprzednia karta idzie do góry i chowa się na koniec stosu (bez przesuwania na boki)
+    const left=Math.min(3,cards.length-1-k),PT=.55,a=pq?clamp(p/PT):1;
+    for(let j=left;j>=1;j--){c.save();c.translate(cx+j*cw*.018,cy-j*ch*.014);drawBack(c,cw,ch,cards[k+j]);c.restore()}
+    const back=()=>{c.save();const up=Math.sin(Math.PI*a),sc=1-.1*a;c.globalAlpha=a<.5?1:1-eo((a-.5)/.5);c.translate(cx,cy-up*ch*.62-a*ch*.03);c.scale(sc,sc);drawFace(c,pq,cw,ch);c.restore()};
+    if(pq&&a<1&&a>=.5)back();   // druga połowa: wraca za stos (rysowana pod bieżącą kartą)
     c.save();
     if(q.spin){const sp=1-eo(p/1.5),xs=Math.cos(sp*Math.PI*4),pop=1+.12*Math.sin(clamp(p/1.5)*Math.PI);c.globalAlpha=clamp(p/.2);c.translate(cx,cy);c.scale(pop*(Math.abs(xs)<.03?.03:xs),pop);c.shadowColor=q.hit?'#ffd23c':'#00f0ff';c.shadowBlur=50*u}
-    else{const f0=Wv.open&&k===0,e=f0?1:eb(p/.5);c.translate(cx+(1-e)*w*.9,cy);c.rotate(f0?0:(1-eo(p/.5))*.25)}   // po animacji otwierania pierwsza karta już leży na środku
+    else{const f0=Wv.open&&k===0,e=f0?1:pq?eo(a):eb(p/.5);if(!pq&&!f0)c.globalAlpha=clamp(p/.3);c.translate(cx,cy+(1-e)*ch*.03);c.scale(.94+.06*e,.94+.06*e)}   // karta spod spodu stosu „podjeżdża” na wierzch; po animacji otwierania pierwsza już leży na środku
     drawFace(c,q,cw,ch);c.restore();
+    if(pq&&a<.5)back();   // pierwsza połowa: poprzednia karta unosi się nad stosem
     if(q.hit&&p<.9){const sh=Math.sin(p*60)*6*u;if(p<.4){c.globalAlpha=.55*(1-p/.4);c.fillStyle='#fff';c.fillRect(0,0,w,h);c.globalAlpha=1}glow('HIT!',w/2+sh,cy-ch/2-40*u,120*u,'#ffd23c')}
   }
   if(t>=Wv.sumS){

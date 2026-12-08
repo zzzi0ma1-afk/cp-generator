@@ -1,0 +1,52 @@
+name: Ceny kart
+
+# Codziennie pobiera ceny Cardmarket (Cyberpunk TCG, gra 23), odświeża js/73-cm-data.js
+# dopisuje zmiany cen do data/price-history.json i uzupełnia kolory kart w data/card-colors.json. Opis: CO-GDZIE.md §8.
+on:
+  schedule:
+    - cron: '30 5 * * *'   # 05:30 UTC codziennie
+  workflow_dispatch: {}     # ręcznie: Actions → „Ceny kart” → Run workflow
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ceny-kart
+  cancel-in-progress: false
+
+jobs:
+  ceny:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Pobierz pliki Cardmarket
+        run: |
+          base=https://downloads.s3.cardmarket.com/productCatalog
+          curl -fsSL --retry 3 --retry-delay 10 -o "$RUNNER_TEMP/price_guide_23.json"     "$base/priceGuide/price_guide_23.json"
+          curl -fsSL --retry 3 --retry-delay 10 -o "$RUNNER_TEMP/products_singles_23.json" "$base/productList/products_singles_23.json"
+
+      - name: Wygeneruj js/73-cm-data.js
+        run: python3 tools/make_cm_data.py "$RUNNER_TEMP/price_guide_23.json" "$RUNNER_TEMP/products_singles_23.json" js/73-cm-data.js
+
+      - name: Dopisz historię cen
+        run: python3 tools/update_history.py js/73-cm-data.js data/price-history.json
+
+      - name: Uzupełnij kolory kart
+        run: python3 tools/update_colors.py js/20-cards-data.js data/card-colors.json || echo "Kolory - pominięto (strona nie odpowiada)"
+
+      - name: Zapisz zmiany w repozytorium
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/73-cm-data.js data/price-history.json data/card-colors.json
+          if git diff --cached --quiet; then
+            echo "Bez zmian cen - nic do zapisania"
+          else
+            git commit -m "Ceny kart: $(date -u +%Y-%m-%d)"
+            git push
+          fi

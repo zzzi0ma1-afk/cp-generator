@@ -1,4 +1,4 @@
-# CO-GDZIE — główna dokumentacja techniczna (wersja 1.42)
+# CO-GDZIE — główna dokumentacja techniczna (wersja 1.43)
 
 > Przeczytałeś już `START-HERE.md`? Tu jest mapa projektu. Szukaj Ctrl+F po słowie (np. „wykres”, „cena”, `renderBest`). Dokładne numery linii wszystkich funkcji: `docs/INDEKS.md` (generowany: `python3 tools/make_index.py`). Historia zmian: `docs/CHANGELOG.md`.
 
@@ -74,18 +74,19 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | dodawanie karty do spisu | `addEntry` (`24-prices.js`) |
 | pobieranie/parsowanie cen ripperdeck | `fetchHtml`, `parsePrintings`, `getPrices` (`24-prices.js`) |
 | ceny Cardmarket, przełącznik źródła | `74-pricesrc.js` (`cmList`, `psrc`, `setSrc`) |
-| okładki kart | `22-art.js` |
+| okładki kart | `22-art.js` (`openArtDialog`; od 1.43 kliknięcie miniatury w spisie otwiera `colOpen(c,{eid,art:true})` — szczegóły karty z przyciskami okładki pod obrazkiem) |
 | wiersz karty w spisie | `entryRow` (`30-data-list.js`) |
 | widok „wg boxów” | `renderBoxes`, `boxBlock`, `packBlock2` (`29-boxes-undo.js`) |
 | plakietka „stara → obecna cena” | `deltaBadge` (`26-price-history.js`) |
 | wykres zmiany ceny jednej karty | `openPriceChart` (`26-price-history.js`) |
 | wykres bilansu | `drawChart` (`33-chart.js`) |
-| ranking The Best, filtry | `renderBest`, `bestFilters` (`80-best.js`) |
+| ranking The Best, filtry | `renderBest`, `bestFilters` (`80-best.js`; miniatura w wierszu otwiera `colOpen`) |
 | kolekcja, szczegóły karty | `renderCol`, `colOpen` (`34-collection.js`) |
 | filtry/sortowanie Kolekcji (Rarity, Typ, Zestaw / box, Sortuj) | `colFilt`, `colSetsOf`, `COL_SORTS` (`34-collection.js`) |
 | Binder (stała wysokość miejsc) | `colBinder`, `bindNameH` (`34-collection.js`) |
 | historia cen z serwera | `75-history-srv.js` |
-| animacja otwierania paczki | `51-pack-open.js` |
+| animacja otwierania paczki (cięcie, stos kart do góry) | `drawOpening` (`51-pack-open.js`) |
+| przejścia kart w filmie (karta do góry i za stos) | `renderPack` (`50-scene-pack-video.js`) |
 | eksport wideo/PNG | `60-export.js` |
 | skaner | `40-scanner.js`, `41-scanner-video.js` |
 | synchronizacja Firebase | `70-cloud.js` (nowe pole wpisu dopisz do `ser` i `eDoc`) |
