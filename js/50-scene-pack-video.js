@@ -32,13 +32,13 @@ function readPack(){
   if(sel.dataset.h!==html){sel.innerHTML=html;sel.dataset.h=html}
   sel.value=packs.includes(+cur)?cur:(packs[packs.length-1]||'');
   const[w,h]=$('wfmt').value.split('x').map(Number),dur=clamp(num($('wdur').value)||1.3,.6,5),bgm=$('wbg').value;
-  Wv.w=w;Wv.h=h;Wv.dur=dur;Wv.hit=num($('whit').value);Wv.pack=+sel.value||0;
+  Wv.w=w;Wv.h=h;Wv.dur=dur;Wv.open=$('wopen').checked;Wv.hit=num($('whit').value);Wv.pack=+sel.value||0;
   if(cv5.width!==w||cv5.height!==h){cv5.width=w;cv5.height=h}
   const bk=w+'x'+h+bgm+(bgm==='custom'?(Wv.bgimg?'1':'0'):'');
   if(Wv.bgk!==bk){Wv.bgk=bk;Wv.bgc=buildBg(w,h,bgm,Wv.bgimg)}
   const prev=Wv.cards,cards=(()=>{const a=D.entries.filter(e=>e.pack===Wv.pack);return $('wrev').checked?a.reverse():a})().map(e=>({name:e.name,price:e.price,c:cardOf(e),img:null,hit:e.price>=Wv.hit}));
   cards.forEach((q,i)=>{const o=prev.find(x=>x.name===q.name&&x.img);if(o)q.img=o.img;q.spin=cards.length>2&&i>=cards.length-2});
-  let t=.9;cards.forEach(q=>{q.s=t;q.L=q.spin?Math.max(2.4,dur*1.9):dur;t+=q.L});
+  let t=Wv.open&&cards.length?OPEN_T:.9;cards.forEach(q=>{q.s=t;q.L=q.spin?Math.max(2.4,dur*1.9):dur;t+=q.L});
   Wv.cards=cards;Wv.sumS=t;Wv.total=t+3.6;
   const tok=++Wv.tok;let ok=0;const need=cards.filter(q=>!q.img);
   if(need.length)$('wmsg').textContent='Ładuję okładki… 0/'+need.length;else $('wmsg').textContent=cards.length?cards.length+' kart, '+Wv.total.toFixed(1)+' s':'Brak kart w tej paczce — dodaj je w zakładce Dane.';
@@ -64,14 +64,15 @@ function renderPack(t,clean){
   let k=-1;cards.forEach((q,i)=>{if(t>=q.s)k=i});
   let run=0;cards.forEach((q,i)=>{if(i<k||(i===k&&t-q.s>.45)||t>=Wv.sumS)run+=q.price});
   if(!cards.length)glow('brak kart',w/2,h/2,60*u,'#f3ecd0');
-  else if(t<.9){const a=eo(t/.5);c.globalAlpha=a;glow('OTWIERAMY…',w/2,cy,90*u,'#00f0ff');c.globalAlpha=1}
+  else if(Wv.open&&t<OPEN_T)drawOpening(c,t,w,h,u,cw,ch,cx,cy,cards);
+  else if(!Wv.open&&t<.9){const a=eo(t/.5);c.globalAlpha=a;glow('OTWIERAMY…',w/2,cy,90*u,'#00f0ff');c.globalAlpha=1}
   if(k>=0&&t<Wv.sumS+.2){
     glow(money(run)+'  ≈ '+(run*RT).toFixed(2)+' zł',w/2,h*.158,52*u,'#f3ecd0');
     const q=cards[k],p=t-q.s,pq=k>0?cards[k-1]:null;
     if(pq&&p<.4){c.save();c.globalAlpha=1-eo(p/.4);c.translate(cx-eo(p/.4)*w*.9,cy);drawFace(c,pq,cw,ch);c.restore()}
     c.save();
     if(q.spin){const sp=1-eo(p/1.5),xs=Math.cos(sp*Math.PI*4),pop=1+.12*Math.sin(clamp(p/1.5)*Math.PI);c.globalAlpha=clamp(p/.2);c.translate(cx,cy);c.scale(pop*(Math.abs(xs)<.03?.03:xs),pop);c.shadowColor=q.hit?'#ffd23c':'#00f0ff';c.shadowBlur=50*u}
-    else{const e=eb(p/.5);c.translate(cx+(1-e)*w*.9,cy);c.rotate((1-eo(p/.5))*.25)}
+    else{const f0=Wv.open&&k===0,e=f0?1:eb(p/.5);c.translate(cx+(1-e)*w*.9,cy);c.rotate(f0?0:(1-eo(p/.5))*.25)}   // po animacji otwierania pierwsza karta już leży na środku
     drawFace(c,q,cw,ch);c.restore();
     if(q.hit&&p<.9){const sh=Math.sin(p*60)*6*u;if(p<.4){c.globalAlpha=.55*(1-p/.4);c.fillStyle='#fff';c.fillRect(0,0,w,h);c.globalAlpha=1}glow('HIT!',w/2+sh,cy-ch/2-40*u,120*u,'#ffd23c')}
   }
@@ -89,7 +90,7 @@ function renderPack(t,clean){
   }
   c.fillStyle='rgba(0,0,0,.12)';for(let y=0;y<h;y+=4)c.fillRect(0,y,w,2);
 }
-for(const id of ['wpack','wfmt','wdur','whit','wbg','wrev']){$(id).addEventListener('change',()=>{readPack();sizeLabels(scenes.pack)});$(id).addEventListener('input',()=>{readPack();scenes.pack.tpos=Math.min(scenes.pack.tpos,Wv.total)})}
+for(const id of ['wpack','wfmt','wdur','whit','wbg','wrev','wopen']){$(id).addEventListener('change',()=>{readPack();sizeLabels(scenes.pack)});$(id).addEventListener('input',()=>{readPack();scenes.pack.tpos=Math.min(scenes.pack.tpos,Wv.total)})}
 $('wbgf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{Wv.bgimg=im;$('wbg').value='custom';Wv.bgk='';readPack()};im.src=URL.createObjectURL(f)});
 const scenes={
   pack:{p:'w',cv:cv5,get W(){return Wv.w},get H(){return Wv.h},total:()=>Wv.total,render:renderPack,read:readPack,name:()=>'wideo_paczka_'+Wv.pack,tpos:0,playing:true},

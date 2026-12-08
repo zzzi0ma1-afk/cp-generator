@@ -98,9 +98,13 @@ NK:5, saveNum:6, numIdxAdd:7, numFromFiles:8, lev:9, simil:10, scoreName:11, ana
 _SKANER – nagrania: tryb ręczny (podgląd po pauzie, zoom, suwak klatek, ręczne dodawanie) i tryb auto (pula silników OCR, buildItems)._
 PV:3, pvDims:4, pvRect:5, pvDraw:6, pvOpen:15, pvClose:16, pvSeek:17, pvStep:22, addManualCard:41, POOL:58, poolInit:59, poolPump:60, ocrPool:61, analyzeFrame:62, buildItems:73
 
-## js/50-scene-pack-video.js  (149 linii)
+## js/50-scene-pack-video.js  (150 linii)
 _ZAKŁADKA „Wideo” (wideo z paczki) + REJESTR SCEN (const scenes), przełączanie zakładek, pętla animacji (loop)._
-cv5:3, buildBg:4, packImg:22, readPack:28, wrapText:47, drawFace:48, renderPack:56, scenes:94, active:105, sizeLabels:106, loop:109, TT_SUB:129, TAB_KEYS:130, ttLast:131
+cv5:3, buildBg:4, packImg:22, readPack:28, wrapText:47, drawFace:48, renderPack:56, scenes:95, active:106, sizeLabels:107, loop:110, TT_SUB:130, TAB_KEYS:131, ttLast:132
+
+## js/51-pack-open.js  (74 linii)
+_ANIMACJA OTWIERANIA PACZKI (od 1.35) na początku filmu w zakładce „Wideo”: zamknięta paczka → rozcięcie od góry → karty wysuwają się rewersami do kamery → obrót → pierwsza karta._
+OPEN_T:3, packShape:5, drawPack:12, drawBack:25, drawOpening:34, glow2:73
 
 ## js/60-export.js  (114 linii)
 _EKSPORT PNG/MP4/GIF/APNG (exportPNG, exportMP4, exportGIF, exportAPNG), download()._
@@ -156,7 +160,7 @@ _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli,
 
 **tab-best:** tab-best, bssrc, bsref, bsall, bsmsg, bsf, bslist, bsmore
 
-**tab-pack:** tab-pack, stage5, cv5, bar-w, wpack, wfmt, wdur, wrev, whit, wbg, wbgf, wmsg, exp-w
+**tab-pack:** tab-pack, stage5, cv5, bar-w, wpack, wfmt, wdur, wrev, wopen, whit, wbg, wbgf, wmsg, exp-w
 
 **tab-icons:** tab-icons, stage4, cv4, bar-k, icsel, icd, iccol, iclab, icbg, exp-k
 
