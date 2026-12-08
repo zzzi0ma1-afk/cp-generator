@@ -102,9 +102,9 @@ renderStats:3, stBadgeData:66, stBadges:88, stMissing:96, stCopyBtn:113, stDupes
 _KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publiczny, przycisk Zapisz), baner profilu (Statystyki, Kolekcja),_
 ACC_DEF:4, accGet:5, accSummary:11, accOwned:17, accAv:18, accStats:19, accProg:29, accBanner:32, accTabBtn:42, accImg:49, accRender:51, accPublish:76, pubLink:89, pubShare:90, pubCard:93, pubTry:115, renderPublic:116, pubMyCnt:147
 
-## js/37-mobile.js  (169 linii)
+## js/37-mobile.js  (175 linii)
 _1.50: wersja na telefon — dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy._
-MOB_MQ:4, MOB_IC:5, MOB_TABS:12, MOB_TOOLS:13, mobTab:14, mobCur:15, mobSync:16, mobWishHits:29, mobSheet:30, mobBuild:31, MOB_KT:57, mobSwipe:58, mobFilt:68, mobFilters:80, mobInit:84, WN_VER:97, whatsNew:105, MOB_BIP:136, mobStandalone:137, mobIOS:138, mobCanInstall:139, mobInstall:142, qxAdd:152, QX_SEL:156, qxScan:157
+MOB_MQ:4, MOB_IC:5, MOB_TABS:12, MOB_TOOLS:13, mobTab:14, mobCur:15, mobSync:16, mobWishHits:29, mobSheet:30, mobBuild:31, MOB_KT:57, mobSwipe:58, mobFilt:68, mobDense:80, mobFilters:86, mobInit:90, WN_VER:103, whatsNew:111, MOB_BIP:142, mobStandalone:143, mobIOS:144, mobCanInstall:145, mobInstall:148, qxAdd:158, QX_SEL:162, qxScan:163
 
 ## js/40-scanner.js  (117 linii)
 _SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki._

@@ -77,7 +77,13 @@ function mobFilt(host,before){
   if(MOB_MQ.matches&&host.id==='kt-col'){const ls=host.querySelectorAll('.colbar .colmiss');if(ls.length){const x=el('div',{class:'mfx'});x.append(...ls);b.after(x)}}
   else{const x=host.querySelector('.mfx');if(x)b.after(x)}
 }
-function mobFilters(){
+function mobDense(){   // 2.07: gęstsza siatka Kolekcji na telefonie (3 karty w rzędzie), zapamiętywana w COLS.dense
+  const kt=$('kt-col');if(!kt||typeof COLS==='undefined')return;kt.classList.toggle('cdense',!!COLS.dense);
+  const v=kt.querySelector('.colviews');if(!v||kt.querySelector('.cdensebtn'))return;
+  const b=el('button',{type:'button',class:'mini cdensebtn','aria-pressed':COLS.dense?'true':'false',text:COLS.dense?'▦ 3 w rzędzie':'▦ 2 w rzędzie'});
+  b.onclick=()=>{COLS.dense=!COLS.dense;colSave();b.textContent=COLS.dense?'▦ 3 w rzędzie':'▦ 2 w rzędzie';b.setAttribute('aria-pressed',COLS.dense?'true':'false');kt.classList.toggle('cdense',COLS.dense)};
+  v.after(b)}
+function mobFilters(){try{mobDense()}catch(e){}
   const kc=$('kt-col');if(kc)mobFilt(kc,kc.querySelector('.colfl'));
   const tb=$('tab-best');if(tb)mobFilt(tb,$('bsf'));
 }
