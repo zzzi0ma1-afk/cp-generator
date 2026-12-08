@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **1.66** — Telefon: nagłówek i boki strony w bezpiecznym obszarze ekranu (iPhone z wycięciem, `env(safe-area-inset-*)`); dolny pasek oznacza bieżącą sekcję dla czytników ekranu (`aria-current`).
 - **1.65** — Poprawka dla małych telefonów (320 px): czas „0.0 / 11.0 s” w pasku odtwarzania (TikTok, Wideo) wypychał stronę w bok — teraz się mieści. Sprawdzone wszystkie zakładki na 320 i 375 px: nic nie wystaje poza ekran.
 - **1.64** — Binder: przesunięcie palcem po stronie zmienia stronę (lewo = następna, prawo = poprzednia), jak kartkowanie prawdziwego bindera; przyciski ◀ ▶ zostają.
 - **1.63** — Szczegóły karty (otwarte z Kolekcji / Rynku): przycisk „+ Dodaj do kolekcji” — przechodzi do „Dodaj karty” z tą kartą już wybraną (cena i wydania podpowiadają się same, kursor w polu Cena; `acPick`).

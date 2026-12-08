@@ -15,7 +15,7 @@ function mobTab(k){const b=document.querySelector('.tab[data-tab="'+k+'"]');if(b
 function mobCur(){const b=document.querySelector('.tabs>.tab.on');return b?b.dataset.tab:''}
 function mobSync(){
   const nav=document.querySelector('.mnav');if(!nav)return;const cur=mobCur();
-  nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===cur||(b.dataset.m==='more'&&MOB_TOOLS.has(cur))));
+  nav.querySelectorAll('button').forEach(b=>{const on=b.dataset.m===cur||(b.dataset.m==='more'&&MOB_TOOLS.has(cur));b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   document.querySelectorAll('.msheet [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===cur));
   // podtytuł w nagłówku: nazwa bieżącej sekcji
   const H={data:'kolekcja',best:'rynek',public:'publiczne',wiedza:'wiedza',tiktok:'tiktok',scan:'skaner',pack:'wideo'},h=document.querySelector('.wrap>h1');
@@ -29,7 +29,7 @@ function mobBuild(){
   if(document.querySelector('.mnav'))return;
   const nav=el('nav',{class:'mnav','aria-label':'Menu'});
   for(const [k,t,i] of MOB_TABS){const b=el('button',{type:'button'});b.dataset.m=k;b.innerHTML='<span class="mic">'+MOB_IC[i]+'</span><span>'+t+'</span>';b.onclick=()=>{mobSheet(false);mobTab(k)};nav.append(b)}
-  const mb=el('button',{type:'button'});mb.dataset.m='more';mb.innerHTML='<span class="mic">'+MOB_IC.more+'</span><span>Więcej</span>';mb.onclick=()=>mobSheet(!document.body.classList.contains('msopen'));nav.append(mb);
+  const mb=el('button',{type:'button'});mb.dataset.m='more';mb.innerHTML='<span class="mic">'+MOB_IC.more+'</span><span>Więcej</span>';mb.setAttribute('aria-haspopup','dialog');mb.onclick=()=>mobSheet(!document.body.classList.contains('msopen'));nav.append(mb);
   const sh=el('div',{class:'msheet',role:'dialog','aria-label':'Więcej'}),shade=el('div',{class:'mshade'});shade.onclick=()=>mobSheet(false);
   const it=(ic,t,fn,m)=>{const b=el('button',{type:'button'});if(m)b.dataset.m=m;b.innerHTML='<span class="mi">'+ic+'</span><span>'+t+'</span>';b.onclick=()=>{mobSheet(false);fn()};return b};
   const g1=el('div',{class:'mgrid'});g1.append(

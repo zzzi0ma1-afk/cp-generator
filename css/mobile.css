@@ -13,6 +13,9 @@
   .topbtns .gear,.topbtns .cloudtop{min-height:36px;height:36px;width:40px;padding:0;font-size:17px;display:flex;align-items:center;justify-content:center}
   .topbtns .cloudtop{font-size:0}.topbtns .cloudtop::before{content:'☁';font-size:19px}
   .tabs,.foot,.appver{display:none!important}
+  /* iPhone z wycięciem: nagłówek i przyciski poniżej notcha, boki w bezpiecznym obszarze */
+  .wrap{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+  .wrap>h1{padding-top:calc(14px + env(safe-area-inset-top,0px))!important}.topbtns{top:calc(6px + env(safe-area-inset-top,0px))!important}
   /* dolny pasek */
   .mnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;height:calc(var(--mnav) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:rgba(10,2,4,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:2px solid var(--y);box-shadow:0 -6px 18px rgba(0,0,0,.6)}
   .mnav button{all:unset;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#cfc7a8;font:600 11px/1 Rajdhani,system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent;min-width:0}
