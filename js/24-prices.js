@@ -91,5 +91,6 @@ function addEntry(){
   D.entries.push({id:uid(),pack,name:c?c.name:name,slug:c&&c.slug||null,ps:(c&&c.slug&&curPs)||null,rar:(c&&c.slug&&curRar)||null,price,ts:Date.now()});
   D.lastPack=pack;$('dpack').value=pack;saveD();renderD();
   dcard.value='';$('dprice').value='';selCard=null;psugClear();showPrev(null);dMsg('Dodano: '+(c?c.name:name)+' · paczka '+pack+' · '+money(price));dcard.focus();
+  try{if(typeof MOB_MQ!=='undefined'&&MOB_MQ.matches&&navigator.vibrate)navigator.vibrate(15)}catch(e){}   // 2.08: krótka wibracja na telefonie = karta dodana
 }
 $('dadd').onclick=addEntry;

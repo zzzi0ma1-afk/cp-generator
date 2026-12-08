@@ -46,7 +46,7 @@ ART_KEY:3, artCache:4, artCustom:5, saveArt:6, saveArtCustom:7, ckey:8, prevCard
 _Pole „Karta” w formularzu dodawania: podpowiedzi (acSearch/acRender/acPick) i podgląd (showPrev)._
 dcard:3, acNumWant:5, numNorm:6, numEq:7, acNumSearch:8, acSearch:19, showPrev:26, acRender:33, acPick:44
 
-## js/24-prices.js  (96 linii)
+## js/24-prices.js  (97 linii)
 _CENY z ripperdeck.gg: fetchHtml (+proxy), parsowanie wydań, getPrices, suggestPrice, addEntry (dodanie wpisu)._
 PRC_KEY:3, prcCache:4, savePrc:5, PRC_PROXIES:7, fetchHtml:8, parsePrintingsText:22, parsePrintings:35, pickDefaultPrinting:42, getPrices:43, psug:53, psugClear:54, chipLabel:56, suggestPrice:57, addEntry:85
 
