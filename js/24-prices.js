@@ -63,13 +63,16 @@ async function suggestPrice(c){
     if(tok!==psugTok)return;
     const pr=$('dprice'),def=pickDefaultPrinting(l);
     const filled=!pr.value.trim();
-    if(filled){pr.value=def.eur.toFixed(2);curPs=pkey(def);curRar=rarKey(def.rar);if(document.activeElement===pr)pr.select()}
+    const want=acNumWant&&l.find(x=>numEq(x.num,acNumWant));acNumWant=null;   // 1.46: karta wybrana po numerze (#040) → od razu to wydanie
+    const pick0=want||def;
+    if(filled||want){pr.value=pick0.eur.toFixed(2);curPs=pkey(pick0);curRar=rarKey(pick0.rar);if(document.activeElement===pr)pr.select()}
+    if(prevCard===c)showPrev(c,true,curPs);
     psug.textContent='';
     psug.append(el('span',{class:'tl',text:psrcName()+(psrc()==='cm'?' (trend):':' (Cardmarket, trend):')}));
     const chips=[];
     l.slice(0,12).forEach(x=>{
-      const b=el('button',{class:'mini pchip'+(filled&&x===def?' on':''),type:'button',text:chipLabel(x),title:'Użyj tej ceny'});
-      b.onclick=()=>{pr.value=x.eur.toFixed(2);curPs=pkey(x);curRar=rarKey(x.rar);chips.forEach(k=>k.classList.toggle('on',k===b));pr.focus();pr.select()};
+      const b=el('button',{class:'mini pchip'+((filled||want)&&x===pick0?' on':''),type:'button',text:chipLabel(x),title:'Użyj tej ceny'});
+      b.onclick=()=>{pr.value=x.eur.toFixed(2);curPs=pkey(x);curRar=rarKey(x.rar);chips.forEach(k=>k.classList.toggle('on',k===b));if(prevCard===c)showPrev(c,true,curPs);pr.focus();pr.select()};
       chips.push(b);psug.append(b);
     });
   }catch(e){

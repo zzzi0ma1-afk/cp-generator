@@ -182,7 +182,7 @@ function colOpen(c,opt){   // opt.art = przyciski zmiany okładki pod obrazkiem 
     // ceny rynkowe wydań (jeśli pobrane w The Best / przy dodawaniu kart)
     const mk=cur.slug&&MK[cur.slug]&&MK[cur.slug].l||[];
     const hd=cur.slug&&PH[cur.slug+'|def'],now=hd&&hd.length?hd[hd.length-1][1]:null;
-    const fl=el('div',{class:'cdflip'},el('div',{class:'cdfr'},thumb(cur,{fetch:true,eid})),el('div',{class:'cdbk'},COL_BACK?el('img',{src:COL_BACK,alt:'Rewers karty'}):colBackFace())),
+    const fl=el('div',{class:'cdflip'},el('div',{class:'cdfr'},thumb(cur,{fetch:true,eid,ps:ed||undefined})),el('div',{class:'cdbk'},COL_BACK?el('img',{src:COL_BACK,alt:'Rewers karty'}):colBackFace())),
       inn=el('div',{class:'cc-in cdtilt'},fl,el('i',{class:'cc-sh'})),imgBox=el('div',{class:'cdimg'},inn);
     const edx=ed&&mk.find(x=>pkey({num:x[1],set:x[0]})===ed)||null;   // wybrane wydanie (jeśli nadal jest na liście)
     if(!o){   // karta nieposiadana: kolejne kliknięcie szarego obrazka powoli odsłania kolor; nic nie trafia do kolekcji

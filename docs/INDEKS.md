@@ -38,17 +38,17 @@ CARDS_RAW:3, ART:4, ARTS:5
 _Baza kart w pamięci (DB, bySlug, byNorm), buildDB() łączy CARDS_RAW + karty własne (cp_cards_extra)._
 DB:2, buildDB:3
 
-## js/22-art.js  (160 linii)
+## js/22-art.js  (174 linii)
 _OKŁADKI (własna → ARTS → pobrana z ripperdeck.gg), thumb(), okno „Zmień okładkę”, getPage; ORAZ STAN DANYCH: D, loadD, saveD, dMsg, parsePrice, cardOf, Wv (stan wideo)._
-ART_KEY:3, artCache:4, artCustom:5, saveArt:6, saveArtCustom:7, ckey:8, prevCard:9, pageCache:10, getPage:11, parseArtFile:19, artPending:30, artPump:31, resolveArt:32, artUrl:55, imgToDataUrl:56, thumb:65, openArtDialog:87, cardOf:145, D:147, LS:148, pmeta:149, pcost:150, plabel:151, dNote:152, dMsg:153, loadD:154, CL:155, Wv:156, saveD:157, parsePrice:158, parseSigned:159
+ART_KEY:3, artCache:4, artCustom:5, saveArt:6, saveArtCustom:7, ckey:8, prevCard:9, pageCache:10, getPage:11, parseArtFile:19, artPending:30, artPump:31, resolveArt:32, artUrl:55, PA_KEY:58, paFile:59, paLoad:60, imgToDataUrl:66, thumb:75, openArtDialog:100, cardOf:158, D:160, LS:161, pmeta:162, pcost:163, plabel:164, dNote:165, dMsg:166, loadD:167, CL:168, Wv:169, saveD:170, parsePrice:171, parseSigned:172
 
-## js/23-autocomplete.js  (40 linii)
+## js/23-autocomplete.js  (56 linii)
 _Pole „Karta” w formularzu dodawania: podpowiedzi (acSearch/acRender/acPick) i podgląd (showPrev)._
-dcard:3, acSearch:4, showPrev:10, acRender:17, acPick:28
+dcard:3, acNumWant:5, numNorm:6, numEq:7, acNumSearch:8, acSearch:19, showPrev:26, acRender:33, acPick:44
 
-## js/24-prices.js  (93 linii)
+## js/24-prices.js  (96 linii)
 _CENY z ripperdeck.gg: fetchHtml (+proxy), parsowanie wydań, getPrices, suggestPrice, addEntry (dodanie wpisu)._
-PRC_KEY:3, prcCache:4, savePrc:5, PRC_PROXIES:7, fetchHtml:8, parsePrintingsText:22, parsePrintings:35, pickDefaultPrinting:42, getPrices:43, psug:53, psugClear:54, chipLabel:56, suggestPrice:57, addEntry:82
+PRC_KEY:3, prcCache:4, savePrc:5, PRC_PROXIES:7, fetchHtml:8, parsePrintingsText:22, parsePrintings:35, pickDefaultPrinting:42, getPrices:43, psug:53, psugClear:54, chipLabel:56, suggestPrice:57, addEntry:85
 
 ## js/25-dialogs.js  (21 linii)
 _Własne okienka potwierdzeń askConfirm/askAlert (zamiast confirm/alert przeglądarki)._

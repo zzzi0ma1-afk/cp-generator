@@ -1,4 +1,4 @@
-# CO-GDZIE — główna dokumentacja techniczna (wersja 1.45)
+# CO-GDZIE — główna dokumentacja techniczna (wersja 1.46)
 
 > Przeczytałeś już `START-HERE.md`? Tu jest mapa projektu. Szukaj Ctrl+F po słowie (np. „wykres”, „cena”, `renderBest`). Dokładne numery linii wszystkich funkcji: `docs/INDEKS.md` (generowany: `python3 tools/make_index.py`). Historia zmian: `docs/CHANGELOG.md`.
 
@@ -23,6 +23,7 @@ CO-GDZIE.md                ten plik (główna dokumentacja)
 assets/images/             rewers-ciemny.svg, rewers-zolty.svg (grafiki referencyjne; kod ich NIE ładuje — te same rewersy są wbudowane w js/34-collection-art.js)
 css/                       fonts.css (base64, nie edytować), base.css, features.css
 data/price-history.json    historia cen (zapisuje automat; nie edytować ręcznie)
+data/printing-art.json     obrazki wydań {d, a:{slug:{"numer|zestaw":plik}}} (zapisuje automat razem z market-rd.json)
 data/market-rd.json        ceny wydań z ripperdeck.gg {d, m:{slug:[[zestaw,numer,rarity,€],…]}} dla The Best (zapisuje automat; nie edytować ręcznie)
 data/card-colors.json      kolory kart {d, c:{slug:[kolory]}} (uzupełnia automat; nie edytować ręcznie)
 docs/                      INDEKS.md (generowany), CHANGELOG.md
@@ -74,9 +75,10 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | Chcę zmienić / znaleźć | Miejsce |
 |---|---|
 | dodawanie karty do spisu | `addEntry` (`24-prices.js`) |
+| szukanie karty po numerze (#040) | `acNumSearch`, `acNumWant` (`23-autocomplete.js`, `suggestPrice` w `24-prices.js`) |
 | pobieranie/parsowanie cen ripperdeck | `fetchHtml`, `parsePrintings`, `getPrices` (`24-prices.js`) |
 | ceny Cardmarket, przełącznik źródła | `74-pricesrc.js` (`cmList`, `psrc`, `setSrc`) |
-| okładki kart | `22-art.js` (`openArtDialog`; od 1.43 kliknięcie miniatury w spisie otwiera `colOpen(c,{eid,art:true})` — szczegóły karty z przyciskami okładki pod obrazkiem) |
+| okładki kart | `22-art.js` (okładki wydań: `PA`, `paFile`, `paLoad`, `thumb(c,{ps})`; `openArtDialog`; od 1.43 kliknięcie miniatury w spisie otwiera `colOpen(c,{eid,art:true})` — szczegóły karty z przyciskami okładki pod obrazkiem) |
 | wiersz karty w spisie | `entryRow` (`30-data-list.js`) |
 | widok „wg boxów” | `renderBoxes`, `boxBlock`, `packBlock2` (`29-boxes-undo.js`) |
 | plakietka „stara → obecna cena” | `deltaBadge` (`26-price-history.js`) |
@@ -124,7 +126,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | Dane | Źródło |
 |---|---|
 | lista kart, typy, koszty | wbudowane `CARDS_RAW` (`20-cards-data.js`) + karty własne (`cp_cards_extra`) |
-| okładki | własne → `ARTS` (Supabase storage, adres `ART` w `20-cards-data.js`) → strona karty na ripperdeck.gg |
+| okładki | własna wpisu → okładka wydania (`data/printing-art.json`) → własna karty → `ARTS` (Supabase storage, adres `ART` w `20-cards-data.js`) → strona karty na ripperdeck.gg |
 | ceny, wydania, rarity (tryb `rd`) | The Best: `data/market-rd.json` (automat, `mkSrvLoad`), ręcznie i przy dodawaniu karty: strony `ripperdeck.gg/cards/<slug>`; `fetchHtml` próbuje bezpośrednio, potem proxy `api.allorigins.win`, `corsproxy.io` |
 | ceny (tryb `cm`) | `downloads.s3.cardmarket.com/productCatalog/` (`price_guide_23.json`, `products_singles_23.json`); wbudowany stan `73-cm-data.js` + próba świeżego pobrania (`cmLiveStart`) |
 | historia cen | `data/price-history.json` (automat) + lokalnie `PH` |
@@ -133,7 +135,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | OCR | Tesseract.js 5.1.1 z `cdn.jsdelivr.net` (`40-scanner.js`) |
 | konta/chmura | Firebase (SDK z `gstatic.com`; projekt `zzzi0ma1-cp-generator`; konfiguracja `FB_DEFAULT` w `70-cloud.js`) |
 
-**Automat** `.github/workflows/prices.yml` (codziennie 05:30 UTC, ręcznie: Actions → „Ceny kart” → Run workflow): pobiera 2 pliki Cardmarket → `tools/make_cm_data.py` zapisuje `js/73-cm-data.js` → `tools/update_history.py` dopisuje `data/price-history.json` → `tools/update_market.py` zapisuje `data/market-rd.json` (ceny The Best z ripperdeck.gg) → `tools/update_colors.py` uzupełnia `data/card-colors.json` (tylko brakujące karty) → commit. Wymaga: Settings → Actions → General → Workflow permissions = **Read and write**.
+**Automat** `.github/workflows/prices.yml` (codziennie 05:30 UTC, ręcznie: Actions → „Ceny kart” → Run workflow): pobiera 2 pliki Cardmarket → `tools/make_cm_data.py` zapisuje `js/73-cm-data.js` → `tools/update_history.py` dopisuje `data/price-history.json` → `tools/update_market.py` zapisuje `data/market-rd.json` (ceny The Best z ripperdeck.gg) i `data/printing-art.json` (obrazki wydań) → `tools/update_colors.py` uzupełnia `data/card-colors.json` (tylko brakujące karty) → commit. Wymaga: Settings → Actions → General → Workflow permissions = **Read and write**.
 
 ## 9. Model danych (localStorage)
 | Klucz | Zawartość |
@@ -147,6 +149,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `cp_market_v1`, `cp_market_cm_v1` | `MK[slug]={t,l:[[zestaw,numer,rarity,€],…]}` (The Best) |
 | `cp_cm_live_v1` | świeżo pobrany stan Cardmarket |
 | `cp_srv_hist_v1` | kopia `data/price-history.json` |
+| `cp_part_v1` | kopia `data/printing-art.json` (okładki wydań) |
 | `cp_numidx_v1`, `cp_rar_v1`, `cp_colors_v1` | indeks numer→slug, rarity, kolory kart |
 | `cp_best_filter`, `cp_col_ui_v1` | filtry The Best / UI Kolekcji (`COLS`: `types`, `rars`, `sets`, `sort`, `view`, …) |
 | `cp_cloud_cfg` | własna konfiguracja Firebase (opcjonalnie) |

@@ -53,6 +53,16 @@ function resolveArt(c){
   });
 }
 const artUrl=f=>/^(https?:|data:)/.test(f)?f:ART+f;
+// 1.46: obrazki poszczególnych wydań (np. Beta, Pre-Release, Edgerunner Open) — data/printing-art.json (automat, tools/update_market.py):
+// PA[slug]["numer|zestaw"] = plik w card-art; wydanie bez wpisu = zwykła okładka karty. Kopia w localStorage (cp_part_v1).
+const PA_KEY='cp_part_v1';let PA={};try{PA=(JSON.parse(localStorage.getItem(PA_KEY)||'null')||{}).a||{}}catch(e){}
+const paFile=(slug,ps)=>slug&&ps&&PA[slug]&&PA[slug][ps]||null;
+async function paLoad(){
+  if(location.protocol==='file:')return;
+  try{const r=await fetch('data/printing-art.json?v='+APP_VER+'&h='+Math.floor(Date.now()/36e5),{cache:'no-cache'});if(!r.ok)return;const j=await r.json();if(!j||!j.a)return;
+    const ch=JSON.stringify(j.a)!==JSON.stringify(PA);PA=j.a;try{localStorage.setItem(PA_KEY,JSON.stringify(j))}catch(e){}
+    if(ch){try{renderD()}catch(e){}try{colRefresh()}catch(e){}try{renderBest()}catch(e){}try{if(prevCard)showPrev(prevCard,true,typeof curPs!=='undefined'?curPs:null)}catch(e){}}}catch(e){}
+}
 async function imgToDataUrl(blob){
   const bmp=await (window.createImageBitmap?createImageBitmap(blob):new Promise((res,rej)=>{const u=URL.createObjectURL(blob),i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('x'));i.src=u}));
   const W=bmp.width,H=bmp.height,k=Math.min(1,420/Math.max(W,H));
@@ -70,8 +80,11 @@ function thumb(c,o){   // o.eid = id wpisu w spisie → własna okładka tylko d
   const og=c.slug?'https://ripperdeck.gg/cards/'+c.slug+'/opengraph-image':null;
   const show=(src,next)=>{const im=new Image();im.referrerPolicy='no-referrer';im.alt=c.name;im.onerror=()=>{next?next():0};im.onload=()=>{w.textContent='';w.append(im)};im.src=src};
   const tryOg=()=>{if(og)show(og)};
-  const ec=o.eid?artCustom['e:'+o.eid]:null,custom=ec==='rd'?null:(ec||artCustom[ckey(c)]);
+  const ec=o.eid?artCustom['e:'+o.eid]:null,custom=ec==='rd'?null:ec;
+  const ps=o.ps||(o.eid?((D.entries.find(e=>e.id===o.eid)||{}).ps):null),pf=paFile(c.slug,ps),cc=ec==='rd'?null:artCustom[ckey(c)];
   if(custom)show(custom);
+  else if(pf)show(artUrl(pf),()=>cc?show(cc):c.img?show(artUrl(c.img),tryOg):tryOg());   // okładka wydania ma pierwszeństwo przed okładką całej karty
+  else if(cc)show(cc);
   else if(c.img)show(artUrl(c.img),tryOg);
   else if(c.slug){
     if(o.fetch===false)tryOg();
@@ -157,3 +170,4 @@ let Wv={w:1080,h:1920,cards:[],total:6,sumS:3,tok:0,bgc:null,bgk:'',bgimg:null,d
 function saveD(){Wv.dirty=true;cloudDirty();try{localStorage.setItem(LS,JSON.stringify(D));dNote('Zapisano na tym komputerze ✓')}catch(e){dNote('Nie udało się zapisać w przeglądarce — pobierz kopię JSON.',true)}}
 const parsePrice=s=>{const v=parseFloat(String(s).replace(/[€\s]/g,'').replace(',','.'));return isFinite(v)&&v>=0?v:null};
 const parseSigned=s=>{const v=parseFloat(String(s).replace(/[\s\u00a0€zł]/g,'').replace(/[\u2212\u2013\u2014]/g,'-').replace(',','.'));return isFinite(v)?v:null};
+paLoad();
