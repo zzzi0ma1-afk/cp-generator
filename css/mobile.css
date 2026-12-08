@@ -1,0 +1,86 @@
+/* 1.50: wersja na telefon (≤640 px) — dolny pasek nawigacji, kompaktowy nagłówek, zwijane filtry, większe pola dotyku.
+   Elementy .mnav/.msheet/.mfbtn/.mmore tworzy js/37-mobile.js; na komputerze są ukryte. */
+.mnav,.msheet,.mshade,.mfbtn,.mmore,.ktseg .ls{display:none}
+@media(max-width:640px){
+  :root{--mnav:62px}
+  body{padding-bottom:calc(var(--mnav) + env(safe-area-inset-bottom,0px))}
+  .wrap{padding:0 10px 24px;position:relative}
+  /* nagłówek: jedna niska linia, przycisk chmury tylko z ikoną */
+  .wrap>h1{font-size:15px;letter-spacing:.06em;margin:0 -10px 10px;padding:14px 100px 12px 12px;background:linear-gradient(180deg,#14060a,rgba(10,2,4,0));border-bottom:1px solid rgba(252,238,10,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wrap>h1{font-size:0!important}.wrap>h1::before{content:'CYBERPUNK TCG';font-size:17px;letter-spacing:.08em}.wrap>h1::after{content:' // kolekcja';font-size:12px;letter-spacing:.06em;color:#9d946f;text-transform:lowercase}
+  .stat{padding:7px 10px!important;min-width:0!important}.stat b{font-size:21px!important}.stat span{font-size:11.5px!important;letter-spacing:.04em!important}
+  .topbtns{position:absolute!important;top:6px;right:8px;margin:0!important;gap:6px;z-index:31}
+  .topbtns .gear,.topbtns .cloudtop{min-height:36px;height:36px;width:40px;padding:0;font-size:17px;display:flex;align-items:center;justify-content:center}
+  .topbtns .cloudtop{font-size:0}.topbtns .cloudtop::before{content:'☁';font-size:19px}
+  .tabs,.foot,.appver{display:none!important}
+  /* dolny pasek */
+  .mnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;height:calc(var(--mnav) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:rgba(10,2,4,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:2px solid var(--y);box-shadow:0 -6px 18px rgba(0,0,0,.6)}
+  .mnav button{all:unset;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#cfc7a8;font:600 11px/1 Rajdhani,system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent;min-width:0}
+  .mnav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+  .mnav button.on{color:var(--y)}
+  .mnav button.on::before{content:'';position:absolute;top:-2px;left:22%;right:22%;height:3px;background:var(--y);box-shadow:0 0 10px var(--y)}
+  .mnav button:active{background:rgba(252,238,10,.08)}
+  .mnav .mav{width:24px;height:24px;object-fit:cover;border:1.5px solid currentColor}
+  /* arkusz „Więcej” */
+  .mshade{display:block;position:fixed;inset:0;z-index:58;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s}
+  .msheet{display:block;position:fixed;left:0;right:0;bottom:calc(var(--mnav) + env(safe-area-inset-bottom,0px));z-index:59;background:var(--panel);border-top:2px solid var(--y);padding:10px 14px 16px;transform:translateY(calc(100% + var(--mnav) + 10px));transition:transform .25s cubic-bezier(.3,.8,.3,1);max-height:85vh;overflow:auto}
+  body.msopen .mshade{opacity:1;pointer-events:auto}body.msopen .msheet{transform:none}
+  .msheet .mgrab{width:44px;height:4px;background:#5a4f2a;margin:0 auto 12px}
+  .msheet h4{margin:14px 0 8px;font-size:13px;letter-spacing:.12em;color:#9d946f;text-transform:uppercase}
+  .msheet .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .msheet .mgrid button,.msheet .mgrid label{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;margin:0;font-size:16px;text-align:left;justify-content:flex-start;background:#14060a;border:1px solid var(--line);color:#f3ecd0;clip-path:none;text-transform:none;letter-spacing:.02em}
+  .msheet .mgrid button.on{border-color:var(--y);color:var(--y)}
+  .msheet .mgrid .mi{font-size:20px;width:24px;text-align:center;flex:none}
+  .msheet .mnote{font-size:13px;opacity:.55;margin:12px 0 0;line-height:1.35}
+  /* przyciski „do góry” nad paskiem */
+  .totop{bottom:calc(var(--mnav) + 12px + env(safe-area-inset-bottom,0px))!important;width:42px!important;height:42px!important}
+  /* podzakładki (TikTok, Konto): jedna przewijana linia / równe segmenty, przyklejone u góry */
+  .subtabs{position:sticky;top:0;z-index:30;background:var(--bg);margin:-4px -10px 12px;padding:0 6px}
+  .ktseg{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:0!important;position:sticky;top:0;z-index:30;background:var(--bg);margin:0 -10px 12px!important;padding:6px 8px;border-bottom:1px solid var(--line)}
+  .ktseg button{min-height:40px;padding:4px 2px!important;font-size:12.5px!important;letter-spacing:.03em;clip-path:none;border-width:1px;margin:0 -1px 0 0!important;line-height:1.1}
+  .ktseg .lf{display:none}.ktseg .ls{display:inline}
+  /* opisy pod zakładkami: 2 linie, stuknięcie rozwija */
+  .panel>p.sub,.ktp>p.sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;opacity:.7;margin:0 0 10px;position:relative;cursor:pointer}
+  .panel>p.sub.mopen,.ktp>p.sub.mopen{display:block}
+  /* większe pola dotyku */
+  button,.mini,.filebtn{min-height:42px}
+  input[type=text],input[type=number],input:not([type]),select{min-height:44px}
+  input[type=checkbox]{width:24px;height:24px}
+  /* Dodaj karty: podgląd mały, z prawej; formularz od razu na górze */
+  .dform{display:grid!important;grid-template-columns:minmax(0,1fr) 84px;gap:10px;align-items:start}
+  .dform .dfields{grid-column:1;grid-row:1}
+  .dform .dpreview{grid-column:2;grid-row:1;width:84px!important;margin:0!important}
+  .dform .dpreview .th{width:84px!important;height:118px!important}
+  .dform .dpreview .tl{display:none}
+  .dform .dfields .grid{grid-template-columns:1fr 1fr!important;gap:8px}
+  .dform .dfields .grid .acwrap{grid-column:1/-1;order:-1}
+  .dform .export{margin:10px 0 0!important}.dform .export .primary{width:100%;min-height:50px;font-size:18px}
+  .dform .psug:empty,.dform .msg:empty,#dnote:empty{display:none}.dform .psug{margin-top:6px}
+  #kt-add>.grid{grid-template-columns:1fr 1fr!important;gap:8px}
+  .stats{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px}
+  /* Kolekcja: filtry schowane pod jednym przyciskiem */
+  .mfbtn{display:flex;width:100%;justify-content:space-between;align-items:center;margin:0 0 10px;font-size:15px;background:transparent;color:var(--y);border:1px solid var(--y)}
+  .mfbtn .mfn{background:var(--y);color:#0a0204;padding:1px 8px;font-size:13px}
+  .mfbtn::after{content:'▾';font-size:18px;transition:transform .2s}
+  .mfwrap.mfopen .mfbtn::after{transform:rotate(180deg)}
+  .mfwrap:not(.mfopen) .colfl,.mfwrap:not(.mfopen) #bsf{display:none!important}
+  .colbar{grid-template-columns:1fr!important;gap:8px}
+  .colviews{display:grid!important;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 10px}
+  .colviews .colview{margin:0 -1px 0 0;clip-path:none}
+  .colgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 10px!important}
+  .colgrid>.empty,.colgrid>p{grid-column:1/-1}
+  /* The Best: przyciski obok siebie */
+  #tab-best>.export{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+  #tab-best>.export:has(.bsqw){grid-template-columns:1fr}#tab-best .bsqw,#tab-best .bsqw input{width:100%}#tab-best #bshist{margin:0;font-size:12px}
+  #tab-best>.export>*{margin:0;font-size:13px;padding:6px 8px;line-height:1.15;white-space:normal}
+  /* liczniki TikTok: pola w 2 kolumnach zamiast jednej długiej */
+  #tab-v2>.grid,#tab-intro>.grid,#tab-counter>.grid{grid-template-columns:1fr 1fr!important;gap:10px 8px}
+  #tab-v2>.grid label,#tab-intro>.grid label,#tab-counter>.grid label{font-size:12.5px;min-width:0}
+  /* okno szczegółów karty: pełny ekran jak w aplikacji */
+  .artov.cdv{padding:0!important;align-items:stretch!important}
+  .cdbox{max-width:none!important;width:100%!important;max-height:none!important;height:100%;border-left:0!important;border-right:0!important;padding:14px 12px 24px!important}
+  .cdx{width:44px!important;height:44px!important;position:fixed!important;top:8px!important;right:8px!important;background:#0a0204!important}
+  /* wiedza: spis poradników jako poziome chipy */
+  #kwnav{flex-direction:row!important;border-left:0!important;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:20;background:var(--bg);padding:6px 0;margin:0 0 8px}
+  #kwnav::-webkit-scrollbar{display:none}
+}

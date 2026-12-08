@@ -1,0 +1,71 @@
+// 1.50: wersja na telefon — dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy.
+// Wszystko działa przez kliknięcie istniejących przycisków (.tab[data-tab], #setbtn, #cloudbtn, #exall…), więc logika zakładek jest jedna.
+// Na komputerze elementy są ukryte w css/mobile.css.
+const MOB_MQ=matchMedia('(max-width:640px)');
+const MOB_IC={
+  col:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="11"/><rect x="13" y="4" width="8" height="11"/><path d="M3 19h18"/></svg>',
+  best:'<svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg>',
+  pub:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.4 3-5 6-5s5.4 1.6 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14c2.6 0 4.4 1.4 5 4"/></svg>',
+  wiedza:'<svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>',
+  more:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>'
+};
+const MOB_TABS=[['data','Kolekcja','col'],['best','Rynek','best'],['public','Publiczne','pub'],['wiedza','Wiedza','wiedza']];
+const MOB_TOOLS=new Set(['tiktok','scan','pack']);
+function mobTab(k){const b=document.querySelector('.tab[data-tab="'+k+'"]');if(b)b.click();window.scrollTo(0,0)}
+function mobCur(){const b=document.querySelector('.tabs>.tab.on');return b?b.dataset.tab:''}
+function mobSync(){
+  const nav=document.querySelector('.mnav');if(!nav)return;const cur=mobCur();
+  nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===cur||(b.dataset.m==='more'&&MOB_TOOLS.has(cur))));
+  document.querySelectorAll('.msheet [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===cur));
+  // avatar z profilu zamiast ikony kolekcji
+  const a=(typeof accGet==='function')?accGet():{},ic=nav.querySelector('[data-m="data"] .mic');
+  if(ic)ic.innerHTML=a.av?'<img class="mav" alt="" src="'+a.av+'">':MOB_IC.col;
+}
+function mobSheet(on){document.body.classList.toggle('msopen',on)}
+function mobBuild(){
+  if(document.querySelector('.mnav'))return;
+  const nav=el('nav',{class:'mnav','aria-label':'Menu'});
+  for(const [k,t,i] of MOB_TABS){const b=el('button',{type:'button'});b.dataset.m=k;b.innerHTML='<span class="mic">'+MOB_IC[i]+'</span><span>'+t+'</span>';b.onclick=()=>{mobSheet(false);mobTab(k)};nav.append(b)}
+  const mb=el('button',{type:'button'});mb.dataset.m='more';mb.innerHTML='<span class="mic">'+MOB_IC.more+'</span><span>Więcej</span>';mb.onclick=()=>mobSheet(!document.body.classList.contains('msopen'));nav.append(mb);
+  const sh=el('div',{class:'msheet',role:'dialog','aria-label':'Więcej'}),shade=el('div',{class:'mshade'});shade.onclick=()=>mobSheet(false);
+  const it=(ic,t,fn,m)=>{const b=el('button',{type:'button'});if(m)b.dataset.m=m;b.innerHTML='<span class="mi">'+ic+'</span><span>'+t+'</span>';b.onclick=()=>{mobSheet(false);fn()};return b};
+  const g1=el('div',{class:'mgrid'});g1.append(
+    it('🎬','Licznik TikTok',()=>mobTab('tiktok'),'tiktok'),
+    it('📦','Wideo z paczki',()=>mobTab('pack'),'pack'),
+    it('📷','Skaner kart',()=>mobTab('scan'),'scan'));
+  const g2=el('div',{class:'mgrid'});g2.append(
+    it('⚙','Ustawienia',()=>$('setbtn').click()),
+    it('☁','Chmura',()=>$('cloudbtn').click()),
+    it('⬇','Eksport danych',()=>$('exall').click()),
+    it('⬆','Import danych',()=>$('imall').click()));
+  sh.append(el('div',{class:'mgrab'}),el('h4',{text:'Narzędzia twórcy'}),g1,el('h4',{text:'Konto i dane'}),g2,
+    el('p',{class:'mnote',text:'Wszystko liczy się w przeglądarce na tym urządzeniu. Chmura przenosi kolekcję między telefonem a komputerem.'}));
+  document.body.append(nav,shade,sh);
+  // zakładki: aktualizacja paska po każdej zmianie
+  const tabs=document.querySelector('.tabs');if(tabs)new MutationObserver(mobSync).observe(tabs,{subtree:true,attributes:true,attributeFilter:['class'],childList:true});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')mobSheet(false)});
+  mobSync();
+}
+// przycisk „Filtry” nad panelami filtrów (Kolekcja i The Best)
+function mobFilt(host,before){
+  if(!host||!before||before.previousElementSibling?.classList.contains('mfbtn'))return;
+  host.classList.add('mfwrap');
+  const b=el('button',{type:'button',class:'mfbtn'});
+  const n=[...before.querySelectorAll('.bsdd')].filter(d=>!/zestaw/i.test(d.textContent)).filter(d=>{const m=(d.textContent.match(/(\d+)\s*\/\s*(\d+)/));return m&&m[1]!==m[2]}).length;
+  b.innerHTML='<span>Filtry i sortowanie</span>'+(n?'<span class="mfn">'+n+' aktywne</span>':'');
+  b.onclick=()=>host.classList.toggle('mfopen');
+  before.before(b);
+}
+function mobFilters(){
+  const kc=$('kt-col');if(kc)mobFilt(kc,kc.querySelector('.colfl'));
+  const tb=$('tab-best');if(tb)mobFilt(tb,$('bsf'));
+}
+function mobInit(){
+  mobBuild();mobFilters();
+  // pierwsza wizyta na telefonie: start w Kolekcji zamiast w liczniku TikTok
+  try{if(MOB_MQ.matches&&!SETT.tab)mobTab('data')}catch(e){}
+  for(const id of ['kt-col','bsf','tab-best']){const n=$(id);if(n)new MutationObserver(()=>{clearTimeout(mobInit.t);mobInit.t=setTimeout(mobFilters,30)}).observe(n,{childList:true})}
+  // opisy pod zakładkami: stuknięcie rozwija / zwija
+  document.addEventListener('click',e=>{const p=e.target.closest('.panel>p.sub,.ktp>p.sub');if(p&&MOB_MQ.matches)p.classList.toggle('mopen')});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mobInit);else mobInit();

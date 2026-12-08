@@ -1,0 +1,57 @@
+# Analiza strony CP Generator (8.12.2026, wersja 1.49)
+
+Przegląd strony na żywo (desktop 800 px i telefon 375 px), jako nowy użytkownik bez danych.
+
+## Najważniejsze wnioski (TL;DR)
+
+1. **Strona nie mówi, czym jest.** Nagłówek to „Generator banera // Cyberpunk TCG”, a najmocniejsze funkcje to kolekcja, ceny i statystyki kart. Nowa osoba nie wie, od czego zacząć.
+2. **Kolejność zakładek jest „od twórcy”, nie „od użytkownika”.** TikTok, Skaner i Wideo są pierwsze, a Konto (kolekcja) jest na końcu, po prawej.
+3. **Na telefonie menu jest ucięte** („IDEO”, „WIED”). Nie widać, że da się je przewijać, a Konto jest ukryte za krawędzią.
+4. **Dużo tekstu technicznego** (opisy pod zakładkami, stopka o MP4/PNG i eksporcie) widać wszędzie, nawet gdy nie dotyczy danej zakładki.
+5. **Brak „haczyka” powrotu.** Nie ma powiadomień o zmianie cen, celów kolekcji ani osiągnięć, czyli powodów, żeby wrócić jutro.
+
+## Co dodać (najlepsze pomysły, od największego efektu)
+
+| # | Pomysł | Dlaczego | Trudność |
+|---|---|---|---|
+| 1 | **Strona startowa / Pulpit**: wartość kolekcji, zmiana od wczoraj, top 3 wzrosty i spadki rynku, szybkie „+ Dodaj kartę” | Pierwszy ekran od razu pokazuje wartość, a nie formularz licznika | średnia |
+| 2 | **Lista życzeń (Wishlist)** z ceną docelową i oznaczeniem „tanieje / osiągnęła cenę” | Powód do codziennych odwiedzin | średnia |
+| 3 | **Cele i postęp kolekcji**: „Komplet Retail 87/153”, paski postępu per zestaw i rarity, odznaki (pierwsza Legenda, 100 kart, pełny kolor) | Dopamina i poczucie postępu | mała–średnia |
+| 4 | **Udostępnianie profilu linkiem** (`?u=nick`) i obrazek profilu do social (PNG z nickiem, wartością, top kartą) | Ludzie sami reklamują stronę | średnia |
+| 5 | **Porównanie z innym kolekcjonerem / wymiany**: „masz duplikaty, których mi brakuje” | Społeczność wokół Publicznych | duża |
+| 6 | **Alerty cenowe** (lokalnie przy wejściu: „3 Twoje karty zdrożały o >10%”) | Szybka korzyść | mała |
+| 7 | **Skanowanie aparatem jako główny sposób dodawania na telefonie** (1 przycisk) | Wpisywanie nazw na telefonie męczy | średnia (skaner już jest) |
+| 8 | **PWA**: instalacja na ekranie głównym, ikonka, działa offline | Strona zachowuje się jak aplikacja | mała |
+| 9 | **Ranking Publicznych** (największa wartość, najwięcej unikalnych, najlepszy bilans paczek) | Rywalizacja | mała, gdy reguły Firestore są gotowe |
+| 10 | **Kalkulator „czy opłaca się otworzyć box”** (oczekiwana wartość paczki z rozkładu rarity i cen) | Unikalna treść, dobra do TikToka | średnia |
+| 11 | **Więcej poradników w Wiedzy** (rarity i jak je rozpoznać, jak sprzedawać na Cardmarket, podróbki) | Ruch z Google | mała (treść) |
+| 12 | **Wersja angielska** (przełącznik PL/EN) | Gra jest globalna, Cardmarket to cała Europa | duża |
+
+## Co ulepszyć
+
+- **Onboarding**: przy pustej kolekcji zamiast „Kolekcja jest pusta…” dać 3 kroki z przyciskami: „1. Dodaj pierwszą kartę → 2. Zobacz wartość → 3. Zrób film na TikToka”.
+- **Dodaj karty**: duży pusty podgląd „?” jest przed formularzem (na telefonie zajmuje cały ekran). Podgląd powinien być mały, obok pola „Karta”, i pojawiać się dopiero po wyborze karty.
+- **Ceny**: przy każdej cenie pokazywać datę i źródło małym tekstem (już częściowo jest w The Best), a przy statystykach podawać kwoty w zł i €.
+- **The Best**: na górze wpisy z obrazkami ładują się z opóźnieniem. Dobrze byłoby dodać szary „szkielet” karty zamiast pustej ramki. Wykres mógłby mieć oś czasu i tooltip.
+- **Wiedza**: nad gotowym artykułem wciąż wisi baner „COMING SOON”. Trzeba go usunąć albo zamienić na „Więcej poradników wkrótce” na dole.
+- **Stopka** (MP4, PNG, eksport, import) powinna być tylko w ⚙ Ustawieniach albo zwinięta do „Kopia danych ▾”.
+- **Szybkość**: ładuje się 40+ plików JS naraz. Można dzielić je na „kolekcja” i „wideo/TikTok” i ładować te drugie dopiero po wejściu w zakładkę (`F` w `index.html`).
+- **SEO/udostępnianie**: dodać tytuł strony, `og:image` i opis (teraz w karcie przeglądarki jest „Generator banera — licznik kwoty”).
+
+## Co zmienić
+
+- **Nazwa i nagłówek**: np. „CP Collector // Cyberpunk TCG” albo „Cyberpunk TCG — kolekcja i ceny”. „Generator banera” zostaje jako zakładka dla twórców.
+- **Kolejność zakładek**: Kolekcja (Konto) → The Best (Rynek) → Publiczne → Wiedza → Narzędzia twórcy (TikTok, Wideo, Skaner w jednym menu).
+- **Zakładka „Konto”** to w praktyce „Moja kolekcja”. Nazwa „Konto” sugeruje logowanie i ustawienia.
+- **Teksty instrukcji** pod zakładkami skrócić do jednej linii z ikonką „?”, która rozwija pełny opis.
+
+## Telefon — analiza (szczegóły i wdrożenie w drugiej części)
+
+Problemy widoczne na 375 px:
+1. Górne menu przewija się poziomo i jest ucięte z obu stron. Nie ma dolnego paska nawigacji, który jest standardem w aplikacjach mobilnych.
+2. Nagłówek z tytułem, ⚙ i Chmurą zajmuje ~90 px, a nic nie daje użytkownikowi.
+3. Konto → Dodaj karty: najpierw ogromny pusty podgląd, formularz dopiero niżej.
+4. Kolekcja: 4 pełnoszerokie panele filtrów przed pierwszą kartą. Pusta kolekcja ma tekst ściśnięty w wąskiej kolumnie.
+5. The Best: 2 przyciski, wyszukiwarka i 2 filtry zajmują cały pierwszy ekran.
+6. Pola „liczbowe” licznika (TikTok) w jednej kolumnie, czyli bardzo długie przewijanie.
+7. Przyciski i pola są małe względem palca w niektórych miejscach (chipy, strzałki).

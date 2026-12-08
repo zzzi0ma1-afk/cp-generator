@@ -1,4 +1,4 @@
-# CO-GDZIE — główna dokumentacja techniczna (wersja 1.49)
+# CO-GDZIE — główna dokumentacja techniczna (wersja 1.50)
 
 > Przeczytałeś już `START-HERE.md`? Tu jest mapa projektu. Szukaj Ctrl+F po słowie (np. „wykres”, „cena”, `renderBest`). Dokładne numery linii wszystkich funkcji: `docs/INDEKS.md` (generowany: `python3 tools/make_index.py`). Historia zmian: `docs/CHANGELOG.md`.
 
@@ -22,7 +22,7 @@ CO-GDZIE.md                ten plik (główna dokumentacja)
 .github/workflows/prices.yml   automat: codzienne ceny + historia
 assets/images/             rewers-ciemny.svg, rewers-zolty.svg (grafiki referencyjne; kod ich NIE ładuje — te same rewersy są wbudowane w js/34-collection-art.js)
 assets/audio/money.mp3     dźwięk do eksportu WEBM/MOV Licznika v2 (ładowany przez fetch, `sndLoad` w 60-export.js)
-css/                       fonts.css (base64, nie edytować), base.css, features.css
+css/                       fonts.css (base64, nie edytować), base.css, features.css, mobile.css (telefon ≤640 px, ładowany ostatni)
 data/price-history.json    historia cen (zapisuje automat; nie edytować ręcznie)
 data/printing-art.json     obrazki wydań {d, a:{slug:{"numer|zestaw":plik}}} (zapisuje automat razem z market-rd.json)
 data/market-rd.json        ceny wydań z ripperdeck.gg {d, m:{slug:[[zestaw,numer,rarity,€],…]}} dla The Best (zapisuje automat; nie edytować ręcznie)
@@ -57,6 +57,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `34-collection.js` | Konto → podzakładka „Kolekcja”: `renderCol`, `colModel`, filtry i sortowanie `colFilt` (Rarity, Typ, Zestaw / box `colSetsOf`, Sortuj `COL_SORTS`), Binder `colBinder`/`bindNameH`, `colOpen(c,{eid,art})` (szczegóły karty + wykres historii + przyciski okładki), kolory kart `COLC`/`colcLoad`, przełączanie podzakładek Konto `ktShow`/`ktVis` (add/col/stat/acc), `colTilt`, domyślny filtr zestawów `setOn` (Retail), rewers `colBackFace(c)` |
 | `35-stats.js` | Konto → podzakładka „Statystyki”: `renderStats` (podsumowanie, paczki, najdroższe, rozkłady, kompletność, duplikaty) |
 | `36-account.js` | Konto → „Ustawienia konta” i zakładka „Publiczne”: `accGet` (`SETT.acc`: nick, av, pub, st, bd), `accRender`, zapis `accPublish` (Firestore `pub/{uid}`), baner profilu `accBanner({fold})` (Statystyki, Kolekcja; zwijanie `COLS.ban`), przycisk zakładki z nickiem `accTabBtn`, `renderPublic`/`pubCard` |
+| `37-mobile.js` | Telefon (≤640 px, style w `css/mobile.css`): dolny pasek `.mnav` (`MOB_TABS`, klika istniejące `.tab[data-tab]`), arkusz „Więcej” `.msheet` (`mobSheet`), przycisk „Filtry i sortowanie” `mobFilt` (Kolekcja `.colfl`, The Best `#bsf`; klasa `.mfwrap/.mfopen`), rozwijanie `p.sub`, start w Kolekcji przy pierwszej wizycie |
 | `40-scanner.js`, `41-scanner-video.js` | skaner zdjęć/kamery (Tesseract z CDN) i skaner nagrań |
 | `50-scene-pack-video.js` | zakładka „Wideo” (`renderPack`), **rejestr scen `scenes`**, obsługa zakładek (`TT_SUB`, `TAB_KEYS`), pętla `loop` |
 | `51-pack-art.js` | **dane**: `PACK_ART` (grafika paczki jako data-URL, 1 długa linia — nie otwieraj) |
@@ -103,6 +104,8 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 ## 5. Gdzie zmieniać wygląd
 - Układ strony, zakładki, panele, pola, scena: `css/base.css`.
 - Style funkcji (boxy, rarity, skaner, The Best `.bs*`, Kolekcja `.col*`/`.cd*`, wykres `.chpanel`, okno Chmura `.cl-*`, stopka): `css/features.css`.
+- Wygląd na telefonie (dolny pasek, arkusz Więcej, zwijane filtry, nadpisania układu): `css/mobile.css` + `js/37-mobile.js`.
+- PWA: `manifest.webmanifest`, ikony `assets/images/icon-192.png`/`icon-512.png` (meta w `<head>` `index.html`).
 - Czcionki: `css/fonts.css` (nie ruszać).
 - Wygląd na canvasie (liczniki, intro, ikony, paczka): kod rysujący w `10…14-scene-*.js`, `50-scene-pack-video.js`, `51-pack-open.js` (nie CSS).
 - Wygląd wiersza karty: `entryRow` + `features.css`.
