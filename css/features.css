@@ -377,3 +377,5 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .stbi{font-size:28px;line-height:1.1}.stbg b{font-size:15px;color:#f3ecd0}.stbg.ok b{color:var(--y)}.stbg small{font-size:12px;opacity:.7;letter-spacing:.04em}
 .stbp{width:80%;height:4px;background:rgba(252,238,10,.12);margin-top:4px;position:relative}.stbp i{position:absolute;inset:0 auto 0 0;background:#9d946f}
 @media(max-width:640px){.stbadges{grid-template-columns:repeat(3,1fr);gap:6px}.stbg{padding:8px 4px}.stbi{font-size:22px}.stbg b{font-size:12.5px;line-height:1.15}.stbg small{font-size:11px}}
+.cc-w.hit{color:#39ff6a;text-shadow:0 0 6px rgba(0,0,0,.9),0 0 12px rgba(57,255,106,.8)}
+.cdwt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:#9d946f;flex-direction:row!important}.cdwt input{width:100px}.cdwt .tl{margin:0;text-transform:none}
