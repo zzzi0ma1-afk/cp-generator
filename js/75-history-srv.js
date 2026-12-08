@@ -64,8 +64,19 @@ function shCardChart(c,edx){
 }
 // wyszukiwarka w The Best: wykres ceny dowolnej karty
 (()=>{
-  const q=$('bsq');if(!q)return;let filled=false;
-  q.addEventListener('focus',()=>{if(filled)return;filled=true;const dl=$('bsqn');DB.forEach(c=>dl.append(el('option',{value:c.name})))});
-  q.addEventListener('change',()=>{const c=byNorm[normS(q.value)];if(c){colOpen(c);q.value=''}});
+  // 1.45: podpowiedzi jak w polu „Karta” (acSearch) zamiast <datalist>, który po kliknięciu rozwijał całą listę
+  const q=$('bsq'),ac=$('bsqac');if(!q||!ac)return;let items=[],idx=-1;
+  const draw=()=>{ac.textContent='';if(!items.length){ac.style.display='none';return}
+    items.forEach((c,i)=>{const it=el('div',{class:'it'+(i===idx?' on':'')},thumb(c,{fetch:false}),el('div',null,c.name,el('small',{text:[c.pl,c.type?TYPE_PL[c.type]:'własna'].filter(Boolean).join(' · ')})));
+      it.onmousedown=e=>{e.preventDefault();pick(c)};ac.append(it)});ac.style.display='block'};
+  const pick=c=>{items=[];idx=-1;draw();q.value='';q.blur();colOpen(c)};
+  q.addEventListener('input',()=>{items=acSearch(q.value);idx=-1;draw()});
+  q.addEventListener('focus',()=>{if(q.value){items=acSearch(q.value);draw()}});
+  q.addEventListener('blur',()=>setTimeout(()=>{items=[];draw()},120));
+  q.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'&&items.length){e.preventDefault();idx=Math.min(items.length-1,idx+1);draw()}
+    else if(e.key==='ArrowUp'&&items.length){e.preventDefault();idx=Math.max(0,idx-1);draw()}
+    else if(e.key==='Enter'){e.preventDefault();if(items.length)pick(items[Math.max(0,idx)])}
+    else if(e.key==='Escape'){items=[];draw()}});
 })();
 shLoad();

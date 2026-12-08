@@ -1,0 +1,59 @@
+/* KONTO → „Statystyki” (od 1.45): podsumowanie kolekcji liczone z D.entries / D.meta (tylko odczyt): wydatki i bilans, paczki (najlepsza / najgorsza),
+   rozkład rarity / typów / kolorów / zestawów, kompletność kolekcji, duplikaty, najdroższe karty, zmiana wartości od dodania. Rysowane przez renderStats(). */
+function renderStats(){
+  const root=$('kt-stat');if(!root)return;root.textContent='';
+  const E=D.entries,RT=rate();
+  if(!E.length){root.append(el('div',{class:'empty',text:'Brak kart — dodaj karty w zakładce „Dodaj karty”, a pojawią się tu statystyki.'}));return}
+  const zl=v=>(v>=0?'':'−')+Math.abs(v).toFixed(2)+' zł',pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+  const sum=E.reduce((s,e)=>s+e.price,0),sum0=E.reduce((s,e)=>s+basePrice(e),0);
+  const packs=[...new Set(E.map(e=>e.pack))],cost=packs.reduce((t,p)=>t+pcost(p),0),bal=sum*RT-cost;
+  const nTop=packs.filter(p=>ptype(p)==='topper').length,boxes=new Set(packs.map(p=>boxOf(p)).filter(Boolean)).size;
+  const M=colModel(),ownU=Object.keys(M.own).filter(k=>M.own[k].c.slug).length,tot=DB.filter(c=>c.slug).length;
+  // --- kafelki
+  const tile=(v,l,cls)=>el('div',{class:'stat'},el('b',{class:cls||'',text:v}),el('span',{text:l}));
+  const tiles=el('div',{class:'stats sttiles'},
+    tile(String(E.length),'kart (sztuk)'),tile(ownU+' / '+tot,'unikalnych ('+pct(ownU,tot)+' kolekcji)'),
+    tile(String(packs.length),'paczek'+(nTop?' (w tym '+nTop+' Box Topper)':'')+(boxes?' · boxów: '+boxes:'')),
+    tile(cost.toFixed(0)+' zł','wydane na paczki'),tile(money(sum),'wartość kolekcji ≈ '+(sum*RT).toFixed(0)+' zł'),
+    tile((bal>=0?'+':'')+bal.toFixed(2)+' zł','bilans (wartość − wydatki)',bal>=0?'pos':'neg'),
+    tile(cost?Math.round((sum*RT)/cost*100)+'%':'—','zwrot z paczek (wartość / koszt)'),
+    tile(money(sum/E.length),'średnia cena karty'),
+    tile((sum-sum0>=0?'+':'')+money(sum-sum0).replace('-','−'),'zmiana wartości od dodania kart',sum-sum0>=0?'pos':'neg'));
+  root.append(el('h3',{class:'sth',text:'Podsumowanie'}),tiles);
+  // --- paczki: wartość każdej, najlepsza / najgorsza / średnia
+  const pv=packs.map(p=>{const v=E.filter(e=>e.pack===p).reduce((s,e)=>s+e.price,0);return{p,v,b:v*RT-pcost(p),n:E.filter(e=>e.pack===p).length}}).sort((a,b)=>b.b-a.b);
+  const prow=x=>el('div',{class:'strow'},el('span',{text:plabel(x.p)+((D.meta[x.p]||{}).name?' · '+D.meta[x.p].name:'')}),el('span',{class:'tl',text:x.n+' kart · '+money(x.v)}),el('b',{class:x.b>=0?'pos':'neg',text:(x.b>=0?'+':'')+x.b.toFixed(2)+' zł'}));
+  const plus=pv.filter(x=>x.b>=0).length;
+  const pk=el('div',{class:'stcard'},el('div',{class:'stct',text:'Paczki — bilans każdej'}),el('div',{class:'tl',text:'Na plusie: '+plus+' z '+pv.length+' ('+pct(plus,pv.length)+') · średnio '+zl(pv.reduce((s,x)=>s+x.b,0)/pv.length)+' na paczkę'}),
+    ...pv.slice(0,3).map(prow),pv.length>5?el('div',{class:'tl stdots',text:'…'}):null,...(pv.length>3?pv.slice(Math.max(3,pv.length-2)).map(prow):[]));
+  // --- najdroższe karty
+  const top=[...E].sort((a,b)=>b.price-a.price).slice(0,5);
+  const tc=el('div',{class:'stcard'},el('div',{class:'stct',text:'Najdroższe karty'}),...top.map((e,i)=>{const c=cardOf(e);
+    return el('div',{class:'strow sttop',onclick:c?()=>colOpen(c):null},el('span',{class:'stn',text:'#'+(i+1)}),thumb(c||{name:e.name},{fetch:true}),el('span',{text:e.name}),el('b',{text:money(e.price)}))}));
+  root.append(el('div',{class:'stgrid'},pk,tc));
+  // --- rozkłady (paski)
+  const bars=(title,rows,total,unit)=>{const mx=Math.max(1,...rows.map(r=>r[1]));
+    return el('div',{class:'stcard'},el('div',{class:'stct',text:title}),...rows.map(([lab,v,col,extra])=>el('div',{class:'stbar'},el('span',{class:'stbl'},lab),
+      el('span',{class:'stbt'},el('i',{style:'width:'+(v/mx*100).toFixed(1)+'%'+(col?';background:'+col:'')})),el('span',{class:'stbv',text:(unit?unit(v):String(v))+(extra||'')}))))};
+  const cnt=f=>{const o={};E.forEach(e=>{const k=f(e);o[k]=(o[k]||0)+1});return o};
+  const rk=cnt(e=>e.rar||(e.slug&&RAR[e.slug])||'inne');
+  const rRows=[...RARS.map(r=>r[0]),'inne'].filter(k=>rk[k]).map(k=>[[k==='inne'?null:rarIcon(k,true),' '+(k==='inne'?'nieznana':RARS.find(r=>r[0]===k)[1])],rk[k],null,' · '+pct(rk[k],E.length)]);
+  const ty=cnt(e=>{const c=cardOf(e);return c&&c.type||'other'});
+  const tRows=[...Object.keys(TYPE_PL),'other'].filter(k=>ty[k]).map(k=>[k==='other'?'inne':TYPE_PL[k],ty[k],null,' · '+pct(ty[k],E.length)]);
+  const co=cnt(e=>{const c=cardOf(e),i=c?colCI(c):null;return i==null?'?':COLORS[i][0]});
+  const cRows=[...COLORS.map(x=>x[0]),'?'].filter(k=>co[k]).map(k=>{const x=COLORS.find(y=>y[0]===k);return[x?x[1]:'nieznany',co[k],x?x[2]:null,' · '+pct(co[k],E.length)]});
+  const se=cnt(e=>colSet(e.ps));const sRows=Object.entries(se).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,v])=>[k==='—'?'bez wydania':k,v,null,' · '+pct(v,E.length)]);
+  // wartość wg rarity
+  const rv={};E.forEach(e=>{const k=e.rar||(e.slug&&RAR[e.slug])||'inne';rv[k]=(rv[k]||0)+e.price});
+  const rvRows=[...RARS.map(r=>r[0]),'inne'].filter(k=>rv[k]).map(k=>[[k==='inne'?null:rarIcon(k,true),' '+(k==='inne'?'nieznana':RARS.find(r=>r[0]===k)[1])],rv[k],null,' · '+pct(rv[k],sum)]);
+  root.append(el('h3',{class:'sth',text:'Rozkład kart'}),el('div',{class:'stgrid'},bars('Rarity (sztuki)',rRows),bars('Wartość wg rarity',rvRows,0,money),bars('Typy kart',tRows),bars('Kolory kart',cRows),bars('Wydania / zestawy',sRows)));
+  // --- kompletność kolekcji wg typu i koloru + duplikaty
+  const comp=(keyOf,keys,lab,col)=>keys.map(k=>{const all=DB.filter(c=>c.slug&&keyOf(c)===k),own=all.filter(c=>M.own[colKey(c)]).length;return[lab(k),all.length?own/all.length*100:0,col?col(k):null,' ('+own+'/'+all.length+')']}).filter(r=>r[3]!==' (0/0)');
+  const cT=comp(c=>c.type||'other',[...Object.keys(TYPE_PL),'other'],k=>k==='other'?'inne':TYPE_PL[k]);
+  const cC=comp(c=>{const i=colCI(c);return i==null?'?':COLORS[i][0]},COLORS.map(x=>x[0]),k=>COLORS.find(x=>x[0]===k)[1],k=>COLORS.find(x=>x[0]===k)[2]);
+  const pctF=v=>Math.round(v)+'%';
+  const dup=Object.values(M.own).filter(o=>o.n>1).sort((a,b)=>b.n-a.n||b.sum-a.sum);
+  const dc=el('div',{class:'stcard'},el('div',{class:'stct',text:'Duplikaty'}),el('div',{class:'tl',text:dup.length?dup.length+' kart masz więcej niż raz ('+dup.reduce((s,o)=>s+o.n-1,0)+' nadmiarowych sztuk, '+money(dup.reduce((s,o)=>s+o.sum/o.n*(o.n-1),0))+')':'Brak duplikatów.'}),
+    ...dup.slice(0,6).map(o=>el('div',{class:'strow sttop',onclick:()=>colOpen(o.c)},el('b',{class:'stn',text:'×'+o.n}),thumb(o.c,{fetch:true}),el('span',{text:o.c.name}),el('b',{text:money(o.sum)}))));
+  root.append(el('h3',{class:'sth',text:'Kompletność kolekcji'}),el('div',{class:'stgrid'},bars('Wg typu',cT,0,pctF),bars('Wg koloru',cC,0,pctF),dc));
+}

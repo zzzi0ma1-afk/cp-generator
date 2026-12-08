@@ -299,16 +299,17 @@ function renderCol(){
   const f=document.createDocumentFragment();a.forEach(c=>f.append(COLS.view==='list'?colRow(c,M):colTile(c,M)));g.append(f);
 }
 const colVisible=()=>COLS.kt==='col'&&$('tab-data').classList.contains('on');
-function colRefresh(){if(colVisible())renderCol()}   // wołane z renderD i po wejściu w zakładkę Konto
+function colRefresh(){if(colVisible())renderCol();else if(COLS.kt==='stat'&&$('tab-data').classList.contains('on')&&typeof renderStats==='function'){try{renderStats()}catch(e){}}}   // wołane z renderD i po wejściu w zakładkę Konto (od 1.45 też Statystyki)   // wołane z renderD i po wejściu w zakładkę Konto
 
 // --- podzakładki „Dodaj karty” / „Kolekcja”
 function ktShow(k){
-  COLS.kt=k==='col'?'col':'add';colSave();
-  $('kt-add').hidden=COLS.kt!=='add';$('kt-col').hidden=COLS.kt!=='col';
-  document.querySelectorAll('[data-kt]').forEach(b=>b.classList.toggle('on',b.dataset.kt===COLS.kt));
-  if(COLS.kt==='col')renderCol();else{try{renderD()}catch(e){}}
+  COLS.kt=['col','stat'].includes(k)?k:'add';colSave();
+  ktVis();
+  if(COLS.kt==='col')renderCol();else if(COLS.kt==='stat'){try{renderStats()}catch(e){console.error(e)}}else{try{renderD()}catch(e){}}
   try{dnBtnUpd()}catch(e){}
 }
 document.querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>ktShow(b.dataset.kt));
-(()=>{$('kt-add').hidden=COLS.kt!=='add';$('kt-col').hidden=COLS.kt!=='col';document.querySelectorAll('[data-kt]').forEach(b=>b.classList.toggle('on',b.dataset.kt===COLS.kt))})();
+function ktVis(){['add','col','stat'].forEach(k=>{const p=$('kt-'+k);if(p)p.hidden=COLS.kt!==k});document.querySelectorAll('[data-kt]').forEach(b=>b.classList.toggle('on',b.dataset.kt===COLS.kt))}
+if(!['add','col','stat'].includes(COLS.kt))COLS.kt='add';
+ktVis();
 colcLoad();   // kolory kart z serwera (async; po wczytaniu odświeża Kolekcję)

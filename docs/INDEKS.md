@@ -90,9 +90,13 @@ CHT:3, chZoomed:4, chBuild:5, chPrice:13, drawChart:14, chSetView:54, chZoom:55,
 _DANE: awersy rewersu karty jako SVG (COL_BACK_SVG: dark/yellow). Jedna bardzo długa linia — NIE otwieraj tego pliku w całości, nie ma tu logiki. Źródłowe pliki: assets/images/rewers-*.svg. Używa ich 34-collection.js (colBackFace)._
 COL_BACK_SVG:2
 
-## js/34-collection.js  (315 linii)
+## js/34-collection.js  (316 linii)
 _KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB — nic tu nie zmienia kolekcji._
-COL_KEY:2, COLS:3, COL_SORTS:6, colSave:8, colKey:9, colBase:10, colVarName:11, colRarLabel:12, COL_NOSET:14, colSetsOf:15, colSet:23, colNumC:26, colNum:27, colMkt:31, COLC_KEY:38, COLC:39, colcSave:40, colcSrvD:41, colcLoad:42, colParseColors:49, colCI:56, colcBusy:57, colFetchColors:58, colModel:71, colList:83, colTilt:104, colTile:113, colRow:123, BIND_PER:135, colBinder:136, bindRO:151, bindNameH:152, COL_BACK:164, colBackFace:166, colOpen:169, colFB:245, colFilt:246, colUI:279, colBuild:280, renderCol:292, colVisible:301, colRefresh:302, ktShow:305
+COL_KEY:2, COLS:3, COL_SORTS:6, colSave:8, colKey:9, colBase:10, colVarName:11, colRarLabel:12, COL_NOSET:14, colSetsOf:15, colSet:23, colNumC:26, colNum:27, colMkt:31, COLC_KEY:38, COLC:39, colcSave:40, colcSrvD:41, colcLoad:42, colParseColors:49, colCI:56, colcBusy:57, colFetchColors:58, colModel:71, colList:83, colTilt:104, colTile:113, colRow:123, BIND_PER:135, colBinder:136, bindRO:151, bindNameH:152, COL_BACK:164, colBackFace:166, colOpen:169, colFB:245, colFilt:246, colUI:279, colBuild:280, renderCol:292, colVisible:301, colRefresh:302, ktShow:305, ktVis:312
+
+## js/35-stats.js  (60 linii)
+_KONTO → „Statystyki” (od 1.45): podsumowanie kolekcji liczone z D.entries / D.meta (tylko odczyt): wydatki i bilans, paczki (najlepsza / najgorsza),_
+renderStats:3
 
 ## js/40-scanner.js  (117 linii)
 _SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki._
@@ -138,7 +142,7 @@ CMS:2
 _ŹRÓDŁO CEN: ripperdeck.gg albo Cardmarket (oficjalny plik cen), ikona ⚙ „Ustawienia”, aktualizacja cen dodanych kart po zmianie źródła._
 CM_BASE:3, CM_EXP:5, CM_NOVA:6, MK_KEYS:7, CMD:8, psrc:9, psrcName:10, cmEur:11, cmIsLow:12, cmLabel:13, cmIndex:14, _rdm:16, rdMk:17, cmRarFor:18, cmList:24, cmLoadCache:36, cmLiveStart:37, setId:51, pickFor:56, pickForHist:62, repriceAll:63, readJ:77, loadStores:78, setSrc:79, phPut:86, cmRecord:87, cmSnapAll:95, cmFillMK:101, cmEnsureMK:110, cmAfterData:111, openSettings:112
 
-## js/75-history-srv.js  (72 linii)
+## js/75-history-srv.js  (83 linii)
 _HISTORIA CEN Z SERWERA (od 1.40): plik data/price-history.json dopisywany codziennie przez GitHub Actions (.github/workflows/prices.yml, tools/update_history.py)._
 SH_KEY:4, SH:5, shCache:7, shLoad:8, shStatus:21, shPid:28, shSeries:38, shHist:45, shCardChart:54
 
@@ -170,7 +174,7 @@ _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli,
 
 **tab-scan:** tab-scan, skcam, skshot, skimg, skvid, skvidm, skstop, skint, skidx, skcamv, skvv, skmanual, skadd, skaddb, skprev, skpc, skpm, skfine, skpp, skft, skpscan, skpreset, skpclose, skmsg, sklist, skbar, sknames
 
-**tab-best:** tab-best, bssrc, bsref, bsall, bsmsg, bsq, bsqn, bshist, bsf, bslist, bsmore
+**tab-best:** tab-best, bssrc, bsref, bsall, bsmsg, bsq, bsqac, bshist, bsf, bslist, bsmore
 
 **tab-pack:** tab-pack, stage5, cv5, bar-w, wpack, wfmt, wdur, wrev, wopen, whit, wbg, wbgf, wmsg, exp-w
 
@@ -182,4 +186,4 @@ _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli,
 
 **tab-public:** tab-public
 
-**tab-data:** tab-data, kt-add, dprev, dpack, dpackhint, dcard, dac, dprice, dpsug, dadd, dnote, dmsg, dpackcost, drate, drfetch, drefr, dstats, chA, chR, chreset, dchart, dundo, dfilter, dwrap, dnav, dlist, dexj, dexc, dimj, dclr, dimc, dclrc, dbinfo, kt-col
+**tab-data:** tab-data, kt-add, dprev, dpack, dpackhint, dcard, dac, dprice, dpsug, dadd, dnote, dmsg, dpackcost, drate, drfetch, drefr, dstats, chA, chR, chreset, dchart, dundo, dfilter, dwrap, dnav, dlist, dexj, dexc, dimj, dclr, dimc, dclrc, dbinfo, kt-col, kt-stat

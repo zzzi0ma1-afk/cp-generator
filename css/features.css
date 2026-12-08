@@ -288,3 +288,20 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .cdart .msg{margin-top:8px;font-size:14px}.cdart .hint{margin:8px 0 0;font-size:13px}.cdimg.drag{outline:2px dashed var(--y);outline-offset:4px}
 .bsth{cursor:pointer}.bsth:hover{outline:2px solid var(--y)}
 @media(max-width:640px){.cdimgc{max-width:280px;margin:0 auto;width:100%}}
+/* 1.45: The Best — pole „Wykres ceny dowolnej karty” z podpowiedziami (jak pole „Karta”) */
+.bsqw{position:relative;flex:1 1 320px;min-width:240px;max-width:560px}.bsqw input{font-size:17px}
+/* 1.45: Konto → Statystyki */
+#kt-stat .sth{margin:18px 0 10px;font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:var(--y)}#kt-stat .sth:first-child{margin-top:4px}
+.sttiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.stcard{background:rgba(20,6,10,.7);border:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.stct{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#cfc9b0;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.strow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:16px}.strow .tl{white-space:nowrap}
+.strow.sttop{grid-template-columns:34px 30px minmax(0,1fr) auto;cursor:pointer}.strow.sttop:hover{background:rgba(252,238,10,.08)}.strow .th{width:30px;height:42px}
+.stn{color:var(--y);font-weight:700}.stdots{text-align:center;line-height:.6}
+.stbar{display:grid;grid-template-columns:minmax(90px,38%) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:15px}
+.stbl{display:flex;align-items:center;gap:4px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stbl .rar{margin:0;width:18px;height:18px}
+.stbt{height:12px;background:rgba(255,255,255,.06)}.stbt i{display:block;height:100%;background:var(--y);min-width:2px}
+.stbv{white-space:nowrap;color:#cfc9b0;font-size:14px}
+@media(max-width:640px){.stgrid{grid-template-columns:1fr}.stbar{grid-template-columns:110px minmax(0,1fr) auto}}
+.sttiles .stat b.pos{color:#39ff6a}.sttiles .stat b.neg{color:#ff5a7e}.sttiles .stat span{font-size:14px;color:#cfc9b0}
