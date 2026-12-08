@@ -56,13 +56,13 @@ Problemy widoczne na 375 px:
 6. Pola „liczbowe” licznika (TikTok) w jednej kolumnie, czyli bardzo długie przewijanie.
 7. Przyciski i pola są małe względem palca w niektórych miejscach (chipy, strzałki).
 
-## Zrobione 8/9.12.2026 (wersje 1.50–1.67)
+## Zrobione 8/9.12.2026 (wersje 1.50–1.68)
 
 - Telefon: dolny pasek (Kolekcja z avatarem, Rynek, Publiczne, Wiedza, Więcej), arkusz „Więcej” (TikTok, Wideo, Skaner, Ustawienia, Chmura, eksport/import), niski nagłówek z nazwą sekcji, podzakładki Konta w jednej linii + przesuwanie palcem, Dodaj karty z polem „Karta” na górze, filtry pod jednym przyciskiem (Kolekcja, Rynek), karty 2 w rzędzie, niższy ranking Rynku, szczegóły karty na pełnym ekranie z przewijaniem palcem między kartami, skaner i eksport w siatce, pola licznika w 2 kolumnach, większe pola dotyku, opisy skrócone do 2 linii.
 - Wszędzie: PWA (instalacja na ekranie głównym), nowy tytuł i opis strony, powitanie w pustej kolekcji (3 kroki), lista życzeń (♥), Publiczne: sortowanie i link do profilu, usunięty baner „Coming soon” w Wiedzy, poprawka „null” w podglądzie karty.
 - 1.55–1.60: lista życzeń w Chmurze + cena docelowa (zielone ♥ gdy karta potaniała), pasek „% kompletu” w profilu, 13 odznak w Statystykach (też w profilu publicznym i sortowaniu), service worker (instalacja i offline), wibracja po dodaniu karty, opcje kolekcji w panelu filtrów.
 - 1.61–1.64: nowa osoba na telefonie startuje od powitania, przypomnienie o Chmurze gdy kolekcja jest tylko w przeglądarce, „+ Dodaj do kolekcji” w szczegółach karty, kartkowanie Bindera palcem.
-- 1.65–1.67: poprawka szerokości dla telefonów 320 px (sprawdzone wszystkie zakładki na 320 i 375 px), bezpieczny obszar iPhone (notch), poradnik „Sprzedaż kart: wycena i wysyłka”.
+- 1.65–1.67: poprawka szerokości dla telefonów 320 px (sprawdzone wszystkie zakładki na 320 i 375 px), bezpieczny obszar iPhone (notch), poradniki „Sprzedaż kart: wycena i wysyłka” i „Rodzaje sleeves’ów” (1.68).
 - Podgląd przed/po: `docs/podglad-mobile/index.html` (lokalnie, poza repozytorium).
 
 ## Zostało (propozycje na kolejne kroki)
