@@ -126,6 +126,7 @@ async function renderPublic(){
   setTimeout(pqf,0);window.PUB_F=pqf;
   const list=el('div',{class:'publist'});root.append(list);
   const a=accGet(),uid=CL.user&&CL.user.uid;
+  if(!a.pub)list.append(el('div',{class:'pubcta'},el('span',{text:'Twojego profilu tu jeszcze nie ma. Pokaż kolekcję innym i znajdź osoby do wymiany.'}),el('button',{type:'button',class:'mini',text:'Włącz profil publiczny →',onclick:()=>{const tb=document.querySelector('.tab[data-tab="data"]');if(tb)tb.click();ktShow('acc');window.scrollTo(0,0)}})));   // 1.98
   if(a.pub&&(a.nick||a.av))list.append(pubCard({nick:a.nick,av:a.av,st:a.st?accSummary():null,bd:a.bd?accOwned().map(x=>x.join('*')):null},true,uid));
   const note=el('p',{class:'note'});root.append(note);
   if(!CL.db){if(pubTry++<6){note.textContent='Łączenie z chmurą…';setTimeout(()=>{if($('tab-public').classList.contains('on'))renderPublic()},1500)}else note.textContent='Brak połączenia z chmurą — widać tylko Twój profil.';return}

@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **1.98** — Publiczne: gdy Twój profil nie jest publiczny, na górze listy zaproszenie „Twojego profilu tu jeszcze nie ma…” z przyciskiem „Włącz profil publiczny →” (przechodzi do Konto → Profil).
 - **1.97** — Rynek: w filtrach przełącznik „Wszystkie / Mam / Nie mam” — ranking tylko Twoich kart albo tylko tych, których brakuje (zapamiętywany, `BF.o`).
 - **1.96** — Telefon: zielona kropka na ikonie „Kolekcja” w dolnym pasku, gdy karta z listy życzeń (której nie masz) jest w cenie docelowej (`mobWishHits`).
 - **1.95** — Dodaj karty: pod „Paczka nr” na bieżąco liczba kart w tej paczce, ich wartość i bilans paczki w zł (np. „→ Paczka #3 · 5 kart, €39.00 (+143.75 zł)”) — widać wynik otwierania, zanim skończysz paczkę.
