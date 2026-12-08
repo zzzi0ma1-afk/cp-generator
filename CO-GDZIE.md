@@ -53,6 +53,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `33-chart.js` | wykres bilansu: `drawChart`, `chBuild`, zoom/przesuwanie, panel punktu `chShowPanel` |
 | `34-collection-art.js` | **dane**: `COL_BACK_SVG` (rewers karty, 1 długa linia — nie otwieraj) |
 | `34-collection.js` | Konto → podzakładka „Kolekcja”: `renderCol`, `colModel`, filtry `colFilt`, `colOpen` (szczegóły karty + wykres historii), `colTilt` |
+| `35-stats.js` | Konto → podzakładka „Statystyki”: `renderStats` (podsumowanie, paczki, najdroższe, rozkłady, kompletność, duplikaty) |
 | `40-scanner.js`, `41-scanner-video.js` | skaner zdjęć/kamery (Tesseract z CDN) i skaner nagrań |
 | `50-scene-pack-video.js` | zakładka „Wideo” (`renderPack`), **rejestr scen `scenes`**, obsługa zakładek (`TT_SUB`, `TAB_KEYS`), pętla `loop` |
 | `51-pack-art.js` | **dane**: `PACK_ART` (grafika paczki jako data-URL, 1 długa linia — nie otwieraj) |
@@ -83,6 +84,8 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | wykres bilansu | `drawChart` (`33-chart.js`) |
 | ranking The Best, filtry | `renderBest`, `bestFilters` (`80-best.js`; miniatura w wierszu otwiera `colOpen`) |
 | kolekcja, szczegóły karty | `renderCol`, `colOpen` (`34-collection.js`) |
+| statystyki kolekcji | `renderStats` (`35-stats.js`); przełączanie podzakładek Konto: `ktShow`/`ktVis` (`34-collection.js`) |
+| pole „Wykres ceny dowolnej karty” (The Best) | koniec `75-history-srv.js` (`#bsq`, `#bsqac`) |
 | filtry/sortowanie Kolekcji (Rarity, Typ, Zestaw / box, Sortuj) | `colFilt`, `colSetsOf`, `COL_SORTS` (`34-collection.js`) |
 | Binder (stała wysokość miejsc) | `colBinder`, `bindNameH` (`34-collection.js`) |
 | historia cen z serwera | `75-history-srv.js` |
@@ -114,7 +117,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 - **Historia z serwera** (`75-history-srv.js`): `data/price-history.json` = `{d, p:{idProduktu:[[dzień od 1970, €],…]}}`, tylko zmiany ceny. `shPid(slug,zestaw,numer,cena)` zamienia wydanie na `idProduktu` przez `cmList` (zestaw przez `setId`, numer wariantu, najbliższa cena). `shSeries` przedłuża linię do daty ostatniego sprawdzenia `d`. `shHist` = lokalna sprzed serwera + serwer + lokalna nowsza. Kopia pliku w `cp_srv_hist_v1`. `shLoad()` jest wołane na końcu pliku (async; po wczytaniu odświeża The Best i listę).
 - **Wykres bilansu** (`33-chart.js`): punkty wyłącznie z `D.entries` i `pcost`; przyczyny zmian nie są wymyślane.
 - **Sceny**: `scenes.<nazwa>` ma `p` (prefiks id paska eksportu), `cv`, `W/H`, `total()`, `render(t,czysta)`, `read()`, `name()`. Prefiksy: `v` Licznik v2, `c` v1, `i` intro, `k` ikony, `w` wideo z paczki.
-- **Zakładki**: `tiktok` (grupa z podmenu `v2`, `intro`, `counter`, `icons`, `secret`), `scan`, `pack`, `best`, `wiedza`, `public` (placeholder „Coming soon”), `data` (w UI „Konto”: podzakładki „Dodaj karty” `#kt-add` i „Kolekcja” `#kt-col`; id `tab-data` bez zmian).
+- **Zakładki**: `tiktok` (grupa z podmenu `v2`, `intro`, `counter`, `icons`, `secret`), `scan`, `pack`, `best`, `wiedza`, `public` (placeholder „Coming soon”), `data` (w UI „Konto”: podzakładki „Dodaj karty” `#kt-add` i „Kolekcja” `#kt-col`, „Statystyki” `#kt-stat`; id `tab-data` bez zmian).
 - **Pola z `id`** w formularzach są automatycznie zapamiętywane (`72-settings.js`); wyjątki w `SET_SKIP`.
 
 ## 8. Skąd pochodzą dane
