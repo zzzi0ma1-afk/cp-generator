@@ -14,7 +14,7 @@ const packsOfBox=b=>allPackIds().filter(p=>boxOf(p)===String(b)).sort(boxOrder);
 const newPackId=()=>Math.max(0,...allPackIds())+1;
 function packOrd(p){const b=boxOf(p);if(!b)return p;const t=ptype(p),i=packsOfBox(b).filter(x=>ptype(x)===t).indexOf(p);return i<0?p:i+1}
 const boxName=(b,i)=>bxs()[b].name||('Box '+(i+1));
-function updPackHint(){const p=+$('dpack').value,h=$('dpackhint');if(!h)return;const b=p?boxOf(p):null;h.textContent=p?' → '+plabel(p)+(b?' · '+boxName(b,Object.keys(bxs()).indexOf(b)):''):''}
+function updPackHint(){const p=+$('dpack').value,h=$('dpackhint');if(!h)return;const b=p?boxOf(p):null;h.textContent=p?' → '+plabel(p)+(b?' · '+boxName(b,Object.keys(bxs()).indexOf(b)):'')+(()=>{const E=D.entries.filter(e=>e.pack===p);if(!E.length)return '';const v=E.reduce((s,e)=>s+e.price,0),bal=v*rate()-pcost(p);return ' · '+E.length+' '+(E.length===1?'karta':E.length%10>=2&&E.length%10<=4&&(E.length%100<12||E.length%100>14)?'karty':'kart')+', '+money(v)+' ('+(bal>=0?'+':'−')+Math.abs(bal).toFixed(2)+' zł)'})():''}
 $('dpack').addEventListener('input',updPackHint);
 async function iconFromBlob(blob,size){const bm=await createImageBitmap(blob),c=document.createElement('canvas');c.width=c.height=size;const k=Math.max(size/bm.width,size/bm.height),w=bm.width*k,h=bm.height*k;c.getContext('2d').drawImage(bm,(size-w)/2,(size-h)/2,w,h);let u=c.toDataURL('image/webp',.85);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/png');return u}
 function ensureBoxes(){const B=bxs();if(!Object.keys(B).length){const ids=allPackIds();if(ids.length){const id=String(uid());B[id]={name:'',icon:null};ids.forEach(p=>{pmeta(p).box=id});saveD()}}}
