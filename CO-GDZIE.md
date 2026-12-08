@@ -1,4 +1,4 @@
-# CO-GDZIE — główna dokumentacja techniczna (wersja 1.66)
+# CO-GDZIE — główna dokumentacja techniczna (wersja 1.67)
 
 > Przeczytałeś już `START-HERE.md`? Tu jest mapa projektu. Szukaj Ctrl+F po słowie (np. „wykres”, „cena”, `renderBest`). Dokładne numery linii wszystkich funkcji: `docs/INDEKS.md` (generowany: `python3 tools/make_index.py`). Historia zmian: `docs/CHANGELOG.md`.
 
@@ -71,7 +71,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `75-history-srv.js` | historia cen z serwera: `shLoad`, `shHist`, `shPid`, `shCardChart`, wyszukiwarka `#bsq` |
 | `76-totop.js` | przycisk „na górę” |
 | `80-best.js` | zakładka „The Best”: `renderBest`, `bestAll`, `bestRow`, `sparkline`, filtry `bestFilters`, `MK` |
-| `82-wiedza.js` | zakładka „Wiedza”: poradniki w tablicy `KW` (gotowy: „Rodzaje ochrony kart” ze schematami SVG; style `.kw*` w `features.css`) |
+| `82-wiedza.js` | zakładka „Wiedza”: poradniki w tablicy `KW` (gotowe: „Rodzaje ochrony kart” ze schematami SVG, „Sprzedaż kart: wycena i wysyłka”; style `.kw*` w `features.css`) |
 | `99-main.js` | START: `loadD`, `buildDB`, `restoreSettings`, pętla, `cloudBoot`, `window.__ready` |
 
 ## 4. Gdzie jest dana funkcja (najczęstsze)
