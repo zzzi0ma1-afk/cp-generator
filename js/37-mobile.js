@@ -41,7 +41,8 @@ function mobBuild(){
     it('☁','Chmura',()=>$('cloudbtn').click()),
     it('⬇','Eksport danych',()=>$('exall').click()),
     it('⬆','Import danych',()=>$('imall').click()));
-  sh.append(el('div',{class:'mgrab'}),el('h4',{text:'Narzędzia twórcy'}),g1,el('h4',{text:'Konto i dane'}),g2,
+  const ib=it('📲','Zainstaluj jako aplikację',mobInstall,'install');ib.classList.add('minst');ib.hidden=!mobCanInstall();MOB_IB=ib;
+  sh.append(el('div',{class:'mgrab'}),ib,el('h4',{text:'Narzędzia twórcy'}),g1,el('h4',{text:'Konto i dane'}),g2,
     el('p',{class:'mnote',text:'Wszystko liczy się w przeglądarce na tym urządzeniu. Chmura przenosi kolekcję między telefonem a komputerem.'}));
   document.body.append(nav,shade,sh);
   // zakładki: aktualizacja paska po każdej zmianie
@@ -126,3 +127,20 @@ window.addEventListener('load',()=>setTimeout(()=>{try{whatsNew()}catch(e){}},90
     if(document.body.classList.contains('msopen')){document.body._cpPop=true;mobSheet(false)}
   });
 })();
+
+// 1.77: „Zainstaluj jako aplikację” w arkuszu Więcej — Android/Chrome: systemowe okno instalacji; iPhone: instrukcja „Udostępnij → Do ekranu początkowego”
+var MOB_BIP=MOB_BIP||null,MOB_IB=MOB_IB||null;
+function mobStandalone(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+function mobIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function mobCanInstall(){return !mobStandalone()&&(!!MOB_BIP||mobIOS())}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();MOB_BIP=e;if(MOB_IB)MOB_IB.hidden=false});
+window.addEventListener('appinstalled',()=>{MOB_BIP=null;if(MOB_IB)MOB_IB.hidden=true});
+function mobInstall(){
+  if(MOB_BIP){const p=MOB_BIP;MOB_BIP=null;p.prompt();(p.userChoice||Promise.resolve()).then(()=>{if(MOB_IB)MOB_IB.hidden=!mobCanInstall()});return}
+  const ov=el('div',{class:'artov'}),box=el('div',{class:'artbox wnbox',tabindex:'-1',role:'dialog','aria-label':'Zainstaluj'});const close=()=>ov.remove();ov.onmousedown=e=>{if(e.target===ov)close()};
+  box.append(el('h3',{text:'Dodaj do ekranu początkowego'}),el('div',{class:'wnl'},
+    ...[['1','Stuknij ikonę „Udostępnij” (kwadrat ze strzałką) na pasku Safari.'],['2','Przewiń i wybierz „Do ekranu początkowego”.'],['3','Stuknij „Dodaj” — CP Generator otworzy się jak aplikacja, na pełnym ekranie.']]
+      .map(([i,t])=>el('div',{class:'wni'},el('span',{class:'wnic',text:i}),el('div',{},el('p',{text:t}))))),
+    el('button',{type:'button',class:'primary',text:'OK',onclick:close}));
+  ov.append(box);document.body.append(ov);box.focus();
+}

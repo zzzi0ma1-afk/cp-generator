@@ -112,3 +112,4 @@
 @media(max-width:640px){.chhint{font-size:0!important}.chhint::after{content:'szczypnij: przybliż · przeciągnij: przesuń · dotknij punktu: szczegóły';font-size:13px}}
 @media(max-width:640px){.seg:has(>[data-dv]){display:grid!important;grid-template-columns:1fr 1fr;gap:6px}.seg:has(>[data-dv])>button{margin:0;width:100%;padding-left:4px;padding-right:4px;white-space:nowrap;font-size:14px}}
 @media(max-width:640px){.cdv .cdbox{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))!important}}
+@media(max-width:640px){.msheet .minst{width:100%;display:flex;align-items:center;gap:10px;justify-content:center;margin:4px 0 10px;border-color:var(--y);color:var(--y)}.msheet .minst[hidden]{display:none}}
