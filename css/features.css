@@ -398,3 +398,4 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .bsrow{cursor:pointer}
 .stmrow{cursor:pointer}.stmrow:hover{background:rgba(252,238,10,.06)}.stsub{margin:10px 0 2px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
 .pubt.pubneed{outline:2px solid #3ee07a;outline-offset:-2px}.pubtr{border-color:#3ee07a;color:#3ee07a}.pubtrp{padding:6px 10px 10px;border:1px solid rgba(62,224,122,.35);border-top:0;margin-bottom:8px}
+.stcopy{margin:8px 0 2px}

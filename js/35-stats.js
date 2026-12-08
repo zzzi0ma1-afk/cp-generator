@@ -56,7 +56,7 @@ function renderStats(){
   const cC=comp(c=>{const i=colCI(c);return i==null?'?':COLORS[i][0]},COLORS.map(x=>x[0]),k=>COLORS.find(x=>x[0]===k)[1],k=>COLORS.find(x=>x[0]===k)[2]);
   const pctF=v=>Math.round(v)+'%';
   const dup=Object.values(M.own).filter(o=>o.n>1).sort((a,b)=>b.n-a.n||b.sum-a.sum);
-  const dc=el('div',{class:'stcard'},el('div',{class:'stct',text:'Duplikaty'}),el('div',{class:'tl',text:dup.length?dup.length+' kart masz więcej niż raz ('+dup.reduce((s,o)=>s+o.n-1,0)+' nadmiarowych sztuk, '+money(dup.reduce((s,o)=>s+o.sum/o.n*(o.n-1),0))+')':'Brak duplikatów.'}),
+  const dc=el('div',{class:'stcard'},el('div',{class:'stct',text:'Duplikaty'}),(()=>{try{return stDupes()}catch(e){return null}})(),el('div',{class:'tl',text:dup.length?dup.length+' kart masz więcej niż raz ('+dup.reduce((s,o)=>s+o.n-1,0)+' nadmiarowych sztuk, '+money(dup.reduce((s,o)=>s+o.sum/o.n*(o.n-1),0))+')':'Brak duplikatów.'}),
     ...dup.slice(0,6).map(o=>el('div',{class:'strow sttop',onclick:()=>colOpen(o.c)},el('b',{class:'stn',text:'×'+o.n}),thumb(o.c,{fetch:true}),el('span',{text:o.c.name}),el('b',{text:money(o.sum)}))));
   root.append(el('h3',{class:'sth',text:'Kompletność kolekcji'}),el('div',{class:'stgrid'},bars('Wg typu',cT,0,pctF),bars('Wg koloru',cC,0,pctF),dc));
 }
@@ -103,6 +103,18 @@ function stMissing(M,RT){
   return el('div',{class:'stcard stmiss'},el('div',{class:'stct',text:'Do kompletu — brakuje '+n+' '+(n===1?'karty':'kart')}),
     el('div',{class:'tl',text:'Kupując każdą po najniższej ofercie: razem ok. '+money(sum)+' ≈ '+(sum*RT).toFixed(0)+' zł'+(unk?' (+'+unk+' bez ceny — kliknij „Odśwież ceny”)':'')+'.'}),
     cheap.length?el('div',{class:'tl',text:'Tanie (poniżej €1): '+cheap.length+' — razem tylko '+money(cs)+'. Dobry start!'}):null,
+    stCopyBtn('📋 Kopiuj listę brakujących',()=>'Szukam (Cyberpunk TCG):'+NL+miss.slice().sort((a,b)=>a.c.name.localeCompare(b.c.name)).map(x=>'• '+x.c.name).join(NL)),
     el('div',{class:'stsub',text:'Najtańsze brakujące'}),...kn.slice(0,5).map(row),
     kn.length>5?el('div',{class:'stsub',text:'Najdroższe brakujące'}):null,...(kn.length>5?kn.slice(-3).reverse().map(row):[]));
 }
+
+// 1.82: kopiowanie list do schowka (brakujące / duplikaty na wymianę) — do wklejenia na grupę, Discord itp.
+function stCopyBtn(t,fn){const b=el('button',{type:'button',class:'mini stcopy',text:t});
+  b.onclick=()=>{const txt=fn(),ok=()=>{b.textContent='Skopiowano ✓';setTimeout(()=>b.textContent=t,1800)};
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(ok,()=>{prompt('Skopiuj listę:',txt)})};return b}
+function stDupes(){const m={};D.entries.forEach(e=>{if(e.slug&&bySlug[e.slug])m[e.slug]=(m[e.slug]||0)+1});
+  const d=Object.entries(m).filter(([,n])=>n>=2).map(([k,n])=>({c:bySlug[k],x:n-1})).sort((a,b)=>a.c.name.localeCompare(b.c.name));
+  if(!d.length)return null;
+  return stCopyBtn('📋 Kopiuj listę na wymianę',()=>'Mam na wymianę (Cyberpunk TCG):'+NL+d.map(y=>'• '+y.c.name+(y.x>1?' ×'+y.x:'')).join(NL))}
+
+var NL=String.fromCharCode(10);
