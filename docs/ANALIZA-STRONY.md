@@ -70,6 +70,5 @@ Problemy widoczne na 375 px:
 - Pulpit/strona startowa z wartością kolekcji i zmianą od wczoraj (gdy historia cen na serwerze urośnie do kilku dni).
 - Powiadomienia push o cenie docelowej (wymaga serwera).
 - Kalkulator opłacalności boxa.
-- Lista życzeń w Chmurze (teraz tylko w przeglądarce).
 - Wersja angielska.
 - Kolejność zakładek na komputerze (Kolekcja pierwsza) i zmiana nazwy „Generator banera” — wymaga Twojej decyzji.

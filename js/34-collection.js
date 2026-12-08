@@ -354,6 +354,9 @@ function renderCol(){
   const M=colModel(),a=colList(M),g=colUI.grid;COL_LAST=a;g.textContent='';g.className='colgrid'+(COLS.view==='list'?' list':COLS.view==='binder'?' bind':'');
   const ownedU=Object.keys(M.own).length,total=DB.length,pieces=D.entries.length;
   colUI.stat.textContent='Posiadasz '+ownedU+' z '+total+' unikalnych kart ('+pieces+' szt. łącznie). Widoczne: '+a.length+'.';
+  {const t=colTrend();if(t.now>0){const sp=el('span',{class:'colvsum'},' Wartość: ',el('b',{text:money(t.now)}));
+    if(t.n&&Math.abs(t.d)>=.01){const pc=t.now-t.d>0?t.d/(t.now-t.d)*100:0;sp.append(' · 7 dni: ',el('b',{class:t.d>0?'pos':'neg',text:(t.d>0?'▲ +':'▼ −')+money(Math.abs(t.d))+(Math.abs(pc)>=.05?' ('+(t.d>0?'+':'−')+Math.abs(pc).toFixed(1)+'%)':'')}))}
+    colUI.stat.append(sp)}}
   {const wk=Object.keys(colWish());if(wk.length){const byK={};M.cards.forEach(c=>byK[colKey(c)]=c);let miss=0,sum=0,unk=0,hit=0;wk.forEach(k=>{const c=byK[k];if(!c||M.own[k])return;miss++;if(colWishHit(c))hit++;const p=colMinPrice(c);if(p==null)unk++;else sum+=p});
     colUI.stat.append(el('span',{class:'colwsum',text:' ♥ Lista życzeń: '+wk.length+(wk.length===1?' karta':wk.length%10>=2&&wk.length%10<=4&&(wk.length%100<12||wk.length%100>14)?' karty':' kart')+', brakuje '+miss+(miss?' — razem od '+money(sum)+(unk?' (+'+unk+' bez ceny)':''):'')+(hit?' · ✓ '+hit+' w cenie docelowej!':'')}))}}
   if(!a.length){
@@ -363,7 +366,7 @@ function renderCol(){
   const f=document.createDocumentFragment();a.forEach(c=>f.append(COLS.view==='list'?colRow(c,M):colTile(c,M)));g.append(f);
 }
 const colVisible=()=>COLS.kt==='col'&&$('tab-data').classList.contains('on');
-function colRefresh(){if(colVisible())renderCol();else if(COLS.kt==='stat'&&$('tab-data').classList.contains('on')&&typeof renderStats==='function'){try{renderStats()}catch(e){}}}   // wołane z renderD i po wejściu w zakładkę Konto (od 1.45 też Statystyki)   // wołane z renderD i po wejściu w zakładkę Konto
+function colRefresh(){if(colVisible())renderCol();else if(COLS.kt==='stat'&&$('tab-data').classList.contains('on')&&typeof renderStats==='function'){try{renderStats()}catch(e){}}else if(COLS.kt==='acc'&&$('tab-data').classList.contains('on')&&typeof accRender==='function'){try{accRender()}catch(e){}}}   // wołane z renderD i po wejściu w zakładkę Konto (od 1.45 też Statystyki)   // wołane z renderD i po wejściu w zakładkę Konto
 
 // --- podzakładki „Dodaj karty” / „Kolekcja”
 function ktShow(k){
@@ -377,3 +380,10 @@ function ktVis(){['add','col','stat','acc'].forEach(k=>{const p=$('kt-'+k);if(p)
 if(!['add','col','stat','acc'].includes(COLS.kt))COLS.kt='add';
 ktVis();
 colcLoad();   // kolory kart z serwera (async; po wczytaniu odświeża Kolekcję)
+
+// 1.70: wartość kolekcji i zmiana w ostatnich 7 dniach (z historii cen kart: lokalnej + serwera)
+function colTrend(){let now=0,d=0,n=0;const cut=Date.now()-7*864e5;
+  D.entries.forEach(e=>{now+=+e.price||0;let h=null;try{h=histOf(e)}catch(x){}if(!h||h.length<2)return;
+    let o=null;for(const x of h){if(x[0]<=cut)o=x[1];else break}if(o==null)o=h[0][1];const last=h[h.length-1][1];
+    if(isFinite(o)&&isFinite(last)&&o!==last){d+=last-o;n++}});
+  return {now,d,n}}
