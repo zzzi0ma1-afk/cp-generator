@@ -1,4 +1,4 @@
-# CO-GDZIE — główna dokumentacja techniczna (wersja 1.41)
+# CO-GDZIE — główna dokumentacja techniczna (wersja 1.42)
 
 > Przeczytałeś już `START-HERE.md`? Tu jest mapa projektu. Szukaj Ctrl+F po słowie (np. „wykres”, „cena”, `renderBest`). Dokładne numery linii wszystkich funkcji: `docs/INDEKS.md` (generowany: `python3 tools/make_index.py`). Historia zmian: `docs/CHANGELOG.md`.
 
@@ -23,8 +23,9 @@ CO-GDZIE.md                ten plik (główna dokumentacja)
 assets/images/             rewers-ciemny.svg, rewers-zolty.svg (grafiki referencyjne; kod ich NIE ładuje — te same rewersy są wbudowane w js/34-collection-art.js)
 css/                       fonts.css (base64, nie edytować), base.css, features.css
 data/price-history.json    historia cen (zapisuje automat; nie edytować ręcznie)
+data/card-colors.json      kolory kart {d, c:{slug:[kolory]}} (uzupełnia automat; nie edytować ręcznie)
 docs/                      INDEKS.md (generowany), CHANGELOG.md
-tools/                     make_cm_data.py, update_history.py, make_index.py, smoke-test.js, test-boxes-undo-chart.js
+tools/                     make_cm_data.py, update_history.py, update_colors.py, make_index.py, smoke-test.js, test-boxes-undo-chart.js
 js/                        kod aplikacji (tabela niżej)
 js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 ```
@@ -81,6 +82,8 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | wykres bilansu | `drawChart` (`33-chart.js`) |
 | ranking The Best, filtry | `renderBest`, `bestFilters` (`80-best.js`) |
 | kolekcja, szczegóły karty | `renderCol`, `colOpen` (`34-collection.js`) |
+| filtry/sortowanie Kolekcji (Rarity, Typ, Zestaw / box, Sortuj) | `colFilt`, `colSetsOf`, `COL_SORTS` (`34-collection.js`) |
+| Binder (stała wysokość miejsc) | `colBinder`, `bindNameH` (`34-collection.js`) |
 | historia cen z serwera | `75-history-srv.js` |
 | animacja otwierania paczki | `51-pack-open.js` |
 | eksport wideo/PNG | `60-export.js` |
@@ -120,12 +123,12 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | ceny, wydania, rarity (tryb `rd`) | strony `ripperdeck.gg/cards/<slug>`; `fetchHtml` próbuje bezpośrednio, potem proxy `api.allorigins.win`, `corsproxy.io` |
 | ceny (tryb `cm`) | `downloads.s3.cardmarket.com/productCatalog/` (`price_guide_23.json`, `products_singles_23.json`); wbudowany stan `73-cm-data.js` + próba świeżego pobrania (`cmLiveStart`) |
 | historia cen | `data/price-history.json` (automat) + lokalnie `PH` |
-| kolory kart | `cyberpunktcg.com/cards/<slug>` (`34-collection.js`, `cp_colors_v1`) |
+| kolory kart | `data/card-colors.json` (automat, `tools/update_colors.py` z `cyberpunktcg.com/cards/<slug>`) wczytywany przez `colcLoad` (`34-collection.js`) → `cp_colors_v1`; brakujące ręcznie: ⚙ Ustawienia → „Pobierz brakujące kolory kart” (`colFetchColors`) |
 | kurs EUR→PLN | `api.nbp.pl` (przycisk w `30-data-list.js`) |
 | OCR | Tesseract.js 5.1.1 z `cdn.jsdelivr.net` (`40-scanner.js`) |
 | konta/chmura | Firebase (SDK z `gstatic.com`; projekt `zzzi0ma1-cp-generator`; konfiguracja `FB_DEFAULT` w `70-cloud.js`) |
 
-**Automat** `.github/workflows/prices.yml` (codziennie 05:30 UTC, ręcznie: Actions → „Ceny kart” → Run workflow): pobiera 2 pliki Cardmarket → `tools/make_cm_data.py` zapisuje `js/73-cm-data.js` → `tools/update_history.py` dopisuje `data/price-history.json` → commit. Wymaga: Settings → Actions → General → Workflow permissions = **Read and write**.
+**Automat** `.github/workflows/prices.yml` (codziennie 05:30 UTC, ręcznie: Actions → „Ceny kart” → Run workflow): pobiera 2 pliki Cardmarket → `tools/make_cm_data.py` zapisuje `js/73-cm-data.js` → `tools/update_history.py` dopisuje `data/price-history.json` → `tools/update_colors.py` uzupełnia `data/card-colors.json` (tylko brakujące karty) → commit. Wymaga: Settings → Actions → General → Workflow permissions = **Read and write**.
 
 ## 9. Model danych (localStorage)
 | Klucz | Zawartość |
@@ -140,7 +143,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `cp_cm_live_v1` | świeżo pobrany stan Cardmarket |
 | `cp_srv_hist_v1` | kopia `data/price-history.json` |
 | `cp_numidx_v1`, `cp_rar_v1`, `cp_colors_v1` | indeks numer→slug, rarity, kolory kart |
-| `cp_best_filter`, `cp_col_ui_v1` | filtry The Best / UI Kolekcji |
+| `cp_best_filter`, `cp_col_ui_v1` | filtry The Best / UI Kolekcji (`COLS`: `types`, `rars`, `sets`, `sort`, `view`, …) |
 | `cp_cloud_cfg` | własna konfiguracja Firebase (opcjonalnie) |
 
 **Wpis** `D.entries[]`: `{id, pack, name, slug|null, ps ('numer|zestaw'), rar, price (€), p0?, ts}`; kolejność w tablicy = kolejność w paczce.
