@@ -190,6 +190,7 @@ function colOpen(c){
           el('span',{class:'cdedn'},el('span',{class:'cdedc',text:cur.name}),el('span',{class:'cdedl',text:bestShort(String(x[0]))+(x[1]?' #'+x[1]:'')})),el('span',{class:'tl',text:x[2]||''}),el('b',{text:x[3]==null?'—':money(x[3])})))});
       info.append(l);
     }
+    {const ch=shCardChart(cur,edx);if(ch)info.append(ch)}   // wykres historii ceny (od 1.40, dla każdej karty)
     if(cur.slug)info.append(el('a',{class:'cdlink',href:'https://ripperdeck.gg/cards/'+cur.slug,target:'_blank',rel:'noopener',text:'ripperdeck.gg ↗'}));
     box.append(el('button',{type:'button',class:'cdx mini',title:'Zamknij (Esc)',text:'✕',onclick:close}),el('div',{class:'cdbody'},imgBox,info));
   }

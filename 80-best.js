@@ -15,16 +15,16 @@ function bestItems(all){return all.filter(x=>BF.r[x.rk]!==false&&BF.s[x.set]!==f
 function sparkline(cv,pts){
   const W=cv.clientWidth||260,H=cv.clientHeight||80,dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);
   x.font='12px Rajdhani,sans-serif';
-  if(pts.length<2){x.fillStyle='rgba(243,236,208,.55)';x.fillText('Za mało danych — odświeżaj ceny, wykres rośnie z czasem.',4,18);return}
+  if(pts.length<2){x.fillStyle='rgba(243,236,208,.55)';x.fillText('Zbieramy ceny — wykres pojawi się po kolejnym dniu.',4,18);return}
   const ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys),pad=(hi-lo)*.15||Math.max(.01,hi*.1),mn=lo-pad,mx=hi+pad,t0=pts[0][0],t1=pts[pts.length-1][0]||t0+1;
   const X=t=>6+(W-12)*(t-t0)/((t1-t0)||1),Y=v=>6+(H-12)*(1-(v-mn)/(mx-mn)),up=ys[ys.length-1]>=ys[0];
   x.strokeStyle=up?'#39ff6a':'#ff3c5a';x.lineWidth=2;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(X(p[0]),Y(p[1])):x.moveTo(X(p[0]),Y(p[1])));x.stroke();
   x.fillStyle='rgba(243,236,208,.7)';x.fillText(money(hi),W-48,12);x.fillText(money(lo),W-48,H-4);
 }
 function bestRow(it,i){
-  const hk=it.slug+'|'+it.num+'|'+it.set,hist=PH[hk]||[],first=hist[0];
+  const hk=it.slug+'|'+it.num+'|'+it.set,hist=shHist(it.slug,it.set,it.num,it.eur,PH[hk])||[],first=hist[0];
   const own=D.entries.filter(e=>e.slug===it.slug).length,rk=it.rk==='inne'?null:it.rk,cv=el('canvas',{class:'bsspark'});
-  const open=()=>openPriceChart({name:it.c.name+' ('+bestShort(it.set)+' #'+it.num+')',slug:it.slug,ps:it.num+'|'+it.set,price:first?first[1]:it.eur,ts:first?first[0]:Date.now()});
+  const open=()=>openPriceChart({name:it.c.name+' ('+bestShort(it.set)+' #'+it.num+')',slug:it.slug,ps:it.num+'|'+it.set,price:first?first[1]:it.eur,_eur:it.eur,ts:first?first[0]:Date.now()});
   const row=el('div',{class:'bsrow'},el('span',{class:'bsn',text:'#'+(i+1)}),thumb(it.c,{fetch:true}),
     el('div',{class:'bsi'},el('div',{class:'bst'},rk?rarIcon(rk):null,it.c.name),el('div',{class:'tl',text:bestShort(it.set)+' · #'+it.num+(it.rar?' · '+it.rar:'')}),
       el('div',{class:'bsp',text:money(it.eur)+'  ≈ '+(it.eur*rate()).toFixed(2)+' zł'}),own?el('div',{class:'tl',text:'W Twojej kolekcji: '+own+' szt.'}):null),
@@ -75,6 +75,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bsOpen){bsOpen=null;renderBest()}});
 function renderBest(){
+  if(typeof shStatus==='function')shStatus();
   if(typeof cmEnsureMK==='function')cmEnsureMK();{const s=$('bssrc');if(s)s.textContent=psrcName()}
   const all=bestAll(),items=bestItems(all),list=$('bslist');list.textContent='';bestFilters(all);
   if(!Object.keys(MK).length){list.append(el('p',{class:'tl',text:'Brak cen kart. Kliknij „Pobierz ceny wszystkich kart” (ok. 150 stron, potrwa kilka minut; robisz to raz, potem wystarczy „Odśwież ceny kart”).'}));$('bsmore').style.display='none';return}

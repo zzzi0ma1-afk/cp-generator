@@ -1,0 +1,17 @@
+/* RDZEŃ: skróty ($, el), stałe, pomocnicze funkcje (clamp, money, normS, uid). Ładowany pierwszy. */
+const YEL='#FCEE0A',RED='#FF003C',CY='#00F0FF';
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const num=s=>{const v=parseFloat(String(s).replace(/\s/g,'').replace(',','.'));return isFinite(v)?v:0};
+const GL='#%&@$*+=?/<>0123456789XZ';
+
+const normS=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/[^a-z0-9]+/g,' ').trim();
+const TYPE_PL={legends:'Legenda',units:'Jednostka',gears:'Sprzęt',programs:'Program'};
+const TYPE_L={legends:'L',units:'U',gears:'G',programs:'P'};
+const money=v=>'€'+(Math.round(v*100)/100).toFixed(2);
+function el(t,a,...k){const e=document.createElement(t);if(a)for(const[n,v]of Object.entries(a)){if(n==='class')e.className=v;else if(n==='text')e.textContent=v;else if(n.startsWith('on'))e[n]=v;else e.setAttribute(n,v)}for(const c of k.flat())if(c!=null)e.append(c&&c.nodeType?c:document.createTextNode(c));return e}
+// unikalny numer (czas*1000 + losowa), używany jako id wpisów i boxów; musi być w core, bo wołany podczas ładowania
+function uid(){let t=Date.now()*1000+Math.floor(Math.random()*1000);if(t<=lastUidV)t=lastUidV+1;lastUidV=t;return t}
+// znacznik czasu do nazw plików, np. 5-12-2026-20-01 (dzień-miesiąc-rok-godzina-minuta)
+function stampName(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getDate()+'-'+(d.getMonth()+1)+'-'+d.getFullYear()+'-'+p(d.getHours())+'-'+p(d.getMinutes())}

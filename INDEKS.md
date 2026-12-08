@@ -1,0 +1,177 @@
+# INDEKS (generowany automatycznie — nie edytuj ręcznie)
+
+Wygenerowano przez `tools/make_index.py`. Pokazuje deklaracje na najwyższym poziomie plików JS (plik:linia).
+
+## js/00-core.js  (18 linii)
+_RDZEŃ: skróty ($, el), stałe, pomocnicze funkcje (clamp, money, normS, uid). Ładowany pierwszy._
+YEL:2, $:3, clamp:4, rng:5, num:6, GL:7, normS:9, TYPE_PL:10, TYPE_L:11, money:12, el:13, uid:15, stampName:17
+
+## js/05-bars.js  (16 linii)
+_Pasek odtwarzania i panel „Ustawienia eksportu” (barHTML/expHTML) generowane dla każdej zakładki-sceny._
+opt:3, barHTML:4, expHTML:5
+
+## js/10-scene-counter.js  (60 linii)
+_SCENA „Licznik v1” (zakładka ukryta w menu; dostępna przyciskiem w Liczniku v2): odczyt pól i rysowanie._
+CW:3, cv:4, snap:5, bgc:6, fmt:15, P:16, readCounter:17, valueAt:29, renderCounter:30
+
+## js/11-scene-intro.js  (111 linii)
+_SCENA „Intro”: odczyt pól (readIntro) i rysowanie (renderIntro)._
+FORMATS:3, cv2:4, snap2:5, bg2:6, I:7, buildBg2:8, readIntro:16, renderIntro:46
+
+## js/12-scene-v2.js  (116 linii)
+_SCENA „Licznik v2” (główny licznik kwoty): readV2, renderV2, tło miasta buildBgv._
+BH:3, VEXT:4, cv3:5, snap3:6, bgv:7, buildBgv:8, ease3:18, fmtP:19, V:20, readV2:21, shapePath:44, renderV2:50
+
+## js/13-scene-icons.js  (98 linii)
+_SCENA „Ikony”: ikony (ostrzeżenie, strzałka, gwiazda, HIT, serce, monety) — readIcon, drawIconShape, renderIcon._
+IC:3, cv4:4, lay:5, lsn:6, K:7, ICOL:8, readIcon:9, poly:10, chamf:11, starPts:12, octPts:13, drawCoin:14, drawIconShape:24, renderIcon:64
+
+## js/14-scene-secret.js  (80 linii)
+_Zakładka „Secret” (pikselizacja obrazu): wczytanie zdjęcia, zaznaczanie obszarów, zapis._
+S:3, scv:4, mkc:5, secBlock:6, secPath:7, secRender:13, secDraw:34, secLoad:35, setSMsg:44, sst:46, spt:49, secClose:63, secSave:70
+
+## js/20-cards-data.js  (6 linii)
+_DANE STAŁE: CARDS_RAW (lista 153 kart: slug, nazwa, typ, koszt), ART (adres okładek), ARTS (okładki wpisane na stałe)._
+CARDS_RAW:3, ART:4, ARTS:5
+
+## js/21-cards-db.js  (16 linii)
+_Baza kart w pamięci (DB, bySlug, byNorm), buildDB() łączy CARDS_RAW + karty własne (cp_cards_extra)._
+DB:2, buildDB:3
+
+## js/22-art.js  (151 linii)
+_OKŁADKI (własna → ARTS → pobrana z ripperdeck.gg), thumb(), okno „Zmień okładkę”, getPage; ORAZ STAN DANYCH: D, loadD, saveD, dMsg, parsePrice, cardOf, Wv (stan wideo)._
+ART_KEY:3, artCache:4, artCustom:5, saveArt:6, saveArtCustom:7, ckey:8, prevCard:9, pageCache:10, getPage:11, parseArtFile:19, artPending:30, artPump:31, resolveArt:32, artUrl:55, imgToDataUrl:56, thumb:65, openArtDialog:86, cardOf:136, D:138, LS:139, pmeta:140, pcost:141, plabel:142, dNote:143, dMsg:144, loadD:145, CL:146, Wv:147, saveD:148, parsePrice:149, parseSigned:150
+
+## js/23-autocomplete.js  (40 linii)
+_Pole „Karta” w formularzu dodawania: podpowiedzi (acSearch/acRender/acPick) i podgląd (showPrev)._
+dcard:3, acSearch:4, showPrev:10, acRender:17, acPick:28
+
+## js/24-prices.js  (93 linii)
+_CENY z ripperdeck.gg: fetchHtml (+proxy), parsowanie wydań, getPrices, suggestPrice, addEntry (dodanie wpisu)._
+PRC_KEY:3, prcCache:4, savePrc:5, PRC_PROXIES:7, fetchHtml:8, parsePrintingsText:22, parsePrintings:35, pickDefaultPrinting:42, getPrices:43, psug:53, psugClear:54, chipLabel:56, suggestPrice:57, addEntry:82
+
+## js/25-dialogs.js  (21 linii)
+_Własne okienka potwierdzeń askConfirm/askAlert (zamiast confirm/alert przeglądarki)._
+askConfirm:3, askAlert:11, askThree:13
+
+## js/26-price-history.js  (56 linii)
+_HISTORIA CEN: zapis pobrań (recSnap), plakietka stara→obecna (deltaBadge), wykres zmiany ceny, odświeżanie cen._
+HK:3, savePH:4, pkey:5, basePrice:7, histOf:9, recSnap:12, deltaBadge:18, refreshCard:27, openPriceChart:36
+
+## js/27-drag.js  (32 linii)
+_Przeciąganie wpisów uchwytem ⠿ (zmiana kolejności w obrębie paczki), mysz i dotyk._
+dragOK:3, dragHandle:4, drag:5, dragEnd:6
+
+## js/28-rarity.js  (41 linii)
+_RARITY: ikony SVG, mapa slug→rarity (RAR), ściągawka po najechaniu (rarShow), rarEl()._
+RARS:3, RPATH:5, RVB:13, rarKey:15, RAR:16, setRar:17, rarIcon:18, rtTimer:21, rarHide:22, rarShow:23, rarEl:35
+
+## js/29-boxes-undo.js  (54 linii)
+_BOXY (nazwa setu, ikonka, numeracja topper/paczki w boxie), widok „wg boxów” (renderBoxes) i COFANIE (pushUndo/undo)._
+UNDO:3, pushUndo:4, updUndo:5, undo:6, bxs:9, allPackIds:10, boxOf:11, boxOrder:12, packsOfBox:13, newPackId:14, packOrd:15, boxName:16, updPackHint:17, iconFromBlob:19, ensureBoxes:20, addPackTo:21, packBlock2:22, boxBlock:35, renderBoxes:47
+
+## js/30-data-list.js  (107 linii)
+_Zakładka DANE – lista: przenoszenie ± (movePack), wiersz karty (entryRow), wykres bilansu (drawChart), renderD/renderD0 i przełączniki widoków._
+dview:3, movePack:4, entryRow:13, packCost:23, dnObs:30, dnLock:32, dnMob:33, dnSet:34, dnBtnUpd:35, buildDNav:48, renderD:68, renderD0:69
+
+## js/31-counter-generator.js  (64 linii)
+_GENEROWANIE LICZNIKÓW dla paczki: genPack, genPanel, ZIP (zipFiles), nazwy plików._
+GEN:3, safeName:4, zipFiles:5, genPack:18, genPanel:44
+
+## js/32-data-backup.js  (56 linii)
+_Eksport/import samego spisu kart (JSON/CSV), import listy kart, czyszczenie._
+csvCell:3, importEntriesJson:7, parseCardList:19
+
+## js/33-chart.js  (107 linii)
+_WYKRES BILANSU (zakładka Dane): rysowanie, przybliżanie (kółko myszy / szczypanie), przesuwanie, wybór punktu i panel szczegółów._
+CHT:3, chZoomed:4, chBuild:5, chPrice:13, drawChart:14, chSetView:54, chZoom:55, chReset:56, chPick:58, chClosePanel:64, chShowPanel:65
+
+## js/34-collection.js  (261 linii)
+_KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB — nic tu nie zmienia kolekcji._
+COL_KEY:2, COLS:3, colSave:6, colKey:7, colBase:8, colVarName:9, colRarLabel:10, colSet:11, colNumC:14, colNum:15, colMkt:19, COLC_KEY:25, COLC:26, colcSave:27, colParseColors:28, colCI:35, colcBusy:36, colFetchColors:37, colModel:50, colList:62, colTilt:82, colTile:91, colRow:101, BIND_PER:113, colBinder:114, COL_BACK:128, COL_BACK_SVG:129, colBackFace:130, colOpen:133, colFB:201, colFilt:202, colUI:222, colBuild:223, renderCol:239, colVisible:248, colRefresh:249, ktShow:252
+
+## js/40-scanner.js  (117 linii)
+_SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki._
+NK:5, saveNum:6, numIdxAdd:7, numFromFiles:8, lev:9, simil:10, scoreName:11, analyzeOCR:12, tessP:26, loadTess:27, tw:29, ocrCanvas:30, convexHull:31, readNumber:36, SCN:58, skmsg:59, scanSource:60, findCardByText:72, renderScan:73, scanTargetBox:94, addScanned:95, guard:108
+
+## js/41-scanner-video.js  (114 linii)
+_SKANER – nagrania: tryb ręczny (podgląd po pauzie, zoom, suwak klatek, ręczne dodawanie) i tryb auto (pula silników OCR, buildItems)._
+PV:3, pvDims:4, pvRect:5, pvDraw:6, pvOpen:15, pvClose:16, pvSeek:17, pvStep:22, addManualCard:41, POOL:58, poolInit:59, poolPump:60, ocrPool:61, analyzeFrame:62, buildItems:73
+
+## js/50-scene-pack-video.js  (150 linii)
+_ZAKŁADKA „Wideo” (wideo z paczki) + REJESTR SCEN (const scenes), przełączanie zakładek, pętla animacji (loop)._
+cv5:3, buildBg:4, packImg:22, readPack:28, wrapText:47, drawFace:48, renderPack:56, scenes:95, active:106, sizeLabels:107, loop:110, TT_SUB:130, TAB_KEYS:131, ttLast:132
+
+## js/51-pack-open.js  (97 linii)
+_ANIMACJA OTWIERANIA PACZKI (od 1.35) na początku filmu w zakładce „Wideo”: zamknięta paczka → rozcięcie od góry → karty wysuwają się rewersami do kamery → obrót → pierwsza karta._
+OPEN_T:3, PACK_ART:5, packOK:6, BACK_IMG:8, backImg:9, backVar:13, packShape:16, drawPack:23, drawPackOld:30, drawBack:43, drawBackOld:48, drawOpening:57, glow2:96
+
+## js/60-export.js  (114 linii)
+_EKSPORT PNG/MP4/GIF/APNG (exportPNG, exportMP4, exportGIF, exportAPNG), download()._
+cancel:3, sleep:4, setMsg:5, setProg:6, busy:7, download:8, scaled:9, endT:10, exportPNG:12, exportMP4:18, frameData:47, emptyA:48, grabFrame:50, matteFix:52, CRCT:54, crc32:55, pngChunk:56, pngParts:57, exportAPNG:60, exportGIF:83, run:102
+
+## js/70-cloud.js  (157 linii)
+_CHMURA Firebase: logowanie (Google/e-mail), synchronizacja kart/paczek/ustawień/okładek (cloudApply/cloudPush), okno ☁ Chmura._
+CK:3, FB_DEFAULT:4, fbErr:5, loadScript:6, fbLoad:7, parseCfg:8, ser:13, eDoc:14, cmsg:15, cloudDirty:16, localSave:17, cloudStop:18, cloudStart:19, cloudListen:24, cloudApply:30, cloudPush:55, cloudBoot:72, CLI:75, clIco:84, openCloud:86
+
+## js/71-backup-all.js  (39 linii)
+_„Eksport wszystkiego” i „Import wszystkiego” (JSON ze wszystkimi danymi i ustawieniami)._
+BK_KEYS:3
+
+## js/72-settings.js  (29 linii)
+_Zapamiętywanie ustawień pól formularzy w przeglądarce (SETT) i przycisk „Przywróć domyślne”._
+SET_KEY:3, SET_SKIP:4, setOK:5, SETT:6, persistSettings:7, restoreSettings:8, onSetChange:16
+
+## js/73-cm-data.js  (3 linii)
+_DANE CARDMARKET (wygenerowane: tools/make_cm_data.py). Wiersz: [nazwa, idZestawu, idProduktu, trend, najniższa, trend foil, najniższa foil]._
+CMS:2
+
+## js/74-pricesrc.js  (155 linii)
+_ŹRÓDŁO CEN: ripperdeck.gg albo Cardmarket (oficjalny plik cen), ikona ⚙ „Ustawienia”, aktualizacja cen dodanych kart po zmianie źródła._
+CM_BASE:3, CM_EXP:5, CM_NOVA:6, MK_KEYS:7, CMD:8, psrc:9, psrcName:10, cmEur:11, cmIsLow:12, cmLabel:13, cmIndex:14, _rdm:16, rdMk:17, cmRarFor:18, cmList:24, cmLoadCache:36, cmLiveStart:37, setId:51, pickFor:56, pickForHist:62, repriceAll:63, readJ:77, loadStores:78, setSrc:79, phPut:86, cmRecord:87, cmSnapAll:95, cmFillMK:101, cmEnsureMK:110, cmAfterData:111, openSettings:112
+
+## js/75-history-srv.js  (71 linii)
+_HISTORIA CEN Z SERWERA (od 1.40): plik data/price-history.json dopisywany codziennie przez GitHub Actions (.github/workflows/prices.yml, tools/update_history.py)._
+SH_KEY:4, SH:5, shCache:7, shLoad:8, shStatus:20, shPid:27, shSeries:37, shHist:44, shCardChart:53
+
+## js/76-totop.js  (10 linii)
+_Przycisk „na górę” (prawy dolny róg): pokazuje się po przewinięciu strony, strzałka z ikony Uncommon._
+(brak deklaracji na najwyższym poziomie)
+
+## js/80-best.js  (100 linii)
+_THE BEST: ranking najdroższych wydań kart (ceny z wybranego źródła — ripperdeck.gg lub Cardmarket — zapisane w MK); filtry rarity i zestawów; „Pokaż więcej” do top 25; wykres zmiany ceny._
+BF_KEY:2, MK:3, BF:4, mkSave:5, mkSet:6, BEST_MAX:7, bestAll:8, bestShort:13, bestItems:14, sparkline:15, bestRow:24, bsOpen:34, bestFilters:35, renderBest:77, bestFetch:87
+
+## js/82-wiedza.js  (34 linii)
+_WIEDZA: poradniki o TCG. Lewy spis jest przyklejony (sticky) i podświetla czytany poradnik._
+KW:5, kwObs:11, renderWiedza:12
+
+## js/99-main.js  (14 linii)
+_START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli, cloudBoot(), window.__ready. Ładowany ostatni._
+(brak deklaracji na najwyższym poziomie)
+
+## Identyfikatory elementów w index.html (wg zakładek)
+
+**Poza zakładkami (nagłówek/stopka):** setbtn, cloudbtn, subtabs
+
+**tab-v2:** tab-v2, goc1, stage3, cv3, bar-v, v2a, v2d, v2end, v2hs, v2pc, v2ph, v2cd, v2he, v2lab, v2cur, v2tag, v2bl, v2bg, v2eh, v2pw, v2sep, exp-v
+
+**tab-counter:** tab-counter, gov2, cv, bar-c, a, b, cd, hs, he, cur, tag, bl, sep, exp-c
+
+**tab-intro:** tab-intro, stage2, cv2, bar-i, ix, iy, id, ititle, ipre, ifmt, exp-i
+
+**tab-scan:** tab-scan, skcam, skshot, skimg, skvid, skvidm, skstop, skint, skidx, skcamv, skvv, skmanual, skadd, skaddb, skprev, skpc, skpm, skfine, skpp, skft, skpscan, skpreset, skpclose, skmsg, sklist, skbar, sknames
+
+**tab-best:** tab-best, bssrc, bsref, bsall, bsmsg, bsq, bsqn, bshist, bsf, bslist, bsmore
+
+**tab-pack:** tab-pack, stage5, cv5, bar-w, wpack, wfmt, wdur, wrev, wopen, whit, wbg, wbgf, wmsg, exp-w
+
+**tab-icons:** tab-icons, stage4, cv4, bar-k, icsel, icd, iccol, iclab, icbg, exp-k
+
+**tab-secret:** tab-secret, sfile, sname, sstage, sempty, scv, sclose, sundo, sclear, sval, sstr, sinv, spng, sjpg, smsg
+
+**tab-wiedza:** tab-wiedza, kwnav, kwmain
+
+**tab-public:** tab-public
+
+**tab-data:** tab-data, kt-add, dprev, dpack, dpackhint, dcard, dac, dprice, dpsug, dadd, dnote, dmsg, dpackcost, drate, drfetch, drefr, dstats, chA, chR, chreset, dchart, dundo, dfilter, dwrap, dnav, dlist, dexj, dexc, dimj, dclr, dimc, dclrc, dbinfo, kt-col
