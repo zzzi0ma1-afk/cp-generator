@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **1.87** — Wiedza: nowy, pierwszy poradnik „Jak korzystać z CP Generatora” — dodawanie kart, kolekcja, lista życzeń, statystyki i Do kompletu, Rynek, Chmura i profil publiczny (wymiana), instalacja jako aplikacja, kopia zapasowa.
 - **1.86** — Pasek „📡 Brak internetu” na dole ekranu (nad menu w telefonie), gdy urządzenie straci sieć — kolekcja działa dalej, a ceny i Chmura odświeżą się po powrocie sieci; znika sam.
 - **1.85** — Okno „Co nowego” odświeżone (`WN_VER` 1.85): pomocnik wymiany, Do kompletu, wartość i zmiana 7 dni, lista życzeń, wygoda na telefonie, instalacja jako aplikacja — pokaże się raz osobom, które mają karty w spisie.
 - **1.84** — Statystyki: przyciski „📋 Kopiuj listę brakujących” (w „Do kompletu”) i „📋 Kopiuj listę na wymianę” (w „Duplikaty”) — gotowy tekst do wklejenia na grupę/Discord („Szukam…”, „Mam na wymianę… ×N”). Wersje 1.82–1.83 to testy tej zmiany (nie zostały wydane).
