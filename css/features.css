@@ -391,3 +391,7 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .wnbox .primary{width:100%}
 .colvsum{display:block;margin-top:2px}.colvsum b{color:var(--y)}.colvsum b.pos{color:#3ee07a}.colvsum b.neg{color:#ff5470}
 .colwsum{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.colwsum.on{color:#fff;background:rgba(255,122,154,.18);padding:0 4px}
+/* 1.78: ✕ w polach wyszukiwania */
+.qxw{position:relative;display:block}.qxw>input{width:100%;padding-right:40px}
+.qx{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:34px;height:34px;min-height:0;padding:0;margin:0;border:0;background:none;color:var(--y);font-size:18px;line-height:1;clip-path:none;box-shadow:none;opacity:.8}
+.qx:hover{opacity:1}.qxw>input:placeholder-shown+.qx{display:none}

@@ -144,3 +144,12 @@ function mobInstall(){
     el('button',{type:'button',class:'primary',text:'OK',onclick:close}));
   ov.append(box);document.body.append(ov);box.focus();
 }
+// 1.78: ✕ czyszczący pola wyszukiwania (Kolekcja, Rynek, spis kart) — widoczny tylko, gdy coś wpisano
+function qxAdd(inp){if(!inp||inp.dataset.qx)return;inp.dataset.qx='1';
+  const w=el('span',{class:'qxw'});inp.parentNode.insertBefore(w,inp);w.append(inp);
+  const b=el('button',{type:'button',class:'qx','aria-label':'Wyczyść',text:'✕'});
+  b.onmousedown=e=>e.preventDefault();b.onclick=()=>{inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));inp.focus()};w.append(b)}
+const QX_SEL='#bsq, .colq input, #dfilter';
+function qxScan(){document.querySelectorAll(QX_SEL).forEach(qxAdd)}
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches(QX_SEL))qxAdd(e.target)});
+window.addEventListener('load',()=>setTimeout(qxScan,300));

@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **1.78** — Pola wyszukiwania (Kolekcja, Rynek „Wykres ceny dowolnej karty”, „Szukaj w spisie”) mają ✕ do wyczyszczenia jednym dotknięciem — widoczny tylko, gdy coś wpisano (`qxAdd` w `37-mobile.js`, działa też na komputerze).
 - **1.77** — Telefon, arkusz „Więcej”: przycisk „📲 Zainstaluj jako aplikację” — na Androidzie/Chrome otwiera systemowe okno instalacji, na iPhonie pokazuje 3 kroki (Udostępnij → Do ekranu początkowego); znika, gdy strona już działa jako aplikacja (`mobInstall`, `beforeinstallprompt`).
 - **1.76** — Kolekcja: linia „♥ Lista życzeń: …” jest klikalna — pokazuje tylko karty z listy życzeń (to samo co filtr „♥ Tylko lista życzeń”), drugi klik „✕ pokaż wszystkie” wraca.
 - **1.75** — Telefon, szczegóły karty: miejsce na dole okna, żeby znacznik „‹ 9 / 152 ›” nie zasłaniał ostatnich linii (link do ripperdeck, przyciski).
