@@ -102,9 +102,9 @@ renderStats:3, stBadgeData:64, stBadges:86
 _KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publiczny, przycisk Zapisz), baner profilu (Statystyki, Kolekcja),_
 ACC_DEF:4, accGet:5, accSummary:11, accOwned:17, accAv:18, accStats:19, accProg:29, accBanner:32, accTabBtn:42, accImg:49, accRender:51, accPublish:76, pubLink:89, pubShare:90, pubCard:93, pubTry:105, renderPublic:106
 
-## js/37-mobile.js  (92 linii)
+## js/37-mobile.js  (112 linii)
 _1.50: wersja na telefon — dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy._
-MOB_MQ:4, MOB_IC:5, MOB_TABS:12, MOB_TOOLS:13, mobTab:14, mobCur:15, mobSync:16, mobSheet:27, mobBuild:28, MOB_KT:53, mobSwipe:54, mobFilt:64, mobFilters:76, mobInit:80
+MOB_MQ:4, MOB_IC:5, MOB_TABS:12, MOB_TOOLS:13, mobTab:14, mobCur:15, mobSync:16, mobSheet:27, mobBuild:28, MOB_KT:53, mobSwipe:54, mobFilt:64, mobFilters:76, mobInit:80, WN_VER:93, whatsNew:100
 
 ## js/40-scanner.js  (117 linii)
 _SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki._

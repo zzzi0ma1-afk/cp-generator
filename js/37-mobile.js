@@ -89,3 +89,23 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 // PWA: rejestracja service workera (tylko http/https, nie z dysku) + krótka wibracja po dodaniu karty na telefonie
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 document.addEventListener('click',e=>{if(e.target.closest('#dadd')&&MOB_MQ.matches&&navigator.vibrate)try{navigator.vibrate(12)}catch(x){}});
+// 1.69: „Co nowego” — raz po aktualizacji, tylko dla osób, które już wcześniej korzystały ze strony (mają zapisany spis kart)
+const WN_VER='1.69',WN=[
+  ['📱','Nowa wersja na telefon','dolny pasek jak w aplikacji, przesuwanie palcem między zakładkami, kartami i stronami Bindera'],
+  ['♥','Lista życzeń','w szczegółach karty „Dodaj do listy życzeń” + cena docelowa — zielone ♥, gdy karta potanieje'],
+  ['🏅','Odznaki','13 celów kolekcji w Statystykach, widoczne też w profilu publicznym'],
+  ['🔗','Profile publiczne','sortowanie (wartość, odznaki…) i link do Twojego profilu do udostępnienia'],
+  ['➕','Szybsze dodawanie','„+ Dodaj do kolekcji” prosto ze szczegółów karty'],
+  ['📲','Zainstaluj jak aplikację','w menu przeglądarki „Dodaj do ekranu głównego”']];
+function whatsNew(){
+  let seen=null;try{seen=localStorage.getItem('cp_wn')}catch(e){}
+  if(seen===WN_VER)return;try{localStorage.setItem('cp_wn',WN_VER)}catch(e){}
+  if(!(D&&D.entries&&D.entries.length))return;   // nowa osoba — ma powitanie w Kolekcji
+  const ov=el('div',{class:'artov wnov'}),box=el('div',{class:'artbox wnbox',tabindex:'-1',role:'dialog','aria-label':'Co nowego'});
+  const close=()=>ov.remove();ov.onmousedown=e=>{if(e.target===ov)close()};
+  box.append(el('h3',{text:'Co nowego'}),el('div',{class:'wnl'},...WN.map(([i,t,d])=>el('div',{class:'wni'},el('span',{class:'wnic',text:i}),el('div',{},el('b',{text:t}),el('p',{text:d}))))),
+    el('button',{type:'button',class:'primary',text:'Super, dzięki!',onclick:close}));
+  ov.append(box);document.body.append(ov);box.focus();
+  document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k)}});
+}
+window.addEventListener('load',()=>setTimeout(()=>{try{whatsNew()}catch(e){}},900));

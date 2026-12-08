@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **1.69** — Okno „Co nowego” — pokazuje się raz po aktualizacji osobom, które już mają karty w spisie (nowe osoby widzą powitanie w Kolekcji); lista nowości z ostatnich wersji (`whatsNew` w `37-mobile.js`, znacznik `cp_wn`).
 - **1.68** — Wiedza: gotowy poradnik „Rodzaje sleeves’ów” (penny, perfect fit, standard/outer, clear; matte vs glossy; rozmiary standard i japanese; jak założyć double sleeve).
 - **1.67** — Wiedza: nowy poradnik „Sprzedaż kart: wycena i wysyłka” (trend vs najniższa oferta, wydania, historia ceny, tabela stanów M/NM/EX/GD/LP–PO, wysyłka krok po kroku, na co uważać) — `KW` w `82-wiedza.js`.
 - **1.66** — Telefon: nagłówek i boki strony w bezpiecznym obszarze ekranu (iPhone z wycięciem, `env(safe-area-inset-*)`); dolny pasek oznacza bieżącą sekcję dla czytników ekranu (`aria-current`).

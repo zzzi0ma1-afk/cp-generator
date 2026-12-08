@@ -384,3 +384,8 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .clni{font-size:28px;line-height:1;color:#39c2ff}.clnag b{color:#9fe1ff;font-size:16px}.clnag p{margin:3px 0 8px;font-size:14px;opacity:.75;line-height:1.35}
 .clnx{position:absolute;top:6px;right:6px;width:30px;height:30px;min-height:0!important;padding:0;background:transparent;border:0;color:#9fe1ff;font-size:16px;clip-path:none}
 .cdadd{display:block;margin-top:10px;background:var(--y);color:#0a0204}
+/* 1.69: okno „Co nowego” */
+.wnbox{max-width:460px;text-align:left}.wnbox h3{font-size:24px}
+.wnl{display:flex;flex-direction:column;gap:2px;margin:6px 0 14px}.wni{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(252,238,10,.12)}
+.wnic{flex:none;width:30px;font-size:22px;text-align:center}.wni b{color:var(--y);font-size:16px}.wni p{margin:1px 0 0;font-size:14px;opacity:.75;line-height:1.3}
+.wnbox .primary{width:100%}
