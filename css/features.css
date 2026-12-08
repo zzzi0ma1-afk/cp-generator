@@ -370,3 +370,10 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .accpg{flex:1;max-width:340px;height:6px;background:rgba(252,238,10,.12);position:relative;overflow:hidden;clip-path:polygon(0 0,100% 0,calc(100% - 4px) 100%,0 100%)}
 .accpg i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#c9b800,var(--y));box-shadow:0 0 8px var(--y)}
 .accpw em{font-style:normal;font-size:12px;letter-spacing:.06em;color:#cfc7a8;white-space:nowrap}
+/* 1.56: odznaki w Statystykach */
+.stbadges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 18px}
+.stbg{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:12px 8px 10px;border:1px solid var(--line);background:#120408;opacity:.55;filter:grayscale(1)}
+.stbg.ok{opacity:1;filter:none;border-color:var(--y);background:linear-gradient(160deg,rgba(252,238,10,.12),rgba(10,2,4,0) 70%);box-shadow:0 0 12px rgba(252,238,10,.15)}
+.stbi{font-size:28px;line-height:1.1}.stbg b{font-size:15px;color:#f3ecd0}.stbg.ok b{color:var(--y)}.stbg small{font-size:12px;opacity:.7;letter-spacing:.04em}
+.stbp{width:80%;height:4px;background:rgba(252,238,10,.12);margin-top:4px;position:relative}.stbp i{position:absolute;inset:0 auto 0 0;background:#9d946f}
+@media(max-width:640px){.stbadges{grid-template-columns:repeat(3,1fr);gap:6px}.stbg{padding:8px 4px}.stbi{font-size:22px}.stbg b{font-size:12.5px;line-height:1.15}.stbg small{font-size:11px}}

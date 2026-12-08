@@ -21,6 +21,7 @@ function renderStats(){
     tile(money(sum/E.length),'średnia cena karty'),
     tile((sum-sum0>=0?'+':'')+money(sum-sum0).replace('-','−'),'zmiana wartości od dodania kart',sum-sum0>=0?'pos':'neg'));
   root.append(el('h3',{class:'sth',text:'Podsumowanie'}),tiles);
+  root.append(stBadges(E,M,ownU,tot,packs,RT));
   // --- paczki: wartość każdej, najlepsza / najgorsza / średnia
   const pv=packs.map(p=>{const v=E.filter(e=>e.pack===p).reduce((s,e)=>s+e.price,0);return{p,v,b:v*RT-pcost(p),n:E.filter(e=>e.pack===p).length}}).sort((a,b)=>b.b-a.b);
   const prow=x=>el('div',{class:'strow'},el('span',{text:plabel(x.p)+((D.meta[x.p]||{}).name?' · '+D.meta[x.p].name:'')}),el('span',{class:'tl',text:x.n+' kart · '+money(x.v)}),el('b',{class:x.b>=0?'pos':'neg',text:(x.b>=0?'+':'')+x.b.toFixed(2)+' zł'}));
@@ -57,4 +58,30 @@ function renderStats(){
   const dc=el('div',{class:'stcard'},el('div',{class:'stct',text:'Duplikaty'}),el('div',{class:'tl',text:dup.length?dup.length+' kart masz więcej niż raz ('+dup.reduce((s,o)=>s+o.n-1,0)+' nadmiarowych sztuk, '+money(dup.reduce((s,o)=>s+o.sum/o.n*(o.n-1),0))+')':'Brak duplikatów.'}),
     ...dup.slice(0,6).map(o=>el('div',{class:'strow sttop',onclick:()=>colOpen(o.c)},el('b',{class:'stn',text:'×'+o.n}),thumb(o.c,{fetch:true}),el('span',{text:o.c.name}),el('b',{text:money(o.sum)}))));
   root.append(el('h3',{class:'sth',text:'Kompletność kolekcji'}),el('div',{class:'stgrid'},bars('Wg typu',cT,0,pctF),bars('Wg koloru',cC,0,pctF),dc));
+}
+
+// 1.56: odznaki — cele kolekcji liczone z D.entries (zdobyte świecą, reszta szara z postępem)
+function stBadges(E,M,ownU,tot,packs,RT){
+  const rk=e=>e.rar||(e.slug&&RAR[e.slug])||'',has=f=>E.some(f),cnt=f=>E.filter(f).length;
+  const pb=packs.map(p=>E.filter(e=>e.pack===p).reduce((s,e)=>s+e.price,0)*RT-pcost(p));
+  const types=new Set(E.map(e=>{const c=e.slug&&bySlug[e.slug];return c&&c.type}).filter(Boolean));
+  const wish=(typeof colWish==='function')?Object.keys(colWish()):[],wishGot=wish.filter(k=>M.own[k]).length;
+  const B=[
+    ['🃏','Pierwsza karta','Dodaj pierwszą kartę',E.length,1],
+    ['📦','10 paczek','Otwórz 10 paczek',packs.length,10],
+    ['💯','100 kart','Zbierz 100 kart',E.length,100],
+    ['👑','Pierwsza Legenda','Zdobądź kartę typu Legenda',cnt(e=>{const c=e.slug&&bySlug[e.slug];return c&&c.type==='legends'}),1],
+    ['💎','Secret rare','Zdobądź kartę secret rare',cnt(e=>rk(e)==='secret'),1],
+    ['🌟','Iconic','Zdobądź kartę iconic rare',cnt(e=>rk(e)==='iconic'),1],
+    ['🚀','Nova','Zdobądź kartę nova rare',cnt(e=>rk(e)==='nova'),1],
+    ['💰','Paczka na plus','Paczka warta więcej niż kosztowała',pb.filter(b=>b>0).length,1],
+    ['🤑','Jackpot','Paczka na plus o 100 zł',pb.filter(b=>b>=100).length,1],
+    ['🧩','Wszystkie typy','Legenda, Jednostka, Sprzęt i Program',types.size,4],
+    ['📈','25% kompletu','Zbierz 25% unikalnych kart',ownU,Math.ceil(tot*.25)],
+    ['🏆','Połowa kolekcji','Zbierz 50% unikalnych kart',ownU,Math.ceil(tot*.5)],
+    ['♥','Spełnione życzenie','Zdobądź kartę z listy życzeń',wishGot,1]];
+  const done=B.filter(b=>b[3]>=b[4]).length;
+  const g=el('div',{class:'stbadges'},...B.map(([i,t,d,v,n])=>{const ok=v>=n,p=Math.min(100,v/n*100);
+    return el('div',{class:'stbg'+(ok?' ok':''),title:d+(ok?' — zdobyte':' — '+Math.min(v,n)+' / '+n)},el('span',{class:'stbi',text:i}),el('b',{text:t}),el('small',{text:ok?'zdobyte':Math.min(v,n)+' / '+n}),ok?'':el('span',{class:'stbp'},el('i',{style:'width:'+p.toFixed(0)+'%'})))}));
+  return el('div',{class:'stbw'},el('h3',{class:'sth',text:'Odznaki · '+done+' / '+B.length}),g);
 }

@@ -94,9 +94,9 @@ COL_BACK_SVG:2
 _KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB — nic tu nie zmienia kolekcji._
 COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colWished:15, colWishToggle:16, colMinPrice:17, colBase:18, colVarName:19, colRarLabel:20, COL_NOSET:22, colSetsOf:23, colSet:31, colNumC:34, colNum:35, colMkt:39, COLC_KEY:46, COLC:47, colcSave:48, colcSrvD:49, colcLoad:50, colParseColors:57, colCI:64, colcBusy:65, colFetchColors:66, colModel:79, colList:91, colTilt:113, colTile:122, colRow:132, BIND_MQ:144, colBinder:146, bindRO:161, bindNameH:162, COL_BACK:174, colBackFace:176, COL_LAST:179, colOpen:180, colFB:271, colFilt:272, colUI:306, colBuild:307, colWelcome:322, renderCol:330, colVisible:344, colRefresh:345, ktShow:348, ktVis:355
 
-## js/35-stats.js  (61 linii)
+## js/35-stats.js  (88 linii)
 _KONTO → „Statystyki” (od 1.45): podsumowanie kolekcji liczone z D.entries / D.meta (tylko odczyt): wydatki i bilans, paczki (najlepsza / najgorsza),_
-renderStats:3
+renderStats:3, stBadges:64
 
 ## js/36-account.js  (129 linii)
 _KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publiczny, przycisk Zapisz), baner profilu (Statystyki, Kolekcja),_

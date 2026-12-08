@@ -1,4 +1,4 @@
-# CO-GDZIE — główna dokumentacja techniczna (wersja 1.55)
+# CO-GDZIE — główna dokumentacja techniczna (wersja 1.56)
 
 > Przeczytałeś już `START-HERE.md`? Tu jest mapa projektu. Szukaj Ctrl+F po słowie (np. „wykres”, „cena”, `renderBest`). Dokładne numery linii wszystkich funkcji: `docs/INDEKS.md` (generowany: `python3 tools/make_index.py`). Historia zmian: `docs/CHANGELOG.md`.
 
@@ -55,7 +55,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `33-chart.js` | wykres bilansu: `drawChart`, `chBuild`, zoom/przesuwanie, panel punktu `chShowPanel` |
 | `34-collection-art.js` | **dane**: `COL_BACK_SVG` (`yellow` = zwykła karta, `dark` = Legenda; 1 długa linia — nie otwieraj) |
 | `34-collection.js` | Konto → podzakładka „Kolekcja”: `renderCol`, `colModel`, filtry i sortowanie `colFilt` (Rarity, Typ, Zestaw / box `colSetsOf`, Sortuj `COL_SORTS`), Binder `colBinder`/`bindNameH`, `colOpen(c,{eid,art})` (szczegóły karty + wykres historii + przyciski okładki), kolory kart `COLC`/`colcLoad`, przełączanie podzakładek Konto `ktShow`/`ktVis` (add/col/stat/acc), `colTilt`, domyślny filtr zestawów `setOn` (Retail), rewers `colBackFace(c)`, lista życzeń `SETT.wish` (od 1.55; `colWish`)/`colWishToggle`/`colMinPrice` (od 1.52), powitanie pustej kolekcji `colWelcome` |
-| `35-stats.js` | Konto → podzakładka „Statystyki”: `renderStats` (podsumowanie, paczki, najdroższe, rozkłady, kompletność, duplikaty) |
+| `35-stats.js` | Konto → podzakładka „Statystyki”: `renderStats` (podsumowanie, odznaki `stBadges`, paczki, najdroższe, rozkłady, kompletność, duplikaty) |
 | `36-account.js` | Konto → „Ustawienia konta” i zakładka „Publiczne”: `accGet` (`SETT.acc`: nick, av, pub, st, bd), `accRender`, zapis `accPublish` (Firestore `pub/{uid}`), baner profilu `accBanner({fold})` (Statystyki, Kolekcja; zwijanie `COLS.ban`), przycisk zakładki z nickiem `accTabBtn`, `renderPublic`/`pubCard`, sortowanie `PUB_SORT`, link do profilu `?u=uid` (`pubLink`/`pubShare`) |
 | `37-mobile.js` | Telefon (≤640 px, style w `css/mobile.css`): dolny pasek `.mnav` (`MOB_TABS`, klika istniejące `.tab[data-tab]`), arkusz „Więcej” `.msheet` (`mobSheet`), przycisk „Filtry i sortowanie” `mobFilt` (Kolekcja `.colfl`, The Best `#bsf`; klasa `.mfwrap/.mfopen`), rozwijanie `p.sub`, start w Kolekcji przy pierwszej wizycie |
 | `40-scanner.js`, `41-scanner-video.js` | skaner zdjęć/kamery (Tesseract z CDN) i skaner nagrań |
