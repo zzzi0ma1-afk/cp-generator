@@ -1,7 +1,8 @@
 /* KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB — nic tu nie zmienia kolekcji. */
 const COL_KEY='cp_col_ui_v1';
-let COLS={kt:'add',q:'',types:{},rars:{},miss:false,sort:'name',view:'cat',page:0};   // types/rars: false = wyłączone (domyślnie wszystko włączone)
+let COLS={kt:'add',q:'',types:{},rars:{},miss:false,sort:'def',view:'cat',page:0};   // types/rars: false = wyłączone (domyślnie wszystko włączone)
 try{Object.assign(COLS,JSON.parse(localStorage.getItem(COL_KEY)||'{}')||{})}catch(e){}
+if(!['def','type','name','tcost','cost','mkt'].includes(COLS.sort))COLS.sort='def';
 const colSave=()=>{try{localStorage.setItem(COL_KEY,JSON.stringify(COLS))}catch(e){}};
 const colKey=c=>c.slug||('n:'+c.n);
 const colBase=c=>normS(String(c.name).split(' - ')[0]);   // postać: tekst przed „ - ” (np. „Hanako Arasaka”)
@@ -9,6 +10,17 @@ const colVarName=c=>{const p=String(c.name).split(' - ');return p.length>1?p.sli
 const colRarLabel=k=>{const r=RARS.find(x=>x[0]===k);return r?r[1]:'—'};
 const colSet=ps=>{const s=String(ps||'').split('|').slice(1).join('|').replace(/^Welcome to Night City — /,'');return s||'—'};
 
+// numer karty (z indeksu numerów zestawu Welcome to Night City) i cena rynkowa wydania domyślnego (z MK — pobrane w The Best / przy dodawaniu)
+let colNumC=null;
+function colNum(c){
+  if(!colNumC){colNumC={};for(const[k,sl]of Object.entries(NUM)){const n=+k;if(isFinite(n)&&(colNumC[sl]==null||n<colNumC[sl]))colNumC[sl]=n}}
+  return c.slug&&colNumC[c.slug]!=null?colNumC[c.slug]:null;
+}
+function colMkt(c){
+  const m=c.slug&&MK[c.slug];if(!m||!m.l||!m.l.length)return null;
+  const l=m.l.filter(x=>x[3]!=null),d=l.find(x=>/Welcome to Night City — Retail$/.test(x[0]))||l.find(x=>/Welcome to Night City — Beta$/.test(x[0]))||l[0];
+  return d?d[3]:null;
+}
 // model: kto ile posiada + grupy wariantów (karty o tej samej postaci)
 function colModel(){
   const own={},extra=[];
@@ -31,11 +43,12 @@ function colList(M){
     if(COLS.rars[rk(c)]===false)return false;
     return true;
   });
-  const cnt=c=>(M.own[colKey(c)]||{n:0}).n,ri=c=>{const i=RARS.findIndex(r=>r[0]===rk(c));return i<0?99:i};
-  const cmp={name:(x,y)=>x.name.localeCompare(y.name),
-    own:(x,y)=>cnt(y)-cnt(x)||x.name.localeCompare(y.name),
-    cost:(x,y)=>(x.cost==null)-(y.cost==null)||(x.cost||0)-(y.cost||0)||x.name.localeCompare(y.name),
-    rar:(x,y)=>ri(x)-ri(y)||x.name.localeCompare(y.name)}[COLS.sort]||((x,y)=>0);
+  const ti=c=>{const i=Object.keys(TYPE_PL).indexOf(c.type);return i<0?99:i},nm=(x,y)=>x.name.localeCompare(y.name),nul=(u,v,f)=>(u==null)-(v==null)||(u==null?0:f(u,v));
+  const cmp={def:(x,y)=>nul(colNum(x),colNum(y),(u,v)=>u-v)||nm(x,y),
+    type:(x,y)=>ti(x)-ti(y)||nm(x,y),
+    name:nm,
+    cost:(x,y)=>nul(x.cost,y.cost,(u,v)=>u-v)||ti(x)-ti(y)||nm(x,y),
+    mkt:(x,y)=>nul(colMkt(x),colMkt(y),(u,v)=>v-u)||nm(x,y)}[COLS.sort]||nm;
   return a.sort(cmp);
 }
 
@@ -85,6 +98,14 @@ function colBinder(a,M,g){
     el('div',{class:'bfoot'},prev,el('span',{class:'bpn',text:'Strona '+(COLS.page+1)+' / '+pages}),next)));
 }
 
+// rewers karty: jeśli masz plik z rewersem, wpisz tu jego adres/data-URL; domyślnie rysowany jest prosty rewers w stylu strony
+const COL_BACK='';
+function colBackFace(){
+  const w=el('div',{class:'cdbkf'});
+  w.innerHTML='<svg viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="250" height="350" fill="#0a0204"/><rect x="10" y="10" width="230" height="330" fill="none" stroke="#fceea0" stroke-opacity=".0"/><path d="M14 14H236V300L214 336H14Z" fill="none" stroke="#fceea0" stroke-width="3"/><path d="M40 70H210M40 280H210" stroke="#fceea0" stroke-opacity=".35" stroke-width="2"/><g fill="#fceea0"><path d="M125 112 160 175 125 238 90 175Z" fill-opacity=".9"/><path d="M125 140 142 175 125 210 108 175Z" fill="#0a0204"/></g><text x="125" y="272" text-anchor="middle" font-family="Rajdhani,sans-serif" font-weight="700" font-size="18" letter-spacing="5" fill="#fceea0">CYBERPUNK TCG</text></svg>';
+  return w;
+}
+
 // widok szczegółów + przełączanie wariantów
 function colOpen(c){
   const M=colModel();let cur=c,ed=null;   // ed = klucz wydania (numer|zestaw) albo null = widok całej karty
@@ -100,12 +121,18 @@ function colOpen(c){
     // ceny rynkowe wydań (jeśli pobrane w The Best / przy dodawaniu kart)
     const mk=cur.slug&&MK[cur.slug]&&MK[cur.slug].l||[];
     const hd=cur.slug&&PH[cur.slug+'|def'],now=hd&&hd.length?hd[hd.length-1][1]:null;
-    const inn=el('div',{class:'cc-in cdtilt'},thumb(cur,{fetch:true}),el('i',{class:'cc-sh'})),imgBox=el('div',{class:'cdimg'},inn);
+    const fl=el('div',{class:'cdflip'},el('div',{class:'cdfr'},thumb(cur,{fetch:true})),el('div',{class:'cdbk'},COL_BACK?el('img',{src:COL_BACK,alt:'Rewers karty'}):colBackFace())),
+      inn=el('div',{class:'cc-in cdtilt'},fl,el('i',{class:'cc-sh'})),imgBox=el('div',{class:'cdimg'},inn);
     const edx=ed&&mk.find(x=>pkey({num:x[1],set:x[0]})===ed)||null;   // wybrane wydanie (jeśli nadal jest na liście)
     if(!o){   // karta nieposiadana: kolejne kliknięcie szarego obrazka powoli odsłania kolor; nic nie trafia do kolekcji
       imgBox.classList.add('miss');imgBox.title='Kliknij, aby odsłonić pełny wygląd karty';
       const rv=el('div',{class:'cdrevl'},thumb(cur,{fetch:true}));inn.insertBefore(rv,inn.lastChild);
       imgBox.onclick=ev=>{const r=imgBox.getBoundingClientRect();rv.style.setProperty('--cx',((ev.clientX-r.left)/r.width*100).toFixed(0)+'%');rv.style.setProperty('--cy',((ev.clientY-r.top)/r.height*100).toFixed(0)+'%');rv.classList.toggle('on')};
+    }
+    else{   // karta posiadana: kliknięcie obraca o 180° (rewers), kolejne wraca do awersu
+      imgBox.classList.add('own');imgBox.title='Kliknij, aby obrócić kartę';imgBox.tabIndex=0;imgBox.setAttribute('role','button');
+      const flip=()=>{const b=fl.classList.toggle('back');imgBox.setAttribute('aria-pressed',b?'true':'false')};
+      imgBox.onclick=flip;imgBox.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();flip()}};
     }
     colTilt(imgBox,inn,10);
     const info=el('div',{class:'cdinfo'},
@@ -145,24 +172,41 @@ function colOpen(c){
   draw();ov.append(box);ov.onmousedown=e=>{if(e.target===ov)close()};document.addEventListener('keydown',kk);document.body.append(ov);box.focus();
 }
 
+// --- filtry w stylu „The Best”: rozwijane panele Typ / Rarity z licznikiem i przyciskami Wszystkie / Żadne
+let colFB=null,colDD=null;
+function colFilt(){
+  const box=colFB;if(!box)return;box.textContent='';
+  const setAll=(items,store,v)=>{items.forEach(k=>store[k]=v);COLS.page=0;colSave();colFilt();renderCol()};
+  const chip=(k,store,kind,inner)=>{const on=store[k]!==false;
+    return el('button',{type:'button',class:'bschip '+kind+(on?' on':''),'aria-pressed':on?'true':'false',onclick:()=>{store[k]=!(store[k]!==false);COLS.page=0;colSave();colFilt();renderCol()}},inner)};
+  const dd=(id,title,items,store,body)=>{
+    const n=items.filter(k=>store[k]!==false).length,open=colDD===id;
+    const head=el('button',{type:'button',class:'bshead','aria-expanded':open?'true':'false',onclick:()=>{colDD=open?null:id;colFilt()}},
+      el('span',{text:title}),el('span',{class:'bsbadge',text:n+'/'+items.length}),el('span',{class:'bsarr',text:open?'▲':'▼'}));
+    const panel=open?el('div',{class:'bspanel '+id},el('div',{class:'bsph'},el('span',{text:'Filtruj '+title.toLowerCase()}),
+      el('span',{class:'bsphb'},el('button',{type:'button',class:'bsmini',text:'Wszystkie',onclick:()=>setAll(items,store,true)}),el('button',{type:'button',class:'bsmini',text:'Żadne',onclick:()=>setAll(items,store,false)}))),body):null;
+    return el('div',{class:'bsdd'+(open?' open':'')},head,panel)};
+  const tItems=[...Object.keys(TYPE_PL),'other'],rItems=[...RARS.map(r=>r[0]),'inne'];
+  box.append(dd('t','Typ',tItems,COLS.types,el('div',{class:'bsgrid'},tItems.map(k=>chip(k,COLS.types,'tt',el('span',{text:k==='other'?'inne':TYPE_PL[k]}))))),
+    dd('r','Rarity',rItems,COLS.rars,el('div',{class:'bsgrid'},rItems.map(k=>chip(k,COLS.rars,'rr',[k==='inne'?null:rarIcon(k,true),el('span',{text:k==='inne'?'nieznana':RARS.find(r=>r[0]===k)[1]})])))));
+}
+document.addEventListener('click',e=>{if(!colDD)return;if((e.composedPath?e.composedPath():[]).some(n=>n.classList&&n.classList.contains('bsdd')))return;colDD=null;colFilt()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&colDD&&!document.querySelector('.cdv')){colDD=null;colFilt()}});
+
 // --- pasek filtrów i siatka
 let colUI=null;
 function colBuild(){
   const root=$('kt-col');root.textContent='';
   const q=el('input',{type:'text',placeholder:'szukaj karty (nazwa)',value:COLS.q,'aria-label':'Szukaj w kolekcji'});
   q.addEventListener('input',()=>{COLS.q=q.value;COLS.page=0;colSave();renderCol()});
-  const sort=el('select',{'aria-label':'Sortowanie'},...[['name','Nazwa A–Z'],['own','Najwięcej sztuk'],['cost','Koszt'],['rar','Rarity']].map(([v,t])=>el('option',{value:v,text:t})));
+  const sort=el('select',{'aria-label':'Sortowanie'},...[['def','Domyślnie (numer karty)'],['type','Typ'],['name','Nazwa'],['cost','Cena (w rozgrywce)'],['mkt','Cena (w markecie)']].map(([v,t])=>el('option',{value:v,text:t})));
   sort.value=COLS.sort;sort.onchange=()=>{COLS.sort=sort.value;COLS.page=0;colSave();renderCol()};
   const miss=el('input',{type:'checkbox'});miss.checked=!!COLS.miss;
   miss.onchange=()=>{COLS.miss=miss.checked;COLS.page=0;colSave();renderCol()};
-  const chips=el('div',{class:'colchips'});
-  const chip=(store,key,inner)=>{const b=el('button',{type:'button',class:'mini colchip'+(store[key]===false?'':' on'),'aria-pressed':store[key]===false?'false':'true',onclick:()=>{store[key]=store[key]===false;b.classList.toggle('on',store[key]!==false);b.setAttribute('aria-pressed',store[key]===false?'false':'true');COLS.page=0;colSave();renderCol()}},inner);return b};
-  const tg=el('div',{class:'colgrp'},el('span',{class:'tl',text:'Typ'}),...Object.entries(TYPE_PL).map(([k,t])=>chip(COLS.types,k,t)),chip(COLS.types,'other','inne'));
-  const rg=el('div',{class:'colgrp'},el('span',{class:'tl',text:'Rarity'}),...RARS.map(r=>chip(COLS.rars,r[0],[rarIcon(r[0]),' '+r[1]])),chip(COLS.rars,'inne','nieznana'));
-  chips.append(tg,rg);
   const views=el('div',{class:'colviews',role:'tablist','aria-label':'Widok kolekcji'},...[['cat','Katalog'],['list','Lista'],['binder','Binder']].map(([v,t])=>el('button',{type:'button',class:'mini colview'+(COLS.view===v?' on':''),'data-cv':v,role:'tab','aria-selected':COLS.view===v?'true':'false',text:t,onclick:()=>{COLS.view=v;COLS.page=0;colSave();views.querySelectorAll('.colview').forEach(b=>{b.classList.toggle('on',b.dataset.cv===v);b.setAttribute('aria-selected',b.dataset.cv===v?'true':'false')});renderCol()}})));
+  const fbox=el('div',{class:'bsbar colfl'});colFB=fbox;colFilt();
   const stat=el('div',{class:'colstat tl'}),grid=el('div',{class:'colgrid'});
-  root.append(el('div',{class:'colbar'},el('label',{class:'colq'},'Szukaj',q),el('label',{class:'colsort'},'Sortuj',sort),el('label',{class:'colmiss'},miss,' Pokaż nieposiadane (wyszarzone)')),views,chips,stat,grid);
+  root.append(el('div',{class:'colbar'},el('label',{class:'colq'},'Szukaj',q),el('label',{class:'colsort'},'Sortuj:',sort),el('label',{class:'colmiss'},miss,' Pokaż nieposiadane (wyszarzone)')),views,fbox,stat,grid);
   colUI={stat,grid};
 }
 function renderCol(){
