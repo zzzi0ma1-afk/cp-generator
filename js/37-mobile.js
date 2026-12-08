@@ -109,3 +109,20 @@ function whatsNew(){
   document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k)}});
 }
 window.addEventListener('load',()=>setTimeout(()=>{try{whatsNew()}catch(e){}},900));
+// 1.72: przycisk „Wstecz” w telefonie zamyka otwarte okno (szczegóły karty, ustawienia, Chmura…) i arkusz „Więcej”, zamiast wychodzić ze strony
+(function(){
+  let skip=0,depth=0;const isOv=n=>n.nodeType===1&&n.classList.contains('artov');
+  const push=()=>{depth++;try{history.pushState({cpov:depth},'')}catch(e){}};
+  const pop=()=>{if(depth<=0)return;depth--;skip++;try{history.back()}catch(e){skip--}};
+  new MutationObserver(ms=>{if(!MOB_MQ.matches)return;let net=0;
+    ms.forEach(m=>{if(m.type==='childList'){m.addedNodes.forEach(n=>{if(isOv(n))net++});m.removedNodes.forEach(n=>{if(isOv(n)&&!n._cpPop)net--})}
+      else if(m.attributeName==='class'){const on=document.body.classList.contains('msopen'),was=/(^|\s)msopen(\s|$)/.test(m.oldValue||'');if(on&&!was)net++;else if(!on&&was&&!document.body._cpPop)net--;document.body._cpPop=false}});
+    for(;net>0;net--)push();for(;net<0;net++)pop();
+  }).observe(document.body,{childList:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
+  window.addEventListener('popstate',()=>{
+    if(skip>0){skip--;return}if(depth<=0)return;depth--;
+    const ovs=document.querySelectorAll('body>.artov'),top=ovs[ovs.length-1];
+    if(top){top._cpPop=true;document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));if(top.isConnected)top.remove();return}
+    if(document.body.classList.contains('msopen')){document.body._cpPop=true;mobSheet(false)}
+  });
+})();

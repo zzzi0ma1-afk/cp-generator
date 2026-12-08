@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **1.72** — Telefon: systemowy przycisk/gest „Wstecz” zamyka otwarte okno (szczegóły karty, ustawienia, Chmura, wykres ceny…) i arkusz „Więcej”, zamiast wychodzić ze strony; przesuwanie między kartami nie dokłada kroków historii (`history.pushState` + `popstate` w `37-mobile.js`).
 - **1.71** — Poprawka: po ponownym otwarciu strony na podzakładce „Profil” ekran był pusty (Profil nie rysował się przy starcie; `colRefresh` obsługuje teraz też `acc`).
 - **1.70** — Kolekcja: pod licznikiem kart „Wartość: X € · 7 dni: ▲/▼ zmiana (%)” — liczone z historii cen kart (lokalnej i z serwera), `colTrend()`.
 - **1.69** — Okno „Co nowego” — pokazuje się raz po aktualizacji osobom, które już mają karty w spisie (nowe osoby widzą powitanie w Kolekcji); lista nowości z ostatnich wersji (`whatsNew` w `37-mobile.js`, znacznik `cp_wn`).
