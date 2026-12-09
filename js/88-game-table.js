@@ -520,10 +520,10 @@ const GACH=[
   ['first','Pierwsza krew','Wygraj pierwszą partię',100,(w)=>w],
   ['w10','Weteran baru','Wygraj 10 partii',300,()=>GSV.stats.w>=10],
   ['hard','Legenda Afterlife','Wygraj z botem Trudnym',250,(w)=>w&&G.opt&&G.opt.lvl===3],
-  ['fast','Szybka robota','Wygraj przed 10. turą',200,(w)=>w&&G.turn<10],
+  ['fast','Szybka robota','Wygraj przed 10. turą',200,(w)=>w&&G.turn>=4&&G.turn<10],
   ['thief','Złodziej gigów','Ukradnij 4 gigi w jednej partii',150,(w,st)=>(st.steals||0)>=4],
   ['army','Cały gang','Zagraj 8 jednostek w jednej partii',150,(w,st)=>(st.units||0)>=8],
-  ['clean','Czysta robota','Wygraj, gdy rywal ma najwyżej 3 gigi',200,(w)=>w&&G.p[1].gigs.length<=3],
+  ['clean','Czysta robota','Wygraj, gdy rywal ma najwyżej 3 gigi',200,(w)=>w&&G.turn>=4&&G.p[1].gigs.length<=3],
   ['streak','Seria','Wygraj 3 razy z rzędu',200,()=>(GSV.streak||0)>=3],
   ['lvl5','Stały bywalec','Osiągnij poziom 5',300,()=>Math.floor((GSV.xp||0)/500)+1>=5]];
 function gAchCheck(won,st){GSV.ach=GSV.ach||{};const out=[];for(const[id,n,t,r,f]of GACH){if(GSV.ach[id])continue;let ok=false;try{ok=!!f(won,st||{})}catch(e){}if(ok){GSV.ach[id]=Date.now();GSV.ed+=r;out.push({n,r})}}if(out.length)gsSave();return out}
