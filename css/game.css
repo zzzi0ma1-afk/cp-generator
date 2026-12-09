@@ -512,3 +512,13 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gimpact::after{content:'';position:absolute;inset:-30%;background:radial-gradient(circle,rgba(252,238,10,.35),transparent 60%);animation:gimpg .5s ease-out forwards}
 @keyframes gimp{from{opacity:1;transform:translate(-50%,-50%) scale(.9)}to{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
 @keyframes gimpg{from{opacity:1}to{opacity:0}}
+/* hero: neonowa siatka w perspektywie + przelatujący skan */
+.ghero{position:relative;overflow:hidden}
+.ghero::before{content:'';position:absolute;left:-50%;right:-50%;bottom:-60%;height:140%;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,0,60,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,0,60,.35) 1px,transparent 1px);background-size:44px 44px;
+  transform:perspective(260px) rotateX(62deg);transform-origin:50% 0;animation:ggrid 3s linear infinite;mask-image:linear-gradient(transparent 5%,#000 60%);-webkit-mask-image:linear-gradient(transparent 5%,#000 60%);opacity:.55}
+.ghero::after{content:'';position:absolute;left:0;right:0;top:-30%;height:30%;pointer-events:none;z-index:0;background:linear-gradient(transparent,rgba(252,238,10,.08),transparent);animation:gscan 5s linear infinite}
+.ghero>*{position:relative;z-index:1}
+@keyframes ggrid{to{background-position:0 44px}}
+@keyframes gscan{to{top:110%}}
+@media(prefers-reduced-motion:reduce){.ghero::before,.ghero::after{animation:none}}
