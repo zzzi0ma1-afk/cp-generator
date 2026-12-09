@@ -180,9 +180,9 @@ async function gStart(deck){
   GT.deck=deck;  document.querySelectorAll('.gov').forEach(x=>x.remove());
   const pool=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length),bot=pool[Math.floor(Math.random()*pool.length)];
   const pname=(()=>{try{return accGet().nick}catch(e){return ''}})()||'Ty';
-  gNew({...deck,name:pname},{...bot,name:'Bot · '+bot.name.replace(/^[⭐🏆] /,'').split(' — ')[0]},{lvl:GSVlvl()});
+  gNew({...deck,name:pname},{...bot,name:'Bot · '+bot.name.replace(/^(?:⭐|🏆)\s*/u,'').split(' — ')[0]},{lvl:GSVlvl()});
   G.p[1].bot=true;GV.scr='table';G.ui={choose:gUiChoose,reaction:gUiReaction,pay:gUiPay,announce:gSafe(gAnnounce),turnStart:gSafe(gTurnBanner),roll:gSafe(gRollAnim),fight:gSafe(gFightAnim),steal:gSafe(gStealAnim),toast:gToast};G.onUpd=gRender;G.onEnd=gOnEnd;G.onLog=()=>{const lg=document.querySelector('#tab-game .gtlog');if(lg){lg.append(el('div',{text:G.log[G.log.length-1]}));lg.scrollTop=lg.scrollHeight}};gQuest('games',1);
-  gRender();if(await gMulligan()){const p=G.p[0];p.deck.push(...p.hand);p.hand=[];gShuf(p.deck);gDraw(0,6,true);gLog('Mulligan: nowa ręka.');gRender();await gMulligan(true)}
+  gRender();await gVsIntro(deck,bot);if(await gMulligan()){const p=G.p[0];p.deck.push(...p.hand);p.hand=[];gShuf(p.deck);gDraw(0,6,true);gLog('Mulligan: nowa ręka.');gRender();await gMulligan(true)}
   gLoop();
 }
 function gMulligan(after){
@@ -379,4 +379,14 @@ async function gLoop(){
     gRender();
   }
   G&&(G.busy=false);gRender();
+}
+
+// ---------- ekran VS przed partią ----------
+async function gVsIntro(dA,dB){
+  const side=(p,d,cls)=>el('div',{class:'gvsside '+cls},el('div',{class:'gvsleg'},...d.legends.slice(0,3).map((s,k)=>{const w=el('div',{class:'gdkc',style:'--k:'+(k-1)});if(GDATA[s])w.append(gFace(GDATA[s]));return w})),
+    el('b',{text:p.name}),el('small',{text:d.name.replace(/^(?:⭐|🏆)\s*/u,'')}));
+  const ov=el('div',{class:'gvsov'},side(G.p[0],dA,'l'),el('div',{class:'gvsx',text:'VS'}),side(G.p[1],dB,'r'),
+    el('div',{class:'gvsf',text:G.first===0?'Zaczynasz Ty':'Zaczyna rywal'}));
+  ov.onclick=()=>ov.dataset.skip=1;document.body.append(ov);gSnd('turn');
+  for(let i=0;i<24&&!ov.dataset.skip;i++)await new Promise(r=>setTimeout(r,100));ov.classList.add('out');await new Promise(r=>setTimeout(r,300));ov.remove();
 }
