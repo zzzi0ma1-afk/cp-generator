@@ -267,7 +267,7 @@ function gSnd(k){
 function gOnEnd(w){
   const won=w.o===0,draw=w.o<0,ed=won?50:10;GSV.stats[won?'w':'l']++;GSV.ed+=ed;if(won)gQuest('win',1);
   const st=G.p[0].stat||{};gQuest('play',st.units||0);gQuest('steal',st.steals||0);
-  const xp0=GSV.xp||0,gain=(won?100:40)+(st.steals||0)*10+(st.units||0)*5,lv=x=>Math.floor(x/500)+1;GSV.xp=xp0+gain;const up=lv(GSV.xp)>lv(xp0);if(up)GSV.ed+=100;gsSave();gSnd(won?'win':'lose');
+  const xp0=GSV.xp||0,gain=(won?100:40)+(st.steals||0)*10+(st.units||0)*5,lv=x=>Math.floor(x/500)+1;GSV.xp=xp0+gain;const up=lv(GSV.xp)>lv(xp0);if(up)GSV.ed+=100;GSV.hist=[{r:won?'W':draw?'D':'L',d:(GT.deck&&GT.deck.name||'').replace(/^(?:⭐|🏆)\s*/u,'').replace(/ — .*/,''),b:G.p[1].name.replace(/^Bot · /,''),t:G.turn,g:G.p[0].gigs.length+':'+G.p[1].gigs.length,at:Date.now()}].concat(GSV.hist||[]).slice(0,12);gsSave();gSnd(won?'win':'lose');
   const xpEl=el('div',{class:'goxp'},el('div',{class:'goxpt'},el('b',{text:'Poziom '+lv(GSV.xp)}),el('span',{text:'+'+gain+' XP'+(up?' · AWANS! +100 ED':'')})),(()=>{const bar=el('div',{class:'goxpb'}),f=el('i');f.style.width=(xp0%500)/5+'%';bar.append(f);setTimeout(()=>{f.style.width=(up?100:(GSV.xp%500)/5)+'%'},1300);return bar})());
   setTimeout(()=>{
     const ov=el('div',{class:'gover'+(won?' won':draw?'':' lost')}),
@@ -366,6 +366,7 @@ function gMenu(b){
   b.append(hero,el('h3',{class:'gsec',text:'Wybierz talię'}),row,
     el('div',{class:'gplayrow'},el('div',{},el('span',{class:'tl',text:'Poziom bota'}),lvb),
       el('button',{type:'button',class:'primary gplay',text:'▶ GRAJ',onclick:()=>gStart(decks[GV.deck])})),
+    (GSV.hist&&GSV.hist.length)?el('div',{class:'ghist'},el('h3',{class:'gsec',text:'Ostatnie partie'}),el('div',{class:'ghrow'},...GSV.hist.map(h=>el('div',{class:'gh '+h.r,title:h.d+' vs '+h.b+' · tura '+h.t},el('b',{text:h.r==='W'?'W':h.r==='L'?'P':'R'}),el('span',{text:h.g}),el('small',{text:h.d}))))):null,
     el('div',{class:'gmodes2'},el('div',{class:'gmode2'},el('b',{text:'Graj ze znajomym'}),el('span',{text:'wkrótce'})),el('div',{class:'gmode2'},el('b',{text:'Ranking'}),el('span',{text:'wkrótce'}))));
 }
 

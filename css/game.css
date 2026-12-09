@@ -453,3 +453,7 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .grs i{position:absolute;left:10px;top:12px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:var(--y);color:#000;font-style:normal;font-weight:900;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
 .grs b{color:var(--y)}
 @media(max-width:640px){.grmat{grid-template-columns:1fr 1fr}.grz.gg,.grz.fx,.grz.fd,.grz.lg,.grz.ed,.grz.dk{grid-column:auto;grid-row:auto}}
+.ghist{margin:6px 0 14px}.ghrow{display:flex;gap:6px;flex-wrap:wrap}
+.gh{display:flex;flex-direction:column;align-items:center;width:84px;padding:6px 4px;border:1px solid #444;background:rgba(255,255,255,.03);font-size:11px}
+.gh b{font-size:18px}.gh small{opacity:.6;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.gh.W{border-color:var(--y)}.gh.W b{color:var(--y)}.gh.L{border-color:rgba(255,0,60,.6)}.gh.L b{color:#ff8a9c}
