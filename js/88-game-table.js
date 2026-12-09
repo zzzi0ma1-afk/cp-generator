@@ -390,3 +390,17 @@ async function gVsIntro(dA,dB){
   ov.onclick=()=>ov.dataset.skip=1;document.body.append(ov);gSnd('turn');
   for(let i=0;i<24&&!ov.dataset.skip;i++)await new Promise(r=>setTimeout(r,100));ov.classList.add('out');await new Promise(r=>setTimeout(r,300));ov.remove();
 }
+// ---------- Talie jako kafelki ----------
+function gDecksView(b){
+  b.append(el('h3',{class:'gsec',text:'Twoje talie'}),el('p',{class:'tl',text:'⭐ oficjalne startery · 🏆 zwycięskie talie turniejowe · szybkie talie · Twoje talie. Kliknij kafelek, by edytować (startery najpierw kopiujesz).'}));
+  const g=el('div',{class:'gdecks gdgrid'});
+  gDecks().forEach(d=>{const err=gDeckCheck(d);
+    const edit=()=>{if(d.starter){GSV.decks.push({...d,name:'Moja — '+d.name.replace(/^(?:⭐|🏆)\s*/u,''),starter:false,top:0,demo:0,cards:d.cards.slice(),legends:d.legends.slice()});gsSave();GV.edit=GSV.decks.length-1}else GV.edit=GSV.decks.indexOf(d);gDeckEdit()};
+    g.append(el('div',{class:'gdk'+(err.length?' bad2':''),onclick:edit},
+      el('div',{class:'gdkf'},...d.legends.slice(0,3).map((s,k)=>{const w=el('div',{class:'gdkc',style:'--k:'+(k-1)});if(GDATA[s])w.append(gFace(GDATA[s]));return w})),
+      el('b',{text:d.name.replace(/ — .*/,'')}),el('small',{text:d.cards.length+' kart'+(d.name.includes(' — ')?' · '+d.name.split(' — ')[1]:'')}),
+      el('small',{class:err.length?'neg':'pos',text:err.length?'⚠ '+err[0]:'✓ gotowa do gry'}),
+      el('span',{class:'gdkbtn',text:d.starter?'Kopiuj i edytuj':'Edytuj'})))});
+  g.append(el('div',{class:'gdk gdknew',onclick:()=>{GSV.decks.push({name:'Nowa talia',legends:[],cards:[]});gsSave();GV.edit=GSV.decks.length-1;gDeckEdit()}},el('div',{class:'gdkplus',text:'+'}),el('b',{text:'Nowa talia'})));
+  b.append(g);
+}
