@@ -57,3 +57,9 @@ Do zrobienia (kolejność wg wpływu):
 - Przy 95%: przestać pracować, poczekać do 00:40 UTC (1:40), potem pracować do 95% i: python tools/make_index.py, commit, git push origin main, shutdown /s /t 300.
 - [x] Bonus pierwszej wygranej dnia, seria zwycięstw, ostrzeżenie o niewykorzystanych atakach.
 - [x] Osiągnięcia (9), pomoc „?”, Enter w menu, ostrzeżenie 6–7 gigów, kości-bryły, bot komentuje (gBotSay). Limit ~84% o 00:43.
+- [x] Bilans talii, remis≠porażka, ostrzeżenie gigów na telefonie, przechył 3D w ręce, wstrząs, lądowanie karty, uzupełnij do 40, siatka w hero, Wyzwanie dnia. Limit 91% o ~22:47 UTC → czekam na 00:40 UTC.
+## Pomysły na sesję po 1:40
+- [ ] Animacja kart bota lecących z jego ręki (sprawdzić wizualnie).
+- [ ] Ekran „Kolekcja” w grze: ile kart z ilu posiadasz, z filtrami.
+- [ ] Dźwięk/efekt przy awansie poziomu na ekranie końca.
+- [ ] Pełny test regresji + publikacja + shutdown /s /t 300.
