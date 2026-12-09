@@ -226,7 +226,7 @@ async function gAttack(u,tgt){
   if(G.ui&&G.ui.reaction&&!G.p[1-o].bot)await G.ui.reaction(1-o,u);   // szybkie programy obrońcy
   else if(G.p[1-o].bot)await gBotReact(1-o,u);
   if(G.win||!me(o).field.includes(u))return;
-  if(tgt==='gigs'){const pw=gEff(gPow(u,{att:1}));let n=pw<=0?0:Math.floor(pw/10)+1;n-=(u.flags.stealLess||0);if(n>0)await gSteal(u,n);return}
+  if(tgt==='gigs'){const pw=gEff(gPow(u,{att:1}));let n=pw<=0?0:Math.floor(pw/10)+1;n-=(u.flags.stealLess||0);if(n>0)await gSteal(u,n);else{gLog(gName(u)+' ma siłę '+pw+' — nic nie kradnie.');if(G.ui&&G.ui.toast)G.ui.toast(gName(u)+': siła 0 — nic nie kradnie.')}return}
   if(!me(tgt.o).field.includes(tgt))return;
   await gFight(u,tgt,redirected);
 }

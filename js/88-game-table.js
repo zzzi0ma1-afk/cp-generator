@@ -52,7 +52,7 @@ function gZoom(d,u){
 function gRender(){
   if(!G||!GEL)return;const my=G.act===0&&!G.win&&!G.busy&&!GT.mode;const sx=GEL.scrollTop;const flip=gFlipFirst();GEL.textContent='';gWinOn(true);
   const head=el('div',{class:'ghead'},el('div',{class:'glogo'},el('b',{text:'AFTERLIFE'}),el('span',{text:'Tura '+G.turn+(G.over?' · DOGRYWKA':'')+' · '+(G.win?'koniec gry':G.act===0?'Twoja tura':'tura bota')})),
-    el('div',{class:'gwallet'},el('button',{type:'button',class:'mini gicon',title:'Dźwięk',text:GSV.snd===0?'🔇':'🔊',onclick:()=>{GSV.snd=GSV.snd===0?1:0;gsSave();gRender()}}),el('button',{type:'button',class:'mini grep',text:'⚑ Zgłoś',onclick:()=>gReport()}),
+    el('div',{class:'gwallet'},el('button',{type:'button',class:'mini gicon',title:'Tempo animacji',text:(GSV.spd===.5?'⏩ ×2':'▶ ×1'),onclick:()=>{GSV.spd=GSV.spd===.5?1:.5;gsSave();gRender()}}),el('button',{type:'button',class:'mini gicon',title:'Dźwięk',text:GSV.snd===0?'🔇':'🔊',onclick:()=>{GSV.snd=GSV.snd===0?1:0;gsSave();gRender()}}),el('button',{type:'button',class:'mini grep',text:'⚑ Zgłoś',onclick:()=>gReport()}),
       el('label',{class:'gtr'},(()=>{const c=el('input',{type:'checkbox'});c.checked=GSV.tr;c.onchange=()=>{GSV.tr=c.checked;gsSave();gRender()};return c})(),' Tłumacz karty (PL)'),
       el('button',{type:'button',class:'mini gicon',title:'Pełny ekran',text:'⛶',onclick:()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen();else GEL.requestFullscreen&&GEL.requestFullscreen().catch(()=>{})}}),
       el('button',{type:'button',class:'mini',text:'Poddaj się',onclick:()=>{if(confirm('Poddać partię?')){gEnd(1,'poddanie');if(gEndResolve){const r=gEndResolve;gEndResolve=null;r()}}}})));
@@ -63,10 +63,10 @@ function gRender(){
   const hand=el('div',{class:'gthand'+(GT.mode?' dim':'')});gFan(hand,G.p[0].hand,my);
   const bar=el('div',{class:'gtbar'},
     (()=>{const x=el('button',{type:'button',class:'mini',text:gFreeCall(0)?'Przywołaj Legendę (za darmo)':'Przywołaj Legendę (1 €$)',onclick:()=>gAct(()=>gCall(0))});x.disabled=!(my&&gCanCall(0));return x})(),
-    el('span',{class:'gtinfo'+(my&&!gHint().n?' done':''),text:G.win?'':G.act===0?gHint().t:'Rywal wykonuje ruch…'}),
+    GT.mode?null:el('span',{class:'gtinfo'+(my&&!gHint().n?' done':''),text:G.win?'':G.act===0?gHint().t:'Rywal wykonuje ruch…'}),
     (()=>{const x=el('button',{type:'button',class:'primary gend'+(my&&!gHint().n?' glow':''),text:G.win?'Koniec gry':G.act===0?'Koniec tury ▶':'Tura bota…',onclick:()=>{const m=G.p[0].field.find(u=>u.flags.must&&gCanAttack(u));if(m)return gToast(gName(m)+' musi zaatakować w tej turze.');if(gEndResolve){const r=gEndResolve;gEndResolve=null;r()}}});x.disabled=!my;return x})());
   GEL.append(head,el('div',{class:'gtwrap'},log,el('div',{class:'gtmain'},board,bar,hand)));
-  const lg=GEL.querySelector('.gtlog');lg.scrollTop=lg.scrollHeight;GEL.scrollTop=sx;gFlipLast(flip);
+  const lg=GEL.querySelector('.gtlog');lg.scrollTop=lg.scrollHeight;GEL.scrollTop=sx;gFlipLast(flip);gArrow();setTimeout(gTips,400);
 }
 function gMatEl(o){
   const p=G.p[o],mine=o===0,my=mine&&G.act===0&&!G.win&&!G.busy&&!GT.mode;
@@ -83,14 +83,16 @@ function gMatEl(o){
   p.legends.forEach(l=>{const s=gK(l,{back:!l.up});if(!s.onclick)s.onclick=()=>gUnitMenu(l,s);legs.append(s)});
   // eddies
   const ed=el('div',{class:'gz geddz'+(GT.drag&&mine&&!p.sold?' drop':'')},el('span',{class:'gzl',text:'EDDIES · '+p.eddies.filter(e=>!e.spent).length+'/'+p.eddies.length}));
-  p.eddies.forEach(e=>{const s=el('div',{class:'gs ed'+(e.spent?' spent':'')},el('div',{class:'gk back'},el('div',{class:'gkb'},el('b',{text:'€$'}))));
+  p.eddies.forEach(e=>{const s=el('div',{class:'gs ed'+(e.spent?' spent':'')},el('div',{class:'gk back'},el('div',{class:'gkb'},el('b',{text:'€$'}))));s.dataset.gid=e.c?e.c.id:e.id;
     if(GT.mode&&GT.mode.pay&&GT.mode.src.includes(e)){s.classList.add('pick');if(GT.mode.chosen.includes(e))s.classList.add('chosen');s.onclick=()=>gPayToggle(e)}ed.append(s)});
   if(mine){ed.dataset.drop='sell'}
   const side=el('div',{class:'gz gside2'},el('div',{class:'gpile',title:'Talia'},el('div',{class:'gk back'},el('div',{class:'gkb'},el('b',{text:p.deck.length}))),el('span',{class:'gzl',text:'DECK'})),
     el('div',{class:'gpile',title:'Trash'},p.trash.length?gK(p.trash[p.trash.length-1],{noid:1}):el('div',{class:'gk empty'}),el('span',{class:'gzl',text:'TRASH '+p.trash.length})));
   side.querySelectorAll('.gpile')[1].onclick=()=>gPileShow(p.trash,'Trash — '+p.name);
   const m=el('div',{class:'gmat'+(mine?' me':' op')},fx,el('div',{class:'gmain'},mine?field:el('div',{class:'gmrow'},legs,ed),mine?el('div',{class:'gmrow'},legs,ed):field),side);
-  m.prepend(el('div',{class:'gmname'},el('b',{text:p.name+(G.act===o&&!G.win?' ◀':'')}),el('span',{text:'Ręka '+p.hand.length+' · ☆ '+(gCred(o)??0)+' · €$ '+gMoney(o)})));
+  const nm=el('div',{class:'gmname'},el('b',{text:p.name+(G.act===o&&!G.win?' ◀':'')}),el('span',{text:'Ręka '+p.hand.length+' · ☆ '+(gCred(o)??0)+' · €$ '+gMoney(o)}));
+  if(!mine){const oh=el('div',{class:'gophand'});p.hand.forEach((c,i)=>{const b=el('div',{class:'gs ophc',style:'--a:'+((i-(p.hand.length-1)/2)*5)+'deg'},el('div',{class:'gk back'},el('div',{class:'gkb'},el('b',{text:'CP'}))));b.dataset.gid=c.id;oh.append(b)});nm.append(oh)}
+  m.prepend(nm);
   return m;
 }
 function gMidEl(){
@@ -121,12 +123,12 @@ function gBubble(anchor,items){
 }
 function gHandMenu(c,s){
   const my=G.act===0&&!G.win&&!G.busy&&!GT.mode,k=gCost(0,c);
-  gBubble(s,[my?['Zagraj ('+k+' €$)',()=>gAct(()=>gPlay(0,c)),!gCanPlay(0,c)]:null,my&&c.d.sell?['Sprzedaj (+1 €$)',()=>{gSell(0,c);gRender()},!gCanSell(0,c)]:null,['Podgląd',()=>gPreview(c.d,c)]]);
+  gBubble(s,[my?['Zagraj ('+k+' €$)',()=>gAct(()=>gPlay(0,c)),!gCanPlay(0,c)]:null,my&&c.d.sell?['Sprzedaj (+1 €$)',()=>{gSell(0,c);gSnd('card');gRender();gFloatAt('.gmat.me .geddz','+1 €$')},!gCanSell(0,c)]:null,['Podgląd',()=>gPreview(c.d,c)]]);
 }
 function gUnitMenu(u,s){
   const mine=u.o===0,my=mine&&G.act===0&&!G.win&&!G.busy&&!GT.mode,it=[];
   if(u.d.t==='L'&&!u.up){if(mine&&my&&gCanCall(0))it.push(['Przywołaj losową Legendę',()=>gAct(()=>gCall(0))]);return gBubble(s,it.length?it:[['Zakryta Legenda',()=>0,1]])}
-  if(my){if(gCanAttack(u))it.push(['⚔ Atakuj',()=>gPickTarget(u)]);if(me(0).legends.includes(u)&&gCanSolo(0,u))it.push(['GO SOLO ('+gSoloCost(0,u)+' €$)',()=>gAct(()=>gSolo(0,u))]);
+  if(my){if(gCanAttack(u))it.push(['⚔ Atakuj (siła '+gPow(u,{att:1})+')',()=>gPickTarget(u)]);if(me(0).legends.includes(u)&&gCanSolo(0,u))it.push(['GO SOLO ('+gSoloCost(0,u)+' €$)',()=>gAct(()=>gSolo(0,u))]);
     if(gSpendables(0).includes(u))it.push(['{Spend}: zdolność',()=>gAct(()=>gUseSpend(0,u))]);u.gear.filter(g=>gSpendables(0).includes(g)).forEach(g=>it.push(['{Spend} '+gName(g),()=>gAct(()=>gUseSpend(0,g))]))}
   it.push(['Podgląd',()=>gPreview(u.d,u)]);gBubble(s,it);
 }
@@ -149,7 +151,7 @@ function gUiChoose(o,opts,q,optional){
     const f=document.querySelector('#tab-game .gtboard .pick, #tab-game .gbanner');if(f)f.scrollIntoView({block:'nearest',behavior:'smooth'});
   });
 }
-function gPick(x){const m=GT.mode;if(!m)return;gSnd('pick');GT.mode=null;gRender();m.res(x&&x.label!=null&&x.v!=null?x.v:x)}
+function gPick(x){const m=GT.mode;if(!m)return;gSnd('pick');GT.from=null;gArrow();GT.mode=null;gRender();m.res(x&&x.label!=null&&x.v!=null?x.v:x)}
 function gBanner(){
   const m=GT.mode,b=el('div',{class:'gbanner'+(m.dice?' dice':'')},el('b',{text:m.pay?'Zapłać '+m.n+' €$ — kliknij Eddies lub Legendy do obrócenia ('+m.chosen.length+'/'+m.n+')':m.q}));
   if(m.pay){b.append(el('button',{type:'button',class:'primary',text:'Automatycznie',onclick:()=>{m.chosen=gAutoPay(0,m.n);gPayDone()}}),el('button',{type:'button',class:'mini',text:'Anuluj',onclick:()=>{GT.mode=null;gRender();m.res(null)}}));return b}
@@ -170,7 +172,7 @@ function gPayDone(){const m=GT.mode;GT.mode=null;m.res(m.chosen)}
 async function gAnnounce(o,c,what){
   if(G.fast)return;gRender();gSnd('play');
   const ov=el('div',{class:'gann'+(o?' bot':'')},el('div',{class:'gzc'},gFace(c.d,true)),el('div',{class:'gannt',text:G.p[o].name+' '+what}));
-  document.body.append(ov);await new Promise(r=>setTimeout(r,o?1500:700));ov.classList.add('out');setTimeout(()=>ov.remove(),300);
+  document.body.append(ov);await gSleep(o?1500:700);ov.classList.add('out');setTimeout(()=>ov.remove(),300);
 }
 // ---------- start, mulligan, pętla ----------
 async function gStart(deck){
@@ -178,7 +180,7 @@ async function gStart(deck){
   const pool=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length),bot=pool[Math.floor(Math.random()*pool.length)];
   const pname=(()=>{try{return accGet().nick}catch(e){return ''}})()||'Ty';
   gNew({...deck,name:pname},{...bot,name:'Bot · '+bot.name.replace(/^[⭐🏆] /,'').split(' — ')[0]},{lvl:GSVlvl()});
-  G.p[1].bot=true;GV.scr='table';G.ui={choose:gUiChoose,reaction:gUiReaction,pay:gUiPay,announce:gSafe(gAnnounce),turnStart:gSafe(gTurnBanner),roll:gSafe(gRollAnim),fight:gSafe(gFightAnim),steal:gSafe(gStealAnim)};G.onUpd=gRender;G.onEnd=gOnEnd;G.onLog=()=>{const lg=document.querySelector('#tab-game .gtlog');if(lg){lg.append(el('div',{text:G.log[G.log.length-1]}));lg.scrollTop=lg.scrollHeight}};gQuest('games',1);
+  G.p[1].bot=true;GV.scr='table';G.ui={choose:gUiChoose,reaction:gUiReaction,pay:gUiPay,announce:gSafe(gAnnounce),turnStart:gSafe(gTurnBanner),roll:gSafe(gRollAnim),fight:gSafe(gFightAnim),steal:gSafe(gStealAnim),toast:gToast};G.onUpd=gRender;G.onEnd=gOnEnd;G.onLog=()=>{const lg=document.querySelector('#tab-game .gtlog');if(lg){lg.append(el('div',{text:G.log[G.log.length-1]}));lg.scrollTop=lg.scrollHeight}};gQuest('games',1);
   gRender();if(await gMulligan()){const p=G.p[0];p.deck.push(...p.hand);p.hand=[];gShuf(p.deck);gDraw(0,6,true);gLog('Mulligan: nowa ręka.');gRender();await gMulligan(true)}
   gLoop();
 }
@@ -195,13 +197,13 @@ function gMulligan(after){
   });
 }
 async function gAct(f){if(G.busy||G.win)return;G.busy=true;document.querySelectorAll('.gbub').forEach(x=>x.remove());try{await f()}catch(e){console.error(e)}G.busy=false;gRender()}
-async function gPickTarget(u){const t=await gUiChoose(0,gTargets(u),'Wybierz cel ataku: '+gName(u)+' (siła '+gPow(u,{att:1})+') — podświetlone',true);if(t)gAct(()=>gAttack(u,t))}
+async function gPickTarget(u){GT.from=u;const t=await gUiChoose(0,gTargets(u),'Wybierz cel ataku: '+gName(u)+' (siła '+gPow(u,{att:1})+') — podświetlone',true);if(t)gAct(()=>gAttack(u,t))}
 
 // ---------- tryb okna gry: partia na całe okno, strona schowana ----------
 function gWinOn(on){if(!GEL)return;GEL.classList.toggle('gwin',on);document.documentElement.classList.toggle('gwin-open',on)}
 
 // ---------- animacje ----------
-const gSleep=ms=>new Promise(r=>setTimeout(r,G&&G.fast?0:ms));
+const gSleep=ms=>new Promise(r=>setTimeout(r,G&&G.fast?0:ms*(GSV.spd||1)));
 function gFlipFirst(){const m={};if(!GEL)return m;GEL.querySelectorAll('[data-gid]').forEach(e=>{const r=e.getBoundingClientRect();if(r.width)m[e.dataset.gid]={r,field:!!e.closest('.gfield'),mine:!!e.closest('.gmat.me'),hand:!!e.closest('.gthand'),node:e.cloneNode(true)}});return m}
 function gFlipLast(m){
   if(!m||matchMedia('(prefers-reduced-motion: reduce)').matches&&false)return;
@@ -237,7 +239,7 @@ async function gStealAnim(att,g){
   if(G.fast)return;gRender();gSnd('steal');const from=[...GEL.querySelectorAll('.gmid2 .ggs')][att.o===0?0:1],to=[...GEL.querySelectorAll('.gmid2 .ggs')][att.o===0?1:0];if(!from||!to)return;
   const die=[...from.querySelectorAll('.gdie')].find(x=>x.textContent.startsWith(String(g.v)))||from;const r=die.getBoundingClientRect(),t=to.getBoundingClientRect();
   const f=el('div',{class:'gdie gfly'+(g.v===g.s?' max':'')},el('b',{text:g.v}),el('small',{text:'d'+g.s}));Object.assign(f.style,{position:'fixed',left:r.left+'px',top:r.top+'px',zIndex:106});document.body.append(f);
-  await f.animate([{transform:'none'},{transform:`translate(${(t.left+t.width/2-r.left)/2}px,${(t.top-r.top)/2-60}px) scale(1.8) rotate(180deg)`},{transform:`translate(${t.left+t.width/2-r.left}px,${t.top+20-r.top}px) scale(1) rotate(360deg)`}],{duration:G.fast?1:750,easing:'cubic-bezier(.4,0,.2,1)'}).finished.catch(()=>0);f.remove();
+  await f.animate([{transform:'none'},{transform:`translate(${(t.left+t.width/2-r.left)/2}px,${(t.top-r.top)/2-60}px) scale(1.8) rotate(180deg)`},{transform:`translate(${t.left+t.width/2-r.left}px,${t.top+20-r.top}px) scale(1) rotate(360deg)`}],{duration:G.fast?1:750*(GSV.spd||1),easing:'cubic-bezier(.4,0,.2,1)'}).finished.catch(()=>0);f.remove();gFloatAt(to,'+ GIG d'+g.s,1);
 }
 
 const gSafe=f=>async(...a)=>{try{await f(...a)}catch(e){console.error('anim',e)}};
@@ -292,8 +294,47 @@ function gDragStart(e,c,s){
     const z=document.elementsFromPoint(ev.clientX,ev.clientY).find(x=>x.dataset&&x.dataset.drop);gh.remove();GT.drag=null;
     s.addEventListener('click',k=>{k.stopPropagation()},{once:true,capture:true});
     if(z&&z.dataset.drop==='play'){if(gCanPlay(0,c))return gAct(()=>gPlay(0,c));gToast(gMoney(0)<gCost(0,c)?'Za mało €$ (potrzeba '+gCost(0,c)+').':'Tej karty nie możesz teraz zagrać.')}
-    else if(z&&z.dataset.drop==='sell'){if(gCanSell(0,c)){gSell(0,c);gSnd('card');return gRender()}gToast(me(0).sold?'W tej turze już sprzedałeś kartę.':'Ta karta nie ma SELL.')}
+    else if(z&&z.dataset.drop==='sell'){if(gCanSell(0,c)){gSell(0,c);gSnd('card');gRender();return gFloatAt('.gmat.me .geddz','+1 €$')}gToast(me(0).sold?'W tej turze już sprzedałeś kartę.':'Ta karta nie ma SELL.')}
     gRender();
   };
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+}
+
+// ---------- latające napisy ----------
+function gFloatAt(t,txt,big){
+  const e=typeof t==='string'?document.querySelector(t):t;if(!e)return;const r=e.getBoundingClientRect();
+  const f=el('div',{class:'gfloat'+(big?' big':''),text:txt});f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top+r.height/2)+'px';document.body.append(f);setTimeout(()=>f.remove(),1300);
+}
+// ---------- strzałka ataku ----------
+let GMX=0,GMY=0;
+addEventListener('pointermove',e=>{GMX=e.clientX;GMY=e.clientY;if(GT.from)gArrow()},{passive:true});
+function gArrow(){
+  let sv=document.getElementById('garrow');
+  if(!GT.from||!GT.mode||!G){if(sv)sv.remove();return}
+  const a=document.querySelector('#tab-game [data-gid="'+GT.from.id+'"]');if(!a){if(sv)sv.remove();return}
+  if(!sv){sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.id='garrow';sv.innerHTML='<defs><marker id="gah" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 z" fill="#fcee0a"/></marker></defs><path fill="none" stroke="#fcee0a" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 8" marker-end="url(#gah)"/>';document.body.append(sv)}
+  const r=a.getBoundingClientRect(),x1=r.left+r.width/2,y1=r.top+r.height/2;let x2=GMX||x1,y2=GMY||y1-150;
+  const hov=document.elementsFromPoint(x2,y2).find(x=>x.classList&&x.classList.contains('pick'));if(hov){const h=hov.getBoundingClientRect();x2=h.left+h.width/2;y2=h.top+h.height/2}
+  const mx=(x1+x2)/2,my=Math.min(y1,y2)-80;sv.querySelector('path:last-child').setAttribute('d','M'+x1+','+y1+' Q'+mx+','+my+' '+x2+','+y2);
+}
+// ---------- klawiatura ----------
+addEventListener('keydown',e=>{
+  if(!G||!GEL||!GEL.classList.contains('gwin')||/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;
+  if(e.key==='Escape'){document.querySelectorAll('.gbub').forEach(x=>x.remove());const m=GT.mode;if(m&&m.pay){GT.mode=null;gRender();m.res(null)}else if(m&&m.optional)gPick(null)}
+  if(e.key===' '||e.code==='Space'){const b=GEL.querySelector('.gend');if(b&&!b.disabled&&!GT.mode){e.preventDefault();b.click()}}
+});
+// ---------- samouczek: wskazówki przy pierwszych partiach ----------
+function gTip(k,txt,sel){
+  GSV.tips=GSV.tips||{};if(GSV.tips[k]||G.fast)return;const t=document.querySelector(sel);if(!t)return;
+  if(document.querySelector('.gtip[data-k="'+k+'"]'))return;document.querySelectorAll('.gtip').forEach(x=>x.remove());const r=t.getBoundingClientRect(),b=el('div',{class:'gtip','data-k':k},el('b',{text:'Wskazówka'}),el('span',{text:txt}),el('button',{type:'button',class:'mini',text:'Rozumiem',onclick:()=>{GSV.tips[k]=1;gsSave();b.remove()}}));
+  document.body.append(b);const bw=b.offsetWidth,bh=b.offsetHeight;let top=r.top-bh-12;if(top<8)top=r.bottom+12;b.style.left=Math.max(8,Math.min(innerWidth-bw-8,r.left+r.width/2-bw/2))+'px';b.style.top=top+'px';
+}
+function gTips(){
+  if(!G||G.win||G.act!==0)return;
+  if(GT.mode&&GT.mode.dice)return gTip('dice','Na początku tury wybierasz kość z fixera. Rzut daje Ci nowy gig — kto zbierze 7 gigów (lub ma więcej po dogrywce), wygrywa. d20 zostaje na koniec.','#tab-game .gmat.me .gfix');
+  if(GT.mode&&GT.mode.pay)return gTip('pay','Płacisz, obracając Eddies albo Legendy (każda = 1 €$). Kliknij, które chcesz obrócić, albo „Automatycznie”.','#tab-game .gmat.me .glegz');
+  if(GT.mode)return;
+  if(G.p[0].field.some(u=>gCanAttack(u)))return gTip('attack','Kliknij swoją jednostkę i wybierz „Atakuj”. Atak w strefę gigów kradnie gig rywala, atak w jednostkę to walka na siłę.','#tab-game .gmat.me .gfield .gs.can');
+  if(G.p[0].hand.some(c=>gCanPlay(0,c)))return gTip('play','Przeciągnij świecącą kartę z ręki na pole, żeby ją zagrać (albo kliknij ją). Kartę z SELL możesz przeciągnąć na Eddies — to +1 €$ na stałe.','#tab-game .gthand .gs.can');
+  if(!G.p[0].hand.some(c=>gCanPlay(0,c)))gTip('end','Gdy nic więcej nie zrobisz, przycisk „Koniec tury” zacznie świecić. Skrót: spacja.','#tab-game .gend');
 }

@@ -8,11 +8,24 @@ Polecenie użytkownika (9.12.2026, ok. 23:05):
   i zaplanować wyłączenie komputera za 5 min (`shutdown /s /t 300`).
 
 ## Zadania
-1. [ ] Znacznik LAG: w stylu naszego przycisku (żółty, ucięte rogi), w lewym górnym rogu karty, wystaje do połowy nad kartę i do połowy w lewo, napis „LAG”.
-2. [ ] Tryb okna gry: partia na pełnym oknie (fixed, ukrywa stronę), przycisk pełnego ekranu, własny pasek u góry (logo, tura, ED, PL, zgłoś, wyjście).
-3. [ ] Animacje: FLIP ruchu kart między renderami (ręka→pole, obrót zużycia), baner „TWOJA TURA / TURA RYWALA”, rzut kością (kręcąca się kość), atak (karta skacze do celu), walka (wstrząs, rozbłysk, pokonana karta zanika do trasha), kradzież giga (kość leci na drugą stronę), dobieranie (karta wjeżdża z talii).
-4. [ ] Intuicyjność: podpowiedź fazy/akcji („Co możesz teraz zrobić”), podświetlanie kart, które można zagrać/atakować, licznik €$ widoczny przy ręce, tooltip słów kluczowych.
+1. [x] Znacznik LAG: w stylu naszego przycisku (żółty, ucięte rogi), w lewym górnym rogu karty, wystaje do połowy nad kartę i do połowy w lewo, napis „LAG”.
+2. [x] Tryb okna gry: partia na pełnym oknie (fixed, ukrywa stronę), przycisk pełnego ekranu, własny pasek u góry (logo, tura, ED, PL, zgłoś, wyjście).
+3. [x] Animacje: FLIP ruchu kart między renderami (ręka→pole, obrót zużycia), baner „TWOJA TURA / TURA RYWALA”, rzut kością (kręcąca się kość), atak (karta skacze do celu), walka (wstrząs, rozbłysk, pokonana karta zanika do trasha), kradzież giga (kość leci na drugą stronę), dobieranie (karta wjeżdża z talii).
+4. [x] Intuicyjność: podpowiedź fazy/akcji („Co możesz teraz zrobić”), podświetlanie kart, które można zagrać/atakować, licznik €$ widoczny przy ręce, tooltip słów kluczowych.
 5. [ ] Burza mózgów (dopisać tu) i wdrażanie: dźwięki (WebAudio, wyłączane), ekran wygranej/przegranej z nagrodami, samouczek pierwszej partii, statystyki partii, lepszy bot.
 
 ## Stan
 - 2.38 opublikowane (stół jak mata). Pliki gry: js/85-game-core.js, 86-game-cards.js, 87-game-ui.js, 88-game-table.js, css/game.css.
+
+## Burza mózgów (9.12.2026) — co jeszcze, żeby chciało się grać
+Zrobione w 2.39: okno gry, LAG, baner tury, kość, walka, kradzież, przeciąganie wskaźnikiem, podpowiedź „Możesz…”, dźwięki, ekran końca z rewanżem.
+Do zrobienia (kolejność wg wpływu):
+- [ ] Ręka rywala jako wachlarz rewersów u góry (widać, ile ma kart; karta leci z niej przy zagraniu).
+- [ ] Strzałka ataku od atakującego do kursora/celu podczas wyboru celu.
+- [ ] Latające liczby: +1 €$ przy sprzedaży, −siła w walce, „+gig” przy kradzieży.
+- [ ] Ustawienie tempa animacji (normalne / szybkie / bez) + skróty: Spacja = koniec tury, Esc = anuluj/pomiń.
+- [ ] Samouczek pierwszej partii: dymki-wskazówki krok po kroku (kość → zagraj → atak → koniec tury).
+- [ ] Długie przytrzymanie / prawy klik = podgląd karty (telefon).
+- [ ] XP i poziom gracza na ekranie końca (pasek postępu), odznaki za serie.
+- [ ] Muzyka tła (cicha, wyłączana) — może później.
+- [ ] Gigi jako trójwymiarowe kości, rozbłysk przy max wartości.

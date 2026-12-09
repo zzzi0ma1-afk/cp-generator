@@ -118,7 +118,7 @@
 .grr p{flex-basis:100%;margin:4px 0}.grr pre{white-space:pre-wrap;font-size:11px;max-height:200px;overflow:auto}
 .gwel{max-width:480px!important}
 /* ===== 2.38: stół jak mata ===== */
-#tab-game{--cw:clamp(48px,min(5.6vw,9.6vh),110px)}
+#tab-game{--cw:clamp(44px,min(5.6vw,calc((100vh - 440px)/5.6)),110px)}
 .gtwrap{display:grid;grid-template-columns:230px 1fr;gap:12px;align-items:start}
 .gtlog{position:sticky;top:8px;height:calc(100vh - 30px);max-height:980px;overflow:auto;border:1px solid var(--line);background:rgba(0,0,0,.45);padding:8px;font-size:12px;line-height:1.45}
 .gtlog h4{margin:0 0 6px;color:var(--y);letter-spacing:.12em;font-size:12px}
@@ -290,4 +290,17 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gz.drop.over{background:rgba(252,238,10,.14);box-shadow:inset 0 0 40px rgba(252,238,10,.5)}
 .gk img{-webkit-user-drag:none;user-select:none}
 .gtbar{position:relative;z-index:61}
-.gtinfo{order:-1;flex-basis:100%;text-align:center;background:rgba(0,0,0,.55);border:1px solid rgba(252,238,10,.25);padding:4px 10px}
+.gtinfo{position:absolute;left:50%;top:-14px;transform:translate(-50%,-100%);white-space:nowrap;flex:none!important;text-align:center;background:rgba(0,0,0,.8);border:1px solid rgba(252,238,10,.35);padding:4px 12px;z-index:62}
+
+/* 2.39: ręka rywala, strzałka, napisy, wskazówki */
+.gmname{z-index:3}
+.gophand{display:flex;margin-left:auto;margin-right:calc(var(--cw)*1.6)}
+.gophand .gs.ophc{--cw:30px;margin:0 -9px;transform:rotate(var(--a));transform-origin:50% 140%}
+.gophand .gkb b{font-size:8px}
+#garrow{position:fixed;inset:0;width:100vw;height:100vh;z-index:70;pointer-events:none;filter:drop-shadow(0 0 6px rgba(252,238,10,.8))}
+.gfloat{position:fixed;z-index:125;transform:translate(-50%,-50%);pointer-events:none;font-weight:900;font-size:22px;color:var(--y);text-shadow:0 0 10px #000,0 0 18px rgba(252,238,10,.7);animation:gfloat 1.3s ease-out forwards}
+.gfloat.big{font-size:32px}
+@keyframes gfloat{0%{opacity:0;transform:translate(-50%,-20%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-160%) scale(1)}}
+.gtip{position:fixed;z-index:126;max-width:300px;display:flex;flex-direction:column;gap:6px;background:#0a0204;border:2px solid #5cf;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.8);animation:gpop .3s}
+.gtip b{color:#5cf;letter-spacing:.1em;font-size:11px}.gtip button{align-self:flex-end}
+.gophand{position:absolute;right:calc(var(--cw)*1.7);top:-6px;margin:0}
