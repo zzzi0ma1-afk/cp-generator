@@ -1,7 +1,7 @@
 /* AFTERLIFE 2.38 — stół jak prawdziwa mata (fixer z lewej, pole, Legendy + Eddies pod polem, talia/trash z prawej, paski gigów przy krawędzi),
    duże karty z obrazkami, wachlarz ręki, wybór kliknięciem na planszy (bez okienek), płacenie wybranymi kartami, przeciąganie,
    mulligan z kartami przed oczami, dziennik z lewej, zapowiedzi ruchów bota. Nadpisuje funkcje stołu z 87-game-ui.js. */
-let GT={mode:null,sel:null,drag:null,zoomOff:false};
+let GT={mode:null,sel:null,drag:null,zoomOff:false,gseen:new WeakSet(),gval:new WeakMap()};
 const MATS=[{id:'std',n:'Night City (standard)',c:0,bg:'radial-gradient(ellipse at 50% 40%,#0d2a2a,#05090c 70%)'},
   {id:'arasaka',n:'Arasaka Tower',c:250,bg:'radial-gradient(ellipse at 50% 30%,#3a0710,#0b0204 70%)'},
   {id:'afterlife',n:'Bar Afterlife',c:250,bg:'radial-gradient(ellipse at 30% 30%,#2b1640,#07040c 70%)'},
@@ -90,7 +90,7 @@ function gMatEl(o){
     el('div',{class:'gpile',title:'Trash'},p.trash.length?gK(p.trash[p.trash.length-1],{noid:1}):el('div',{class:'gk empty'}),el('span',{class:'gzl',text:'TRASH '+p.trash.length})));
   side.querySelectorAll('.gpile')[1].onclick=()=>gPileShow(p.trash,'Trash — '+p.name);
   const m=el('div',{class:'gmat'+(mine?' me':' op')},fx,el('div',{class:'gmain'},mine?field:el('div',{class:'gmrow'},legs,ed),mine?el('div',{class:'gmrow'},legs,ed):field),side);
-  const nm=el('div',{class:'gmname'},el('b',{text:p.name+(G.act===o&&!G.win?' ◀':'')}),el('span',{text:'Ręka '+p.hand.length+' · ☆ '+(gCred(o)??0)+' · €$ '+gMoney(o)}));
+  const nm=el('div',{class:'gmname'},el('b',{text:p.name+(G.act===o&&!G.win?' ◀':'')}),!mine&&G.act===1&&!G.win?el('span',{class:'gthink',text:'myśli'}):null,el('span',{text:'Ręka '+p.hand.length+' · ☆ '+(gCred(o)??0)+' · €$ '+gMoney(o)}));
   if(!mine){const oh=el('div',{class:'gophand'});p.hand.forEach((c,i)=>{const b=el('div',{class:'gs ophc',style:'--a:'+((i-(p.hand.length-1)/2)*5)+'deg'},el('div',{class:'gk back'},el('div',{class:'gkb'},el('b',{text:'CP'}))));b.dataset.gid=c.id;oh.append(b)});nm.append(oh)}
   m.prepend(nm);
   return m;
@@ -100,6 +100,7 @@ function gMidEl(){
     const s=el('div',{class:'ggs'+(pk?' pick':'')},el('span',{class:'gzl',text:(o?'RIVAL GIGS':'YOUR GIGS')+' · '+p.gigs.length+'/7'}));
     p.gigs.forEach(g=>{const hit=GT.mode&&GT.mode.set&&[...GT.mode.set].find(x=>x===g||(x&&x.g===g));
       const d=el('div',{class:'gdie gd'+g.s+(g.v===g.s?' max':g.v===1?' min':'')+(hit?' pick':''),title:'d'+g.s},el('b',{text:g.v}),el('small',{text:'d'+g.s}));
+      if(!GT.gseen.has(g)){GT.gseen.add(g);d.classList.add('newgig')}if(GT.gval.get(g)!==undefined&&GT.gval.get(g)!==g.v)d.classList.add(GT.gval.get(g)<g.v?'gup':'gdn');GT.gval.set(g,g.v);
       if(hit)d.onclick=e=>{e.stopPropagation();gPick(hit)};s.append(d)});
     if(pk)s.onclick=()=>gPick('gigs');return s};
   return el('div',{class:'gmid2'},strip(1),strip(0));
@@ -276,7 +277,7 @@ function gOnEnd(w){
       el('div',{class:'goed',text:'+'+ed+' ED'}),xpEl,
       el('div',{class:'gobtn'},el('button',{type:'button',class:'primary',text:'⟳ Rewanż',onclick:()=>{ov.remove();gStart(GT.deck)}}),
         el('button',{type:'button',class:'mini',text:'Menu',onclick:()=>{ov.remove();G=null;GV.scr='menu';renderGame()}}))));
-    document.body.append(ov)},900);
+    document.body.append(ov);if(won)gConfetti(ov)},900);
 }
 
 // ---------- przeciąganie wskaźnikiem (mysz i dotyk) ----------
@@ -366,4 +367,16 @@ function gMenu(b){
     el('div',{class:'gplayrow'},el('div',{},el('span',{class:'tl',text:'Poziom bota'}),lvb),
       el('button',{type:'button',class:'primary gplay',text:'▶ GRAJ',onclick:()=>gStart(decks[GV.deck])})),
     el('div',{class:'gmodes2'},el('div',{class:'gmode2'},el('b',{text:'Graj ze znajomym'}),el('span',{text:'wkrótce'})),el('div',{class:'gmode2'},el('b',{text:'Ranking'}),el('span',{text:'wkrótce'}))));
+}
+
+function gConfetti(box){for(let i=0;i<60;i++){const c=el('i',{class:'gconf'});c.style.left=Math.random()*100+'vw';c.style.background=['#fcee0a','#ff003c','#00e5ff','#fff'][i%4];c.style.animationDelay=(Math.random()*.8)+'s';c.style.animationDuration=(1.8+Math.random()*1.6)+'s';c.style.setProperty('--dx',(Math.random()*200-100)+'px');box.append(c)}}
+// ---------- pętla tury: w czasie początku/końca tury i tury bota gracz nie może działać ----------
+async function gLoop(){
+  while(G&&!G.win){
+    G.busy=true;await gStartTurn();G.busy=false;if(G.win)break;gRender();
+    if(G.p[G.act].bot){G.busy=true;await gBotTurn(G.act);if(!G.win)await gEndTurn();G.busy=false}
+    else{await new Promise(r=>gEndResolve=r);if(!G.win){G.busy=true;await gEndTurn();G.busy=false}}
+    gRender();
+  }
+  G&&(G.busy=false);gRender();
 }

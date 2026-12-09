@@ -359,3 +359,18 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
   .gfight{gap:10px}.gvs{font-size:30px}
 }
 @media(max-width:640px){.gophand .gs.ophc{--cw:18px;margin:0 -5px}.gophand .gkb b{display:none}}
+
+/* 2.39: klimat */
+.gdie.newgig{animation:gnew .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes gnew{0%{transform:scale(0) rotate(-180deg);opacity:0}100%{transform:none;opacity:1}}
+.gdie.gup{animation:gup .6s}.gdie.gdn{animation:gdn .6s}
+@keyframes gup{40%{transform:translateY(-8px) scale(1.25);box-shadow:0 0 18px #1aff7a}}
+@keyframes gdn{40%{transform:translateY(6px) scale(.85);box-shadow:0 0 18px var(--red)}}
+.gdie.max{box-shadow:0 0 12px rgba(252,238,10,.7)}
+.gtboard::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 0,rgba(0,229,255,.05) 50%,transparent 100%);background-size:100% 220px;animation:gscan 7s linear infinite;z-index:0}
+@keyframes gscan{from{background-position:0 -220px}to{background-position:0 100%}}
+.gtboard>*:not(.gbanner){position:relative;z-index:1}.gtboard>.gbanner{z-index:8}
+.gthink{color:#ff8a9c;font-style:italic}.gthink::after{content:'...';display:inline-block;width:1.2em;text-align:left;animation:gdots 1s steps(4) infinite;overflow:hidden;vertical-align:bottom}
+@keyframes gdots{from{width:0}to{width:1.2em}}
+.gconf{position:absolute;top:-12px;width:8px;height:14px;animation:gconf linear forwards;pointer-events:none}
+@keyframes gconf{to{transform:translate(var(--dx),105vh) rotate(720deg)}}

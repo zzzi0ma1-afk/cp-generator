@@ -20,12 +20,17 @@ Polecenie użytkownika (9.12.2026, ok. 23:05):
 ## Burza mózgów (9.12.2026) — co jeszcze, żeby chciało się grać
 Zrobione w 2.39: okno gry, LAG, baner tury, kość, walka, kradzież, przeciąganie wskaźnikiem, podpowiedź „Możesz…”, dźwięki, ekran końca z rewanżem.
 Do zrobienia (kolejność wg wpływu):
-- [ ] Ręka rywala jako wachlarz rewersów u góry (widać, ile ma kart; karta leci z niej przy zagraniu).
-- [ ] Strzałka ataku od atakującego do kursora/celu podczas wyboru celu.
-- [ ] Latające liczby: +1 €$ przy sprzedaży, −siła w walce, „+gig” przy kradzieży.
-- [ ] Ustawienie tempa animacji (normalne / szybkie / bez) + skróty: Spacja = koniec tury, Esc = anuluj/pomiń.
-- [ ] Samouczek pierwszej partii: dymki-wskazówki krok po kroku (kość → zagraj → atak → koniec tury).
-- [ ] Długie przytrzymanie / prawy klik = podgląd karty (telefon).
-- [ ] XP i poziom gracza na ekranie końca (pasek postępu), odznaki za serie.
+- [x] Ręka rywala jako wachlarz rewersów u góry (widać, ile ma kart; karta leci z niej przy zagraniu).
+- [x] Strzałka ataku od atakującego do kursora/celu podczas wyboru celu.
+- [x] Latające liczby: +1 €$ przy sprzedaży, −siła w walce, „+gig” przy kradzieży.
+- [x] Ustawienie tempa animacji (normalne / szybkie / bez) + skróty: Spacja = koniec tury, Esc = anuluj/pomiń.
+- [x] Samouczek pierwszej partii: dymki-wskazówki krok po kroku (kość → zagraj → atak → koniec tury).
+- [x] Długie przytrzymanie / prawy klik = podgląd karty (telefon).
+- [x] XP i poziom gracza na ekranie końca (pasek postępu), odznaki za serie.
 - [ ] Muzyka tła (cicha, wyłączana) — może później.
 - [ ] Gigi jako trójwymiarowe kości, rozbłysk przy max wartości.
+- [x] Menu jak ekran startowy gry (hero, kafelki talii z Legendami, duży GRAJ).
+- [x] Wersja na telefon (kompaktowy nagłówek, Legendy/Eddies w kolumnie).
+- [x] Naprawione: w czasie początku tury dało się zagrywać karty (blokada G.busy w gLoop).
+- [ ] Sklep: podgląd maty na miniaturze stołu.
+- [ ] Animacja zagrania karty przez bota: karta leci z wachlarza rewersów (FLIP działa po gid — sprawdzić wizualnie).
