@@ -437,3 +437,15 @@ function gDeckEdit(){
     fbar,el('div',{class:'gdewrap'},grid,side));
   draw();
 }
+// ---------- otwieranie paczki ----------
+function gPackShow(list){
+  const seen={};const ov=el('div',{class:'gpko'}),pack=el('div',{class:'gpkpack'},el('b',{text:'CYBERPUNK'}),el('span',{text:'TCG · AFTERLIFE'}),el('small',{text:'kliknij, by otworzyć'}));
+  ov.append(pack);document.body.append(ov);gSnd('turn');
+  pack.onclick=async()=>{pack.classList.add('shake');gSnd('roll');await new Promise(r=>setTimeout(r,650));pack.classList.add('torn');gSnd('steal');await new Promise(r=>setTimeout(r,350));pack.remove();
+    const row=el('div',{class:'gpkrow'});let left=list.length;
+    list.forEach((d,i)=>{seen[d.slug]=(seen[d.slug]||0)+1;const isNew=(GSV.own[d.slug]||0)-(list.filter(x=>x.slug===d.slug).length)+seen[d.slug]===1;
+      const c=el('div',{class:'gpkc'+(d.t==='L'?' leg':''),style:'animation-delay:'+(i*.07)+'s'},el('div',{class:'gpkin'},el('div',{class:'gpkb'},el('div',{class:'gk back'},el('div',{class:'gkb'},el('b',{text:'CP'})))),el('div',{class:'gpkf'},gFace(d,true),isNew?el('span',{class:'gpknew',text:'NOWA'}):null)));
+      c.onclick=()=>{if(c.classList.contains('open'))return gPreview(d);c.classList.add('open');gSnd(d.t==='L'?'win':'play');left--;if(!left)done.textContent='Super!'};row.append(c)});
+    const done=el('button',{type:'button',class:'primary',text:'Odkryj wszystkie',onclick:()=>{const closed=row.querySelectorAll('.gpkc:not(.open)');if(closed.length){closed.forEach((c,i)=>setTimeout(()=>c.click(),i*120));return}ov.remove();renderGame()}});
+    ov.append(el('h2',{text:'Twoja paczka'}),row,done)};
+}

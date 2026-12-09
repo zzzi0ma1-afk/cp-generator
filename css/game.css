@@ -418,3 +418,25 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gder:hover{background:rgba(255,0,60,.2)}.gder.cR{border-left-color:#e0263c}.gder.cY{border-left-color:#f5d000}.gder.cG{border-left-color:#2ebd5a}.gder.cB{border-left-color:#2f7ee0}
 .gder .gdc{text-align:center;background:#000;color:var(--y);font-weight:bold}
 @media(max-width:860px){.gdewrap{grid-template-columns:1fr}.gdeside{position:static;max-height:none}.gdegrid{grid-template-columns:repeat(auto-fill,minmax(90px,1fr));max-height:60vh}}
+/* 2.39: sklep i paczki */
+.gpack{min-height:150px;justify-content:space-between;background:linear-gradient(160deg,#3a0010,#0a0003 70%);border:2px solid var(--red);position:relative;overflow:hidden;transition:transform .2s}
+.gpack:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 0 24px rgba(255,0,60,.5)}
+.gpack::before{content:'CP';position:absolute;right:-10px;bottom:-26px;font-size:90px;font-weight:900;color:rgba(252,238,10,.08)}
+.gmatp{border-color:var(--y)}.gmatp::before{content:'';position:absolute;inset:26px 10px 40px;border:1px solid rgba(252,238,10,.35);background:linear-gradient(rgba(252,238,10,.25),rgba(252,238,10,.25)) 22% 0/1px 100% no-repeat,linear-gradient(rgba(252,238,10,.25),rgba(252,238,10,.25)) 80% 0/1px 100% no-repeat;font-size:0}
+.gpko{position:fixed;inset:0;z-index:119;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(ellipse at center,rgba(40,0,10,.94),rgba(0,0,0,.97));animation:gpop .3s}
+.gpko h2{color:var(--y);letter-spacing:.14em;margin:0}
+.gpkpack{width:220px;height:320px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(150deg,#ff003c,#5a0016 60%,#1a0006);border:3px solid var(--y);box-shadow:0 0 40px rgba(255,0,60,.6);animation:gfloatp 2s ease-in-out infinite;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.gpkpack b{font-size:30px;color:var(--y);letter-spacing:.1em}.gpkpack span{letter-spacing:.2em;font-size:12px}.gpkpack small{margin-top:30px;opacity:.7}
+@keyframes gfloatp{50%{transform:translateY(-10px) rotate(1deg)}}
+.gpkpack.shake{animation:ghit .12s linear 5}
+.gpkpack.torn{transform:scale(1.4);opacity:0;filter:brightness(3);transition:all .35s}
+.gpkrow{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:1100px}
+.gpkc{width:clamp(90px,11vw,150px);aspect-ratio:5/7;perspective:800px;cursor:pointer;animation:gnew .5s both cubic-bezier(.2,1.4,.4,1)}
+.gpkin{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.gpkc.open .gpkin{transform:rotateY(180deg)}
+.gpkb,.gpkf{position:absolute;inset:0;backface-visibility:hidden;border-radius:8px;overflow:hidden}
+.gpkb .gk{position:static;transform:none;width:100%;height:100%}
+.gpkf{transform:rotateY(180deg);background:#111}.gpkf .gkf,.gpkf img{width:100%;height:100%;object-fit:cover}
+.gpkc.leg.open .gpkf{box-shadow:0 0 0 3px #ffcf3a,0 0 30px #ffcf3a}
+.gpkc:not(.open):hover .gpkin{transform:translateY(-6px)}
+.gpknew{position:absolute;left:6px;top:6px;background:#1aff7a;color:#000;font-weight:900;font-size:11px;padding:2px 6px;z-index:2}
