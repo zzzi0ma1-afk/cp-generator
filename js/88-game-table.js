@@ -55,7 +55,7 @@ function gRender(){
     el('div',{class:'gwallet'},el('button',{type:'button',class:'mini gicon',title:'Tempo animacji',text:(GSV.spd===.5?'⏩ ×2':'▶ ×1'),onclick:()=>{GSV.spd=GSV.spd===.5?1:.5;gsSave();gRender()}}),el('button',{type:'button',class:'mini gicon',title:'Dźwięk',text:GSV.snd===0?'🔇':'🔊',onclick:()=>{GSV.snd=GSV.snd===0?1:0;gsSave();gRender()}}),el('button',{type:'button',class:'mini grep',text:'⚑ Zgłoś',onclick:()=>gReport()}),
       el('label',{class:'gtr'},(()=>{const c=el('input',{type:'checkbox'});c.checked=GSV.tr;c.onchange=()=>{GSV.tr=c.checked;gsSave();gRender()};return c})(),' Tłumacz karty (PL)'),
       el('button',{type:'button',class:'mini gicon',title:'Pełny ekran',text:'⛶',onclick:()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen();else GEL.requestFullscreen&&GEL.requestFullscreen().catch(()=>{})}}),
-      el('button',{type:'button',class:'mini',text:'Poddaj się',onclick:()=>{if(confirm('Poddać partię?')){gEnd(1,'poddanie');if(gEndResolve){const r=gEndResolve;gEndResolve=null;r()}}}})));
+      el('button',{type:'button',class:'mini',text:'Poddaj się',onclick:e=>{e.stopPropagation();gBubble(e.currentTarget,[['Tak, poddaję partię',()=>{gEnd(1,'poddanie');if(gEndResolve){const r=gEndResolve;gEndResolve=null;r()}}],['Gram dalej',()=>0]])}})));
   const log=el('div',{class:'gtlog'},el('h4',{text:'Przebieg gry'}),...G.log.map(t=>el('div',{class:t.startsWith('—')?'gtl-t':t.startsWith(G.p[1].name)?'gtl-b':'',text:t})));
   const board=el('div',{class:'gtboard',style:'--matbg:'+gMat().bg});
   board.append(gMatEl(1),gMidEl(),gMatEl(0));
