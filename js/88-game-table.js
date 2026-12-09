@@ -173,7 +173,7 @@ function gPayDone(){const m=GT.mode;GT.mode=null;m.res(m.chosen)}
 async function gAnnounce(o,c,what){
   if(G.fast)return;gRender();gSnd('play');
   const ov=el('div',{class:'gann'+(o?' bot':'')},el('div',{class:'gzc'},gFace(c.d,true)),el('div',{class:'gannt',text:G.p[o].name+' '+what}));
-  document.body.append(ov);await gSleep(o?1500:700);ov.classList.add('out');setTimeout(()=>ov.remove(),300);
+  document.body.append(ov);await gSleep(o?1500:550);ov.classList.add('out');setTimeout(()=>ov.remove(),300);
 }
 // ---------- start, mulligan, pętla ----------
 async function gStart(deck){
