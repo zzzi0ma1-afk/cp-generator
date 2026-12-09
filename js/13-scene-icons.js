@@ -78,14 +78,16 @@ function renderIcon(t,clean){
   if(glitch){const sh=8+r()*10;
     lc.save();lc.translate(-sh,0);drawIconShape(lc,K.type,s1,s1,ta,false);lc.restore();
     lc.save();lc.translate(sh,0);drawIconShape(lc,K.type,s2,s2,ta,false);lc.restore()}
-  lc.shadowColor=mc+'b3';lc.shadowBlur=22+10*Math.sin(ta*2*Math.PI/1.2);
+  // 2.25: przy przezroczystym tle żółta poświata zalewała przerwy (np. między trójkątem a obrysem) na jasnym filmie — zamiast niej lekki ciemny cień
+  const clear=K.bgm==='transparent';
+  if(clear){lc.shadowColor='rgba(0,0,0,.55)';lc.shadowBlur=7}else{lc.shadowColor=mc+'b3';lc.shadowBlur=22+10*Math.sin(ta*2*Math.PI/1.2)}
   drawIconShape(lc,K.type,mc,'#0a0204',ta,true);lc.shadowBlur=0;
   drawIconShape(lc,K.type,mc,'#0a0204',ta,true);
   lc.restore();
   if(hasLab){
     const txt=K.lab.toUpperCase();lc.font='700 36px Rajdhani';const fw=lc.measureText(txt).width;const fs=Math.min(36,36*420/Math.max(1,fw));lc.font=`700 ${fs}px Rajdhani`;
     const w=lc.measureText(txt).width+56,x0=256-w/2,y0=430,h=56;
-    lc.fillStyle=mc;lc.shadowColor=mc+'88';lc.shadowBlur=14;poly(lc,[[x0+16,y0],[x0+w,y0],[x0+w-16,y0+h],[x0,y0+h]]);lc.fill();lc.shadowBlur=0;
+    lc.fillStyle=mc;lc.shadowColor=K.bgm==='transparent'?'rgba(0,0,0,.55)':mc+'88';lc.shadowBlur=K.bgm==='transparent'?7:14;poly(lc,[[x0+16,y0],[x0+w,y0],[x0+w-16,y0+h],[x0,y0+h]]);lc.fill();lc.shadowBlur=0;
     lc.fillStyle='#0a0204';lc.textAlign='center';lc.textBaseline='middle';lc.fillText(txt,256,y0+h/2+2);
   }
   if(glitch){lsc.clearRect(0,0,IC,IC);lsc.drawImage(lay,0,0);const nn=2+Math.floor(r()*3);

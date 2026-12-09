@@ -26,7 +26,7 @@ FORMATS:3, cv2:4, snap2:5, bg2:6, I:7, buildBg2:8, readIntro:16, renderIntro:46
 _SCENA „Licznik v2” (główny licznik kwoty): readV2, renderV2, tło miasta buildBgv._
 BH:3, VEXT:4, cv3:5, snap3:6, bgv:7, buildBgv:8, ease3:18, fmtP:19, V:20, readV2:21, shapePath:44, renderV2:50
 
-## js/13-scene-icons.js  (98 linii)
+## js/13-scene-icons.js  (100 linii)
 _SCENA „Ikony”: ikony (ostrzeżenie, strzałka, gwiazda, HIT, serce, monety) — readIcon, drawIconShape, renderIcon._
 IC:3, cv4:4, lay:5, lsn:6, K:7, ICOL:8, readIcon:9, poly:10, chamf:11, starPts:12, octPts:13, drawCoin:14, drawIconShape:24, renderIcon:64
 
@@ -106,9 +106,9 @@ renderStats:3, stBadgeData:66, stBadges:88, stMissing:97, stCopyBtn:114, stDupes
 _KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publiczny, przycisk Zapisz), baner profilu (Statystyki, Kolekcja),_
 ACC_DEF:4, accGet:5, accSummary:11, accOwned:17, accAv:18, accStats:19, accProg:29, accBanner:32, accTabBtn:42, accImg:49, accRender:51, accPublish:83, pubLink:96, pubShare:97, pubCard:100, pubTry:122, renderPublic:123, pubMyCnt:154
 
-## js/37-mobile.js  (175 linii)
+## js/37-mobile.js  (178 linii)
 _1.50: wersja na telefon — dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy._
-MOB_MQ:4, MOB_IC:5, MOB_TABS:12, MOB_TOOLS:13, mobTab:14, mobCur:15, mobSync:16, mobWishHits:29, mobSheet:30, mobBuild:31, MOB_KT:57, mobSwipe:58, mobFilt:68, mobDense:80, mobFilters:86, mobInit:90, WN_VER:103, whatsNew:111, MOB_BIP:142, mobStandalone:143, mobIOS:144, mobCanInstall:145, mobInstall:148, qxAdd:158, QX_SEL:162, qxScan:163
+MOB_MQ:4, MOB_IC:5, MOB_TABS:12, MOB_TOOLS:13, mobTab:14, mobCur:15, mobSync:16, mobWishHits:29, mobSheet:30, mobBuild:31, MOB_KT:57, mobSwipe:58, mobFilt:68, mobDense:80, mobFilters:86, mobInit:90, WN_VER:106, whatsNew:114, MOB_BIP:145, mobStandalone:146, mobIOS:147, mobCanInstall:148, mobInstall:151, qxAdd:161, QX_SEL:165, qxScan:166
 
 ## js/40-scanner.js  (117 linii)
 _SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki._

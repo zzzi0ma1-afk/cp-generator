@@ -146,7 +146,7 @@
 /* 2.13: formularz „Dodaj kartę” — panel; podgląd tylko po wybraniu karty, jako pasek nad polami */
 @media(max-width:640px){
   .dform{display:flex!important;flex-direction:column;gap:10px;border:1px solid rgba(252,238,10,.35);background:rgba(252,238,10,.04);padding:12px;margin-bottom:12px}
-  .dform .dpreview.empty{display:none!important}
+  .dform .dpreview.pvempty{display:none!important}
   .dform .dpreview{width:auto!important;order:-1;display:grid!important;grid-template-columns:56px minmax(0,1fr);column-gap:10px;align-items:center;padding:6px;background:rgba(0,0,0,.35);border-left:3px solid var(--y)}
   .dform .dpreview .th{width:56px!important;height:78px!important;grid-row:1/span 4}
   .dform .dpreview>:not(.th){display:block!important;grid-column:2;font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis}

@@ -89,7 +89,10 @@ function mobFilters(){try{mobDense()}catch(e){}
 }
 function mobInit(){
   mobBuild();mobFilters();mobSwipe();
-  {const h=$('dpackhint'),g=document.querySelector('.dform .dfields .grid');if(h&&g)g.after(h)}   // 2.13: opis paczki pod polami, na całą szerokość
+  // 2.13: opis paczki pod polami na telefonie; 2.24: na komputerze wraca pod pole „Paczka nr”
+  {const h=$('dpackhint'),home=h&&h.parentElement,g=document.querySelector('.dform .dfields .grid');
+   const put=()=>{if(!h||!g)return;if(MOB_MQ.matches){if(h.previousElementSibling!==g)g.after(h)}else if(h.parentElement!==home)home.append(h)};
+   put();addEventListener('resize',put)}
   // pierwsza wizyta na telefonie: start w Kolekcji zamiast w liczniku TikTok
   try{if(MOB_MQ.matches&&!SETT.tab){mobTab('data');if(!D.entries.length)ktShow('col')}}catch(e){}   // pusta kolekcja → powitanie z 3 krokami
   for(const id of ['kt-col','bsf','tab-best']){const n=$(id);if(n)new MutationObserver(mobFilters).observe(n,{childList:true})}
