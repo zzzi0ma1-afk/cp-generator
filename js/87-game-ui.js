@@ -55,7 +55,7 @@ async function renderGame(){
   GEL=$('tab-game');if(!GEL)return;
   if(!GDATA){GEL.textContent='';GEL.append(el('p',{class:'tl',text:'Wczytywanie kart…'}));try{await gLoad();await gLoadPL()}catch(e){GEL.textContent='Nie udało się wczytać danych gry.';return}}
   if(G&&!G.win&&GV.scr==='table')return gRender();
-  if(typeof gWinOn==='function')gWinOn(false);
+  if(typeof gWinOn==='function')gWinOn(false);if(typeof gMusic==='function')gMusic(false);
   const bonus=gDaily();GEL.textContent='';
   const top=el('div',{class:'ghead'},el('div',{class:'glogo'},el('b',{text:'AFTERLIFE'}),el('span',{text:'Cyberpunk TCG — graj online'})),
     el('div',{class:'gwallet'},el('span',{class:'ged',text:GSV.ed+' ED'}),el('label',{class:'gtr'},(()=>{const c=el('input',{type:'checkbox'});c.checked=GSV.tr;c.onchange=()=>{GSV.tr=c.checked;gsSave()};return c})(),' Tłumacz karty (PL)')));

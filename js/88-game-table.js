@@ -52,7 +52,7 @@ function gZoom(d,u){
 function gRender(){
   if(!G||!GEL)return;const my=G.act===0&&!G.win&&!G.busy&&!GT.mode;const sx=GEL.scrollTop;const flip=gFlipFirst();GEL.textContent='';gWinOn(true);
   const head=el('div',{class:'ghead'},el('div',{class:'glogo'},el('b',{text:'AFTERLIFE'}),el('span',{text:'Tura '+G.turn+(G.over?' · DOGRYWKA':'')+' · '+(G.win?'koniec gry':G.act===0?'Twoja tura':'tura bota')})),
-    el('div',{class:'gwallet'},el('button',{type:'button',class:'mini gicon',title:'Tempo animacji',text:(GSV.spd===.5?'⏩ ×2':'▶ ×1'),onclick:()=>{GSV.spd=GSV.spd===.5?1:.5;gsSave();gRender()}}),el('button',{type:'button',class:'mini gicon',title:'Dźwięk',text:GSV.snd===0?'🔇':'🔊',onclick:()=>{GSV.snd=GSV.snd===0?1:0;gsSave();gRender()}}),el('button',{type:'button',class:'mini grep',text:'⚑ Zgłoś',onclick:()=>gReport()}),
+    el('div',{class:'gwallet'},el('button',{type:'button',class:'mini gicon',title:'Tempo animacji',text:(GSV.spd===.5?'⏩ ×2':'▶ ×1'),onclick:()=>{GSV.spd=GSV.spd===.5?1:.5;gsSave();gRender()}}),el('button',{type:'button',class:'mini gicon',title:'Muzyka',text:GSV.mus?'🎵':'🎵̸',onclick:()=>{GSV.mus=GSV.mus?0:1;gsSave();gMusic(!!GSV.mus);gRender()}}),el('button',{type:'button',class:'mini gicon',title:'Dźwięk',text:GSV.snd===0?'🔇':'🔊',onclick:()=>{GSV.snd=GSV.snd===0?1:0;gsSave();gRender()}}),el('button',{type:'button',class:'mini grep',text:'⚑ Zgłoś',onclick:()=>gReport()}),
       el('label',{class:'gtr'},(()=>{const c=el('input',{type:'checkbox'});c.checked=GSV.tr;c.onchange=()=>{GSV.tr=c.checked;gsSave();gRender()};return c})(),' Tłumacz karty (PL)'),
       el('button',{type:'button',class:'mini gicon',title:'Pełny ekran',text:'⛶',onclick:()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen();else GEL.requestFullscreen&&GEL.requestFullscreen().catch(()=>{})}}),
       el('button',{type:'button',class:'mini',text:'Poddaj się',onclick:e=>{e.stopPropagation();gBubble(e.currentTarget,[['Tak, poddaję partię',()=>{gEnd(1,'poddanie');if(gEndResolve){const r=gEndResolve;gEndResolve=null;r()}}],['Gram dalej',()=>0]])}})));
@@ -182,7 +182,7 @@ async function gStart(deck){
   const pname=(()=>{try{return accGet().nick}catch(e){return ''}})()||'Ty';
   gNew({...deck,name:pname},{...bot,name:GBOTN[Math.floor(Math.random()*GBOTN.length)]},{lvl:GSVlvl()});
   G.p[1].bot=true;GV.scr='table';G.ui={choose:gUiChoose,reaction:gUiReaction,pay:gUiPay,announce:gSafe(gAnnounce),turnStart:gSafe(gTurnBanner),roll:gSafe(gRollAnim),fight:gSafe(gFightAnim),steal:gSafe(gStealAnim),toast:gToast};G.onUpd=gRender;G.onEnd=gOnEnd;G.onLog=()=>{const lg=document.querySelector('#tab-game .gtlog');if(lg){lg.append(el('div',{text:G.log[G.log.length-1]}));lg.scrollTop=lg.scrollHeight}};gQuest('games',1);
-  gRender();await gVsIntro(deck,bot);if(await gMulligan()){const p=G.p[0];p.deck.push(...p.hand);p.hand=[];gShuf(p.deck);gDraw(0,6,true);gLog('Mulligan: nowa ręka.');gRender();await gMulligan(true)}
+  gRender();if(GSV.mus)gMusic(true);await gVsIntro(deck,bot);if(await gMulligan()){const p=G.p[0];p.deck.push(...p.hand);p.hand=[];gShuf(p.deck);gDraw(0,6,true);gLog('Mulligan: nowa ręka.');gRender();await gMulligan(true)}
   gLoop();
 }
 function gMulligan(after){
@@ -490,3 +490,16 @@ const GBOTN=['Neon Wąż','Cichy Chrom','Ripper Kid','Zero Kelvin','Nomadka Iza'
 
 const GKWH={blocker:['BLOCKER','Może przejąć atak rywala na siebie (wtedy bez kradzieży gigów).'],adren:['ADRENALINE','Może atakować już w turze zagrania (ignoruje LAG).'],solo:['GO SOLO','Legenda może wejść na pole jako jednostka (zapłać koszt z karty).'],quick:['QUICK','Możesz zagrać w reakcji na atak rywala.']};
 function gKwHelp(d){const o=[];for(const k in GKWH)if(d.kw&&d.kw[k])o.push(el('span',{class:'gkwh'},el('b',{text:GKWH[k][0]}),' — '+GKWH[k][1]));if(d.sell)o.push(el('span',{class:'gkwh'},el('b',{text:'SELL'}),' — raz na turę możesz sprzedać tę kartę jako Eddie (+1 €$ na stałe).'));return o}
+
+// ---------- muzyka tła (synteza, bez plików) ----------
+let GMUS=null;
+function gMusic(on){
+  if(!on){if(GMUS){clearInterval(GMUS.t);GMUS.g.gain.setTargetAtTime(0,GMUS.a.currentTime,.4);const m=GMUS;setTimeout(()=>{try{m.a.close()}catch(e){}},1500);GMUS=null}return}
+  if(GMUS)return;try{const a=new (window.AudioContext||window.webkitAudioContext)(),g=a.createGain();g.gain.value=0;g.gain.setTargetAtTime(.05,a.currentTime,1.5);
+    const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.connect(g).connect(a.destination);
+    const chords=[[110,164.8,220,261.6],[98,146.8,196,246.9],[87.3,130.8,174.6,220],[103.8,155.6,207.7,246.9]];let i=0;
+    const play=()=>{const t=a.currentTime,c=chords[i++%chords.length];
+      c.forEach(f=>{const o=a.createOscillator(),e=a.createGain();o.type='sawtooth';o.frequency.value=f;o.detune.value=Math.random()*10-5;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.12,t+1.2);e.gain.linearRampToValueAtTime(0,t+4);o.connect(e).connect(lp);o.start(t);o.stop(t+4.1)});
+      for(let k=0;k<8;k++){const o=a.createOscillator(),e=a.createGain(),tt=t+k*.5;o.type='square';o.frequency.value=c[k%4]*2*(k%3===2?1.5:1);e.gain.setValueAtTime(0,tt);e.gain.linearRampToValueAtTime(.035,tt+.02);e.gain.exponentialRampToValueAtTime(.0001,tt+.35);o.connect(e).connect(lp);o.start(tt);o.stop(tt+.4)}};
+    play();GMUS={a,g,t:setInterval(play,4000)}}catch(e){}
+}

@@ -27,7 +27,7 @@ Do zrobienia (kolejność wg wpływu):
 - [x] Samouczek pierwszej partii: dymki-wskazówki krok po kroku (kość → zagraj → atak → koniec tury).
 - [x] Długie przytrzymanie / prawy klik = podgląd karty (telefon).
 - [x] XP i poziom gracza na ekranie końca (pasek postępu), odznaki za serie.
-- [ ] Muzyka tła (cicha, wyłączana) — może później.
+- [x] Muzyka tła (cicha, wyłączana) — może później.
 - [ ] Gigi jako trójwymiarowe kości, rozbłysk przy max wartości.
 - [x] Menu jak ekran startowy gry (hero, kafelki talii z Legendami, duży GRAJ).
 - [x] Wersja na telefon (kompaktowy nagłówek, Legendy/Eddies w kolumnie).
@@ -45,7 +45,7 @@ Do zrobienia (kolejność wg wpływu):
 - Uwaga: zrzuty z podglądu bywają nieaktualne, gdy panel jest ukryty — weryfikować przez DOM.
 - [x] Ksywki botów, złote Eddies, dźwięk dobierania. Pełna partia z animacjami OK (23:55).
 ## Dalsze pomysły (jeszcze nie zrobione)
-- [ ] Objaśnienia słów kluczowych (BLOCKER, QUICK, ADRENALINE, GO SOLO…) w podglądzie karty.
+- [x] Objaśnienia słów kluczowych (BLOCKER, QUICK, ADRENALINE, GO SOLO…) w podglądzie karty.
 - [ ] Tryb „gorące krzesło” (2 graczy na jednym urządzeniu).
-- [ ] Muzyka tła (cicha, wyłączana).
+- [x] Muzyka tła (cicha, wyłączana).
 - [ ] Lepszy bot „Trudny”.
