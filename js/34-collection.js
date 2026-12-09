@@ -175,7 +175,7 @@ try{BIND_MQ&&BIND_MQ.addEventListener('change',()=>{if(COLS.view==='binder'&&COL
 function colBinder(a,M,g){
   const one=!!(BIND_MQ&&BIND_MQ.matches),HP=bindHalf(),BIND_PER=one?HP:HP*2,pages=Math.max(1,Math.ceil(a.length/BIND_PER));
   COLS.page=Math.max(0,Math.min(pages-1,+COLS.page||0));
-  const go=d=>{const n=Math.max(0,Math.min(pages-1,COLS.page+d));if(n===COLS.page)return;COLS.page=n;colSave();renderCol()};
+  const go=d=>{const n=Math.max(0,Math.min(pages-1,COLS.page+d));if(n===COLS.page)return;const snap=bindSnap(g);COLS.page=n;colSave();renderCol();bindFlip(g,snap,d)};
   const part=a.slice(COLS.page*BIND_PER,COLS.page*BIND_PER+BIND_PER);
   // puste miejsce = zarys karty + kropkowane pole na tytuł (ta sama wysokość co w zajętych miejscach)
   const half=(arr,side)=>{const h=el('div',{class:'bpg '+side});for(let i=0;i<HP;i++){const c=arr[i];h.append(c?colTile(c,M,true):el('div',{class:'bslot','aria-hidden':'true'},el('div',{class:'bslc'}),el('div',{class:'bslt'})))}return h};
@@ -188,6 +188,40 @@ function colBinder(a,M,g){
   // 1.64: przesunięcie palcem po stronie Bindera = następna / poprzednia strona
   {const sh=bd.querySelector('.bsheet');let sx=0,sy=0,st=0;sh.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
    sh.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st<600&&Math.abs(dx)>60&&Math.abs(dy)<Math.abs(dx)*.5){e.stopPropagation();go(dx<0?1:-1)}})}
+}
+// 2.29: animacja przewracania strony — kopia starej strony obraca się wokół grzbietu, z tyłu ma nową stronę
+let bindAnim=null;
+function bindSnap(g){
+  if(bindAnim){bindAnim();bindAnim=null}
+  const sh=g.querySelector('.bsheet');if(!sh)return null;
+  const pg=side=>{const p=sh.querySelector('.bpg.'+side);return p?{n:p.cloneNode(true),x:p.offsetLeft,y:p.offsetTop,w:p.offsetWidth,h:p.offsetHeight}:null};
+  return{l:pg('l'),r:pg('r')};
+}
+function bindFlip(g,snap,d){
+  if(!snap||!snap.l)return;
+  const sh=g.querySelector('.bsheet');if(!sh||!sh.animate)return;
+  const one=sh.classList.contains('bone'),nl=sh.querySelector('.bpg.l'),nr=sh.querySelector('.bpg.r');
+  const box=(o,n,cls)=>{const b=el('div',{class:'bflip-face '+(cls||'')});b.style.cssText='left:'+o.x+'px;top:'+o.y+'px;width:'+o.w+'px;height:'+o.h+'px';if(n)b.append(n);return b};
+  const clone=n=>{const c=n.cloneNode(true);c.style.margin='0';return c};
+  const parts=[],T=one?480:620;
+  let turn,front,back,under=null,origin,to;
+  if(one){   // telefon: jedna strona — stara odwraca się w lewo (dalej) albo nowa wraca z lewej (wstecz)
+    origin='left center';
+    if(d>0){front=snap.l.n;back=null;turn=snap.l;to=-180}
+    else{front=clone(nl);back=null;turn=snap.l;under=box(snap.l,snap.l.n);to=0}
+  }else if(d>0){origin='left center';turn=snap.r;front=snap.r.n;back=nr&&snap.l?clone(nl):null;under=snap.l?box(snap.l,snap.l.n):null;to=-180}
+  else{origin='right center';turn=snap.l;front=snap.l.n;back=nr?clone(nr):null;under=snap.r?box(snap.r,snap.r.n):null;to=180}
+  if(!turn)return;
+  if(under){under.classList.add('bflip-under');sh.append(under);parts.push(under)}
+  const card=el('div',{class:'bflip'});card.style.cssText='left:'+turn.x+'px;top:'+turn.y+'px;width:'+turn.w+'px;height:'+turn.h+'px;transform-origin:'+origin;
+  const f=el('div',{class:'bflip-side bf-front'},front),b=el('div',{class:'bflip-side bf-back'},back||'');
+  card.append(f,b);sh.append(card);parts.push(card);
+  const from=one&&d<0?-180:0,end=one&&d<0?0:to;
+  const shade=el('i',{class:'bflip-shade'});card.append(shade);
+  const an=card.animate([{transform:'rotateY('+from+'deg)'},{transform:'rotateY('+end+'deg)'}],{duration:T,easing:'cubic-bezier(.45,.05,.3,1)',fill:'forwards'});
+  shade.animate([{opacity:0},{opacity:.45,offset:.5},{opacity:0}],{duration:T,fill:'forwards'});
+  const done=()=>{parts.forEach(p=>p.remove());if(bindAnim===done)bindAnim=null};
+  bindAnim=done;an.onfinish=done;an.oncancel=done;
 }
 // wysokość pola tytułu w Binderze = wysokość najdłuższej nazwy (ze wszystkich kart, więc nie skacze między stronami); liczona ponownie przy zmianie szerokości
 let bindRO=null,bindW=0;
