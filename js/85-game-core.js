@@ -1,0 +1,258 @@
+/* AFTERLIFE — silnik gry Cyberpunk TCG (zasady wg gosolo.pl/pelne-zasady). Stan gry G, akcje graczy, walka, kradzież gigów, bot.
+   Efekty konkretnych kart: js/86-game-cards.js (GC[slug]). Interfejs: js/87-game-ui.js. */
+let GDATA=null;
+const GKW=t=>({blocker:/(^|\n)\{Blocker\}/.test(t),adren:/(^|\n)\{Adrenaline\}/.test(t),solo:/\{Go Solo\}/.test(t),quick:/^\{Quick\}/.test(t)});
+async function gLoad(){
+  if(GDATA)return GDATA;
+  const rows=await (await fetch('data/game-cards.json?v='+(window.APP_VER||''))).json();
+  GDATA={};
+  rows.forEach(([slug,name,sub,t,col,cost,pow,ram,sell,cls,text])=>{GDATA[slug]={slug,name,sub,t,col,cost,pow,ram,sell:!!sell,cls:cls?cls.toUpperCase().split('/'):[],text:text||'',kw:GKW(text||'')}});
+  return GDATA;
+}
+const gPlayable=d=>d&&d.text&&(d.t==='L'?d.ram!=null:d.cost!=null);   // karty bez tekstu (promo) poza grą
+let G=null,gUid=1;
+const gInst=(d,o)=>({id:gUid++,d,o,spent:false,lag:false,gear:[],mods:[],flags:{},up:false});
+const DICE=[4,6,8,10,12,20];
+const gShuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const roll=s=>1+Math.floor(Math.random()*s);
+function gNew(deckA,deckB,opt){
+  const mk=(deck,o)=>({o,name:deck.name||'Gracz',deck:gShuf(deck.cards.map(s=>gInst(GDATA[s],o))),hand:[],field:[],legends:gShuf(deck.legends.map(s=>gInst(GDATA[s],o))),eddies:[],trash:[],fixer:DICE.slice(),gigs:[],sold:false,called:false,played:{},stat:{units:0,steals:0}});
+  G={p:[mk(deckA,0),mk(deckB,1)],turn:0,act:0,log:[],win:null,over:false,overN:0,opt:opt||{},emptyRuns:0,ui:null,busy:false};
+  G.first=Math.random()<.5?0:1;G.act=G.first;
+  const f=G.p[G.first];f.legends[0].spent=true;f.legends[1].spent=true;   // zaczynający zużywa 2 legendy
+  for(const p of G.p)gDraw(p.o,6,true);
+  gLog('Zaczyna: '+G.p[G.first].name+'.');
+  return G;
+}
+const me=o=>G.p[o],riv=o=>G.p[1-o];
+function gLog(t){G.log.push(t);if(G.log.length>200)G.log.shift();if(G.onLog)G.onLog(t)}
+const gName=u=>u.d.name+(u.d.sub?': '+u.d.sub:'');
+// ---------- liczby ----------
+function gCred(o){const g=me(o).gigs;return g.length?g.reduce((s,x)=>s+x.v,0):null}
+const credCmp=(o)=>{const a=gCred(o),b=gCred(1-o);return (a==null?-1:a)-(b==null?-1:b)};
+function gPow(u,ctx){
+  let p=(u.d.pow||0)+u.gear.reduce((s,g)=>s+(g.d.pow||0),0)+u.mods.reduce((s,m)=>s+m.p,0);
+  for(const pl of G.p)for(const x of gAllCards(pl.o)){const h=GC[x.d.slug];if(h&&h.aura)p+=h.aura(x,u,ctx||{})||0}
+  const h=GC[u.d.slug];if(h&&h.selfPow)p+=h.selfPow(u,ctx||{})||0;
+  return p;
+}
+const gEff=p=>Math.max(0,p);
+const gHas=(u,k)=>u.d.kw[k]||u.gear.some(g=>g.d.kw[k])||!!u.flags[k];
+const gAllCards=o=>{const p=me(o);return p.field.concat(p.legends.filter(l=>l.up),...p.field.map(u=>u.gear))};
+const gUnits=o=>me(o).field;
+const gGigsN=o=>me(o).gigs.length;
+// ---------- zasoby ----------
+const gMoney=o=>me(o).eddies.filter(e=>!e.spent).length+me(o).legends.filter(l=>!l.spent&&(!l.up||l.d.sell)).length;
+function gPay(o,n){
+  if(n<=0)return true;if(gMoney(o)<n)return false;const p=me(o);
+  for(const e of p.eddies)if(n>0&&!e.spent){e.spent=true;n--}
+  for(const l of p.legends.filter(l=>!l.up))if(n>0&&!l.spent){l.spent=true;n--}   // najpierw zakryte legendy
+  for(const l of p.legends)if(n>0&&!l.spent&&l.d.sell){l.spent=true;n--}
+  return true;
+}
+function gCost(o,c){let k=c.d.cost||0;const h=GC[c.d.slug];if(h&&h.cost)k=h.cost(o,c,k);for(const x of gAllCards(o)){const hh=GC[x.d.slug];if(hh&&hh.costMod)k=hh.costMod(o,c,k,x)}return Math.max(c.d.t==='U'||c.d.t==='P'||c.d.t==='G'?(h&&h.cost?1:0):0,k)}
+function gDraw(o,n,quiet){const p=me(o);for(let i=0;i<n;i++){if(!p.deck.length){if(!quiet)gEnd(1-o,p.name+' nie ma kart w talii');return}p.hand.push(p.deck.pop())}if(!quiet&&n)gLog(p.name+' dobiera '+n+'.')}
+// ---------- wybory (człowiek: okno w UI, bot: heurystyka) ----------
+async function gChoose(o,opts,q,optional,score){
+  if(!opts.length)return null;
+  if(G.p[o].bot||G.auto){const s=score||(x=>0);let best=null,bv=-1e9;for(const x of opts){const v=s(x);if(v>bv){bv=v;best=x}}if(optional&&bv<0)return null;return best}
+  return G.ui.choose(o,opts,q,optional);
+}
+const uScore=u=>gPow(u)*2+(u.d.cost||0);
+async function gChooseRivalUnit(o,f,q,opt){return gChoose(o,gUnits(1-o).filter(f||(()=>1)),q,opt,uScore)}
+async function gChooseOwnUnit(o,f,q,opt){return gChoose(o,gUnits(o).filter(f||(()=>1)),q,opt,uScore)}
+// ---------- usuwanie z pola ----------
+function gLeave(u,to){
+  const p=me(u.o);let i=p.field.indexOf(u);
+  if(i>=0)p.field.splice(i,1);else{i=p.legends.indexOf(u);if(i>=0)p.legends.splice(i,1)}
+  u.gear.forEach(g=>me(g.o).trash.push(g));u.gear=[];u.mods=[];u.flags={};u.spent=false;u.lag=false;
+  if(u.d.t==='L'||u.solo){gLog(gName(u)+' — usunięta z gry.');return}   // legenda poza polem = usunięta z gry
+  if(to==='hand')p.hand.push(u);else if(to==='bottom')p.deck.unshift(u);else p.trash.push(u);
+}
+async function gDefeat(u,why){
+  if(!u||(!me(u.o).field.includes(u)&&!me(u.o).legends.includes(u)))return false;
+  for(const g of u.gear){const h=GC[g.d.slug];if(h&&h.saveHost){u.gear.splice(u.gear.indexOf(g),1);me(g.o).trash.push(g);gLog(gName(g)+' ginie zamiast '+gName(u)+'.');return false}}
+  for(const x of gAllCards(u.o)){const h=GC[x.d.slug];if(h&&h.saveOther&&x!==u&&await h.saveOther(x,u))return false}
+  gLog(gName(u)+' pokonana'+(why?' ('+why+')':'')+'.');
+  const wasEq=u.gear.length>0;gLeave(u,'trash');
+  const h=GC[u.d.slug];if(h&&h.defeated&&!G.win)await h.defeated(u.o,u);
+  for(const x of gAllCards(u.o)){const hh=GC[x.d.slug];if(hh&&hh.onFriendDefeated)await hh.onFriendDefeated(x,u,wasEq)}
+  return true;
+}
+function gBottom(u){gLog(gName(u)+' na spód talii.');gLeave(u,'bottom')}
+// ---------- gigi ----------
+async function gGigUp(o,n,who,q){   // „Increase a Gig by up to n” — wybiera dowolny gig (bot: własny z największym zapasem)
+  const all=G.p.flatMap(p=>p.gigs.map(g=>({g,o:p.o})));if(!all.length)return;
+  const c=await gChoose(o,all,q||'Który gig zwiększyć (o '+n+')?',false,x=>x.o===o?(x.g.s-x.g.v):-100);if(!c)return;
+  const add=c.o===o?Math.min(n,c.g.s-c.g.v):0;c.g.v=Math.min(c.g.s,c.g.v+add);gLog('Gig d'+c.g.s+' → '+c.g.v+'.');
+}
+async function gGigDown(o,n){const all=G.p.flatMap(p=>p.gigs.map(g=>({g,o:p.o})));if(!all.length)return;
+  const c=await gChoose(o,all,'Który gig zmniejszyć (o '+n+')?',false,x=>x.o!==o?x.g.v:-50);if(!c)return;c.g.v=Math.max(1,c.g.v-n);gLog('Gig d'+c.g.s+' → '+c.g.v+'.')}
+async function gGigAdj(o,n){const all=G.p.flatMap(p=>p.gigs.map(g=>({g,o:p.o})));if(!all.length)return;
+  const c=await gChoose(o,all,'Który gig zmienić o '+n+'?',false,x=>x.o===o?(x.g.s-x.g.v):x.g.v-1);if(!c)return;
+  const up=c.o===o;c.g.v=Math.max(1,Math.min(c.g.s,c.g.v+(up?n:-n)));gLog('Gig d'+c.g.s+' → '+c.g.v+'.')}
+const gMin=g=>g.v===1,gMax=g=>g.v===g.s;
+const gPairs=o=>{const c={};me(o).gigs.forEach(g=>c[g.v]=(c[g.v]||0)+1);return Object.values(c).reduce((s,n)=>s+Math.floor(n/2),0)};
+const g8=o=>me(o).gigs.filter(g=>g.v>=8).length;
+async function gSteal(att,n){
+  const o=att.o,r=riv(o);
+  for(let i=0;i<n&&r.gigs.length;i++){
+    r.gigs.sort((a,b)=>b.v-a.v);let g=r.gigs[0];
+    for(const x of gAllCards(1-o)){const h=GC[x.d.slug];if(h&&h.protect&&await h.protect(x,att,g)){g=null;break}}
+    if(!g)continue;
+    r.gigs.splice(r.gigs.indexOf(g),1);me(o).gigs.push(g);me(o).stat.steals++;gLog(gName(att)+' kradnie gig d'+g.s+' ('+g.v+').');
+    for(const x of gAllCards(o).concat([att])){const h=GC[x.d.slug];if(h&&h.onSteal)await h.onSteal(x,att,g)}
+  }
+}
+// ---------- tura ----------
+async function gStartTurn(){
+  const o=G.act,p=me(o);G.turn++;
+  if(!G.over&&p.gigs.length>=7)return gEnd(o,'7 gigów na początku tury');
+  p.field.concat(p.legends).forEach(u=>{u.mods=u.mods.filter(m=>m.until!=='next'+o);u.flags.noReady&&u.flags.noReady!==G.turn?null:0});
+  for(const pl of G.p)pl.field.forEach(u=>{if(u.flags.cantAtt===o)delete u.flags.cantAtt;if(u.flags.noReadyBy===o)delete u.flags.noReadyBy;if(u.flags.mustAtt&&u.flags.mustAtt.by===o)delete u.flags.mustAtt});
+  for(const x of gAllCards(o)){const h=GC[x.d.slug];if(h&&h.startTurn)await h.startTurn(x)}
+  p.field.concat(p.legends).forEach(u=>{if(!u.flags.noReadyBy)u.spent=false;u.gear.forEach(g=>g.spent=false)});p.eddies.forEach(e=>e.spent=false);
+  p.sold=false;p.called=false;p.played={};p.solo=0;
+  gLog('— Tura '+G.turn+': '+p.name+' —');
+  if(!(G.turn===1))gDraw(o,1);else gDraw(o,1);
+  if(G.win)return;
+  if(p.fixer.length){
+    const opts=p.fixer.filter(s=>s!==20||p.fixer.length===1);
+    const s=await gChoose(o,opts,'Wybierz kość z fixera',false,x=>G.p[o].bot?(x===8||x===10?3:x===12?2:x===6?1:0)+Math.random():0);
+    p.fixer.splice(p.fixer.indexOf(s),1);let v=roll(s);
+    for(const x of gAllCards(o)){const h=GC[x.d.slug];if(h&&h.onRoll)v=await h.onRoll(x,s,v)}
+    p.gigs.push({s,v});gLog(p.name+' rzuca d'+s+': '+v+'.');
+  }
+}
+async function gEndTurn(){
+  const o=G.act,p=me(o);
+  for(const x of gAllCards(o)){const h=GC[x.d.slug];if(h&&h.endTurn&&!G.win)await h.endTurn(x)}
+  for(const pl of G.p)pl.field.concat(pl.legends).forEach(u=>{u.mods=u.mods.filter(m=>m.until!=='turn');u.lag=false;delete u.flags.turnBlk;delete u.flags.wonOnce;delete u.flags.adrTurn;delete u.flags.attReady});
+  if(G.pend){for(const f of G.pend)await f();G.pend=null}
+  if(!G.over&&!me(0).fixer.length&&!me(1).fixer.length){G.emptyRuns++;if(G.emptyRuns>=2){G.over=true;gLog('DOGRYWKA: pierwszy z 7 gigami wygrywa od razu.')}}
+  if(G.over){G.overN++;for(const pl of G.p)if(pl.gigs.length>=7)return gEnd(pl.o,'7 gigów w dogrywce');
+    if(G.overN>=12){const a=me(0).gigs.length,b=me(1).gigs.length;return gEnd(a===b?-1:a>b?0:1,'koniec dogrywki — więcej gigów')}}
+  G.act=1-o;
+}
+function gEnd(o,why){if(G.win)return;G.win={o,why};gLog(o<0?'Remis ('+why+').':'Wygrywa '+G.p[o].name+' — '+why+'.');if(G.onEnd)G.onEnd(G.win)}
+// ---------- akcje gracza ----------
+function gCanPlay(o,c){
+  if(G.win||G.act!==o)return false;const d=c.d;if(!gPlayable(d)||d.t==='L')return false;
+  if(d.t==='G'&&!gUnits(o).length&&!me(o).legends.some(l=>l.up))return false;
+  return gMoney(o)>=gCost(o,c);
+}
+async function gPlay(o,c,free){
+  const p=me(o),d=c.d;if(!free&&!gPay(o,gCost(o,c)))return false;
+  const i=p.hand.indexOf(c);if(i>=0)p.hand.splice(i,1);else{const j=p.trash.indexOf(c);if(j>=0)p.trash.splice(j,1)}
+  p.played[d.t]=(p.played[d.t]||0)+1;
+  gLog(p.name+' zagrywa '+gName(c)+'.');
+  const h=GC[d.slug];
+  if(d.t==='U'){c.lag=true;c.spent=false;p.field.push(c);p.stat.units++;if(gHas(c,'adren'))c.flags.adrTurn=1;
+    for(const x of gAllCards(o)){const hh=GC[x.d.slug];if(hh&&hh.onPlayUnit&&x!==c)await hh.onPlayUnit(x,c)}
+    if(h&&h.play)await h.play(o,c)}
+  else if(d.t==='P'){if(h&&h.play)await h.play(o,c);p.trash.push(c);for(const x of gAllCards(o)){const hh=GC[x.d.slug];if(hh&&hh.onProgram)await hh.onProgram(x,c)}}
+  else if(d.t==='G'){
+    const hosts=gUnits(o).concat(p.legends.filter(l=>l.up));
+    const host=await gChoose(o,hosts,'Do kogo podpiąć '+gName(c)+'?',false,u=>gPow(u)+(u.spent?0:3));
+    if(!host){p.trash.push(c);return true}
+    host.gear.push(c);gLog(gName(c)+' → '+gName(host)+'.');if(h&&h.play)await h.play(o,c,host);
+  }
+  return true;
+}
+function gCanSell(o,c){return G.act===o&&!me(o).sold&&c.d.sell}
+function gSell(o,c){const p=me(o);p.hand.splice(p.hand.indexOf(c),1);p.eddies.push({spent:false,c});p.sold=true;gLog(p.name+' sprzedaje kartę (+1 €$).')}
+const gCanCall=o=>G.act===o&&!me(o).called&&me(o).legends.some(l=>!l.up)&&gMoney(o)>=1;
+async function gCall(o,free){
+  const p=me(o),down=p.legends.filter(l=>!l.up);if(!down.length||p.called)return false;
+  if(!free){
+    // płacimy najpierw Eddies, potem inne zakryte legendy niż ta, którą odkryjemy
+    if(!gPay(o,1))return false}
+  const l=down[Math.floor(Math.random()*down.length)];l.up=true;p.called=true;gLog(p.name+' przywołuje legendę: '+gName(l)+'.');
+  const h=GC[l.d.slug];if(h&&h.call)await h.call(o,l);return true;
+}
+const gCanSolo=(o,l)=>G.act===o&&l.up&&l.d.kw.solo&&l.d.cost!=null&&me(o).legends.includes(l)&&gMoney(o)>=gSoloCost(o,l);
+const gSoloCost=(o,l)=>Math.max(1,(l.d.cost||0)+gUnits(1-o).concat(...gUnits(1-o).map(u=>u.gear)).reduce((s,x)=>s+(x.d.slug==='riot-shield'?2:0),0)-(me(o).soloDisc||0));
+async function gSolo(o,l){
+  if(!gPay(o,gSoloCost(o,l)))return false;const p=me(o);p.legends.splice(p.legends.indexOf(l),1);l.solo=true;l.spent=false;l.lag=false;p.field.push(l);
+  gLog(p.name+' — GO SOLO: '+gName(l)+'.');const h=GC[l.d.slug];if(h&&h.play)await h.play(o,l);return true;
+}
+function gCanAttack(u){
+  if(G.win||G.act!==u.o||u.spent||!me(u.o).field.includes(u))return false;
+  if(u.lag&&!u.flags.adrTurn&&!u.solo&&!(GC[u.d.slug]&&GC[u.d.slug].canAttackLag&&GC[u.d.slug].canAttackLag(u)))return false;
+  if(u.flags.cantAtt!=null)return false;const h=GC[u.d.slug];if(h&&h.noAttack&&h.noAttack(u))return false;
+  for(const x of gAllCards(1-u.o)){const hh=GC[x.d.slug];if(hh&&hh.rivalNoAttack&&hh.rivalNoAttack(x,u))return false}
+  return gTargets(u).length>0;
+}
+function gTargets(u){
+  const o=u.o,h=GC[u.d.slug],t=gUnits(1-o).filter(x=>x.spent||u.flags.attReady||(h&&h.attReady&&h.attReady(u,x)));
+  const onlyU=(h&&h.onlyUnits)||(u.lag&&!u.flags.adrTurn&&!u.solo&&!(h&&h.gigLag&&h.gigLag(u)));
+  return onlyU||!riv(o).gigs.length?t:t.concat(['gigs']);
+}
+async function gAttack(u,tgt){
+  const o=u.o;u.spent=true;gLog(gName(u)+' atakuje '+(tgt==='gigs'?'strefę gigów':gName(tgt))+'.');
+  const h=GC[u.d.slug];if(h&&h.attack)await h.attack(o,u,tgt);
+  for(const x of gAllCards(o)){const hh=GC[x.d.slug];if(hh&&hh.onAttack&&x!==u)await hh.onAttack(x,u)}
+  for(const g of u.gear){const hh=GC[g.d.slug];if(hh&&hh.attack)await hh.attack(o,u,tgt)}
+  for(const x of gAllCards(o).concat(u.gear)){const hh=GC[x.d.slug];if(hh&&hh.onSpent&&(x===u||u.gear.includes(x)))await hh.onSpent(x,u)}
+  if(G.win||!me(o).field.includes(u))return;
+  // okno reakcji obrońcy: blokada
+  const unblock=GC[u.d.slug]&&GC[u.d.slug].unblockable&&GC[u.d.slug].unblockable(u);
+  const blk=unblock?[]:gUnits(1-o).filter(b=>!b.spent&&b!==tgt&&(gHas(b,'blocker')||b.flags.turnBlk));
+  let redirected=false;
+  if(blk.length){
+    const b=await gChoose(1-o,blk,'Zablokować atak '+gName(u)+' (siła '+gPow(u,{att:1})+')?',true,x=>{const ap=gPow(u,{att:1}),bp=gPow(x);return tgt==='gigs'?(bp>ap?5:bp===ap?2:(riv(1-o).gigs.length>=5?1:-1)):(bp>=ap?3:-1)});
+    if(b){b.spent=true;tgt=b;redirected=true;gLog(gName(b)+' blokuje!');const hb=GC[b.d.slug];if(hb&&hb.onBlock)await hb.onBlock(1-o,b);for(const x of gAllCards(1-o)){const hh=GC[x.d.slug];if(hh&&hh.onFriendBlock&&x!==b)await hh.onFriendBlock(x,b)}}
+  }
+  if(G.ui&&G.ui.reaction&&!G.p[1-o].bot)await G.ui.reaction(1-o,u);   // szybkie programy obrońcy
+  else if(G.p[1-o].bot)await gBotReact(1-o,u);
+  if(G.win||!me(o).field.includes(u))return;
+  if(tgt==='gigs'){const pw=gEff(gPow(u,{att:1}));let n=pw<=0?0:Math.floor(pw/10)+1;n-=(u.flags.stealLess||0);if(n>0)await gSteal(u,n);return}
+  if(!me(tgt.o).field.includes(tgt))return;
+  await gFight(u,tgt,redirected);
+}
+async function gFight(a,b){
+  const ctx={fight:1},pa=gEff(gPow(a,{...ctx,att:1,vs:b})),pb=gEff(gPow(b,{...ctx,vs:a}));
+  const ha=GC[a.d.slug],hb=GC[b.d.slug];
+  let aw=pa>pb,bw=pb>pa,tie=pa===pb;
+  if(ha&&ha.winsVs&&ha.winsVs(a,b)){aw=true;bw=false;tie=false}if(hb&&hb.winsVs&&hb.winsVs(b,a)){bw=true;aw=false;tie=false}
+  gLog('Walka: '+gName(a)+' ('+pa+') vs '+gName(b)+' ('+pb+').');
+  const kill=[];if(bw||tie)if(!a.flags.noFightDeath&&pb>0)kill.push(a);if(aw||tie)if(!b.flags.noFightDeath&&pa>0&&!a.flags.noKill)kill.push(b);
+  if(tie&&pa===0)kill.length=0;
+  for(const u of kill)await gDefeat(u,'walka');
+  const win=aw?a:bw?b:null,los=aw?b:bw?a:null;
+  if(win&&me(win.o).field.includes(win)){const h=GC[win.d.slug];if(h&&h.onWin)await h.onWin(win,los);for(const g of win.gear){const hg=GC[g.d.slug];if(hg&&hg.onWin)await hg.onWin(win,los)}
+    if(win.flags.appetite&&Math.abs(pa-pb)>=3){delete win.flags.appetite;await gSteal(win,1)}}
+  if(los){const h=GC[los.d.slug];if(h&&h.onLose)await h.onLose(los,win);if(los.flags.safety&&win){delete los.flags.safety;await gDefeat(win,'Safety Override')}}
+}
+// ---------- bot ----------
+const gWait=ms=>new Promise(r=>setTimeout(r,G&&G.fast?0:ms));
+async function gBotReact(o,att){
+  const p=me(o);const q=p.hand.filter(c=>c.d.t==='P'&&c.d.kw.quick&&GC[c.d.slug]&&GC[c.d.slug].react&&gMoney(o)>=gCost(o,c));
+  for(const c of q){if(await GC[c.d.slug].react(o,c,att,true)){gPay(o,gCost(o,c));p.hand.splice(p.hand.indexOf(c),1);gLog(p.name+' reaguje: '+gName(c)+'.');await GC[c.d.slug].react(o,c,att,false);p.trash.push(c);break}}
+}
+async function gBotTurn(o){
+  const p=me(o),lvl=G.opt.lvl||2,step=async()=>{if(G.onUpd)G.onUpd();await gWait(lvl>1?550:400)};
+  // 1) przywołaj legendę, jeśli są pieniądze na coś jeszcze
+  if(gCanCall(o)&&(gMoney(o)>=3||p.hand.length<3)){await gCall(o);await step()}
+  // 2) sprzedaj najsłabszą kartę z Sell, jeśli mało pieniędzy
+  if(!p.sold){const s=p.hand.filter(c=>c.d.sell&&!gPlayable(c.d)===false).sort((a,b)=>(a.d.cost||0)-(b.d.cost||0));const cheap=p.hand.filter(c=>gCanPlay(o,c));
+    if(s.length&&(p.hand.length>3||!cheap.length)){gSell(o,s[0]);await step()}}
+  // 3) zagrywaj karty od najdroższej, na którą stać
+  for(let k=0;k<8&&!G.win;k++){
+    const c=p.hand.filter(c=>gCanPlay(o,c)).sort((a,b)=>(b.d.t==='U'?1:0)-(a.d.t==='U'?1:0)||gCost(o,b)-gCost(o,a))[0];
+    if(!c)break;if(c.d.t==='P'&&c.d.kw.quick&&lvl>1&&Math.random()<.5)break;
+    await gPlay(o,c);await step();
+  }
+  for(const l of p.legends.filter(l=>gCanSolo(o,l)))if(gMoney(o)>=gSoloCost(o,l)&&Math.random()<.7){await gSolo(o,l);await step()}
+  for(const u of (typeof gSpendables==='function'?gSpendables(o):[]))if(p.legends.includes(u)&&Math.random()<.8){await gUseSpend(o,u);await step()}
+  // 4) ataki: korzystne walki, potem strefa gigów
+  for(let k=0;k<12&&!G.win;k++){
+    const us=p.field.filter(gCanAttack);if(!us.length)break;let best=null,bv=0;
+    for(const u of us)for(const t of gTargets(u)){
+      const ap=gPow(u,{att:1});let v;
+      if(t==='gigs'){const blk=gUnits(1-o).filter(b=>!b.spent&&gHas(b,'blocker'));const bp=blk.length?Math.max(...blk.map(b=>gPow(b))):-1;v=ap<=0?-1:(bp>=ap?(lvl>2?-1:1):4+Math.floor(ap/10)*3)}
+      else{const tp=gPow(t);v=ap>tp?3+(t.d.cost||0):ap===tp&&(t.d.cost||0)>(u.d.cost||0)?1:-2}
+      if(v>bv){bv=v;best=[u,t]}}
+    if(!best)break;await gAttack(best[0],best[1]);await step();
+  }
+}

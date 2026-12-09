@@ -35,6 +35,7 @@ function mobBuild(){
   const mb=el('button',{type:'button'});mb.dataset.m='more';mb.innerHTML='<span class="mic">'+MOB_IC.more+'</span><span>Więcej</span>';mb.setAttribute('aria-haspopup','dialog');mb.onclick=()=>mobSheet(!document.body.classList.contains('msopen'));nav.append(mb);
   const sh=el('div',{class:'msheet',role:'dialog','aria-label':'Więcej'}),shade=el('div',{class:'mshade'});shade.onclick=()=>mobSheet(false);
   const it=(ic,t,fn,m)=>{const b=el('button',{type:'button'});if(m)b.dataset.m=m;b.innerHTML='<span class="mi">'+ic+'</span><span>'+t+'</span>';b.onclick=()=>{mobSheet(false);fn()};return b};
+  const g0=el('div',{class:'mgrid'});g0.append(it('🏠','Strona główna',()=>mobTab('home'),'home'),it('🎲','Afterlife — gra',()=>mobTab('game'),'game'));
   const g1=el('div',{class:'mgrid'});g1.append(
     (()=>{const b=it('🎬','Licznik TikTok',()=>mobTab('tiktok'),'tiktok');b.classList.add('own-only');return b})(),
     it('📦','Wideo z paczki',()=>mobTab('pack'),'pack'),
@@ -45,7 +46,7 @@ function mobBuild(){
     it('⬇','Eksport danych',()=>$('exall').click()),
     it('⬆','Import danych',()=>$('imall').click()));
   const ib=it('📲','Zainstaluj jako aplikację',mobInstall,'install');ib.classList.add('minst');ib.hidden=!mobCanInstall();MOB_IB=ib;
-  sh.append(el('div',{class:'mgrab'}),ib,el('h4',{text:'Narzędzia twórcy'}),g1,el('h4',{text:'Konto i dane'}),g2,
+  sh.append(el('div',{class:'mgrab'}),ib,el('h4',{text:'Odkrywaj'}),g0,el('h4',{text:'Narzędzia twórcy'}),g1,el('h4',{text:'Konto i dane'}),g2,
     el('p',{class:'mnote',text:'Wszystko liczy się w przeglądarce na tym urządzeniu. Chmura przenosi kolekcję między telefonem a komputerem.'}));
   document.body.append(nav,shade,sh);
   // zakładki: aktualizacja paska po każdej zmianie

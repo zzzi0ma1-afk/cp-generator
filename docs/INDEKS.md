@@ -106,9 +106,9 @@ renderStats:3, stBadgeData:66, stBadges:88, stMissing:97, stCopyBtn:114, stDupes
 _KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publiczny, przycisk Zapisz), baner profilu (Statystyki, Kolekcja),_
 ACC_DEF:4, accGet:5, accSummary:11, accOwned:17, accAv:18, accStats:19, accProg:29, accBanner:32, accTabBtn:42, accImg:49, accRender:51, accPublish:83, pubLink:96, pubShare:97, pubCard:100, pubTry:122, renderPublic:123, pubMyCnt:154
 
-## js/37-mobile.js  (178 linii)
+## js/37-mobile.js  (179 linii)
 _1.50: wersja na telefon — dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy._
-MOB_MQ:4, MOB_IC:5, MOB_TABS:12, MOB_TOOLS:13, mobTab:14, mobCur:15, mobSync:16, mobWishHits:29, mobSheet:30, mobBuild:31, MOB_KT:57, mobSwipe:58, mobFilt:68, mobDense:80, mobFilters:86, mobInit:90, WN_VER:106, whatsNew:114, MOB_BIP:145, mobStandalone:146, mobIOS:147, mobCanInstall:148, mobInstall:151, qxAdd:161, QX_SEL:165, qxScan:166
+MOB_MQ:4, MOB_IC:5, MOB_TABS:12, MOB_TOOLS:13, mobTab:14, mobCur:15, mobSync:16, mobWishHits:29, mobSheet:30, mobBuild:31, MOB_KT:58, mobSwipe:59, mobFilt:69, mobDense:81, mobFilters:87, mobInit:91, WN_VER:107, whatsNew:115, MOB_BIP:146, mobStandalone:147, mobIOS:148, mobCanInstall:149, mobInstall:152, qxAdd:162, QX_SEL:166, qxScan:167
 
 ## js/40-scanner.js  (117 linii)
 _SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki._
@@ -118,7 +118,7 @@ NK:5, saveNum:6, numIdxAdd:7, numFromFiles:8, lev:9, simil:10, scoreName:11, ana
 _SKANER – nagrania: tryb ręczny (podgląd po pauzie, zoom, suwak klatek, ręczne dodawanie) i tryb auto (pula silników OCR, buildItems)._
 PV:3, pvDims:4, pvRect:5, pvDraw:6, pvOpen:15, pvClose:16, pvSeek:17, pvStep:22, addManualCard:41, POOL:58, poolInit:59, poolPump:60, ocrPool:61, analyzeFrame:62, buildItems:73
 
-## js/50-scene-pack-video.js  (157 linii)
+## js/50-scene-pack-video.js  (159 linii)
 _ZAKŁADKA „Wideo” (wideo z paczki) + REJESTR SCEN (const scenes), przełączanie zakładek, pętla animacji (loop)._
 cv5:3, buildBg:4, packImg:22, readPack:28, wrapText:47, drawFace:48, renderPack:56, scenes:100, active:111, sizeLabels:112, loop:115, TT_SUB:135, TAB_KEYS:136, ttLast:137
 
@@ -170,6 +170,22 @@ BF_KEY:2, MK:3, BF:4, mkSave:5, mkSet:6, BEST_MAX:7, bestAll:8, bestShort:13, be
 _WIEDZA: poradniki o TCG. Lewy spis jest przyklejony (sticky) i podświetla czytany poradnik._
 KW:5, kwObs:13, renderWiedza:14
 
+## js/84-home.js  (74 linii)
+_STRONA GŁÓWNA („Start”): hero z zachętą do konta, pokazowa partia Afterlife (animacja), funkcje strony, 3 kroki, najdroższe karty._
+goTab:2, homeDemo:3, renderHome:4, homeTop:37, homeDemoEl:44, gShufH:73
+
+## js/85-game-core.js  (259 linii)
+_AFTERLIFE — silnik gry Cyberpunk TCG (zasady wg gosolo.pl/pelne-zasady). Stan gry G, akcje graczy, walka, kradzież gigów, bot._
+GDATA:3, GKW:4, gLoad:5, gPlayable:12, G:13, gInst:14, DICE:15, gShuf:16, roll:17, gNew:18, me:27, gLog:28, gName:29, gCred:31, credCmp:32, gPow:33, gEff:39, gHas:40, gAllCards:41, gUnits:42, gGigsN:43, gMoney:45, gPay:46, gCost:53, gDraw:54, gChoose:56, uScore:61, gChooseRivalUnit:62, gChooseOwnUnit:63, gLeave:65, gDefeat:72, gBottom:82, gGigUp:84, gGigDown:89, gGigAdj:91, gMin:94, gPairs:95, g8:96, gSteal:97, gStartTurn:108, gEndTurn:127, gEnd:137, gCanPlay:139, gPlay:144, gCanSell:162, gSell:163, gCanCall:164, gCall:165, gCanSolo:173, gSoloCost:174, gSolo:175, gCanAttack:179, gTargets:186, gAttack:191, gFight:213, gWait:228, gBotReact:229, gBotTurn:233
+
+## js/86-game-cards.js  (167 linii)
+_AFTERLIFE — efekty kart (GC[slug]). Haki: play, attack, defeated, call, spend{cost,quick,fn,ok}, aura, selfPow, cost, costMod,_
+buff:4, discardR:5, discardMe:6, trashTop:7, toHandFrom:8, searchTop:9, defR:10, spendR:11, cmpCred:12, hasCls:13, oneOf:14, giveSpend:15, GC:16, gSpendables:161, gUseSpend:166
+
+## js/87-game-ui.js  (230 linii)
+_AFTERLIFE — interfejs: lobby (graj z botem / ze znajomym / ranking), talie, sklep (ED), nagrody dzienne i zadania, stół do gry, tłumaczenie kart._
+GS_KEY:2, GSV:3, gsSave:5, today:6, GPL:7, gLoadPL:8, COLN:9, gText:10, gFmt:11, gTextEl:12, gStarter:14, gDeckCheck:24, gDecks:33, QUESTS:35, gDaily:36, gQuest:41, PACKS:43, gOpenPack:44, gSellVal:50, GV:52, renderGame:53, gMenu:67, gQuests:77, gShop:83, gPackShow:91, gRules:96, gDecksView:107, gDeckEdit:115, gArt:134, gCardEl:135, gPowSafe:143, gPreview:144, gEndResolve:152, gStart:153, GSVlvl:165, gLoop:166, gOnEnd:175, gChooseBox:181, gUiChoose:182, gUiReaction:193, gAct:199, gMenuFor:200, gRender:206, gPickTarget:226
+
 ## js/99-main.js  (45 linii)
 _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli, cloudBoot(), window.__ready. Ładowany ostatni._
 ROUTE_TAB:4, ROUTE_KT:5, routeBusy:6, routeParse:7, routeOf:15, routeSync:21
@@ -195,6 +211,10 @@ ROUTE_TAB:4, ROUTE_KT:5, routeBusy:6, routeParse:7, routeOf:15, routeSync:21
 **tab-secret:** tab-secret, sfile, sname, sstage, sempty, scv, sclose, sundo, sclear, sval, sstr, sinv, spng, sjpg, smsg
 
 **tab-wiedza:** tab-wiedza, kwnav, kwmain
+
+**tab-home:** tab-home
+
+**tab-game:** tab-game
 
 **tab-public:** tab-public, pubroot
 

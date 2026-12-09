@@ -1,7 +1,7 @@
 /* START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli, cloudBoot(), window.__ready. Ładowany ostatni. */
 /* ======================= START ======================= */
 // 2.35: adresy zakładek w części # adresu (strona jest statyczna na GitHub Pages, więc bez osobnych plików)
-const ROUTE_TAB={v2:'tiktok',intro:'tiktok/intro',counter:'tiktok/licznik-v1',icons:'tiktok/ikony',secret:'tiktok/secret',scan:'skaner',pack:'wideo',best:'the-best',wiedza:'wiedza',public:'publiczne',data:'konto'};
+const ROUTE_TAB={home:'start',game:'afterlife',v2:'tiktok',intro:'tiktok/intro',counter:'tiktok/licznik-v1',icons:'tiktok/ikony',secret:'tiktok/secret',scan:'skaner',pack:'wideo',best:'the-best',wiedza:'wiedza',public:'publiczne',data:'konto'};
 const ROUTE_KT={add:'dodaj',col:'kolekcja',stat:'statystyki',acc:'profil'};
 let routeBusy=false;
 function routeParse(){
@@ -35,7 +35,7 @@ loadD();buildDB();$('dpack').value=D.lastPack||1;showPrev(null);renderD();
   last=performance.now();requestAnimationFrame(loop);
   // 2.35: każda zakładka ma własny adres (#/publiczne, #/konto/kolekcja…) — link można wysłać znajomemu
   const R=routeParse();if(R){SETT.tab=R.tab;if(R.kt)try{COLS.kt=R.kt}catch(e){}}
-  {let go=new URLSearchParams(location.search).get('u')?'public':SETT.tab;if((!go||OWN_TABS.includes(go)||TT_SUB.includes(go))&&!IS_OWNER)go='data';   // 2.12: TikTok tylko dla właściciela   // ?u=… = link do profilu publicznego (1.54)
+  {let go=new URLSearchParams(location.search).get('u')?'public':SETT.tab;if((!go||OWN_TABS.includes(go)||TT_SUB.includes(go))&&!IS_OWNER)go='home';   // 2.12: TikTok tylko dla właściciela   // ?u=… = link do profilu publicznego (1.54)
    if(go){const tb=document.querySelector('.tab[data-tab="'+go+'"]');if(tb&&!tb.classList.contains('on'))tb.click()}}
   {const cs=new URLSearchParams(location.search).get('c');   // ?c=slug = link do karty (1.91): otwiera jej szczegóły
    if(cs&&typeof bySlug!=='undefined'&&bySlug[cs])setTimeout(()=>{try{colOpen(bySlug[cs])}catch(e){}},400)}

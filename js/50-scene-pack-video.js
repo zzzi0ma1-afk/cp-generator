@@ -133,7 +133,7 @@ for(const id of ['icsel','icd','iccol','iclab','icbg']){$(id).addEventListener('
 for(const id of ['v2a','v2d','v2hs','v2pc','v2ph','v2cd','v2he','v2lab','v2cur','v2tag','v2bl','v2sep','v2bg','v2eh','v2pw']){$(id).addEventListener('input',()=>{readV2();scenes.v2.tpos=Math.min(scenes.v2.tpos,V.total)});$(id).addEventListener('change',()=>{readV2()})}
 for(const id of ['ix','iy','id','ititle','ipre','ifmt'])$(id).addEventListener('input',()=>{readIntro();sizeLabels(scenes.intro);scenes.intro.tpos=Math.min(scenes.intro.tpos,I.d)});
 const TT_SUB=['v2','intro','counter','icons','secret'];   // podzakładki TikToka
-const TAB_KEYS=['v2','intro','counter','icons','secret','scan','pack','best','wiedza','public','data'];
+const TAB_KEYS=['v2','intro','counter','icons','secret','scan','pack','best','wiedza','public','data','home','game'];
 let ttLast='v2';                                           // ostatnia podzakładka TikToka (wraca się do niej klikając „TikTok”)
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
   let want=b.dataset.tab;
@@ -149,6 +149,8 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
   $('subtabs').hidden=grp!=='tiktok';
   for(const k of TAB_KEYS)$('tab-'+k).classList.toggle('on',k===active);
   if(active==='best')renderBest();
+  if(active==='home'){try{renderHome()}catch(e){console.error(e)}}
+  if(active==='game'){try{renderGame()}catch(e){console.error(e)}}
   if(active==='public'){try{renderPublic()}catch(e){console.error(e)}}
   if(active==='data'){try{colRefresh()}catch(e){}}
   const sc=scenes[active];if(sc){sc.tpos=0;sc.playing=true;$(sc.p+'play').textContent='⏸ Pauza'}

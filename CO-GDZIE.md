@@ -1,4 +1,4 @@
-# CO-GDZIE — główna dokumentacja techniczna (wersja 2.35)
+# CO-GDZIE — główna dokumentacja techniczna (wersja 2.36)
 
 > Przeczytałeś już `START-HERE.md`? Tu jest mapa projektu. Szukaj Ctrl+F po słowie (np. „wykres”, „cena”, `renderBest`). Dokładne numery linii wszystkich funkcji: `docs/INDEKS.md` (generowany: `python3 tools/make_index.py`). Historia zmian: `docs/CHANGELOG.md`.
 
@@ -73,6 +73,10 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `76-totop.js` | przycisk „na górę” |
 | `80-best.js` | zakładka „The Best”: `renderBest`, `bestAll`, `bestRow`, `sparkline`, filtry `bestFilters`, `MK`; filtr posiadania Wszystkie/Mam/Nie mam (`BF.o`, `.bsown`); „Ruchy cen — 7 dni” `bestMovers`; ♡ lista życzeń w wierszu `.bswish` |
 | `82-wiedza.js` | zakładka „Wiedza”: poradniki w tablicy `KW` (gotowe: „Rodzaje ochrony kart” ze schematami SVG, „Rodzaje sleeves’ów”, „Sprzedaż kart: wycena i wysyłka”; style `.kw*` w `features.css`) |
+| `84-home.js` | zakładka „Start” (strona główna, `#/start`): hero z CTA konta, `homeDemoEl()` — zapętlona animacja partii pokazowej, kafelki funkcji (`goTab`), 3 kroki, najdroższe karty dnia (z `MK`) |
+| `85-game-core.js` | AFTERLIFE — silnik zasad (gosolo.pl): stan `G`, `gNew`, tura (`gStartTurn`/`gEndTurn`, fixer, 7 gigów, dogrywka), zasoby (Eddies, legendy), `gPlay`/`gSell`/`gCall`/`gSolo`, atak/blok/walka/kradzież gigów, bot `gBotTurn`; karty z `data/game-cards.json` |
+| `86-game-cards.js` | AFTERLIFE — efekty kart `GC[slug]` (haki: play, attack, call, spend, defeated, aura, cost…); karta bez wpisu gra samą siłą i słowami kluczowymi |
+| `87-game-ui.js` | AFTERLIFE — lobby (bot/znajomy/ranking), talie startowe i edytor, sklep ED, nagrody dzienne i zadania (`localStorage cp_game_v1`), stół, wybory gracza, tłumaczenie PL (`data/game-pl.json`, generuje `tools/game_pl.py`) |
 | `99-main.js` | START: `loadD`, `buildDB`, `restoreSettings`, pętla, `cloudBoot`, `window.__ready`; `?c=slug` otwiera szczegóły karty (1.91) |
 
 ## 4. Gdzie jest dana funkcja (najczęstsze)
