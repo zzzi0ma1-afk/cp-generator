@@ -31,7 +31,7 @@ const gName=u=>u.d.name+(u.d.sub?': '+u.d.sub:'');
 function gCred(o){const g=me(o).gigs;return g.length?g.reduce((s,x)=>s+x.v,0):null}
 const credCmp=(o)=>{const a=gCred(o),b=gCred(1-o);return (a==null?-1:a)-(b==null?-1:b)};
 function gPow(u,ctx){
-  let p=(u.d.pow||0)+u.gear.reduce((s,g)=>s+(g.d.pow||0),0)+u.mods.reduce((s,m)=>s+m.p,0);
+  ctx=ctx||{};let p=(u.d.pow||0)+u.gear.reduce((s,g)=>s+(g.d.pow||0),0)+u.mods.reduce((s,m)=>s+(m.fight&&!(ctx.fight&&ctx.vs&&ctx.vs.o!==u.o)?0:m.p),0);
   for(const pl of G.p)for(const x of gAllCards(pl.o)){const h=GC[x.d.slug];if(h&&h.aura)p+=h.aura(x,u,ctx||{})||0}
   const h=GC[u.d.slug];if(h&&h.selfPow)p+=h.selfPow(u,ctx||{})||0;
   return p;
@@ -42,15 +42,18 @@ const gAllCards=o=>{const p=me(o);return p.field.concat(p.legends.filter(l=>l.up
 const gUnits=o=>me(o).field;
 const gGigsN=o=>me(o).gigs.length;
 // ---------- zasoby ----------
-const gMoney=o=>me(o).eddies.filter(e=>!e.spent).length+me(o).legends.filter(l=>!l.spent&&(!l.up||l.d.sell)).length;
+const gMoney=o=>me(o).eddies.filter(e=>!e.spent).length+me(o).legends.filter(l=>!l.spent).length;   // oficjalny poradnik: odkrytą i zakrytą Legendę można zużyć za 1 €$
 function gPay(o,n){
   if(n<=0)return true;if(gMoney(o)<n)return false;const p=me(o);
   for(const e of p.eddies)if(n>0&&!e.spent){e.spent=true;n--}
   for(const l of p.legends.filter(l=>!l.up))if(n>0&&!l.spent){l.spent=true;n--}   // najpierw zakryte legendy
-  for(const l of p.legends)if(n>0&&!l.spent&&l.d.sell){l.spent=true;n--}
+  for(const l of p.legends.filter(l=>!(GC[l.d.slug]&&GC[l.d.slug].spend)))if(n>0&&!l.spent){l.spent=true;n--}   // potem odkryte bez zdolności {Spend}
+  for(const l of p.legends)if(n>0&&!l.spent){l.spent=true;n--}
   return true;
 }
-function gCost(o,c){let k=c.d.cost||0;const h=GC[c.d.slug];if(h&&h.cost)k=h.cost(o,c,k);for(const x of gAllCards(o)){const hh=GC[x.d.slug];if(hh&&hh.costMod)k=hh.costMod(o,c,k,x)}return Math.max(c.d.t==='U'||c.d.t==='P'||c.d.t==='G'?(h&&h.cost?1:0):0,k)}
+function gCost(o,c){const base=c.d.cost||0;let k=base;const h=GC[c.d.slug];if(h&&h.cost)k=h.cost(o,c,k);for(const x of gAllCards(o)){const hh=GC[x.d.slug];if(hh&&hh.costMod)k=hh.costMod(o,c,k,x)}
+  if(c.d.t==='P'&&me(o).progDisc)k-=me(o).progDisc;
+  return base>=1?Math.max(1,k):Math.max(0,k)}   // zniżki nigdy poniżej 1 €$
 function gDraw(o,n,quiet){const p=me(o);for(let i=0;i<n;i++){if(!p.deck.length){if(!quiet)gEnd(1-o,p.name+' nie ma kart w talii');return}p.hand.push(p.deck.pop())}if(!quiet&&n)gLog(p.name+' dobiera '+n+'.')}
 // ---------- wybory (człowiek: okno w UI, bot: heurystyka) ----------
 async function gChoose(o,opts,q,optional,score){
@@ -87,22 +90,24 @@ async function gGigUp(o,n,who,q){   // „Increase a Gig by up to n” — wybie
   const add=c.o===o?Math.min(n,c.g.s-c.g.v):0;c.g.v=Math.min(c.g.s,c.g.v+add);gLog('Gig d'+c.g.s+' → '+c.g.v+'.');
 }
 async function gGigDown(o,n){const all=G.p.flatMap(p=>p.gigs.map(g=>({g,o:p.o})));if(!all.length)return;
-  const c=await gChoose(o,all,'Który gig zmniejszyć (o '+n+')?',false,x=>x.o!==o?x.g.v:-50);if(!c)return;c.g.v=Math.max(1,c.g.v-n);gLog('Gig d'+c.g.s+' → '+c.g.v+'.')}
+  const c=await gChoose(o,all,'Który gig zmniejszyć (o '+n+')?',false,x=>x.o!==o?x.g.v:-50);if(!c)return;c.g.v=Math.max(1,c.g.v-n);gLog('Gig d'+c.g.s+' → '+c.g.v+'.');if(c.o!==o)await gigTouched(c.o)}
 async function gGigAdj(o,n){const all=G.p.flatMap(p=>p.gigs.map(g=>({g,o:p.o})));if(!all.length)return;
   const c=await gChoose(o,all,'Który gig zmienić o '+n+'?',false,x=>x.o===o?(x.g.s-x.g.v):x.g.v-1);if(!c)return;
-  const up=c.o===o;c.g.v=Math.max(1,Math.min(c.g.s,c.g.v+(up?n:-n)));gLog('Gig d'+c.g.s+' → '+c.g.v+'.')}
+  const up=c.o===o;c.g.v=Math.max(1,Math.min(c.g.s,c.g.v+(up?n:-n)));gLog('Gig d'+c.g.s+' → '+c.g.v+'.');if(c.o!==o)await gigTouched(c.o)}
 const gMin=g=>g.v===1,gMax=g=>g.v===g.s;
 const gPairs=o=>{const c={};me(o).gigs.forEach(g=>c[g.v]=(c[g.v]||0)+1);return Object.values(c).reduce((s,n)=>s+Math.floor(n/2),0)};
 const g8=o=>me(o).gigs.filter(g=>g.v>=8).length;
 async function gSteal(att,n){
   const o=att.o,r=riv(o);
   for(let i=0;i<n&&r.gigs.length;i++){
-    r.gigs.sort((a,b)=>b.v-a.v);let g=r.gigs[0];
+    const legal=r.gigs.filter(g=>gStealOk(att,g));if(!legal.length)break;
+    let g=await gChoose(o,legal,'Który gig ukraść?',false,x=>x.v*2+x.s/10);
     for(const x of gAllCards(1-o)){const h=GC[x.d.slug];if(h&&h.protect&&await h.protect(x,att,g)){g=null;break}}
     if(!g)continue;
-    r.gigs.splice(r.gigs.indexOf(g),1);me(o).gigs.push(g);me(o).stat.steals++;gLog(gName(att)+' kradnie gig d'+g.s+' ('+g.v+').');
+    r.gigs.splice(r.gigs.indexOf(g),1);me(o).gigs.push(g);me(o).stat.steals++;att.flags.acted=1;gLog(gName(att)+' kradnie gig d'+g.s+' ('+g.v+').');
     for(const x of gAllCards(o).concat([att])){const h=GC[x.d.slug];if(h&&h.onSteal)await h.onSteal(x,att,g)}
   }
+  gOverCheck();
 }
 // ---------- tura ----------
 async function gStartTurn(){
@@ -112,7 +117,8 @@ async function gStartTurn(){
   for(const pl of G.p)pl.field.forEach(u=>{if(u.flags.cantAtt===o)delete u.flags.cantAtt;if(u.flags.noReadyBy===o)delete u.flags.noReadyBy;if(u.flags.mustAtt&&u.flags.mustAtt.by===o)delete u.flags.mustAtt});
   for(const x of gAllCards(o)){const h=GC[x.d.slug];if(h&&h.startTurn)await h.startTurn(x)}
   p.field.concat(p.legends).forEach(u=>{if(!u.flags.noReadyBy)u.spent=false;u.gear.forEach(g=>g.spent=false)});p.eddies.forEach(e=>e.spent=false);
-  p.sold=false;p.called=false;p.played={};p.solo=0;
+  p.sold=false;G.p.forEach(x=>{x.called=false;x.progDisc=0;x.soloDisc=0});p.played={};p.solo=0;
+  if(p.fang&&p.fang<G.turn)p.fang=0;if(p.westb&&p.westb<G.turn)p.westb=0;
   gLog('— Tura '+G.turn+': '+p.name+' —');
   if(!(G.turn===1))gDraw(o,1);else gDraw(o,1);
   if(G.win)return;
@@ -127,13 +133,16 @@ async function gStartTurn(){
 async function gEndTurn(){
   const o=G.act,p=me(o);
   for(const x of gAllCards(o)){const h=GC[x.d.slug];if(h&&h.endTurn&&!G.win)await h.endTurn(x)}
-  for(const pl of G.p)pl.field.concat(pl.legends).forEach(u=>{u.mods=u.mods.filter(m=>m.until!=='turn');u.lag=false;delete u.flags.turnBlk;delete u.flags.wonOnce;delete u.flags.adrTurn;delete u.flags.attReady});
+  for(const pl of G.p)for(const u of pl.field.slice())if(u.flags.psy&&u.flags.acted){delete u.flags.psy;await gDefeat(u,'Cyberpsychosis')}
+  for(const pl of G.p)pl.field.concat(pl.legends).forEach(u=>{u.mods=u.mods.filter(m=>m.until!=='turn');u.lag=false;['turnBlk','wonOnce','adrTurn','attReady','lagUnits','acted','psy','spentOnce','firstSteal','gorilla'].forEach(k=>delete u.flags[k]);if(u.o===o&&u.flags.must&&u.flags.must<G.turn)delete u.flags.must});
+  me(o).turnFlags={};
   if(G.pend){for(const f of G.pend)await f();G.pend=null}
-  if(!G.over&&!me(0).fixer.length&&!me(1).fixer.length){G.emptyRuns++;if(G.emptyRuns>=2){G.over=true;gLog('DOGRYWKA: pierwszy z 7 gigami wygrywa od razu.')}}
-  if(G.over){G.overN++;for(const pl of G.p)if(pl.gigs.length>=7)return gEnd(pl.o,'7 gigów w dogrywce');
-    if(G.overN>=12){const a=me(0).gigs.length,b=me(1).gigs.length;return gEnd(a===b?-1:a>b?0:1,'koniec dogrywki — więcej gigów')}}
+  if(!G.over&&G.turn>=14){G.over=true;gLog('DOGRYWKA (po 7. turze obu graczy): kto pierwszy ma 7 gigów, wygrywa od razu.')}
+  if(G.over){G.overN++;gOverCheck();if(G.win)return;
+    if(G.overN>=60){const a=me(0).gigs.length,b=me(1).gigs.length;return gEnd(a===b?-1:a>b?0:1,'limit dogrywki — więcej gigów')}}
   G.act=1-o;
 }
+function gOverCheck(){if(!G.over||G.win)return;const w=G.p.filter(p=>p.gigs.length>=7);if(w.length===2)gEnd(-1,'obaj gracze mają 7 gigów');else if(w.length)gEnd(w[0].o,'7 gigów w dogrywce')}
 function gEnd(o,why){if(G.win)return;G.win={o,why};gLog(o<0?'Remis ('+why+').':'Wygrywa '+G.p[o].name+' — '+why+'.');if(G.onEnd)G.onEnd(G.win)}
 // ---------- akcje gracza ----------
 function gCanPlay(o,c){
@@ -144,7 +153,8 @@ function gCanPlay(o,c){
 async function gPlay(o,c,free){
   const p=me(o),d=c.d;if(!free&&!gPay(o,gCost(o,c)))return false;
   const i=p.hand.indexOf(c);if(i>=0)p.hand.splice(i,1);else{const j=p.trash.indexOf(c);if(j>=0)p.trash.splice(j,1)}
-  p.played[d.t]=(p.played[d.t]||0)+1;
+  p.played[d.t]=(p.played[d.t]||0)+1;if(d.t==='G'&&d.cls.includes('CYBERWARE'))p.played.cyber=1;if(d.t==='P')p.progDisc=0;
+  for(const x of gAllCards(o)){const hh=GC[x.d.slug];if(hh&&hh.onPlayCard&&x!==c)await hh.onPlayCard(x,c)}
   gLog(p.name+' zagrywa '+gName(c)+'.');
   const h=GC[d.slug];
   if(d.t==='U'){c.lag=true;c.spent=false;p.field.push(c);p.stat.units++;if(gHas(c,'adren'))c.flags.adrTurn=1;
@@ -161,13 +171,12 @@ async function gPlay(o,c,free){
 }
 function gCanSell(o,c){return G.act===o&&!me(o).sold&&c.d.sell}
 function gSell(o,c){const p=me(o);p.hand.splice(p.hand.indexOf(c),1);p.eddies.push({spent:false,c});p.sold=true;gLog(p.name+' sprzedaje kartę (+1 €$).')}
-const gCanCall=o=>G.act===o&&!me(o).called&&me(o).legends.some(l=>!l.up)&&gMoney(o)>=1;
-async function gCall(o,free){
+const gFreeCall=o=>G.act===o&&gAllCards(o).some(x=>GC[x.d.slug]&&GC[x.d.slug].freeCall);
+const gCanCall=(o,react)=>(react||G.act===o)&&!me(o).called&&me(o).legends.some(l=>!l.up)&&(gMoney(o)>=1||gFreeCall(o));
+async function gCall(o,free,pick){
   const p=me(o),down=p.legends.filter(l=>!l.up);if(!down.length||p.called)return false;
-  if(!free){
-    // płacimy najpierw Eddies, potem inne zakryte legendy niż ta, którą odkryjemy
-    if(!gPay(o,1))return false}
-  const l=down[Math.floor(Math.random()*down.length)];l.up=true;p.called=true;gLog(p.name+' przywołuje legendę: '+gName(l)+'.');
+  if(!free&&!gFreeCall(o)){if(!gPay(o,1))return false}
+  const l=pick&&down.includes(pick)?pick:down[Math.floor(Math.random()*down.length)];   // losowo, bez podglądanial.up=true;p.called=true;gLog(p.name+' przywołuje legendę: '+gName(l)+'.');
   const h=GC[l.d.slug];if(h&&h.call)await h.call(o,l);return true;
 }
 const gCanSolo=(o,l)=>G.act===o&&l.up&&l.d.kw.solo&&l.d.cost!=null&&me(o).legends.includes(l)&&gMoney(o)>=gSoloCost(o,l);
@@ -178,18 +187,21 @@ async function gSolo(o,l){
 }
 function gCanAttack(u){
   if(G.win||G.act!==u.o||u.spent||!me(u.o).field.includes(u))return false;
-  if(u.lag&&!u.flags.adrTurn&&!u.solo&&!(GC[u.d.slug]&&GC[u.d.slug].canAttackLag&&GC[u.d.slug].canAttackLag(u)))return false;
+  if(u.lag&&!gAdrNow(u)&&!u.solo&&!u.flags.lagUnits&&!(GC[u.d.slug]&&GC[u.d.slug].canAttackLag&&GC[u.d.slug].canAttackLag(u))&&!(GC[u.d.slug]&&GC[u.d.slug].gigLag&&GC[u.d.slug].gigLag(u)))return false;
   if(u.flags.cantAtt!=null)return false;const h=GC[u.d.slug];if(h&&h.noAttack&&h.noAttack(u))return false;
   for(const x of gAllCards(1-u.o)){const hh=GC[x.d.slug];if(hh&&hh.rivalNoAttack&&hh.rivalNoAttack(x,u))return false}
   return gTargets(u).length>0;
 }
+const gAdrNow=u=>!!u.flags.adrTurn||u.gear.some(g=>GC[g.d.slug]&&GC[g.d.slug].adrIf&&GC[g.d.slug].adrIf(u));
+function gStealOk(att,g){const r=riv(att.o),pw=gPow(att,{att:1});if(r.fang&&g.v>pw)return false;if(r.westb&&att.d.t==='L'&&g.v<pw)return false;return true}
+async function gSpentHook(u){for(const x of gAllCards(u.o)){const h=GC[x.d.slug];if(h&&h.onAnySpent)await h.onAnySpent(x,u)}}
 function gTargets(u){
   const o=u.o,h=GC[u.d.slug],t=gUnits(1-o).filter(x=>x.spent||u.flags.attReady||(h&&h.attReady&&h.attReady(u,x)));
-  const onlyU=(h&&h.onlyUnits)||(u.lag&&!u.flags.adrTurn&&!u.solo&&!(h&&h.gigLag&&h.gigLag(u)));
+  const onlyU=(h&&h.onlyUnits)||(u.lag&&!gAdrNow(u)&&!u.solo&&!(h&&h.gigLag&&h.gigLag(u)));
   return onlyU||!riv(o).gigs.length?t:t.concat(['gigs']);
 }
 async function gAttack(u,tgt){
-  const o=u.o;u.spent=true;gLog(gName(u)+' atakuje '+(tgt==='gigs'?'strefę gigów':gName(tgt))+'.');
+  const o=u.o;u.spent=true;await gSpentHook(u);gLog(gName(u)+' atakuje '+(tgt==='gigs'?'strefę gigów':gName(tgt))+'.');
   const h=GC[u.d.slug];if(h&&h.attack)await h.attack(o,u,tgt);
   for(const x of gAllCards(o)){const hh=GC[x.d.slug];if(hh&&hh.onAttack&&x!==u)await hh.onAttack(x,u)}
   for(const g of u.gear){const hh=GC[g.d.slug];if(hh&&hh.attack)await hh.attack(o,u,tgt)}
@@ -201,7 +213,7 @@ async function gAttack(u,tgt){
   let redirected=false;
   if(blk.length){
     const b=await gChoose(1-o,blk,'Zablokować atak '+gName(u)+' (siła '+gPow(u,{att:1})+')?',true,x=>{const ap=gPow(u,{att:1}),bp=gPow(x);return tgt==='gigs'?(bp>ap?5:bp===ap?2:(riv(1-o).gigs.length>=5?1:-1)):(bp>=ap?3:-1)});
-    if(b){b.spent=true;tgt=b;redirected=true;gLog(gName(b)+' blokuje!');const hb=GC[b.d.slug];if(hb&&hb.onBlock)await hb.onBlock(1-o,b);for(const x of gAllCards(1-o)){const hh=GC[x.d.slug];if(hh&&hh.onFriendBlock&&x!==b)await hh.onFriendBlock(x,b)}}
+    if(b){b.spent=true;await gSpentHook(b);tgt=b;redirected=true;gLog(gName(b)+' blokuje!');const hb=GC[b.d.slug];if(hb&&hb.onBlock)await hb.onBlock(1-o,b);for(const x of gAllCards(1-o)){const hh=GC[x.d.slug];if(hh&&hh.onFriendBlock&&x!==b)await hh.onFriendBlock(x,b)}}
   }
   if(G.ui&&G.ui.reaction&&!G.p[1-o].bot)await G.ui.reaction(1-o,u);   // szybkie programy obrońcy
   else if(G.p[1-o].bot)await gBotReact(1-o,u);
@@ -215,7 +227,7 @@ async function gFight(a,b){
   const ha=GC[a.d.slug],hb=GC[b.d.slug];
   let aw=pa>pb,bw=pb>pa,tie=pa===pb;
   if(ha&&ha.winsVs&&ha.winsVs(a,b)){aw=true;bw=false;tie=false}if(hb&&hb.winsVs&&hb.winsVs(b,a)){bw=true;aw=false;tie=false}
-  gLog('Walka: '+gName(a)+' ('+pa+') vs '+gName(b)+' ('+pb+').');
+  gLog('Walka: '+gName(a)+' ('+pa+') vs '+gName(b)+' ('+pb+').');a.flags.acted=1;b.flags.acted=1;
   const kill=[];if(bw||tie)if(!a.flags.noFightDeath&&pb>0)kill.push(a);if(aw||tie)if(!b.flags.noFightDeath&&pa>0&&!a.flags.noKill)kill.push(b);
   if(tie&&pa===0)kill.length=0;
   for(const u of kill)await gDefeat(u,'walka');
@@ -227,7 +239,9 @@ async function gFight(a,b){
 // ---------- bot ----------
 const gWait=ms=>new Promise(r=>setTimeout(r,G&&G.fast?0:ms));
 async function gBotReact(o,att){
-  const p=me(o);const q=p.hand.filter(c=>c.d.t==='P'&&c.d.kw.quick&&GC[c.d.slug]&&GC[c.d.slug].react&&gMoney(o)>=gCost(o,c));
+  const p=me(o);
+  if(gCanCall(o,true)&&gMoney(o)>=2&&Math.random()<.5)await gCall(o);
+  for(const u of gSpendables(o).filter(u=>GC[u.d.slug].spend.quick&&GC[u.d.slug].spend.react)){if(await GC[u.d.slug].spend.react(o,u,att,true)){await gUseSpend(o,u,att);break}}const q=p.hand.filter(c=>c.d.t==='P'&&c.d.kw.quick&&GC[c.d.slug]&&GC[c.d.slug].react&&gMoney(o)>=gCost(o,c));
   for(const c of q){if(await GC[c.d.slug].react(o,c,att,true)){gPay(o,gCost(o,c));p.hand.splice(p.hand.indexOf(c),1);gLog(p.name+' reaguje: '+gName(c)+'.');await GC[c.d.slug].react(o,c,att,false);p.trash.push(c);break}}
 }
 async function gBotTurn(o){
@@ -248,6 +262,7 @@ async function gBotTurn(o){
   // 4) ataki: korzystne walki, potem strefa gigów
   for(let k=0;k<12&&!G.win;k++){
     const us=p.field.filter(gCanAttack);if(!us.length)break;let best=null,bv=0;
+    const must=us.find(u=>u.flags.must);if(must){await gAttack(must,gTargets(must).sort((x,y)=>(x==='gigs'?1:0)-(y==='gigs'?1:0))[0]);await step();continue}
     for(const u of us)for(const t of gTargets(u)){
       const ap=gPow(u,{att:1});let v;
       if(t==='gigs'){const blk=gUnits(1-o).filter(b=>!b.spent&&gHas(b,'blocker'));const bp=blk.length?Math.max(...blk.map(b=>gPow(b))):-1;v=ap<=0?-1:(bp>=ap?(lvl>2?-1:1):4+Math.floor(ap/10)*3)}

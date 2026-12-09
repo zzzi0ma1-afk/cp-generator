@@ -109,3 +109,11 @@
 .gcls{font-size:11px;letter-spacing:.1em;color:var(--gc)}
 .gend h2{font-size:38px;color:var(--y);margin:6px 0}
 @media(max-width:640px){.gmodes{grid-template-columns:1fr}.gprev{grid-template-columns:1fr}.gcard{width:58px}.ghand .gcard{width:66px}.glegs .gcard{width:44px}}
+
+/* 2.37 */
+.grep{margin-left:auto;color:var(--red)!important;opacity:1!important}
+.gwallet .grep{margin-left:0}
+.grepbox{max-width:520px!important;text-align:left!important}.grepbox select,.grepbox input[type=text],.grepbox textarea{width:100%;margin:6px 0;box-sizing:border-box}
+.grepbox .gnav button{font-size:12px}
+.grr p{flex-basis:100%;margin:4px 0}.grr pre{white-space:pre-wrap;font-size:11px;max-height:200px;overflow:auto}
+.gwel{max-width:480px!important}

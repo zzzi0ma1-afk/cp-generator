@@ -1,5 +1,5 @@
 rules_version = '2';
-// CP Generator — reguły Firestore (2.12). Wklej całość w Firebase → Firestore Database → Rules → Publish.
+// CP Generator — reguły Firestore (2.37). Wklej całość w Firebase → Firestore Database → Rules → Publish.
 // Właściciel: UID z listy (Konto → Ustawienia konta → „Twój UID”) ALBO zweryfikowany e-mail o podanym skrócie SHA-256.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -31,6 +31,17 @@ service cloud.firestore {
         && key == key.lower() && key.size() >= 2 && key.size() <= 24
         && (!reserved(key) || isOwner());
       allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow update: if false;
+    }
+
+    // 2.37: zgłoszenia z gry Afterlife (karta / błąd / gracz) — wysyła zalogowany, czyta i usuwa tylko właściciel strony
+    match /reports/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.txt is string && request.resource.data.txt.size() <= 1500
+        && request.resource.data.log is string && request.resource.data.log.size() <= 6000
+        && request.resource.data.k in ['card', 'bug', 'player'];
+      allow read, delete: if isOwner();
       allow update: if false;
     }
 

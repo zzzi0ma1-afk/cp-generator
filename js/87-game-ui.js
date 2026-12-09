@@ -4,8 +4,9 @@ let GSV=(()=>{try{return JSON.parse(localStorage.getItem(GS_KEY))||{}}catch(e){r
 GSV.ed=GSV.ed??150;GSV.decks=GSV.decks||[];GSV.stats=GSV.stats||{w:0,l:0};GSV.own=GSV.own||{};GSV.tr=GSV.tr??true;GSV.lvl=GSV.lvl||2;
 const gsSave=()=>{try{localStorage.setItem(GS_KEY,JSON.stringify(GSV))}catch(e){}};
 const today=()=>new Date().toISOString().slice(0,10);
-let GPL=null;   // tłumaczenia PL
-async function gLoadPL(){if(GPL)return GPL;try{GPL=await (await fetch('data/game-pl.json?v='+(window.APP_VER||''))).json()}catch(e){GPL={}}return GPL}
+let GPL=null,GDECKS=[];   // tłumaczenia PL, talie oficjalne i turniejowe (data/game-decks.json)
+async function gLoadPL(){if(!GDECKS.length)try{GDECKS=await (await fetch('data/game-decks.json?v='+(window.APP_VER||''))).json()}catch(e){}
+  if(GPL)return GPL;try{GPL=await (await fetch('data/game-pl.json?v='+(window.APP_VER||''))).json()}catch(e){GPL={}}return GPL}
 const COLN={R:'Czerwona',Y:'Żółta',G:'Zielona',B:'Niebieska'},TYPN={L:'Legenda',U:'Jednostka',P:'Program',G:'Gear'};
 const gText=d=>(GSV.tr&&GPL&&GPL[d.slug])||d.text;
 const gFmt=t=>String(t||'').split('\n').map(l=>l.replace(/\{([^}]+)\}/g,'⟦$1⟧'));
@@ -19,10 +20,10 @@ function gStarter(col){
   const cards=[];for(const d of pool)for(let i=0;i<((d.cost||0)<=4?3:2);i++)cards.push(d.slug);
   while(cards.length>50)cards.splice(cards.length-1,1);
   for(let i=0;cards.length<40&&i<99;i++)cards.push(pool[i%pool.length].slug);
-  return{name:'Startowa — '+COLN[col],legends:leg.map(d=>d.slug),cards,col,starter:true};
+  return{name:'Szybka talia — '+COLN[col],legends:leg.map(d=>d.slug),cards,col,starter:true,auto:true};
 }
 function gDeckCheck(dk){
-  const err=[];if(dk.legends.length!==3)err.push('potrzebne 3 legendy');
+  const err=[];if(dk.legends.length!==3)err.push('potrzebne 3 legendy');if(dk.demo)return err;   // talie startowe (demo) mają 27 kart
   if(new Set(dk.legends.map(s=>GDATA[s].name)).size!==dk.legends.length)err.push('legendy muszą mieć różne imiona');
   if(dk.cards.length<40||dk.cards.length>50)err.push('talia: 40–50 kart (masz '+dk.cards.length+')');
   const cnt={};dk.cards.forEach(s=>cnt[s]=(cnt[s]||0)+1);if(Object.values(cnt).some(n=>n>3))err.push('maks. 3 kopie karty');
@@ -30,7 +31,7 @@ function gDeckCheck(dk){
   const bad=[...new Set(dk.cards)].filter(s=>(GDATA[s].ram||0)>(lim[GDATA[s].col]||0));if(bad.length)err.push(bad.length+' kart przekracza RAM legend w swoim kolorze');
   return err;
 }
-const gDecks=()=>['R','Y','G','B'].map(gStarter).concat(GSV.decks);
+const gDecks=()=>GDECKS.map(d=>({...d,name:(d.demo?'⭐ ':d.top?'🏆 ':'')+d.name,starter:true})).concat(['R','Y','G','B'].map(gStarter),GSV.decks);
 // ---------- nagrody: dzienne wejście + zadania ----------
 const QUESTS=[['win','Wygraj partię',1,60],['play','Zagraj 8 jednostek',8,40],['steal','Ukradnij 4 gigi',4,40],['games','Rozegraj 2 partie',2,30],['call','Przywołaj 3 legendy',3,30]];
 function gDaily(){
@@ -59,10 +60,12 @@ async function renderGame(){
     el('div',{class:'gwallet'},el('span',{class:'ged',text:GSV.ed+' ED'}),el('label',{class:'gtr'},(()=>{const c=el('input',{type:'checkbox'});c.checked=GSV.tr;c.onchange=()=>{GSV.tr=c.checked;gsSave()};return c})(),' Tłumacz karty (PL)')));
   GEL.append(top);
   if(bonus)GEL.append(el('div',{class:'gbonus',text:'Nagroda za codzienne wejście: +'+bonus.r+' ED (seria: '+bonus.s+' '+(bonus.s===1?'dzień':'dni')+')'}));
-  const nav=el('div',{class:'gnav'});[['menu','Graj'],['decks','Talie'],['shop','Sklep'],['quests','Zadania'],['rules','Zasady']].forEach(([k,t])=>nav.append(el('button',{type:'button',class:GV.scr===k?'on':'',text:t,onclick:()=>{GV.scr=k;renderGame()}})));
-  GEL.append(nav);
+  const tabs=[['menu','Graj'],['decks','Talie'],['shop','Sklep'],['quests','Zadania'],['rules','Zasady']];if(typeof IS_OWNER!=='undefined'&&IS_OWNER)tabs.push(['reports','Zgłoszenia']);
+  const nav=el('div',{class:'gnav'});tabs.forEach(([k,t])=>nav.append(el('button',{type:'button',class:GV.scr===k?'on':'',text:t,onclick:()=>{GV.scr=k;renderGame()}})));
+  nav.append(el('button',{type:'button',class:'grep',text:'⚑ Zgłoś',onclick:()=>gReport()}));GEL.append(nav);
   const body=el('div',{class:'gbody'});GEL.append(body);
-  ({menu:gMenu,decks:gDecksView,shop:gShop,quests:gQuests,rules:gRules}[GV.scr]||gMenu)(body);
+  ({menu:gMenu,decks:gDecksView,shop:gShop,quests:gQuests,rules:gRules,reports:gReports}[GV.scr]||gMenu)(body);
+  if(!GSV.welcome)gWelcome();
 }
 function gMenu(b){
   const decks=gDecks();GV.deck=Math.min(GV.deck||0,decks.length-1);
@@ -105,10 +108,10 @@ function gRules(b){
   b.append(el('p',{class:'tl'},'Pełne zasady po polsku: ',el('a',{href:'https://gosolo.pl/zasady/',target:'_blank',rel:'noopener',text:'gosolo.pl/zasady'})));
 }
 function gDecksView(b){
-  b.append(el('h3',{text:'Talie'}),el('p',{class:'tl',text:'Talie startowe są gotowe w 4 kolorach. Własną talię zbudujesz z dowolnych kart (na start wszystkie odblokowane).'}));
+  b.append(el('h3',{text:'Talie'}),el('p',{class:'tl',text:'⭐ oficjalne talie startowe (demo, 30 kart) · 🏆 zwycięskie talie z turniejów Night City Showdown (listopad 2026) · szybkie talie w 4 kolorach · Twoje talie. Każdą możesz skopiować i edytować.'}));
   gDecks().forEach((d,i)=>{const err=gDeckCheck(d);b.append(el('div',{class:'gq'},el('span',{text:d.name}),el('span',{class:'tl',text:d.cards.length+' kart · '+d.legends.map(s=>GDATA[s].name).join(', ')}),
     el('span',{class:err.length?'neg':'pos',text:err.length?'⚠ '+err[0]:'✓ poprawna'}),
-    d.starter?el('button',{type:'button',class:'mini',text:'Kopiuj i edytuj',onclick:()=>{GSV.decks.push({...d,name:d.name.replace('Startowa','Moja'),starter:false,cards:d.cards.slice(),legends:d.legends.slice()});gsSave();GV.edit=GSV.decks.length-1;gDeckEdit()}}):
+    d.starter?el('button',{type:'button',class:'mini',text:'Kopiuj i edytuj',onclick:()=>{GSV.decks.push({...d,name:'Moja — '+d.name.replace(/^[⭐🏆] /,''),starter:false,top:0,demo:0,cards:d.cards.slice(),legends:d.legends.slice()});gsSave();GV.edit=GSV.decks.length-1;gDeckEdit()}}):
       el('button',{type:'button',class:'mini',text:'Edytuj',onclick:()=>{GV.edit=GSV.decks.indexOf(d);gDeckEdit()}})))});
   b.append(el('button',{type:'button',class:'primary',text:'+ Nowa talia',onclick:()=>{GSV.decks.push({name:'Nowa talia',legends:[],cards:[]});gsSave();GV.edit=GSV.decks.length-1;gDeckEdit()}}));
 }
@@ -152,9 +155,9 @@ function gPreview(d,u){
 let gEndResolve=null;
 async function gStart(deck){
   const decks=gDecks().filter(d=>!gDeckCheck(d).length&&d!==deck);
-  const bot=['R','Y','G','B'].map(gStarter)[Math.floor(Math.random()*4)];
-  const pname=(typeof SETT!=='undefined'&&SETT.acc&&SETT.acc.nick)||'Ty';
-  gNew({...deck,name:pname},{...bot,name:'Bot ('+bot.name.split('— ')[1]+')'},{lvl:GSVlvl()});
+  const pool=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length),bot=pool[Math.floor(Math.random()*pool.length)];
+  const pname=(()=>{try{return accGet().nick}catch(e){return ''}})()||'Ty';
+  gNew({...deck,name:pname},{...bot,name:'Bot · '+bot.name.replace(/^[⭐🏆] /,'').split(' — ')[0]},{lvl:GSVlvl()});
   G.p[1].bot=true;GV.scr='table';G.ui={choose:gUiChoose,reaction:gUiReaction};G.onUpd=gRender;G.onEnd=gOnEnd;gQuest('games',1);
   gRender();
   // mulligan
@@ -191,10 +194,18 @@ function gUiChoose(o,opts,q,optional){
   });
 }
 async function gUiReaction(o,att){
-  const q=me(o).hand.filter(c=>c.d.t==='P'&&c.d.kw.quick&&GC[c.d.slug]&&GC[c.d.slug].react&&gMoney(o)>=gCost(o,c));
-  if(!q.length)return;
-  const c=await gUiChoose(o,q,'Reakcja na atak '+gName(att)+': zagrać szybki program?',true);
-  if(c){gPay(o,gCost(o,c));me(o).hand.splice(me(o).hand.indexOf(c),1);gLog('Reakcja: '+gName(c)+'.');await GC[c.d.slug].react(o,c,att,false);me(o).trash.push(c)}
+  for(let k=0;k<6&&!G.win&&me(att.o).field.includes(att);k++){
+    const opts=[];
+    if(gCanCall(o,true))opts.push({label:'Przywołaj Legendę (1 €$)',v:'call'});
+    me(o).hand.filter(c=>c.d.t==='P'&&c.d.kw.quick&&GC[c.d.slug]&&GC[c.d.slug].react&&gMoney(o)>=gCost(o,c)).forEach(c=>opts.push({label:'QUICK: '+gName(c)+' ('+gCost(o,c)+' €$)',v:c}));
+    gSpendables(o).filter(u=>GC[u.d.slug].spend.quick).forEach(u=>opts.push({label:'QUICK {Spend}: '+gName(u),v:{sp:u}}));
+    if(!opts.length)return;gRender();
+    const c=await gUiChoose(o,opts,'Reakcja na atak '+gName(att)+' (siła '+gPow(att,{att:1})+')',true);
+    if(!c)return;
+    if(c==='call')await gCall(o);
+    else if(c.sp)await gUseSpend(o,c.sp,att);
+    else{gPay(o,gCost(o,c));me(o).hand.splice(me(o).hand.indexOf(c),1);gLog('Reakcja: '+gName(c)+'.');await GC[c.d.slug].react(o,c,att,false);me(o).trash.push(c)}
+  }
 }
 async function gAct(f){if(G.busy||G.win)return;G.busy=true;try{await f()}catch(e){console.error(e)}G.busy=false;gRender()}
 function gMenuFor(u,items){
@@ -210,20 +221,68 @@ function gRender(){
     const info=el('div',{class:'ginfo'},el('b',{text:p.name+(G.act===o&&!G.win?' ◀':'')}),el('span',{text:'Gigi: '+p.gigs.length+'/7 · ☆ '+(gCred(o)??'–')}),el('span',{text:'€$ '+gMoney(o)}),el('span',{text:'Talia '+p.deck.length+' · Ręka '+p.hand.length}),el('span',{class:'tl',text:'Fixer: '+p.fixer.map(s=>'d'+s).join(' ')}),gigs);
     const leg=el('div',{class:'glegs'},...p.legends.map(l=>{const c=gCardEl(l,{back:!l.up});if(mine||l.up)c.onclick=()=>{if(!l.up)return;const it=[];if(mine&&my){if(gCanSolo(0,l))it.push(['GO SOLO ('+gSoloCost(0,l)+' €$)',()=>gAct(()=>gSolo(0,l))]);if(gSpendables(0).includes(l))it.push(['{Spend}: użyj zdolności',()=>gAct(()=>gUseSpend(0,l))])}gMenuFor(l,it)};if(l.spent)c.classList.add('spent');return c}),
       el('div',{class:'geds',title:'Eddies'},...p.eddies.map(e=>el('span',{class:'ged1'+(e.spent?' spent':''),text:'€$'}))));
-    const field=el('div',{class:'gfield'},...p.field.map(u=>{const c=gCardEl(u);c.onclick=()=>{const it=[];if(mine&&my){if(gCanAttack(u))it.push(['⚔ Atakuj',()=>gPickTarget(u)]);if(gSpendables(0).includes(u))it.push(['{Spend}: użyj zdolności',()=>gAct(()=>gUseSpend(0,u))])}gMenuFor(u,it)};return c}));
+    const field=el('div',{class:'gfield'},...p.field.map(u=>{const c=gCardEl(u);c.onclick=()=>{const it=[];if(mine&&my){if(gCanAttack(u))it.push(['⚔ Atakuj',()=>gPickTarget(u)]);if(gSpendables(0).includes(u))it.push(['{Spend}: użyj zdolności',()=>gAct(()=>gUseSpend(0,u))]);u.gear.filter(g=>gSpendables(0).includes(g)).forEach(g=>it.push(['{Spend} '+gName(g),()=>gAct(()=>gUseSpend(0,g))]))}gMenuFor(u,it)};return c}));
     return el('div',{class:'gside'+(mine?' me':' op')},mine?field:info,mine?leg:leg,mine?info:field);
   };
   const tbl=el('div',{class:'gtable'},side(1),el('div',{class:'gmid'},
     el('div',{class:'glog'},...G.log.slice(-6).map(t=>el('div',{text:t}))),
     el('div',{class:'gbtns'},
-      (()=>{const x=el('button',{type:'button',class:'mini',text:'Przywołaj legendę (1 €$)',onclick:()=>gAct(()=>gCall(0))});x.disabled=!(my&&gCanCall(0));return x})(),
-      (()=>{const x=el('button',{type:'button',class:'primary',text:G.win?'Koniec gry':G.act===0?'Koniec tury ▶':'Tura bota…',onclick:()=>{if(gEndResolve){const r=gEndResolve;gEndResolve=null;r()}}});x.disabled=!my;return x})(),
+      (()=>{const x=el('button',{type:'button',class:'mini',text:gFreeCall(0)?'Przywołaj legendę (za darmo)':'Przywołaj legendę (1 €$)',onclick:()=>gAct(()=>gCall(0))});x.disabled=!(my&&gCanCall(0));return x})(),
+      (()=>{const x=el('button',{type:'button',class:'primary',text:G.win?'Koniec gry':G.act===0?'Koniec tury ▶':'Tura bota…',onclick:()=>{const m=G.p[0].field.find(u=>u.flags.must&&gCanAttack(u));if(m)return alert(gName(m)+' musi zaatakować w tej turze.');if(gEndResolve){const r=gEndResolve;gEndResolve=null;r()}}});x.disabled=!my;return x})(),
       el('button',{type:'button',class:'mini',text:'Poddaj się',onclick:()=>{if(confirm('Poddać partię?'))gEnd(1,'poddanie')}}))),side(0));
   const hand=el('div',{class:'ghand'},...G.p[0].hand.map(c=>{const e=gCardEl(c);if(my&&gCanPlay(0,c))e.classList.add('can');
     e.onclick=()=>gMenuFor(c,my?[gCanPlay(0,c)?['Zagraj ('+gCost(0,c)+' €$)',()=>gAct(()=>gPlay(0,c))]:null,gCanSell(0,c)?['Sprzedaj (+1 €$)',()=>gAct(async()=>gSell(0,c))]:null]:[]);return e}));
-  GEL.append(el('div',{class:'ghead'},el('div',{class:'glogo'},el('b',{text:'AFTERLIFE'}),el('span',{text:'Tura '+G.turn})),el('label',{class:'gtr'},(()=>{const c=el('input',{type:'checkbox'});c.checked=GSV.tr;c.onchange=()=>{GSV.tr=c.checked;gsSave()};return c})(),' Tłumacz karty (PL)')),tbl,el('div',{class:'ghl tl',text:'Twoja ręka (kliknij kartę):'}),hand);
+  GEL.append(el('div',{class:'ghead'},el('div',{class:'glogo'},el('b',{text:'AFTERLIFE'}),el('span',{text:'Tura '+G.turn})),el('div',{class:'gwallet'},el('button',{type:'button',class:'mini grep',text:'⚑ Zgłoś',onclick:()=>gReport()}),el('label',{class:'gtr'},(()=>{const c=el('input',{type:'checkbox'});c.checked=GSV.tr;c.onchange=()=>{GSV.tr=c.checked;gsSave()};return c})(),' Tłumacz karty (PL)'))),tbl,el('div',{class:'ghl tl',text:'Twoja ręka (kliknij kartę):'}),hand);
 }
 async function gPickTarget(u){
   const t=await gUiChoose(0,gTargets(u),'Cel ataku '+gName(u)+' (siła '+gPow(u,{att:1})+')',true);
   if(t)gAct(()=>gAttack(u,t));
+}
+
+// ---------- pierwsze wejście: polecane talie startowe ----------
+function gWelcome(){
+  const st=gDecks().filter(d=>d.demo);if(!st.length)return;
+  const ov=el('div',{class:'artov gov'}),box=el('div',{class:'artbox gwel'},el('h3',{text:'Witaj w Afterlife!'}),
+    el('p',{text:'Na start polecamy jedną z dwóch oficjalnych talii startowych — są krótsze (30 kart) i łatwe do ogarnięcia:'}),
+    ...st.map(d=>el('button',{type:'button',class:'primary gmb',text:'▶ Zagraj talią '+d.name.replace(/^⭐ /,''),onclick:()=>{GSV.welcome=1;gsSave();ov.remove();gStart(d)}})),
+    el('button',{type:'button',class:'mini',text:'Najpierw przeczytam zasady',onclick:()=>{GSV.welcome=1;gsSave();ov.remove();GV.scr='rules';renderGame()}}),
+    el('button',{type:'button',class:'mini',text:'Zamknij',onclick:()=>{GSV.welcome=1;gsSave();ov.remove()}}));
+  ov.append(box);document.body.append(ov);
+}
+// ---------- zgłoszenia: karta / błąd / gracz → Firestore reports ----------
+function gReport(pre){
+  const ov=el('div',{class:'artov gov'}),box=el('div',{class:'artbox grepbox'},el('h3',{text:'⚑ Zgłoś'}));
+  const kinds=[['card','Kartę (działa inaczej niż powinna)'],['bug','Błąd w grze'],['player','Gracza']];
+  let kind=pre||'card';const seg=el('div',{class:'gnav'});const body=el('div',{});
+  const cardSel=el('select');[...Object.values(GDATA||{})].filter(d=>d.text).sort((a,b)=>a.name.localeCompare(b.name)).forEach(d=>cardSel.append(el('option',{value:d.slug,text:d.name+(d.sub?': '+d.sub:'')})));
+  const nick=el('input',{type:'text',maxlength:'40',placeholder:'Nick gracza'});
+  const txt=el('textarea',{rows:'5',maxlength:'1500',placeholder:'Co się stało i co powinno się stać?'});
+  const withLog=el('input',{type:'checkbox'});withLog.checked=!!G;
+  const draw=()=>{seg.textContent='';kinds.forEach(([k,t])=>seg.append(el('button',{type:'button',class:kind===k?'on':'',text:t,onclick:()=>{kind=k;draw()}})));
+    body.textContent='';if(kind==='card')body.append(el('label',{class:'tl',text:'Karta:'}),cardSel);if(kind==='player')body.append(el('label',{class:'tl',text:'Gracz:'}),nick);
+    body.append(txt);if(G)body.append(el('label',{class:'gtr'},withLog,' Dołącz dziennik ostatnich ruchów'))};
+  draw();
+  const msg=el('p',{class:'tl'});
+  const send=async()=>{
+    if(txt.value.trim().length<5)return msg.textContent='Opisz problem (min. 5 znaków).';
+    const r={k:kind,txt:txt.value.trim().slice(0,1500),t:Date.now(),v:window.APP_VER||'',card:kind==='card'?cardSel.value:'',who:kind==='player'?nick.value.trim().slice(0,40):'',
+      log:withLog.checked&&G?G.log.slice(-40).join('\n').slice(0,6000):'',nick:(()=>{try{return accGet().nick||''}catch(e){return ''}})()};
+    if(!(typeof CL!=='undefined'&&CL.user&&CL.db)){try{await navigator.clipboard.writeText(JSON.stringify(r,null,1))}catch(e){}
+      return msg.textContent='Zaloguj się (☁ Konto), aby wysłać zgłoszenie. Treść skopiowałem do schowka.'}
+    try{await CL.db.collection('reports').add({...r,uid:CL.user.uid});msg.textContent='Dzięki! Zgłoszenie wysłane.';setTimeout(()=>ov.remove(),1200)}
+    catch(e){msg.textContent='Nie udało się wysłać ('+(e.code||e.message)+').'}
+  };
+  box.append(seg,body,msg,el('button',{type:'button',class:'primary',text:'Wyślij',onclick:send}),el('button',{type:'button',class:'mini',text:'Anuluj',onclick:()=>ov.remove()}));
+  ov.onclick=e=>{if(e.target===ov)ov.remove()};ov.append(box);document.body.append(ov);
+}
+async function gReports(b){
+  b.append(el('h3',{text:'Zgłoszenia graczy'}));
+  if(!(typeof CL!=='undefined'&&CL.db))return b.append(el('p',{class:'tl',text:'Zaloguj się.'}));
+  try{const q=await CL.db.collection('reports').orderBy('t','desc').limit(100).get();if(q.empty)b.append(el('p',{class:'tl',text:'Brak zgłoszeń.'}));
+    q.forEach(d=>{const r=d.data(),c=r.card&&GDATA[r.card];const box=el('div',{class:'gq grr'},
+      el('b',{text:({card:'Karta',bug:'Błąd',player:'Gracz'}[r.k]||r.k)+(c?': '+c.name+(c.sub?': '+c.sub:''):'')+(r.who?': '+r.who:'')}),
+      el('span',{class:'tl',text:new Date(r.t).toLocaleString('pl-PL')+' · '+(r.nick||r.uid||'?')+' · v'+r.v}),
+      el('p',{text:r.txt}),r.log?el('details',{},el('summary',{text:'Dziennik'}),el('pre',{text:r.log})):null,
+      el('button',{type:'button',class:'mini',text:'Usuń',onclick:async()=>{await d.ref.delete();box.remove()}}));b.append(box)})}
+  catch(e){b.append(el('p',{class:'neg',text:'Błąd odczytu ('+(e.code||e.message)+'). Dodaj w Firebase regułę dla reports — patrz docs/firestore.rules.'}))}
 }
