@@ -1,4 +1,4 @@
-# CO-GDZIE — główna dokumentacja techniczna (wersja 2.38)
+# CO-GDZIE — główna dokumentacja techniczna (wersja 2.39)
 
 > Przeczytałeś już `START-HERE.md`? Tu jest mapa projektu. Szukaj Ctrl+F po słowie (np. „wykres”, „cena”, `renderBest`). Dokładne numery linii wszystkich funkcji: `docs/INDEKS.md` (generowany: `python3 tools/make_index.py`). Historia zmian: `docs/CHANGELOG.md`.
 
@@ -77,7 +77,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `85-game-core.js` | AFTERLIFE — silnik zasad (gosolo.pl): stan `G`, `gNew`, tura (`gStartTurn`/`gEndTurn`, fixer, 7 gigów, dogrywka), zasoby (Eddies, legendy), `gPlay`/`gSell`/`gCall`/`gSolo`, atak/blok/walka/kradzież gigów, bot `gBotTurn`; karty z `data/game-cards.json` |
 | `86-game-cards.js` | AFTERLIFE — efekty kart `GC[slug]` (haki: play, attack, call, spend, defeated, aura, cost…); karta bez wpisu gra samą siłą i słowami kluczowymi |
 | `87-game-ui.js` | AFTERLIFE — lobby (bot/znajomy/ranking), talie startowe i edytor, sklep ED, nagrody dzienne i zadania (`localStorage cp_game_v1`), stół, wybory gracza, tłumaczenie PL (`data/game-pl.json`, generuje `tools/game_pl.py`), talie oficjalne/turniejowe (`data/game-decks.json`, generuje `tools/game_decks.py`), powitanie z polecanymi starterami (`gWelcome`), zgłoszenia `gReport` → Firestore `reports` i lista dla właściciela `gReports` |
-| `88-game-table.js` | AFTERLIFE — stół (nadpisuje UI partii): `gRender` (mata: fixer/pole/Legendy/Eddies/talia/trash, paski gigów), `gK` karta, `gFace` skan + nakładka PL (`gTrOver`), `gZoom` podgląd, wachlarz `gFan` + przeciąganie, dymki `gBubble`, wybór na planszy `gUiChoose`/`gPick`/`gBanner`, płacenie `gUiPay`, `gAnnounce`, `gMulligan`, `gStart`, maty `MATS` |
+| `88-game-table.js` | AFTERLIFE — stół (nadpisuje UI partii): `gRender` (mata: fixer/pole/Legendy/Eddies/talia/trash, paski gigów), `gK` karta, `gFace` skan + nakładka PL (`gTrOver`), `gZoom` podgląd, wachlarz `gFan` + przeciąganie, dymki `gBubble`, wybór na planszy `gUiChoose`/`gPick`/`gBanner`, płacenie `gUiPay`, `gAnnounce`, `gMulligan`, `gStart`, maty `MATS`; 2.39: okno gry `gWinOn`, animacje `gTurnBanner`/`gRollAnim`/`gFightAnim`/`gStealAnim`/FLIP `gFlipFirst`/`gFlipLast`, przeciąganie `gDragStart`, `gHint`, `gSnd`, `gTips`, `gArrow`, `gOnEnd` (XP), `gVsIntro`, `gLoop`, menu `gMenu`, `gDecksView`, kreator `gDeckEdit` |
 | `99-main.js` | START: `loadD`, `buildDB`, `restoreSettings`, pętla, `cloudBoot`, `window.__ready`; `?c=slug` otwiera szczegóły karty (1.91) |
 
 ## 4. Gdzie jest dana funkcja (najczęstsze)

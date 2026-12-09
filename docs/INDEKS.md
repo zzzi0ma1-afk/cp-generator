@@ -174,21 +174,21 @@ KW:5, kwObs:13, renderWiedza:14
 _STRONA GŁÓWNA („Start”): hero z zachętą do konta, pokazowa partia Afterlife (animacja), funkcje strony, 3 kroki, najdroższe karty._
 goTab:2, homeDemo:3, renderHome:4, homeTop:37, homeDemoEl:44, gShufH:73
 
-## js/85-game-core.js  (279 linii)
+## js/85-game-core.js  (283 linii)
 _AFTERLIFE — silnik gry Cyberpunk TCG (zasady wg gosolo.pl/pelne-zasady). Stan gry G, akcje graczy, walka, kradzież gigów, bot._
-GDATA:3, GKW:4, gLoad:5, gPlayable:12, G:13, gInst:14, DICE:15, gShuf:16, roll:17, gNew:18, me:27, gLog:28, gName:29, gCred:31, credCmp:32, gPow:33, gEff:39, gHas:40, gAllCards:41, gUnits:42, gGigsN:43, gMoney:45, gPay:46, gCost:55, gDraw:58, gChoose:60, uScore:65, gChooseRivalUnit:66, gChooseOwnUnit:67, gLeave:69, gDefeat:76, gBottom:86, gGigUp:88, gGigDown:93, gGigAdj:95, gMin:98, gPairs:99, g8:100, gSteal:101, gStartTurn:114, gEndTurn:134, gOverCheck:146, gEnd:147, gCanPlay:149, gPlay:154, gCanSell:174, gSell:175, gFreeCall:176, gCanCall:177, gCall:178, gCanSolo:186, gSoloCost:187, gSolo:188, gCanAttack:192, gAdrNow:199, gStealOk:200, gSpentHook:201, gTargets:202, gAttack:207, gFight:230, gWait:245, gBotReact:246, gBotTurn:252
+GDATA:3, GKW:4, gLoad:5, gPlayable:12, G:13, gInst:14, DICE:15, gShuf:16, roll:17, gNew:18, me:27, gLog:28, gName:29, gCred:31, credCmp:32, gPow:33, gEff:39, gHas:40, gAllCards:41, gUnits:42, gGigsN:43, gMoney:45, gPay:46, gCost:55, gDraw:58, gChoose:60, uScore:65, gChooseRivalUnit:66, gChooseOwnUnit:67, gLeave:69, gDefeat:76, gBottom:86, gGigUp:88, gGigDown:93, gGigAdj:95, gMin:98, gPairs:99, g8:100, gSteal:101, gStartTurn:115, gEndTurn:137, gOverCheck:149, gEnd:150, gCanPlay:152, gPlay:157, gCanSell:177, gSell:178, gFreeCall:179, gCanCall:180, gCall:181, gCanSolo:189, gSoloCost:190, gSolo:191, gCanAttack:195, gAdrNow:202, gStealOk:203, gSpentHook:204, gTargets:205, gAttack:210, gFight:233, gWait:249, gBotReact:250, gBotTurn:256
 
 ## js/86-game-cards.js  (181 linii)
 _AFTERLIFE — efekty kart (GC[slug]). Haki: play, attack, defeated, call, spend{cost,quick,fn,ok}, aura, selfPow, cost, costMod,_
 buff:4, discardR:5, discardMe:6, trashTop:7, toHandFrom:8, searchTop:9, defR:10, spendR:11, cmpCred:12, hasCls:13, oneOf:14, giveSpend:15, once:16, hostOf:17, yes:18, readyEddies:19, gigTouched:20, GC:21, gSpendables:173, gUseSpend:180
 
-## js/87-game-ui.js  (230 linii)
+## js/87-game-ui.js  (231 linii)
 _AFTERLIFE — interfejs: lobby (graj z botem / ze znajomym / ranking), talie, sklep (ED), nagrody dzienne i zadania, stół do gry, tłumaczenie kart._
-GS_KEY:2, GSV:3, gsSave:5, today:6, GPL:7, gLoadPL:8, COLN:10, gText:11, gFmt:12, gTextEl:13, gStarter:15, gDeckCheck:25, gDecks:34, QUESTS:36, gDaily:37, gQuest:42, PACKS:44, gOpenPack:45, gSellVal:51, GV:53, renderGame:54, gMenu:70, gQuests:80, gShop:86, gPackShow:98, gRules:103, gDecksView:114, gDeckEdit:122, gArt:141, gCardEl:142, gPowSafe:150, gEndResolve:152, GSVlvl:153, gLoop:154, gOnEnd:163, gUiReaction:169, gWelcome:184, gReport:194, gReports:219
+GS_KEY:2, GSV:3, gsSave:5, today:6, GPL:7, gLoadPL:8, COLN:10, gText:11, gFmt:12, gTextEl:13, gStarter:15, gDeckCheck:25, gDecks:34, QUESTS:36, gDaily:37, gQuest:42, PACKS:44, gOpenPack:45, gSellVal:51, GV:53, renderGame:54, gMenu:71, gQuests:81, gShop:87, gPackShow:99, gRules:104, gDecksView:115, gDeckEdit:123, gArt:142, gCardEl:143, gPowSafe:151, gEndResolve:153, GSVlvl:154, gLoop:155, gOnEnd:164, gUiReaction:170, gWelcome:185, gReport:195, gReports:220
 
-## js/88-game-table.js  (198 linii)
+## js/88-game-table.js  (440 linii)
 _AFTERLIFE 2.38 — stół jak prawdziwa mata (fixer z lewej, pole, Legendy + Eddies pod polem, talia/trash z prawej, paski gigów przy krawędzi),_
-GT:4, MATS:5, gMat:10, GIMG:12, gImgUrl:13, gFace:19, gTrOver:25, gK:29, gZoom:44, gRender:51, gMatEl:69, gMidEl:95, gFan:104, gBubble:114, gHandMenu:121, gUnitMenu:125, gPreview:132, gPileShow:139, gToast:140, gOnBoard:142, gUiChoose:143, gPick:151, gBanner:152, gAutoPay:160, gUiPay:161, gPayToggle:166, gPayDone:167, gAnnounce:169, gStart:175, gMulligan:184, gAct:196, gPickTarget:197
+GT:4, MATS:5, gMat:10, GIMG:12, gImgUrl:13, gFace:19, gTrOver:25, gK:29, gZoom:45, gRender:52, gMatEl:71, gMidEl:98, gFan:108, gBubble:118, gHandMenu:125, gUnitMenu:129, gPreview:136, gPileShow:143, gToast:144, gOnBoard:146, gUiChoose:147, gPick:155, gBanner:156, gAutoPay:164, gUiPay:165, gPayToggle:170, gPayDone:171, gAnnounce:173, gStart:179, gMulligan:188, gAct:200, gPickTarget:201, gWinOn:204, gSleep:207, gFlipFirst:208, gFlipLast:209, gTurnBanner:222, gRollAnim:227, gFightAnim:233, gStealAnim:239, gSafe:246, gHint:249, GAC:257, gSnd:258, gOnEnd:267, gDragStart:284, gFloatAt:307, GMX:312, gArrow:314, gTip:330, gTips:335, gById:346, GLP:348, gMenu:352, gConfetti:372, gLoop:374, gVsIntro:385, gDecksView:394, gDeckEdit:408
 
 ## js/99-main.js  (45 linii)
 _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli, cloudBoot(), window.__ready. Ładowany ostatni._
