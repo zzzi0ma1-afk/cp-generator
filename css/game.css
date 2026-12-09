@@ -500,3 +500,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gsay small{display:block;color:#ff8a9c;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
 .gsay.out{opacity:0;transform:translateY(-6px)}
 .gdkst{font-size:10px;color:var(--y);opacity:.85;margin-top:2px}
+@media(max-width:640px){.gdw{display:none}}.gdw{font-style:normal}

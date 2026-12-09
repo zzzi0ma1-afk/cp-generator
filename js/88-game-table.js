@@ -98,7 +98,7 @@ function gMatEl(o){
 }
 function gMidEl(){
   const strip=o=>{const p=G.p[o],pk=GT.mode&&GT.mode.set&&GT.mode.set.has('gigs')&&o===1;
-    const dg=p.gigs.length>=6;const s=el('div',{class:'ggs'+(pk?' pick':'')+(dg?' gdanger'+(o?' op':''):'')},el('span',{class:'gzl',text:(o?'RIVAL GIGS':'YOUR GIGS')+' · '+p.gigs.length+'/7'+(p.gigs.length>=7?(o?' — RYWAL WYGRA NA POCZĄTKU SWOJEJ TURY! Ukradnij gig!':' — wygrywasz na początku swojej tury!'):dg?(o?' — rywalowi brakuje 1 gigu!':' — brakuje Ci 1 gigu!'):'')}));
+    const dg=p.gigs.length>=6;const s=el('div',{class:'ggs'+(pk?' pick':'')+(dg?' gdanger'+(o?' op':''):'')},el('span',{class:'gzl',text:(o?'RIVAL GIGS':'YOUR GIGS')+' · '+p.gigs.length+'/7'},dg?el('em',{class:'gdw',text:(p.gigs.length>=7?(o?' — RYWAL WYGRA NA POCZĄTKU SWOJEJ TURY! Ukradnij gig!':' — wygrywasz na początku swojej tury!'):dg?(o?' — rywalowi brakuje 1 gigu!':' — brakuje Ci 1 gigu!'):''}):null));;
     p.gigs.forEach(g=>{const hit=GT.mode&&GT.mode.set&&[...GT.mode.set].find(x=>x===g||(x&&x.g===g));
       const d=el('div',{class:'gdie gd'+g.s+(g.v===g.s?' max':g.v===1?' min':'')+(hit?' pick':''),title:'d'+g.s},el('b',{text:g.v}),el('small',{text:'d'+g.s}));
       if(!GT.gseen.has(g)){GT.gseen.add(g);d.classList.add('newgig')}if(GT.gval.get(g)!==undefined&&GT.gval.get(g)!==g.v)d.classList.add(GT.gval.get(g)<g.v?'gup':'gdn');GT.gval.set(g,g.v);
