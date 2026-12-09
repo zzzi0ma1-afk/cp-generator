@@ -522,3 +522,7 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 @keyframes ggrid{to{background-position:0 44px}}
 @keyframes gscan{to{top:110%}}
 @media(prefers-reduced-motion:reduce){.ghero::before,.ghero::after{animation:none}}
+.gchal{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:10px 0;padding:10px 14px;border:1px solid var(--red);background:linear-gradient(90deg,rgba(255,0,60,.18),transparent);clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+.gchal small{display:block;color:#ff8a9c;letter-spacing:.12em;font-size:10px;font-weight:bold}.gchal b{display:block;font-size:14px;margin:2px 0}.gchal span{font-size:12px;color:var(--y)}
+.gchal.done{border-color:#444;background:rgba(255,255,255,.03)}.gchal.done span{color:#7c7}
+@media(max-width:640px){.gchal{flex-direction:column;align-items:stretch}}

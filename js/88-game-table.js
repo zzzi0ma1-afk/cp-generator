@@ -177,11 +177,11 @@ async function gAnnounce(o,c,what,tgt){
   document.body.append(ov);await gSleep(o?1500:550);ov.classList.add('out');setTimeout(()=>ov.remove(),300);
 }
 // ---------- start, mulligan, pętla ----------
-async function gStart(deck){
-  GT.deck=deck;  document.querySelectorAll('.gov').forEach(x=>x.remove());
-  const pool=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length),bot=pool[Math.floor(Math.random()*pool.length)];
+async function gStart(deck,chal){
+  GT.deck=deck;GT.chal=chal||null;  document.querySelectorAll('.gov').forEach(x=>x.remove());
+  const pool=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length),bot=chal?chal.bot:pool[Math.floor(Math.random()*pool.length)];
   const pname=(()=>{try{return accGet().nick}catch(e){return ''}})()||'Ty';
-  gNew({...deck,name:pname},{...bot,name:GBOTN[Math.floor(Math.random()*GBOTN.length)]},{lvl:GSVlvl()});
+  gNew({...deck,name:pname},{...bot,name:chal?chal.name:GBOTN[Math.floor(Math.random()*GBOTN.length)]},{lvl:chal?3:GSVlvl()});
   G.p[1].bot=true;GV.scr='table';G.ui={choose:gUiChoose,reaction:gUiReaction,pay:gUiPay,announce:gSafe(gAnnounce),turnStart:gSafe(gTurnBanner),roll:gSafe(gRollAnim),fight:gSafe(gFightAnim),steal:gSafe(gStealAnim),toast:gToast};G.onUpd=gRender;G.onEnd=gOnEnd;G.onLog=()=>{const lg=document.querySelector('#tab-game .gtlog');if(lg){lg.append(el('div',{text:G.log[G.log.length-1]}));lg.scrollTop=lg.scrollHeight}};gQuest('games',1);
   gRender();if(GSV.mus)gMusic(true);await gVsIntro(deck,bot);if(await gMulligan()){const p=G.p[0];p.deck.push(...p.hand);p.hand=[];gShuf(p.deck);gDraw(0,6,true);gLog('Mulligan: nowa ręka.');gRender();await gMulligan(true)}
   gLoop();
@@ -270,8 +270,8 @@ function gSnd(k){
 function gOnEnd(w){
   const won=w.o===0,draw=w.o<0,ed=won?50:10;if(!draw)GSV.stats[won?'w':'l']++;GSV.ed+=ed;if(won)gQuest('win',1);
   const st=G.p[0].stat||{};gQuest('play',st.units||0);gQuest('steal',st.steals||0);
-  const xp0=GSV.xp||0,gain=(won?100:40)+(st.steals||0)*10+(st.units||0)*5,lv=x=>Math.floor(x/500)+1;GSV.xp=xp0+gain;const up=lv(GSV.xp)>lv(xp0);if(up)GSV.ed+=100;const today=new Date().toISOString().slice(0,10),daily=won&&GSV.dwin!==today;if(daily){GSV.dwin=today;GSV.ed+=50}GSV.streak=won?(GSV.streak||0)+1:0;if(GT.deck&&!draw){GSV.dst=GSV.dst||{};const x=GSV.dst[GT.deck.name]=GSV.dst[GT.deck.name]||{w:0,l:0};x[won?'w':'l']++}GSV.hist=[{r:won?'W':draw?'D':'L',d:(GT.deck&&GT.deck.name||'').replace(/^(?:⭐|🏆)\s*/u,'').replace(/ — .*/,''),b:G.p[1].name.replace(/^Bot · /,''),t:G.turn,g:G.p[0].gigs.length+':'+G.p[1].gigs.length,at:Date.now()}].concat(GSV.hist||[]).slice(0,12);gsSave();gSnd(won?'win':'lose');
-  const xpEl=el('div',{class:'goxp'},el('div',{class:'goxpt'},el('b',{text:'Poziom '+lv(GSV.xp)}),el('span',{text:'+'+gain+' XP'+(up?' · AWANS! +100 ED':'')+(daily?' · Pierwsza wygrana dnia +50 ED':'')+(GSV.streak>1?' · Seria '+GSV.streak+' 🔥':'')})),(()=>{const bar=el('div',{class:'goxpb'}),f=el('i');f.style.width=(xp0%500)/5+'%';bar.append(f);setTimeout(()=>{f.style.width=(up?100:(GSV.xp%500)/5)+'%'},1300);return bar})());
+  const xp0=GSV.xp||0,gain=(won?100:40)+(st.steals||0)*10+(st.units||0)*5,lv=x=>Math.floor(x/500)+1;GSV.xp=xp0+gain;const up=lv(GSV.xp)>lv(xp0);if(up)GSV.ed+=100;const today=new Date().toISOString().slice(0,10),daily=won&&GSV.dwin!==today;if(daily){GSV.dwin=today;GSV.ed+=50}const chalWon=won&&GT.chal&&GSV.chal!==today;if(chalWon){GSV.chal=today;GSV.ed+=150}GSV.streak=won?(GSV.streak||0)+1:0;if(GT.deck&&!draw){GSV.dst=GSV.dst||{};const x=GSV.dst[GT.deck.name]=GSV.dst[GT.deck.name]||{w:0,l:0};x[won?'w':'l']++}GSV.hist=[{r:won?'W':draw?'D':'L',d:(GT.deck&&GT.deck.name||'').replace(/^(?:⭐|🏆)\s*/u,'').replace(/ — .*/,''),b:G.p[1].name.replace(/^Bot · /,''),t:G.turn,g:G.p[0].gigs.length+':'+G.p[1].gigs.length,at:Date.now()}].concat(GSV.hist||[]).slice(0,12);gsSave();gSnd(won?'win':'lose');
+  const xpEl=el('div',{class:'goxp'},el('div',{class:'goxpt'},el('b',{text:'Poziom '+lv(GSV.xp)}),el('span',{text:'+'+gain+' XP'+(up?' · AWANS! +100 ED':'')+(daily?' · Pierwsza wygrana dnia +50 ED':'')+(chalWon?' · WYZWANIE DNIA +150 ED':'')+(GSV.streak>1?' · Seria '+GSV.streak+' 🔥':'')})),(()=>{const bar=el('div',{class:'goxpb'}),f=el('i');f.style.width=(xp0%500)/5+'%';bar.append(f);setTimeout(()=>{f.style.width=(up?100:(GSV.xp%500)/5)+'%'},1300);return bar})());
   const ach=gAchCheck(won,st);
   setTimeout(()=>{
     const ov=el('div',{class:'gover'+(won?' won':draw?'':' lost')}),
@@ -370,9 +370,12 @@ function gMenu(b){
   decks.forEach((d,i)=>{const bad=gDeckCheck(d).length;const t=el('div',{class:'gdk'+(i===GV.deck?' on':'')+(bad?' bad':''),title:bad?gDeckCheck(d)[0]:d.name,onclick:()=>{if(!bad)pick(i)},ondblclick:()=>{if(!bad)gStart(d)}},
     el('div',{class:'gdkf'},...d.legends.slice(0,3).map((s,k)=>{const w=el('div',{class:'gdkc',style:'--k:'+(k-1)});if(GDATA[s])w.append(gFace(GDATA[s]));return w})),
     el('b',{text:d.name.replace(/ — .*/,'')}),el('small',{text:(d.name.split(' — ')[1]||'')+(bad?' · niepełna':'')}),(()=>{const x=(GSV.dst||{})[d.name];return x&&(x.w+x.l)?el('span',{class:'gdkst',text:x.w+'W '+x.l+'L · '+Math.round(x.w/(x.w+x.l)*100)+'%'}):null})());row.append(t)});
+  const ch=gChal(),chDone=GSV.chal===new Date().toISOString().slice(0,10);
+  const chal=ch?el('div',{class:'gchal'+(chDone?' done':'')},el('div',{},el('small',{text:'WYZWANIE DNIA'}),el('b',{text:'Pokonaj: '+ch.name+' · '+ch.bot.name.replace(/^(?:⭐|🏆)\s*/u,'').replace(/ — .*/,'')+' · poziom Trudny'}),el('span',{text:chDone?'✓ Zaliczone — wróć jutro':'Nagroda: +150 ED'})),
+    el('button',{type:'button',class:chDone?'mini':'primary',text:chDone?'Zagraj ponownie':'Podejmij wyzwanie',onclick:()=>{const d=decks[GV.deck];if(!d||gDeckCheck(d).length)return gToast('Wybierz gotową talię.');gStart(d,ch)}})):null;
   const lvb=el('div',{class:'glvl'});[[1,'Łatwy'],[2,'Średni'],[3,'Trudny']].forEach(([v,t])=>lvb.append(el('button',{type:'button',class:GSV.lvl===v?'on':'',text:t,onclick:()=>{GSV.lvl=v;gsSave();lvb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.textContent===t))}})));
   b.append(hero,el('h3',{class:'gsec',text:'Wybierz talię'}),row,
-    el('div',{class:'gplayrow'},el('div',{},el('span',{class:'tl',text:'Poziom bota'}),lvb),
+    chal,el('div',{class:'gplayrow'},el('div',{},el('span',{class:'tl',text:'Poziom bota'}),lvb),
       el('button',{type:'button',class:'primary gplay',text:'▶ GRAJ',title:'Enter',onclick:()=>gStart(decks[GV.deck])})),
     (GSV.hist&&GSV.hist.length)?el('div',{class:'ghist'},el('h3',{class:'gsec',text:'Ostatnie partie'}),el('div',{class:'ghrow'},...GSV.hist.map(h=>el('div',{class:'gh '+h.r,title:h.d+' vs '+h.b+' · tura '+h.t},el('b',{text:h.r==='W'?'W':h.r==='L'?'P':'R'}),el('span',{text:h.g}),el('small',{text:h.d}))))):null,
     el('div',{class:'gmodes2'},el('div',{class:'gmode2'},el('b',{text:'Graj ze znajomym'}),el('span',{text:'wkrótce'})),el('div',{class:'gmode2'},el('b',{text:'Ranking'}),el('span',{text:'wkrótce'}))));
@@ -551,3 +554,5 @@ function gAutoFill(dk){if(dk.legends.length<3)return -1;const lim={};dk.legends.
   const pool=ok.sort((a,b)=>score(b)-score(a));let added=0;
   for(let pass=0;pass<3&&dk.cards.length<40;pass++)for(const d of pool){if(dk.cards.length>=40)break;if((cnt[d.slug]||0)>pass)continue;if((cnt[d.slug]||0)>=3)continue;dk.cards.push(d.slug);cnt[d.slug]=(cnt[d.slug]||0)+1;added++}
   return added}
+
+function gChal(){const pool=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length);if(!pool.length)return null;const t=new Date().toISOString().slice(0,10);let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return{bot:pool[h%pool.length],name:GBOTN[(h>>>3)%GBOTN.length]}}
