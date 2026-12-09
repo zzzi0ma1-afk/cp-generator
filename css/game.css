@@ -469,3 +469,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 /* Eddies odróżnione od Legend: złoty rewers */
 .gs.ed .gk.back{background:repeating-linear-gradient(45deg,#3a3000 0 6px,#251f00 6px 12px);border-color:#ffcf3a}
 .gs.ed .gkb b{color:#ffcf3a;font-size:calc(var(--cw)*.22)}
+.gkwh{font-size:11px;line-height:1.35;opacity:.9}.gkwh b{color:var(--y)}

@@ -46,7 +46,7 @@ function gZoom(d,u){
   let z=document.querySelector('.gzoom');if(!d||matchMedia('(hover:none)').matches){if(z)z.remove();return}
   if(!z){z=el('div',{class:'gzoom'});document.body.append(z)}z.textContent='';
   z.append(el('div',{class:'gzc'},gFace(d,true)),el('div',{class:'gzt'},el('b',{text:d.name+(d.sub?': '+d.sub:'')}),el('span',{class:'tl',text:TYPN[d.t]+' · koszt '+(d.cost??'–')+(d.pow!=null?' · siła '+d.pow:'')+' · RAM '+(d.ram??'–')+(d.sell?' · SELL':'')}),
-    u&&u.gear&&u.gear.length?el('span',{class:'tl',text:'Gear: '+u.gear.map(gName).join(', ')}):null));
+    u&&u.gear&&u.gear.length?el('span',{class:'tl',text:'Gear: '+u.gear.map(gName).join(', ')}):null,...gKwHelp(d)));
 }
 // ---------- render ----------
 function gRender(){
@@ -487,3 +487,6 @@ async function gAtkShow(o,u,what,tgt){
 }
 
 const GBOTN=['Neon Wąż','Cichy Chrom','Ripper Kid','Zero Kelvin','Nomadka Iza','Kable','Szakal z Badlands','Mgła','Doktor Lutownica','Wiktoria Bit'];
+
+const GKWH={blocker:['BLOCKER','Może przejąć atak rywala na siebie (wtedy bez kradzieży gigów).'],adren:['ADRENALINE','Może atakować już w turze zagrania (ignoruje LAG).'],solo:['GO SOLO','Legenda może wejść na pole jako jednostka (zapłać koszt z karty).'],quick:['QUICK','Możesz zagrać w reakcji na atak rywala.']};
+function gKwHelp(d){const o=[];for(const k in GKWH)if(d.kw&&d.kw[k])o.push(el('span',{class:'gkwh'},el('b',{text:GKWH[k][0]}),' — '+GKWH[k][1]));if(d.sell)o.push(el('span',{class:'gkwh'},el('b',{text:'SELL'}),' — raz na turę możesz sprzedać tę kartę jako Eddie (+1 €$ na stałe).'));return o}
