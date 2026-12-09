@@ -49,3 +49,8 @@ Do zrobienia (kolejność wg wpływu):
 - [ ] Tryb „gorące krzesło” (2 graczy na jednym urządzeniu).
 - [x] Muzyka tła (cicha, wyłączana).
 - [ ] Lepszy bot „Trudny”.
+- [x] Podpowiedzi w pustych strefach (FIELD/EDDIES). Limit 5h ~73% o 23:58.
+## Jak kontynuować po kompresji
+- Wszystko jest w lokalnych commitach (git log), NIE wypchnięte. Wersja w index.html = 2.39, changelog 2.39 gotowy.
+- Testy: preview „cpgen”, zrzuty bywają nieaktualne przy ukrytym panelu → weryfikacja przez DOM (javascript_tool).
+- Przy 95%: przestać pracować, poczekać do 00:40 UTC (1:40), potem pracować do 95% i: python tools/make_index.py, commit, git push origin main, shutdown /s /t 300.
