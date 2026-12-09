@@ -77,7 +77,7 @@ function gMatEl(o){
   // pole
   const field=el('div',{class:'gz gfield'+(GT.drag&&mine?' drop':'')},el('span',{class:'gzl',text:'FIELD'}));
   p.field.forEach(u=>{const s=gK(u);if(my&&(gCanAttack(u)||gSpendables(0).includes(u)))s.classList.add('can');if(!s.onclick)s.onclick=()=>gUnitMenu(u,s);field.append(s)});
-  if(mine){field.dataset.drop='play'}
+  if(mine){field.dataset.drop='play';if(!p.field.length&&my)field.append(el('span',{class:'gempty',text:'Przeciągnij tu kartę z ręki, żeby ją zagrać'}))}
   // legendy
   const legs=el('div',{class:'gz glegz'},el('span',{class:'gzl',text:'LEGENDS'}));
   p.legends.forEach(l=>{const s=gK(l,{back:!l.up});if(!s.onclick)s.onclick=()=>gUnitMenu(l,s);legs.append(s)});
@@ -85,7 +85,7 @@ function gMatEl(o){
   const ed=el('div',{class:'gz geddz'+(GT.drag&&mine&&!p.sold?' drop':'')},el('span',{class:'gzl',text:'EDDIES · '+p.eddies.filter(e=>!e.spent).length+'/'+p.eddies.length}));
   p.eddies.forEach(e=>{const s=el('div',{class:'gs ed'+(e.spent?' spent':'')},el('div',{class:'gk back'},el('div',{class:'gkb'},el('b',{text:'€$'}))));s.dataset.gid=e.c?e.c.id:e.id;
     if(GT.mode&&GT.mode.pay&&GT.mode.src.includes(e)){s.classList.add('pick');if(GT.mode.chosen.includes(e))s.classList.add('chosen');s.onclick=()=>gPayToggle(e)}ed.append(s)});
-  if(mine){ed.dataset.drop='sell'}
+  if(mine){ed.dataset.drop='sell';if(!p.eddies.length&&my&&!p.sold)ed.append(el('span',{class:'gempty',text:'Upuść tu kartę z SELL: +1 €$ na stałe'}))}
   const side=el('div',{class:'gz gside2'},el('div',{class:'gpile',title:'Talia'},el('div',{class:'gk back'},el('div',{class:'gkb'},el('b',{text:p.deck.length}))),el('span',{class:'gzl',text:'DECK'})),
     el('div',{class:'gpile',title:'Trash'},p.trash.length?gK(p.trash[p.trash.length-1],{noid:1}):el('div',{class:'gk empty'}),el('span',{class:'gzl',text:'TRASH '+p.trash.length})));
   side.querySelectorAll('.gpile')[1].onclick=()=>gPileShow(p.trash,'Trash — '+p.name);
