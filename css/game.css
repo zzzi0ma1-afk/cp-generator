@@ -336,3 +336,26 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 @media(max-width:640px){.ghero{flex-direction:column;align-items:flex-start}.gplay{width:100%}}
 .gdecks{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:160px;overflow-x:auto;padding:6px 2px 10px;scrollbar-color:var(--y) transparent}
 .ghero{padding:18px 24px}
+/* 2.39: telefon */
+@media(max-width:640px){
+  #tab-game.gwin{padding:6px}
+  #tab-game.gwin .ghead{flex-wrap:nowrap;gap:6px;align-items:center}
+  #tab-game.gwin .glogo b{font-size:18px}#tab-game.gwin .glogo span{font-size:10px}
+  #tab-game.gwin .gwallet{gap:3px;flex-wrap:wrap;justify-content:flex-end}
+  #tab-game.gwin .gwallet button,#tab-game.gwin .gtr{font-size:10px!important;padding:3px 5px!important;min-height:0}
+  #tab-game.gwin .gtr{flex-direction:row;gap:2px}
+  .gophand{position:static;margin-left:auto}
+  .gmname{flex-wrap:wrap;font-size:10px;gap:6px}
+  .gmat{padding-top:24px}
+  .gmrow{grid-template-columns:1fr}
+  .glegz{justify-content:center}
+  .gtboard{padding:4px}
+  .gmc{width:27vw;margin:0 -4vw}
+  .gmfan{padding-top:20px}
+  .gmbtns button{font-size:14px;padding:8px 14px}
+  .gthand .gs.hc{--cw:58px}
+  #tab-game.gwin .gtmain{padding-bottom:70px}
+  .gtinfo{white-space:normal;width:92vw;font-size:11px!important}
+  .gfight{gap:10px}.gvs{font-size:30px}
+}
+@media(max-width:640px){.gophand .gs.ophc{--cw:18px;margin:0 -5px}.gophand .gkb b{display:none}}
