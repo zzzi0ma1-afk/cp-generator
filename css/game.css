@@ -374,3 +374,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 @keyframes gdots{from{width:0}to{width:1.2em}}
 .gconf{position:absolute;top:-12px;width:8px;height:14px;animation:gconf linear forwards;pointer-events:none}
 @keyframes gconf{to{transform:translate(var(--dx),105vh) rotate(720deg)}}
+.gmoney{display:flex;align-items:baseline;gap:3px;background:#000;border:2px solid var(--y);padding:2px 12px;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}.gmoney b{font-size:24px;color:var(--y);line-height:1}.gmoney small{color:var(--y);font-weight:bold}

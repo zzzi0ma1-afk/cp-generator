@@ -61,7 +61,7 @@ function gRender(){
   board.append(gMatEl(1),gMidEl(),gMatEl(0));
   if(GT.mode)board.append(gBanner());
   const hand=el('div',{class:'gthand'+(GT.mode?' dim':'')});gFan(hand,G.p[0].hand,my);
-  const bar=el('div',{class:'gtbar'},
+  const bar=el('div',{class:'gtbar'},el('div',{class:'gmoney',title:'Dostępne €$ (niezużyte Eddies i Legendy)'},el('b',{text:gMoney(0)}),el('small',{text:'€$'})),
     (()=>{const x=el('button',{type:'button',class:'mini',text:gFreeCall(0)?'Przywołaj Legendę (za darmo)':'Przywołaj Legendę (1 €$)',onclick:()=>gAct(()=>gCall(0))});x.disabled=!(my&&gCanCall(0));return x})(),
     GT.mode?null:el('span',{class:'gtinfo'+(my&&!gHint().n?' done':''),text:G.win?'':G.act===0?gHint().t:'Rywal wykonuje ruch…'}),
     (()=>{const x=el('button',{type:'button',class:'primary gend'+(my&&!gHint().n?' glow':''),text:G.win?'Koniec gry':G.act===0?'Koniec tury ▶':'Tura bota…',onclick:()=>{const m=G.p[0].field.find(u=>u.flags.must&&gCanAttack(u));if(m)return gToast(gName(m)+' musi zaatakować w tej turze.');if(gEndResolve){const r=gEndResolve;gEndResolve=null;r()}}});x.disabled=!my;return x})());
@@ -243,7 +243,7 @@ async function gStealAnim(att,g){
   await f.animate([{transform:'none'},{transform:`translate(${(t.left+t.width/2-r.left)/2}px,${(t.top-r.top)/2-60}px) scale(1.8) rotate(180deg)`},{transform:`translate(${t.left+t.width/2-r.left}px,${t.top+20-r.top}px) scale(1) rotate(360deg)`}],{duration:G.fast?1:750*(GSV.spd||1),easing:'cubic-bezier(.4,0,.2,1)'}).finished.catch(()=>0);f.remove();gFloatAt(to,'+ GIG d'+g.s,1);
 }
 
-const gSafe=f=>async(...a)=>{try{await f(...a)}catch(e){console.error('anim',e)}};
+const gSafe=f=>async(...a)=>{document.querySelectorAll('.groll,.gann,.gfight,.gturn').forEach(x=>x.remove());try{await f(...a)}catch(e){console.error('anim',e)}};
 
 // ---------- podpowiedź: co możesz teraz zrobić ----------
 function gHint(){
