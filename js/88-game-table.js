@@ -213,7 +213,7 @@ function gFlipLast(m){
     if(o&&o.sp!==e.classList.contains('spent')){const k=e.querySelector('.gk');if(k){const a=o.sp?90:0,b=o.sp?0:90;k.animate([{transform:`translate(-50%,-50%) rotate(${a}deg)`},{transform:`translate(-50%,-50%) rotate(${b}deg)`}],{duration:420,easing:'cubic-bezier(.3,1.3,.5,1)'})}}
     if(o){const dx=o.r.left-r.left,dy=o.r.top-r.top;if(Math.abs(dx)+Math.abs(dy)>2)e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'translate(0,0)'}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)',composite:'add'})}
     else if(e.closest('.gfield')||e.closest('.glegz')){e.animate([{opacity:0,transform:'translateY(40px) scale(.6)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,1.3,.4,1)',composite:'add'})}
-    else if(e.closest('.gthand')){const dk=GEL.querySelector('.gmat.me .gpile');if(dk){const d=dk.getBoundingClientRect();e.animate([{transform:`translate(${d.left-r.left}px,${d.top-r.top}px) scale(.6)`,opacity:.3},{transform:'translate(0,0)',opacity:1}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)',composite:'add'})}}});
+    else if(e.closest('.gthand')){if(!GT.sndDraw){GT.sndDraw=1;setTimeout(()=>{GT.sndDraw=0;gSnd('card')},60)}const dk=GEL.querySelector('.gmat.me .gpile');if(dk){const d=dk.getBoundingClientRect();e.animate([{transform:`translate(${d.left-r.left}px,${d.top-r.top}px) scale(.6)`,opacity:.3},{transform:'translate(0,0)',opacity:1}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)',composite:'add'})}}});
   // karty, które zniknęły z pola → lecą do trasha
   for(const id in m){const o=m[id];if(seen.has(id)||!o.field)continue;
     const tr=GEL.querySelector('.gmat.'+(o.mine?'me':'op')+' .gpile:last-child');if(!tr)continue;const t=tr.getBoundingClientRect();
