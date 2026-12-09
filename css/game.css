@@ -462,7 +462,7 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gatkarr.op{filter:drop-shadow(0 0 8px rgba(255,0,60,.9))}
 .gatkarr path:last-child{stroke-dasharray:1400;stroke-dashoffset:1400;animation:gdraw .45s ease-out forwards}
 @keyframes gdraw{to{stroke-dashoffset:0}}
-.gatk .gk{animation:gpulse .5s ease-in-out infinite;transform:translate(-50%,-56%) scale(1.08)!important}
+.gatk{transform:scale(1.12);z-index:5}.gatk .gk{animation:gpulse .5s ease-in-out infinite}
 .gatkt{animation:ghit .3s .45s 2}.gatkt.ggs,.gatkt .gk{box-shadow:0 0 0 3px var(--red),0 0 24px var(--red)!important}
 .gatkcap{position:fixed;left:50%;top:46%;transform:translateX(-50%);z-index:109;background:rgba(10,2,4,.95);border:2px solid var(--y);color:var(--y);padding:8px 18px;font-weight:bold;letter-spacing:.04em;animation:gpop .25s;pointer-events:none}
 .gatkcap.op{border-color:var(--red);color:#ff8a9c}
