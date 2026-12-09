@@ -130,9 +130,9 @@ PACK_ART:2
 _ANIMACJA OTWIERANIA PACZKI (od 1.35) na początku filmu w zakładce „Wideo”: zamknięta paczka → rozcięcie od góry → karty wysuwają się rewersami do kamery → obrót → pierwsza karta._
 OPEN_T:3, packOK:6, BACK_IMG:8, backImg:9, backVar:13, packShape:16, drawPack:23, drawPackOld:30, drawBack:43, drawBackOld:48, drawOpening:57, glow2:107
 
-## js/60-export.js  (229 linii)
+## js/60-export.js  (312 linii)
 _EKSPORT PNG/MP4/GIF/APNG/WEBM/MOV (exportPNG, exportMP4, exportGIF, exportAPNG, exportWEBM, exportMOV; dźwięk sndLoad/sndTrack), download()._
-cancel:3, sleep:4, setMsg:5, setProg:6, busy:7, download:8, scaled:9, endT:10, exportPNG:12, exportMP4:18, frameData:47, emptyA:48, grabFrame:50, matteFix:52, CRCT:54, crc32:55, pngChunk:56, pngParts:57, exportAPNG:60, exportGIF:83, SND:103, sndLoad:104, sndTrack:116, sndOn:122, webmDur:124, exportWEBM:135, qtB:167, qtW:168, QT_M:169, qtTrak:170, exportMOV:178, run:215
+cancel:3, sleep:4, setMsg:5, setProg:6, busy:7, download:8, scaled:9, endT:10, exportPNG:12, exportMP4:18, frameData:47, emptyA:48, grabFrame:50, matteFix:52, CRCT:54, crc32:55, pngChunk:56, pngParts:57, exportAPNG:60, exportGIF:83, SND:103, sndLoad:104, sndTrack:116, sndOn:122, webmDur:124, EB:137, webmBuild:149, webmOpus:174, exportWEBM:190, exportWEBMrt:218, qtB:250, qtW:251, QT_M:252, qtTrak:253, exportMOV:261, run:298
 
 ## js/70-cloud.js  (162 linii)
 _CHMURA Firebase: logowanie (Google/e-mail), synchronizacja kart/paczek/ustawień/okładek (cloudApply/cloudPush), okno ☁ Chmura._

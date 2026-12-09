@@ -132,7 +132,90 @@ function webmDur(u,ms){
   const n=s.v+11,sz=new Uint8Array(8);sz[0]=1;for(let i=7,v=n;i>0;i--){sz[i]=v&255;v=Math.floor(v/256)}
   return new Blob([u.subarray(0,p+4),sz,u.subarray(a,b),d,u.subarray(b)],{type:'video/webm'});
 }
+// 2.23: WEBM klatka po klatce (WebCodecs VP9/VP8 + Opus, własny zapis pliku) — płynny jak MP4, bez gubienia klatek.
+// Stare nagrywanie w czasie rzeczywistym (exportWEBMrt) zostaje tylko jako zapas dla przeglądarek bez WebCodecs.
+const EB={
+  id:a=>new Uint8Array(a),
+  sz(n){const o=new Uint8Array(8);o[0]=1;for(let i=7,v=n;i>0;i--){o[i]=v%256;v=Math.floor(v/256)}return o},
+  cat(arr){let n=0;for(const a of arr)n+=a.length;const o=new Uint8Array(n);let p=0;for(const a of arr){o.set(a,p);p+=a.length}return o},
+  el(id,...kids){const body=EB.cat(kids.map(k=>k instanceof Uint8Array?k:EB.cat(k)));return EB.cat([EB.id(id),EB.sz(body.length),body])},
+  u(id,v,len){let b=[];if(len){for(let i=0;i<len;i++){b.unshift(v%256);v=Math.floor(v/256)}}else{do{b.unshift(v%256);v=Math.floor(v/256)}while(v>0)}return EB.el(id,new Uint8Array(b))},
+  f(id,v){const b=new Uint8Array(8);new DataView(b.buffer).setFloat64(0,v);return EB.el(id,b)},
+  s(id,t){return EB.el(id,new TextEncoder().encode(t))},
+  bin(id,b){return EB.el(id,b instanceof Uint8Array?b:new Uint8Array(b))},
+  // blok: numer ścieżki (vint), czas względem klastra (int16), flagi, dane
+  blk(track,rel,flags,data){const h=new Uint8Array(4);h[0]=0x80|track;new DataView(h.buffer).setInt16(1,rel);h[3]=flags;return EB.cat([h,data])}
+};
+function webmBuild(o){
+  // o: {w,h,codec,alpha,durMs,video:[{t,key,data,alpha}],audio?:{ch,priv,delayNs,chunks:[{t,data}]}}
+  const T=[EB.el([0xAE],EB.u([0xD7],1),EB.u([0x73,0xC5],1),EB.u([0x83],1),EB.s([0x86],o.codec),EB.u([0x9C],0),
+    EB.el([0xE0],EB.u([0xB0],o.w),EB.u([0xBA],o.h),o.alpha?EB.u([0x53,0xC0],1):new Uint8Array(0)))];
+  if(o.audio)T.push(EB.el([0xAE],EB.u([0xD7],2),EB.u([0x73,0xC5],2),EB.u([0x83],2),EB.s([0x86],'A_OPUS'),EB.bin([0x63,0xA2],o.audio.priv),
+    EB.u([0x56,0xAA],o.audio.delayNs),EB.u([0x56,0xBB],80000000),EB.el([0xE1],EB.f([0xB5],48000),EB.u([0x9F],o.audio.ch))));
+  const info=EB.el([0x15,0x49,0xA9,0x66],EB.u([0x2A,0xD7,0xB1],1000000),EB.s([0x4D,0x80],'CP Generator'),EB.s([0x57,0x41],'CP Generator'),EB.f([0x44,0x89],o.durMs));
+  const tracks=EB.el([0x16,0x54,0xAE,0x6B],...T);
+  // wszystkie bloki po czasie (wideo przed dźwiękiem przy remisie); nowy klaster na każdej klatce kluczowej wideo
+  const ev=o.video.map(v=>({...v,tr:1})).concat(o.audio?o.audio.chunks.map(a=>({...a,tr:2,key:true})):[]).sort((a,b)=>a.t-b.t||a.tr-b.tr);
+  const clusters=[];let cur=null;
+  for(const e of ev){
+    if(!cur||(e.tr===1&&e.key)||e.t-cur.t>30000){cur={t:e.t,b:[]};clusters.push(cur)}
+    const rel=e.t-cur.t;
+    if(e.tr===1&&e.alpha){cur.b.push(EB.el([0xA0],EB.bin([0xA1],EB.blk(1,rel,0,e.data)),EB.el([0x75,0xA1],EB.el([0xA6],EB.u([0xEE],1),EB.bin([0xA5],e.alpha))),e.key?new Uint8Array(0):EB.u([0xFB],0)))}
+    else cur.b.push(EB.bin([0xA3],EB.blk(e.tr,rel,e.key?0x80:0,e.data)));
+  }
+  const cl=clusters.map(c=>({t:c.t,bytes:EB.el([0x1F,0x43,0xB6,0x75],EB.u([0xE7],c.t),...c.b)}));
+  // spis klastrów (Cues) przed klastrami — pozycje liczone od początku danych segmentu, stała długość 8 bajtów
+  const mkCues=base=>{let pos=base;return EB.el([0x1C,0x53,0xBB,0x6B],...cl.map(c=>{const cp=EB.el([0xBB],EB.u([0xB3],c.t),EB.el([0xB7],EB.u([0xF7],1),EB.u([0xF1],pos,8)));pos+=c.bytes.length;return cp}))};
+  const pre=info.length+tracks.length,cuesLen=mkCues(0).length,cues=mkCues(pre+cuesLen);
+  const head=EB.el([0x1A,0x45,0xDF,0xA3],EB.u([0x42,0x86],1),EB.u([0x42,0xF7],1),EB.u([0x42,0xF2],4),EB.u([0x42,0xF3],8),EB.s([0x42,0x82],'webm'),EB.u([0x42,0x87],4),EB.u([0x42,0x85],2));
+  const seg=EB.el([0x18,0x53,0x80,0x67],info,tracks,cues,...cl.map(c=>c.bytes));
+  return new Blob([head,seg],{type:'video/webm'});
+}
+async function webmOpus(ab){
+  if(!ab||!('AudioEncoder' in window))return null;
+  const cfg={codec:'opus',sampleRate:48000,numberOfChannels:ab.numberOfChannels,bitrate:160000};
+  try{if(!(await AudioEncoder.isConfigSupported(cfg)).supported)return null}catch(e){return null}
+  const chunks=[];let desc=null,err=null;
+  const enc=new AudioEncoder({output:(c,m)=>{const d=new Uint8Array(c.byteLength);c.copyTo(d);chunks.push({t:Math.round(c.timestamp/1000),data:d});if(m&&m.decoderConfig&&m.decoderConfig.description&&!desc)desc=new Uint8Array(m.decoderConfig.description)},error:e=>{err=e}});
+  enc.configure(cfg);
+  const ch=ab.numberOfChannels,step=4800;
+  for(let i=0;i<ab.length;i+=step){const n=Math.min(step,ab.length-i),buf=new Float32Array(n*ch);for(let c=0;c<ch;c++)buf.set(ab.getChannelData(c).subarray(i,i+n),c*n);
+    const ad=new AudioData({format:'f32-planar',sampleRate:48000,numberOfFrames:n,numberOfChannels:ch,timestamp:Math.round(i*1e6/48000),data:buf});enc.encode(ad);ad.close();if(err)throw err}
+  await enc.flush();enc.close();if(err)throw err;
+  // OpusHead: gdy przeglądarka go nie poda, budujemy sami (pre-skip 312 próbek)
+  if(!desc){desc=new Uint8Array(19);desc.set(new TextEncoder().encode('OpusHead'));const v=new DataView(desc.buffer);desc[8]=1;desc[9]=ch;v.setUint16(10,312,true);v.setUint32(12,48000,true)}
+  const pre=new DataView(desc.buffer,desc.byteOffset).getUint16(10,true);
+  return{ch,priv:desc,delayNs:Math.round(pre/48000*1e9),chunks};
+}
 async function exportWEBM(sc){
+  if(!('VideoEncoder' in window))return exportWEBMrt(sc);
+  const p=sc.p,fps=+$(p+'mfps').value,S=scaled(sc,+$(p+'msc').value),T=sc.total(),n=Math.max(1,Math.round(T*fps)),alpha=!!(sc.alpha&&sc.alpha());
+  const br=Math.round(Math.min(20e6,Math.max(4e6,S.w*S.h*16)));
+  let cfg=null,cid=null;
+  for(const[codec,id]of[['vp09.00.10.08','V_VP9'],['vp8','V_VP8']]){const c={codec,width:S.w,height:S.h,bitrate:br,framerate:fps,alpha:alpha?'keep':'discard'};
+    try{if((await VideoEncoder.isConfigSupported(c)).supported){cfg=c;cid=id;break}}catch(e){}}
+  if(!cfg)return exportWEBMrt(sc);   // np. przezroczystość nieobsługiwana przez koder — stare nagrywanie
+  let ab=null;if(sndOn(sc)){setMsg(p,'Przygotowanie dźwięku…');ab=await sndTrack(sc,T)}
+  const video=[];let encErr=null;
+  const enc=new VideoEncoder({output:(c,m)=>{const d=new Uint8Array(c.byteLength);c.copyTo(d);const a=m&&m.alphaSideData?new Uint8Array(m.alphaSideData):null;video.push({t:Math.round(c.timestamp/1000),key:c.type==='key',data:d,alpha:a})},error:e=>{encErr=e}});
+  enc.configure(cfg);
+  for(let i=0;i<n;i++){
+    if(cancel)throw new Error('Anulowano.');
+    if(encErr)throw encErr;
+    sc.render(Math.min(i/fps,endT(sc)),false);
+    if(alpha)S.x.clearRect(0,0,S.w,S.h);else{S.x.fillStyle='#000';S.x.fillRect(0,0,S.w,S.h)}
+    S.x.drawImage(sc.cv,0,0,S.w,S.h);
+    const fr=new VideoFrame(S.c,{timestamp:Math.round(i*1e6/fps),duration:Math.round(1e6/fps),alpha:alpha?'keep':'discard'});
+    enc.encode(fr,{keyFrame:i%(fps*2)===0});fr.close();
+    while(enc.encodeQueueSize>6)await sleep();
+    if(i%4===0){setProg(p,i/n*.9);setMsg(p,'Kodowanie WEBM… '+Math.round(i/n*90)+'%');await sleep()}
+  }
+  await enc.flush();enc.close();if(encErr)throw encErr;
+  let au=null;if(ab){setMsg(p,'Kodowanie dźwięku…');try{au=await webmOpus(ab)}catch(e){au=null}}
+  download(webmBuild({w:S.w,h:S.h,codec:cid,alpha,durMs:T*1000,video,audio:au}),sc.name()+'.webm');
+  setMsg(p,'Gotowe — WEBM pobrany ('+(cid==='V_VP9'?'VP9':'VP8')+', klatka po klatce'+(alpha?', z przezroczystością':'')+(au?', z dźwiękiem':ab?', bez dźwięku — przeglądarka nie koduje Opus':'')+').');
+}
+async function exportWEBMrt(sc){
   if(!window.MediaRecorder)throw new Error('Ta przeglądarka nie nagrywa WEBM (MediaRecorder). Użyj Chrome/Edge/Firefox.');
   const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
   if(!mime)throw new Error('Przeglądarka nie obsługuje WEBM.');
