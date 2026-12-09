@@ -150,7 +150,7 @@ function colTilt(t,inner,max){
 }
 function colTile(c,M,bind){
   const k=colKey(c),o=colOwnOf(c,M),nv=(M.vg[k]||[]).length;
-  const inner=el('div',{class:'cc-in'},thumb(c,{fetch:true}),o?el('span',{class:'cc-n',text:'×'+o.n}):null,c.vmulti&&RPATH[c.vr]?el('span',{class:'cc-r',title:colRarLabel(c.vr)},rarIcon(c.vr,true)):null,colWish()[k]?el('span',{class:'cc-w'+(colWishHit(c)?' hit':''),title:colWishHit(c)?'Lista życzeń: cena docelowa osiągnięta!':'Na liście życzeń',text:'♥'}):null,nv?el('span',{class:'cc-v',title:'Warianty tej postaci: '+nv,text:'◈ '+nv}):null,el('i',{class:'cc-sh'}));
+  const inner=el('div',{class:'cc-in'},thumb(c,{fetch:true}),o?el('span',{class:'cc-n',text:'×'+o.n}):null,colWish()[k]?el('span',{class:'cc-w'+(colWishHit(c)?' hit':''),title:colWishHit(c)?'Lista życzeń: cena docelowa osiągnięta!':'Na liście życzeń',text:'♥'}):null,nv?el('span',{class:'cc-v',title:'Warianty tej postaci: '+nv,text:'◈ '+nv}):null,el('i',{class:'cc-sh'}));
   const t=el('div',{class:'cc'+(o?'':' miss')+(bind?' bcell':''),tabindex:'0',role:'button','aria-label':c.name+(o?' — posiadasz '+o.n+' szt.':' — nie posiadasz')},inner,el('div',{class:'cc-nm',text:c.name}),(!o&&!bind)?(()=>{const p=colMinPriceR(c);return p!=null?el('div',{class:'cc-p',text:'od '+money(p)}):null})():null);
   colTilt(t,inner);t.onclick=()=>colOpen(c.vbase||c);
   t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();colOpen(c.vbase||c)}};
@@ -198,30 +198,47 @@ function bindSnap(g){
   return{l:pg('l'),r:pg('r')};
 }
 function bindFlip(g,snap,d){
+  // 2.31: kartka papieru — strona podzielona na pionowe paski połączone łańcuchowo; każdy kolejny pasek obrócony trochę bardziej,
+  // więc w trakcie przewracania strona się wygina (wolny brzeg zostaje w tyle), a na końcu znów jest płaska
   if(!snap||!snap.l)return;
-  const sh=g.querySelector('.bsheet');if(!sh||!sh.animate)return;
+  const sh=g.querySelector('.bsheet');if(!sh)return;
   const one=sh.classList.contains('bone'),nl=sh.querySelector('.bpg.l'),nr=sh.querySelector('.bpg.r');
-  const box=(o,n,cls)=>{const b=el('div',{class:'bflip-face '+(cls||'')});b.style.cssText='left:'+o.x+'px;top:'+o.y+'px;width:'+o.w+'px;height:'+o.h+'px';if(n)b.append(n);return b};
   const clone=n=>{const c=n.cloneNode(true);c.style.margin='0';return c};
-  const parts=[],T=one?480:620;
-  let turn,front,back,under=null,origin,to;
-  if(one){   // telefon: jedna strona — stara odwraca się w lewo (dalej) albo nowa wraca z lewej (wstecz)
-    origin='left center';
-    if(d>0){front=snap.l.n;back=null;turn=snap.l;to=-180}
-    else{front=clone(nl);back=null;turn=snap.l;under=box(snap.l,snap.l.n);to=0}
-  }else if(d>0){origin='left center';turn=snap.r;front=snap.r.n;back=nr&&snap.l?clone(nl):null;under=snap.l?box(snap.l,snap.l.n):null;to=-180}
-  else{origin='right center';turn=snap.l;front=snap.l.n;back=nr?clone(nr):null;under=snap.r?box(snap.r,snap.r.n):null;to=180}
+  let turn,front,back,under=null,s,rev=false;
+  if(one){s=1;turn=snap.l;if(d>0){front=snap.l.n;back=null}else{front=clone(nl);back=null;under=snap.l;rev=true}}
+  else if(d>0){s=1;turn=snap.r;front=snap.r.n;back=nl?clone(nl):null;under=snap.l}
+  else{s=-1;turn=snap.l;front=snap.l.n;back=nr?clone(nr):null;under=snap.r}
   if(!turn)return;
-  if(under){under.classList.add('bflip-under');sh.append(under);parts.push(under)}
-  const card=el('div',{class:'bflip'});card.style.cssText='left:'+turn.x+'px;top:'+turn.y+'px;width:'+turn.w+'px;height:'+turn.h+'px;transform-origin:'+origin;
-  const f=el('div',{class:'bflip-side bf-front'},front),b=el('div',{class:'bflip-side bf-back'},back||'');
-  card.append(f,b);sh.append(card);parts.push(card);
-  const from=one&&d<0?-180:0,end=one&&d<0?0:to;
-  const shade=el('i',{class:'bflip-shade'});card.append(shade);
-  const an=card.animate([{transform:'rotateY('+from+'deg)'},{transform:'rotateY('+end+'deg)'}],{duration:T,easing:'cubic-bezier(.45,.05,.3,1)',fill:'forwards'});
-  shade.animate([{opacity:0},{opacity:.45,offset:.5},{opacity:0}],{duration:T,fill:'forwards'});
-  const done=()=>{parts.forEach(p=>p.remove());if(bindAnim===done)bindAnim=null};
-  bindAnim=done;an.onfinish=done;an.oncancel=done;
+  const parts=[];
+  if(under){const u=el('div',{class:'bflip-under'});u.style.cssText='left:'+under.x+'px;top:'+under.y+'px;width:'+under.w+'px;height:'+under.h+'px';u.append(under.n);sh.append(u);parts.push(u)}
+  const N=one?7:9,W=turn.w,H=turn.h,w=W/N;
+  const root=el('div',{class:'bflip'});root.style.cssText='left:'+turn.x+'px;top:'+turn.y+'px;width:'+W+'px;height:'+H+'px';
+  const face=(src,off,cls)=>{const f=el('div',{class:'bfs '+cls});f.style.width=(w+.6)+'px';
+    if(src){const c=src.cloneNode(true);c.style.cssText='position:absolute;top:0;left:'+off+'px;width:'+W+'px;height:'+H+'px;margin:0';f.append(c)}
+    const sh=el('i',{class:'bfs-sh'});f.append(sh);return[f,sh]};
+  const strips=[];let parent=root;
+  for(let i=0;i<N;i++){
+    const st=el('div',{class:'bstrip'});
+    st.style.width=w+'px';st.style.height=H+'px';st.style.transformOrigin=s>0?'left center':'right center';
+    st.style.left=s>0?(i?w:0)+'px':(i?-w:W-w)+'px';
+    const fo=s>0?-i*w:-(W-(i+1)*w),bo=s>0?-(W-(i+1)*w):-i*w;
+    const[ff,fsh]=face(front,fo,'bfs-f'),[bf,bsh]=face(back,bo,'bfs-b');
+    st.append(ff,bf);parent.append(st);parent=st;strips.push({st,fsh,bsh});
+  }
+  sh.append(root);parts.push(root);
+  const T=one?620:760,ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  let raf=0,t0=performance.now();
+  const frame=now=>{
+    let p=Math.min(1,(now-t0)/T);const q=rev?1-p:p,e=ease(q);
+    const th=-s*180*e,bend=Math.sin(Math.PI*q)*(one?.65:.55);   // brzeg kartki idzie przodem (jak przy chwytaniu strony palcami)
+    let prev=0;
+    strips.forEach((x,i)=>{const A=Math.max(-180,Math.min(180,th*(1+bend*Math.pow(i/(N-1),1.4)))),rel=A-prev;prev=A;
+      x.st.style.transform='rotateY('+rel.toFixed(2)+'deg)';
+      const lit=Math.abs(Math.sin(A*Math.PI/180));x.fsh.style.opacity=(lit*.55).toFixed(3);x.bsh.style.opacity=(lit*.55).toFixed(3)});
+    if(p<1)raf=requestAnimationFrame(frame);else done();
+  };
+  const done=()=>{cancelAnimationFrame(raf);parts.forEach(p=>p.remove());if(bindAnim===done)bindAnim=null};
+  bindAnim=done;frame(t0);
 }
 // wysokość pola tytułu w Binderze = wysokość najdłuższej nazwy (ze wszystkich kart, więc nie skacze między stronami); liczona ponownie przy zmianie szerokości
 let bindRO=null,bindW=0;
