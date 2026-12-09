@@ -233,13 +233,13 @@ async function gRollAnim(o,s,v){
   b.textContent=v;d.classList.add('done');if(v===s)d.classList.add('max');else if(v===1)d.classList.add('min');await gSleep(750);d.classList.add('out');setTimeout(()=>d.remove(),300);
 }
 async function gFightAnim(a,b,pa,pb){
-  if(G.fast)return;const res=pa>pb?0:pb>pa?1:2;if(res<2)gBotSay((res===0?a:b).o===1?'kill':'lost');
+  if(G.fast)return;const res=pa>pb?0:pb>pa?1:2;if(res<2)gBotSay((res===0?a:b).o===1?'kill':'lost');setTimeout(()=>gShake(Math.abs(pa-pb)>=4?2:1),450);
   const card=(u,p,w)=>el('div',{class:'gfc'+(w?' win':' lose')},el('div',{class:'gzc'},gFace(u.d)),el('b',{class:'gfp',text:p}));
   const ov=el('div',{class:'gfight'},card(a,pa,res===0),el('div',{class:'gvs',text:'VS'}),card(b,pb,res===1));document.body.append(ov);
   await gSleep(650);ov.classList.add('hit');gSnd('hit');await gSleep(900);ov.classList.add('out');setTimeout(()=>ov.remove(),300);
 }
 async function gStealAnim(att,g){
-  if(G.fast)return;gBotSay(att.o===1?'steal':'robbed');gRender();gSnd('steal');const from=[...GEL.querySelectorAll('.gmid2 .ggs')][att.o===0?0:1],to=[...GEL.querySelectorAll('.gmid2 .ggs')][att.o===0?1:0];if(!from||!to)return;
+  if(G.fast)return;gBotSay(att.o===1?'steal':'robbed');gShake(1);gRender();gSnd('steal');const from=[...GEL.querySelectorAll('.gmid2 .ggs')][att.o===0?0:1],to=[...GEL.querySelectorAll('.gmid2 .ggs')][att.o===0?1:0];if(!from||!to)return;
   const die=[...from.querySelectorAll('.gdie')].find(x=>x.textContent.startsWith(String(g.v)))||from;const r=die.getBoundingClientRect(),t=to.getBoundingClientRect();
   const f=el('div',{class:'gdie gfly'+(g.v===g.s?' max':'')},el('b',{text:g.v}),el('small',{text:'d'+g.s}));Object.assign(f.style,{position:'fixed',left:r.left+'px',top:r.top+'px',zIndex:106});document.body.append(f);
   await f.animate([{transform:'none'},{transform:`translate(${(t.left+t.width/2-r.left)/2}px,${(t.top-r.top)/2-60}px) scale(1.8) rotate(180deg)`},{transform:`translate(${t.left+t.width/2-r.left}px,${t.top+20-r.top}px) scale(1) rotate(360deg)`}],{duration:G.fast?1:750*(GSV.spd||1),easing:'cubic-bezier(.4,0,.2,1)'}).finished.catch(()=>0);f.remove();gFloatAt(to,'+ GIG d'+g.s,1);
@@ -540,3 +540,5 @@ function gBotSay(k){if(!GEL||Math.random()<.35&&k!=='win'&&k!=='lose')return;con
 // ---------- przechył 3D kart w ręce ----------
 addEventListener('pointermove',e=>{const s=e.target.closest&&e.target.closest('.gthand .gs.hc');if(!s||GT.drag)return;const k=s.querySelector('.gk');if(!k)return;const r=k.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
   k.style.setProperty('--ry',((x-.5)*22).toFixed(1)+'deg');k.style.setProperty('--rx',((.5-y)*22).toFixed(1)+'deg');k.style.setProperty('--gx',(x*100).toFixed(0)+'%');k.style.setProperty('--gy',(y*100).toFixed(0)+'%')},{passive:true});
+
+function gShake(n){const t=GEL&&GEL.querySelector('.gtboard');if(!t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;t.classList.remove('gshake','gshake2');void t.offsetWidth;t.classList.add(n>1?'gshake2':'gshake');setTimeout(()=>t.classList.remove('gshake','gshake2'),500)}
