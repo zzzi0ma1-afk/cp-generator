@@ -537,3 +537,6 @@ function gBotSay(k){if(!GEL||Math.random()<.35&&k!=='win'&&k!=='lose')return;con
   GEL.querySelectorAll('.gsay').forEach(x=>x.remove());const host=GEL.querySelector('.gophand')||GEL.querySelector('.gtboard');if(!host)return;
   const b=el('div',{class:'gsay'},el('small',{text:G.p[1].name}),el('span',{text:t}));document.body.append(b);const r=host.getBoundingClientRect();b.style.left=Math.max(8,r.left-10)+'px';b.style.top=(r.bottom+6)+'px';
   setTimeout(()=>b.classList.add('out'),2200);setTimeout(()=>b.remove(),2600)}
+// ---------- przechył 3D kart w ręce ----------
+addEventListener('pointermove',e=>{const s=e.target.closest&&e.target.closest('.gthand .gs.hc');if(!s||GT.drag)return;const k=s.querySelector('.gk');if(!k)return;const r=k.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  k.style.setProperty('--ry',((x-.5)*22).toFixed(1)+'deg');k.style.setProperty('--rx',((.5-y)*22).toFixed(1)+'deg');k.style.setProperty('--gx',(x*100).toFixed(0)+'%');k.style.setProperty('--gy',(y*100).toFixed(0)+'%')},{passive:true});
