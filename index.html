@@ -15,16 +15,17 @@
 <title>CP Generator — Cyberpunk TCG: kolekcja, ceny, TikTok</title>
 <script>
 /* WERSJA aplikacji — jedyne miejsce do zmiany przy wydaniu (ma wpływ na napis w rogu i na adresy plików, żeby przeglądarka pobrała świeże wersje) */
-window.APP_VER='2.11';
+window.APP_VER='2.20';
+try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('owner')}catch(e){}
 (function(){var v='?v='+APP_VER;['fonts','base','features','mobile'].forEach(function(n){document.write('<link rel="stylesheet" href="css/'+n+'.css'+v+'">')})})();
 </script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbtns"><button type="button" id="setbtn" class="gear" title="Ustawienia" aria-label="Ustawienia">⚙</button><button type="button" id="cloudbtn" class="mini cloudtop">☁ Chmura</button></div>
+  <div class="topbtns"><button type="button" id="setbtn" class="gear" title="Ustawienia" aria-label="Ustawienia">⚙</button><button type="button" id="cloudbtn" class="mini cloudtop" data-st="out">Zaloguj / Zarejestruj</button></div>
   <h1>Generator banera // Cyberpunk TCG</h1>
   <div class="tabs">
-    <button class="tab on" data-tab="tiktok" type="button">TikTok</button>
+    <button class="tab on own-only" data-tab="tiktok" type="button">TikTok</button>
     <button class="tab" data-tab="scan" type="button">Skaner</button>
     <button class="tab" data-tab="pack" type="button">Wideo</button>
     <button class="tab" data-tab="best" type="button">The Best</button>
@@ -145,7 +146,7 @@ window.APP_VER='2.11';
   <!-- ================= THE BEST ================= -->
   <section class="panel" id="tab-best">
     <p class="sub">The Best: najdroższe karty (wydania) wg cen z <span id="bssrc">ripperdeck.gg</span> (źródło zmienisz w ⚙ Ustawieniach). Domyślnie wszystkie rarity i zestawy; odznacz, czego nie chcesz. Pokazuje po 5 kart, „Pokaż więcej” rozwija do top 25.</p>
-    <div class="export" style="flex-wrap:wrap;margin-bottom:8px"><button class="primary" id="bsref" type="button">↻ Odśwież ceny kart</button><button class="mini" id="bsall" type="button">Pobierz ceny wszystkich kart</button><span class="tl" id="bsmsg"></span></div>
+    <div class="export bsown-row" style="flex-wrap:wrap;margin-bottom:8px"><button class="primary" id="bsref" type="button">↻ Odśwież ceny kart</button><button class="mini" id="bsall" type="button">Pobierz ceny wszystkich kart</button><span class="tl" id="bsmsg"></span></div>
     <div class="export" style="flex-wrap:wrap;margin-bottom:8px"><div class="bsqw"><input id="bsq" type="text" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Wykres ceny dowolnej karty — wpisz nazwę…" autocomplete="off" aria-label="Wykres ceny dowolnej karty"><div class="aclist" id="bsqac"></div></div><span class="tl" id="bshist"></span></div>
     <div id="bsf" class="bsbar"></div>
     <div id="bslist"></div><div class="export" style="justify-content:center;margin-top:10px"><button class="primary" id="bsmore" type="button">Pokaż więcej</button></div>
@@ -248,7 +249,7 @@ window.APP_VER='2.11';
         <div class="msg" id="dmsg"></div>
       </div>
     </div>
-    <div class="grid" style="margin-bottom:10px"><label>Cena paczki (zł)<input id="dpackcost" type="text" inputmode="decimal" value="22"></label><label>Kurs € → zł<input id="drate" type="text" inputmode="decimal" value="4.25"></label><label>&nbsp;<button type="button" id="drfetch" class="mini">↻ kurs z NBP</button></label><label>&nbsp;<button type="button" id="drefr" class="mini">↻ Odśwież ceny kart</button></label></div>
+    <div class="grid" style="margin-bottom:10px"><label>Cena paczki (zł)<input id="dpackcost" type="text" inputmode="decimal" value="22"></label><label>Kurs € → zł<input id="drate" type="text" inputmode="decimal" value="4.25"></label><label>&nbsp;<button type="button" id="drfetch" class="mini">↻ kurs z NBP</button></label><label class="own-moved">&nbsp;<button type="button" id="drefr" class="mini">↻ Odśwież ceny kart</button></label></div>
     <div class="stats" id="dstats"></div>
     <div class="chartbox"><div class="chopts"><label><input id="chA" type="checkbox" checked> ceny z chwili dodania</label><label><input id="chR" type="checkbox"> ceny po odświeżeniu</label><button type="button" id="chreset" class="mini" style="display:none">↺ Reset powiększenia</button><span class="tl chhint">kółko myszy / szczypanie: przybliżanie · przeciągnięcie: przesuwanie · kliknięcie: szczegóły punktu</span></div><canvas id="dchart" height="240"></canvas></div>
     <div class="seg">
@@ -294,7 +295,7 @@ window.APP_VER='2.11';
 <div class="appver" id="appver"></div>
 <script>
 /* Ładowanie skryptów po kolei (zwykłe skrypty, bez modułów — działa też po otwarciu pliku z dysku). Dodając nowy plik, dopisz go w tej liście we właściwym miejscu. */
-(function(){var v='?v='+APP_VER,F=['vendor/mp4-muxer.js','00-core.js','05-bars.js','10-scene-counter.js','11-scene-intro.js','12-scene-v2.js','13-scene-icons.js','14-scene-secret.js','20-cards-data.js','21-cards-db.js','22-art.js','23-autocomplete.js','24-prices.js','25-dialogs.js','26-price-history.js','27-drag.js','28-rarity.js','29-boxes-undo.js','30-data-list.js','31-counter-generator.js','32-data-backup.js','33-chart.js','34-collection-art.js','34-collection.js','35-stats.js','36-account.js','37-mobile.js','40-scanner.js','41-scanner-video.js','50-scene-pack-video.js','51-pack-art.js','51-pack-open.js','60-export.js','70-cloud.js','71-backup-all.js','72-settings.js','73-cm-data.js','74-pricesrc.js','75-history-srv.js','76-totop.js','80-best.js','82-wiedza.js','99-main.js'];
+(function(){var v='?v='+APP_VER,F=['vendor/mp4-muxer.js','00-core.js','02-owner.js','05-bars.js','10-scene-counter.js','11-scene-intro.js','12-scene-v2.js','13-scene-icons.js','14-scene-secret.js','20-cards-data.js','21-cards-db.js','22-art.js','23-autocomplete.js','24-prices.js','25-dialogs.js','26-price-history.js','27-drag.js','28-rarity.js','29-boxes-undo.js','30-data-list.js','31-counter-generator.js','32-data-backup.js','33-chart.js','34-collection-art.js','34-collection.js','35-stats.js','36-account.js','37-mobile.js','40-scanner.js','41-scanner-video.js','50-scene-pack-video.js','51-pack-art.js','51-pack-open.js','60-export.js','70-cloud.js','71-backup-all.js','72-settings.js','73-cm-data.js','74-pricesrc.js','75-history-srv.js','76-totop.js','80-best.js','82-wiedza.js','99-main.js'];
 F.forEach(function(f){document.write('<script src="js/'+f+v+'"><\/script>')});
 var a=document.getElementById('appver');if(a)a.textContent='v'+APP_VER;
 })();

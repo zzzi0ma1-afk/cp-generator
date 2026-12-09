@@ -144,10 +144,10 @@ function colRow(c,M){
   return r;
 }
 // widok „Binder”: 18 kart na stronie (3×3 | przerwa | 3×3), strzałki i numer strony
-const BIND_MQ=window.matchMedia?matchMedia('(max-width:640px)'):null,bindHalf=()=>BIND_MQ&&BIND_MQ.matches?4:9;   // 1.47: na telefonie strona 2×2 (więcej stron), na komputerze 3×3
+const BIND_MQ=window.matchMedia?matchMedia('(max-width:640px)'):null,bindHalf=()=>BIND_MQ&&BIND_MQ.matches?8:9;   // 2.13: telefon — jedna strona 2×4 (8 kart), komputer — rozkładówka 3×3 | 3×3   // 1.47: na telefonie strona 2×2 (więcej stron), na komputerze 3×3
 try{BIND_MQ&&BIND_MQ.addEventListener('change',()=>{if(COLS.view==='binder'&&COLS.kt==='col'){COLS.page=0;renderCol()}})}catch(e){}
 function colBinder(a,M,g){
-  const HP=bindHalf(),BIND_PER=HP*2,pages=Math.max(1,Math.ceil(a.length/BIND_PER));
+  const one=!!(BIND_MQ&&BIND_MQ.matches),HP=bindHalf(),BIND_PER=one?HP:HP*2,pages=Math.max(1,Math.ceil(a.length/BIND_PER));
   COLS.page=Math.max(0,Math.min(pages-1,+COLS.page||0));
   const go=d=>{const n=Math.max(0,Math.min(pages-1,COLS.page+d));if(n===COLS.page)return;COLS.page=n;colSave();renderCol()};
   const part=a.slice(COLS.page*BIND_PER,COLS.page*BIND_PER+BIND_PER);
@@ -156,7 +156,7 @@ function colBinder(a,M,g){
   const prev=el('button',{type:'button',class:'mini bnav',title:'Poprzednia strona',text:'◀','aria-label':'Poprzednia strona',onclick:()=>go(-1)}),
     next=el('button',{type:'button',class:'mini bnav',title:'Następna strona',text:'▶','aria-label':'Następna strona',onclick:()=>go(1)});
   prev.disabled=COLS.page<=0;next.disabled=COLS.page>=pages-1;
-  const bd=el('div',{class:'binder'},el('div',{class:'bsheet'},half(part.slice(0,HP),'l'),el('div',{class:'bgap'}),half(part.slice(HP,BIND_PER),'r')),
+  const bd=el('div',{class:'binder'},el('div',{class:'bsheet'+(one?' bone':'')},half(part.slice(0,HP),'l'),one?null:el('div',{class:'bgap'}),one?null:half(part.slice(HP,BIND_PER),'r')),
     el('div',{class:'bfoot'},prev,el('span',{class:'bpn',text:'Strona '+(COLS.page+1)+' / '+pages}),next));
   g.append(bd);bindNameH(bd,M.cards);
   // 1.64: przesunięcie palcem po stronie Bindera = następna / poprzednia strona
@@ -354,7 +354,8 @@ function renderCol(){
   if(!colUI)colBuild();
   {const old=$('kt-col').querySelector(':scope>.accban');if(old)old.remove();const bn=typeof accBanner==='function'&&accBanner({fold:true});if(bn)$('kt-col').prepend(bn)}   // 1.49: baner profilu nad kartami (strzałka chowa)
   {const o=$('kt-col').querySelector(':scope>.clnag');if(o)o.remove();const n=colCloudNag();if(n)$('kt-col').prepend(n)}   // 1.62: przypomnienie o Chmurze
-  const M=colModel(),a=colList(M),g=colUI.grid;COL_LAST=a;g.textContent='';g.className='colgrid'+(COLS.view==='list'?' list':COLS.view==='binder'?' bind':'');
+  const M=colModel(),a=colList(M),g=colUI.grid;COL_LAST=a;{const kt=$('kt-col');if(kt)kt.classList.toggle('cvcat',COLS.view==='cat')}   // 2.13: „2/3 w rzędzie” tylko w Katalogu
+  g.textContent='';g.className='colgrid'+(COLS.view==='list'?' list':COLS.view==='binder'?' bind':'');
   const ownedU=Object.keys(M.own).length,total=DB.length,pieces=D.entries.length;
   colUI.stat.textContent='Posiadasz '+ownedU+' z '+total+' unikalnych kart ('+pieces+' szt. łącznie). Widoczne: '+a.length+'.';
   {const t=colTrend();if(t.now>0){const sp=el('span',{class:'colvsum'},' Wartość: ',el('b',{text:money(t.now)}));

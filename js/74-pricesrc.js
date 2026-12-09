@@ -153,8 +153,15 @@ function openSettings(){
   box.append(el('h3',{text:'Ustawienia',style:'margin:0 0 14px'}),
     el('p',{class:'note',style:'margin:0 0 8px',text:'Źródło cen kart'}),
     el('label',{class:'sw'},lr,cb,el('span',{class:'trk'}),lc),note,
-    el('p',{class:'note',style:'margin:18px 0 8px',text:'Dane Cardmarket'}),dbtn,dnote,
-    el('p',{class:'note',style:'margin:18px 0 8px',text:'Kolory kart'}),cbtn2,cnote,
+    IS_OWNER?(()=>{   // 2.12: pobieranie cen i kolorów z zewnętrznych stron — tylko właściciel
+      const go=(tab,id)=>{close();const t=document.querySelector('.tab[data-tab="'+tab+'"]');if(t)t.click();if(tab==='data')try{ktShow('add')}catch(e){}setTimeout(()=>$(id).click(),150)};
+      return el('div',{class:'setown'},el('p',{class:'note',style:'margin:0 0 8px',text:'🔒 Właściciel strony — pobieranie cen'}),
+        el('div',{class:'export'},el('button',{type:'button',class:'mini',text:'Pobierz ceny wszystkich kart',onclick:()=>go('best','bsall')}),
+          el('button',{type:'button',class:'mini',text:'↻ Odśwież ceny rankingu',onclick:()=>go('best','bsref')}),
+          el('button',{type:'button',class:'mini',text:'↻ Odśwież ceny kart w spisie',onclick:()=>go('data','drefr')})),
+        el('p',{class:'hint',style:'margin:6px 0 0',text:'Postęp widać w Rynku / w Dodaj karty. Zwykli użytkownicy dostają ceny z pliku w repozytorium (automat „Ceny kart”).'}),
+        el('p',{class:'note',style:'margin:18px 0 8px',text:'Dane Cardmarket'}),dbtn,dnote,
+        el('p',{class:'note',style:'margin:18px 0 8px',text:'Kolory kart'}),cbtn2,cnote)})():'',
     el('div',{class:'btns',style:'margin-top:16px'},el('button',{type:'button',class:'primary',text:'Zamknij',onclick:close})));
   upd();dupd();cupd();ov.append(box);ov.onmousedown=e=>{if(e.target===ov)close()};document.addEventListener('keydown',kk);document.body.append(ov);box.focus();
 }

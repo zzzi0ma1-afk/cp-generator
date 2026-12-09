@@ -36,12 +36,12 @@ function mobBuild(){
   const sh=el('div',{class:'msheet',role:'dialog','aria-label':'Więcej'}),shade=el('div',{class:'mshade'});shade.onclick=()=>mobSheet(false);
   const it=(ic,t,fn,m)=>{const b=el('button',{type:'button'});if(m)b.dataset.m=m;b.innerHTML='<span class="mi">'+ic+'</span><span>'+t+'</span>';b.onclick=()=>{mobSheet(false);fn()};return b};
   const g1=el('div',{class:'mgrid'});g1.append(
-    it('🎬','Licznik TikTok',()=>mobTab('tiktok'),'tiktok'),
+    (()=>{const b=it('🎬','Licznik TikTok',()=>mobTab('tiktok'),'tiktok');b.classList.add('own-only');return b})(),
     it('📦','Wideo z paczki',()=>mobTab('pack'),'pack'),
     it('📷','Skaner kart',()=>mobTab('scan'),'scan'));
   const g2=el('div',{class:'mgrid'});g2.append(
     it('⚙','Ustawienia',()=>$('setbtn').click()),
-    it('☁','Chmura',()=>$('cloudbtn').click()),
+    it('☁','Konto i chmura',()=>$('cloudbtn').click()),
     it('⬇','Eksport danych',()=>$('exall').click()),
     it('⬆','Import danych',()=>$('imall').click()));
   const ib=it('📲','Zainstaluj jako aplikację',mobInstall,'install');ib.classList.add('minst');ib.hidden=!mobCanInstall();MOB_IB=ib;
@@ -89,6 +89,7 @@ function mobFilters(){try{mobDense()}catch(e){}
 }
 function mobInit(){
   mobBuild();mobFilters();mobSwipe();
+  {const h=$('dpackhint'),g=document.querySelector('.dform .dfields .grid');if(h&&g)g.after(h)}   // 2.13: opis paczki pod polami, na całą szerokość
   // pierwsza wizyta na telefonie: start w Kolekcji zamiast w liczniku TikTok
   try{if(MOB_MQ.matches&&!SETT.tab){mobTab('data');if(!D.entries.length)ktShow('col')}}catch(e){}   // pusta kolekcja → powitanie z 3 krokami
   for(const id of ['kt-col','bsf','tab-best']){const n=$(id);if(n)new MutationObserver(mobFilters).observe(n,{childList:true})}

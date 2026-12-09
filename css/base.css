@@ -12,9 +12,9 @@ canvas{display:block}
 .bar input[type=range]{flex:1;accent-color:var(--y)}
 .bar .tm{min-width:92px;text-align:right;font-variant-numeric:tabular-nums;color:var(--y)}
 button{font:inherit;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;border:2px solid var(--y);background:transparent;color:var(--y);padding:8px 16px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
-button:hover:not(:disabled){background:var(--y);color:#0a0204}
+@media(hover:hover){button:hover:not(:disabled){background:var(--y);color:#0a0204}}
 button.primary{background:var(--y);color:#0a0204}
-button.primary:hover:not(:disabled){background:#fff86a}
+@media(hover:hover){button.primary:hover:not(:disabled){background:#fff86a}}
 button:disabled{opacity:.35;cursor:not-allowed}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 label{display:flex;flex-direction:column;gap:4px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--y)}
@@ -104,7 +104,7 @@ canvas.c-port{width:auto;height:auto;max-width:100%;max-height:72vh}
 input[readonly]{opacity:.85;border-style:dashed}
 .hint{opacity:.6;font-size:14px;margin:8px 0 0}
 .filebtn{display:inline-block;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;border:2px solid var(--y);background:var(--y);color:#0a0204;padding:8px 16px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
-.filebtn:hover{background:#fff86a}
+@media(hover:hover){.filebtn:hover{background:#fff86a}}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 button.on{background:var(--y);color:#0a0204}
 input[type=range].sl{width:100%;accent-color:var(--y)}

@@ -88,7 +88,8 @@ function stBadgeData(){
 function stBadges(){
   const B=stBadgeData(),done=B.filter(b=>b[3]>=b[4]).length;
   const g=el('div',{class:'stbadges'},...B.map(([i,t,d,v,n])=>{const ok=v>=n,p=Math.min(100,v/n*100);
-    return el('div',{class:'stbg'+(ok?' ok':''),title:d+(ok?' — zdobyte':' — '+Math.min(v,n)+' / '+n)},el('span',{class:'stbi',text:i}),el('b',{text:t}),el('small',{text:ok?'zdobyte':Math.min(v,n)+' / '+n}),ok?'':el('span',{class:'stbp'},el('i',{style:'width:'+p.toFixed(0)+'%'})))}));
+    const pin=bdgPins().includes(i),x=el('div',{class:'stbg'+(ok?' ok':'')+(pin?' pin':''),role:'button',tabindex:'0',title:d+(ok?' — zdobyte':' — '+Math.min(v,n)+' / '+n)},el('span',{class:'stbi',text:i}),el('b',{text:t}),el('small',{text:ok?(pin?'📌 przypięta':'zdobyte'):Math.min(v,n)+' / '+n}),ok?'':el('span',{class:'stbp'},el('i',{style:'width:'+p.toFixed(0)+'%'})));
+    x.onclick=ev=>{ev.stopPropagation();bdgPop(x,{i,t,d,v,n,ok},true)};x.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();x.click()}};return x}));
   return el('div',{class:'stbw'},el('h3',{class:'sth',text:'Odznaki · '+done+' / '+B.length}),g);
 }
 
@@ -135,3 +136,32 @@ function stValueHist(){
     el('div',{class:'tl',text:'Teraz '+money(last)+' · '+(up?'▲ +':'▼ −')+money(Math.abs(dd))+' od '+new Date(pts[0].d).toLocaleDateString('pl-PL')+' (nowe karty też podnoszą wartość)'}));
   const g=el('div',{class:'stvh-g'});g.innerHTML=svg;box.append(g,el('div',{class:'stvh-ax'},el('span',{text:money(mn)}),el('span',{text:money(mx)})));
   return box}
+
+// 2.13: odznaki — okienko „jak zdobyć” (w stylu ściągawki rarity) i przypinanie do profilu publicznego (maks. 3, SETT.acc.pin = [emoji])
+const BDG_MAX=3;
+function bdgPins(){const a=SETT.acc||{};return Array.isArray(a.pin)?a.pin.slice(0,BDG_MAX):[]}
+// do profilu publicznego: tylko zdobyte, z nazwą i opisem (inni nie liczą Twoich odznak)
+function bdgPinInfo(){let B=[];try{B=stBadgeData()}catch(e){}return bdgPins().map(i=>B.find(b=>b[0]===i&&b[3]>=b[4])).filter(Boolean).map(b=>({i:b[0],t:b[1],d:b[2]}))}
+function bdgSetPin(i,on){const a=SETT.acc=Object.assign({},SETT.acc||{});let p=bdgPins().filter(x=>x!==i);if(on){if(p.length>=BDG_MAX)return false;p.push(i)}a.pin=p;persistSettings();
+  try{if(a.pub)accPublish()}catch(e){}return true}
+// b = {i,t,d, v,n,ok}; mine = mój profil (pokazuje postęp i przypinanie)
+function bdgPop(anchor,b,mine){
+  rarHide();
+  const tip=el('div',{class:'rartip bdgtip',role:'dialog','aria-label':'Odznaka '+b.t}),ln=(...k)=>el('div',{class:'ln show'},...k);
+  tip.append(ln(el('span',{text:'odznaka/'})),ln(el('span',{text:'├──'}),el('span',{class:'bdgi',text:b.i}),el('b',{class:'bdgt',text:b.t})),
+    ln(el('span',{text:mine?'├──':'└──'}),el('span',{class:'bdgd',text:'Jak zdobyć: '+b.d})));
+  if(mine){
+    const pinned=bdgPins().includes(b.i),full=!pinned&&bdgPins().length>=BDG_MAX;
+    tip.append(ln(el('span',{text:b.ok?'├──':'└──'}),el('span',{class:b.ok?'pos':'',text:b.ok?'✓ zdobyta':'postęp: '+Math.min(b.v,b.n)+' / '+b.n})));
+    if(b.ok){const btn=el('button',{type:'button',class:'mini bdgpin',text:pinned?'Odepnij od profilu':'📌 Przypnij do profilu publicznego'});btn.disabled=full;
+      btn.onclick=ev=>{ev.stopPropagation();bdgSetPin(b.i,!pinned);rarHide();try{if(typeof renderStats==='function')renderStats()}catch(e){}};
+      tip.append(ln(el('span',{text:'└──'}),btn));
+      if(full)tip.append(el('div',{class:'bdgnote',text:'Masz już 3 przypięte odznaki — odepnij jedną, żeby przypiąć tę.'}))}
+  }
+  tip.onclick=ev=>ev.stopPropagation();
+  document.body.append(tip);rtTip=tip;
+  const r=anchor.getBoundingClientRect(),w=Math.min(tip.offsetWidth,innerWidth-16),h=tip.offsetHeight;tip.style.maxWidth=(innerWidth-16)+'px';
+  tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';tip.style.top=(r.bottom+8+h>innerHeight?Math.max(8,r.top-h-8):r.bottom+8)+'px';
+}
+// przypięte odznaki pod avatarem (profil publiczny i baner); klik = opis
+function bdgRow(pins){if(!pins||!pins.length)return null;return el('div',{class:'bdgrow'},...pins.slice(0,BDG_MAX).map(b=>{const s=el('button',{type:'button',class:'bdgpb',title:b.t,'aria-label':'Odznaka: '+b.t,text:b.i});s.onclick=ev=>{ev.stopPropagation();bdgPop(s,b,false)};return s}))}

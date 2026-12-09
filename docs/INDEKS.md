@@ -6,6 +6,10 @@ Wygenerowano przez `tools/make_index.py`. Pokazuje deklaracje na najwyższym poz
 _RDZEŃ: skróty ($, el), stałe, pomocnicze funkcje (clamp, money, normS, uid). Ładowany pierwszy._
 YEL:2, $:3, clamp:4, rng:5, num:6, GL:7, normS:9, TYPE_PL:10, TYPE_L:11, money:12, el:13, uid:15, stampName:17, _scrA:20, smoothTo:21, smoothEl:30
 
+## js/02-owner.js  (47 linii)
+_WŁAŚCICIEL STRONY i NICKI (2.12)._
+OWNER_UIDS:5, OWNER_EH:6, OWN_RESERVED:8, OWN_TABS:9, IS_OWNER:10, ownSha:11, ownCheck:12, ownSet:17, ownLeave:25, nickNorm:27, nickKey:28, nickBad:29, nickFree:35, nickClaim:38
+
 ## js/05-bars.js  (16 linii)
 _Pasek odtwarzania i panel „Ustawienia eksportu” (barHTML/expHTML) generowane dla każdej zakładki-sceny._
 opt:3, barHTML:4, expHTML:5
@@ -66,11 +70,11 @@ dragOK:3, dragHandle:4, drag:5, dragEnd:6
 _RARITY: ikony SVG, mapa slug→rarity (RAR), ściągawka po najechaniu (rarShow), rarEl()._
 RARS:3, RPATH:5, RVB:13, rarKey:15, RAR:16, setRar:17, rarIcon:18, rtTimer:21, rarHide:22, rarShow:23, rarEl:35
 
-## js/29-boxes-undo.js  (54 linii)
+## js/29-boxes-undo.js  (55 linii)
 _BOXY (nazwa setu, ikonka, numeracja topper/paczki w boxie), widok „wg boxów” (renderBoxes) i COFANIE (pushUndo/undo)._
-UNDO:3, pushUndo:4, updUndo:5, undo:6, bxs:9, allPackIds:10, boxOf:11, boxOrder:12, packsOfBox:13, newPackId:14, packOrd:15, boxName:16, updPackHint:17, iconFromBlob:19, ensureBoxes:20, addPackTo:21, packBlock2:22, boxBlock:35, renderBoxes:47
+UNDO:3, pushUndo:4, updUndo:5, undo:6, bxs:9, allPackIds:10, boxOf:11, boxOrder:12, packsOfBox:13, newPackId:14, packOrd:15, boxName:16, updPackHint:17, iconFromBlob:19, ensureBoxes:20, addPackTo:21, typBtn:22, packBlock2:23, boxBlock:36, renderBoxes:48
 
-## js/30-data-list.js  (107 linii)
+## js/30-data-list.js  (106 linii)
 _Zakładka DANE – lista: przenoszenie ± (movePack), wiersz karty (entryRow), wykres bilansu (drawChart), renderD/renderD0 i przełączniki widoków._
 dview:3, movePack:4, entryRow:13, packCost:23, dnObs:30, dnLock:32, dnMob:33, dnSet:34, dnBtnUpd:35, buildDNav:48, renderD:68, renderD0:69
 
@@ -90,21 +94,21 @@ CHT:3, chZoomed:4, chBuild:5, chPrice:13, drawChart:14, chSetView:54, chZoom:55,
 _DANE: rewers karty jako SVG (COL_BACK_SVG: yellow = zwykła karta, dark = odwrócony rewers Legend). Od 1.49 przerysowany czysto: bryły z krawędziami w pionie/poziomie/45°, proste linie, napis z wektorowych konturów liter (Rajdhani). Jedna bardzo długa linia — NIE otwieraj tego pliku w całości. Źródłowe pliki: assets/images/rewers-*.svg. Używa ich 34-collection.js (colBackFace) i 51-pack-open.js (backImg)._
 COL_BACK_SVG:2
 
-## js/34-collection.js  (393 linii)
+## js/34-collection.js  (394 linii)
 _KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB — nic tu nie zmienia kolekcji._
-COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colWished:15, colWishToggle:16, colWishT:18, colWishHit:19, colMinPrice:20, colBase:21, colVarName:22, colRarLabel:23, COL_NOSET:25, colSetsOf:26, colSet:34, colNumC:37, colNum:38, colMkt:42, COLC_KEY:49, COLC:50, colcSave:51, colcSrvD:52, colcLoad:53, colParseColors:60, colCI:67, colcBusy:68, colFetchColors:69, colModel:82, colList:94, colTilt:116, colTile:125, colRow:135, BIND_MQ:147, colBinder:149, bindRO:167, bindNameH:168, COL_BACK:180, colBackFace:182, colCloudNag:186, COL_LAST:193, colOpen:194, colFB:294, colFilt:295, colUI:329, colBuild:330, colWelcome:345, renderCol:353, colVisible:371, colRefresh:372, ktShow:375, ktVis:382, colTrend:388
+COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colWished:15, colWishToggle:16, colWishT:18, colWishHit:19, colMinPrice:20, colBase:21, colVarName:22, colRarLabel:23, COL_NOSET:25, colSetsOf:26, colSet:34, colNumC:37, colNum:38, colMkt:42, COLC_KEY:49, COLC:50, colcSave:51, colcSrvD:52, colcLoad:53, colParseColors:60, colCI:67, colcBusy:68, colFetchColors:69, colModel:82, colList:94, colTilt:116, colTile:125, colRow:135, BIND_MQ:147, colBinder:149, bindRO:167, bindNameH:168, COL_BACK:180, colBackFace:182, colCloudNag:186, COL_LAST:193, colOpen:194, colFB:294, colFilt:295, colUI:329, colBuild:330, colWelcome:345, renderCol:353, colVisible:372, colRefresh:373, ktShow:376, ktVis:383, colTrend:389
 
-## js/35-stats.js  (138 linii)
+## js/35-stats.js  (168 linii)
 _KONTO → „Statystyki” (od 1.45): podsumowanie kolekcji liczone z D.entries / D.meta (tylko odczyt): wydatki i bilans, paczki (najlepsza / najgorsza),_
-renderStats:3, stBadgeData:66, stBadges:88, stMissing:96, stCopyBtn:113, stDupes:116, NL:121, stValueHist:124
+renderStats:3, stBadgeData:66, stBadges:88, stMissing:97, stCopyBtn:114, stDupes:117, NL:122, stValueHist:125, BDG_MAX:141, bdgPins:142, bdgPinInfo:144, bdgSetPin:145, bdgPop:148, bdgRow:167
 
-## js/36-account.js  (148 linii)
+## js/36-account.js  (155 linii)
 _KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publiczny, przycisk Zapisz), baner profilu (Statystyki, Kolekcja),_
-ACC_DEF:4, accGet:5, accSummary:11, accOwned:17, accAv:18, accStats:19, accProg:29, accBanner:32, accTabBtn:42, accImg:49, accRender:51, accPublish:76, pubLink:89, pubShare:90, pubCard:93, pubTry:115, renderPublic:116, pubMyCnt:147
+ACC_DEF:4, accGet:5, accSummary:11, accOwned:17, accAv:18, accStats:19, accProg:29, accBanner:32, accTabBtn:42, accImg:49, accRender:51, accPublish:83, pubLink:96, pubShare:97, pubCard:100, pubTry:122, renderPublic:123, pubMyCnt:154
 
-## js/37-mobile.js  (174 linii)
+## js/37-mobile.js  (175 linii)
 _1.50: wersja na telefon — dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy._
-MOB_MQ:4, MOB_IC:5, MOB_TABS:12, MOB_TOOLS:13, mobTab:14, mobCur:15, mobSync:16, mobWishHits:29, mobSheet:30, mobBuild:31, MOB_KT:57, mobSwipe:58, mobFilt:68, mobDense:80, mobFilters:86, mobInit:90, WN_VER:102, whatsNew:110, MOB_BIP:141, mobStandalone:142, mobIOS:143, mobCanInstall:144, mobInstall:147, qxAdd:157, QX_SEL:161, qxScan:162
+MOB_MQ:4, MOB_IC:5, MOB_TABS:12, MOB_TOOLS:13, mobTab:14, mobCur:15, mobSync:16, mobWishHits:29, mobSheet:30, mobBuild:31, MOB_KT:57, mobSwipe:58, mobFilt:68, mobDense:80, mobFilters:86, mobInit:90, WN_VER:103, whatsNew:111, MOB_BIP:142, mobStandalone:143, mobIOS:144, mobCanInstall:145, mobInstall:148, qxAdd:158, QX_SEL:162, qxScan:163
 
 ## js/40-scanner.js  (117 linii)
 _SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki._
@@ -130,9 +134,9 @@ OPEN_T:3, packOK:6, BACK_IMG:8, backImg:9, backVar:13, packShape:16, drawPack:23
 _EKSPORT PNG/MP4/GIF/APNG/WEBM/MOV (exportPNG, exportMP4, exportGIF, exportAPNG, exportWEBM, exportMOV; dźwięk sndLoad/sndTrack), download()._
 cancel:3, sleep:4, setMsg:5, setProg:6, busy:7, download:8, scaled:9, endT:10, exportPNG:12, exportMP4:18, frameData:47, emptyA:48, grabFrame:50, matteFix:52, CRCT:54, crc32:55, pngChunk:56, pngParts:57, exportAPNG:60, exportGIF:83, SND:103, sndLoad:104, sndTrack:116, sndOn:122, webmDur:124, exportWEBM:135, qtB:167, qtW:168, QT_M:169, qtTrak:170, exportMOV:178, run:215
 
-## js/70-cloud.js  (157 linii)
+## js/70-cloud.js  (162 linii)
 _CHMURA Firebase: logowanie (Google/e-mail), synchronizacja kart/paczek/ustawień/okładek (cloudApply/cloudPush), okno ☁ Chmura._
-CK:3, FB_DEFAULT:4, fbErr:5, loadScript:6, fbLoad:7, parseCfg:8, ser:13, eDoc:14, cmsg:15, cloudDirty:16, localSave:17, cloudStop:18, cloudStart:19, cloudListen:24, cloudApply:30, cloudPush:55, cloudBoot:72, CLI:75, clIco:84, openCloud:86
+CK:3, FB_DEFAULT:4, fbErr:5, loadScript:6, fbLoad:7, parseCfg:8, ser:13, eDoc:14, cmsg:15, cloudBtnLbl:17, cloudDirty:18, localSave:19, cloudStop:20, cloudStart:21, cloudListen:26, cloudApply:32, cloudPush:57, cloudBoot:74, CLI:77, clIco:86, openCloud:88
 
 ## js/71-backup-all.js  (39 linii)
 _„Eksport wszystkiego” i „Import wszystkiego” (JSON ze wszystkimi danymi i ustawieniami)._
@@ -146,7 +150,7 @@ SET_KEY:3, SET_SKIP:4, setOK:5, SETT:6, persistSettings:7, restoreSettings:8, on
 _DANE CARDMARKET (wygenerowane: tools/make_cm_data.py). Wiersz: [nazwa, idZestawu, idProduktu, trend, najniższa, trend foil, najniższa foil]._
 CMS:2
 
-## js/74-pricesrc.js  (163 linii)
+## js/74-pricesrc.js  (170 linii)
 _ŹRÓDŁO CEN: ripperdeck.gg albo Cardmarket (oficjalny plik cen), ikona ⚙ „Ustawienia”, aktualizacja cen dodanych kart po zmianie źródła._
 CM_BASE:3, CM_EXP:5, CM_NOVA:6, MK_KEYS:7, CMD:8, psrc:9, psrcName:10, cmEur:11, cmIsLow:12, cmLabel:13, cmIndex:14, _rdm:16, rdMk:17, cmRarFor:18, cmList:24, cmLoadCache:36, cmLiveStart:37, setId:51, pickFor:56, pickForHist:62, repriceAll:63, readJ:77, loadStores:78, setSrc:79, phPut:86, cmRecord:87, cmSnapAll:95, cmFillMK:101, cmEnsureMK:110, cmAfterData:111, openSettings:112
 
@@ -154,7 +158,7 @@ CM_BASE:3, CM_EXP:5, CM_NOVA:6, MK_KEYS:7, CMD:8, psrc:9, psrcName:10, cmEur:11,
 _HISTORIA CEN Z SERWERA (od 1.40): plik data/price-history.json dopisywany codziennie przez GitHub Actions (.github/workflows/prices.yml, tools/update_history.py)._
 SH_KEY:4, SH:5, shCache:7, shLoad:8, shStatus:21, shPid:28, shSeries:38, shHist:45, shCardChart:54
 
-## js/76-totop.js  (10 linii)
+## js/76-totop.js  (15 linii)
 _Przycisk „na górę” (prawy dolny róg): pokazuje się po przewinięciu strony, strzałka z ikony Uncommon._
 (brak deklaracji na najwyższym poziomie)
 

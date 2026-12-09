@@ -20,7 +20,7 @@ async function genPack(p){
   if(start==null){dMsg('Wpisz cenę początkową (zł) dla tej paczki.',true);return}
   if(exporting||genBusy){dMsg('Trwa inny eksport — poczekaj chwilę.',true);return}
   const v1=mt.gscene==='v1',sc=v1?scenes.counter:scenes.v2,fmtId=mt.gfmt||'mp4';
-  const fn={mp4:exportMP4,gif:exportGIF,png:exportPNG,apng:exportAPNG}[fmtId],ext=fmtId==='mp4'?'mp4':fmtId==='gif'?'gif':'png';
+  const fn={mp4:exportMP4,webm:exportWEBM,mov:exportMOV,gif:exportGIF,png:exportPNG,apng:exportAPNG}[fmtId],ext={mp4:'mp4',webm:'webm',mov:'mov',gif:'gif'}[fmtId]||'png';   // 2.12: + WebM i MOV
   const cards=D.entries.filter(e=>e.pack===p),RT=rate();
   const steps=[{label:'Opłata za paczkę',d:-pcost(p),name:'0 - Koszt paczki'},...cards.map((e,i)=>({label:e.name,d:e.price*RT,name:(i+1)+' - '+e.name}))];
   GEN[p]={items:steps.map(x=>({label:x.label,name:x.name,state:'wait'}))};genBusy=true;genCancel=false;renderD();
@@ -42,12 +42,12 @@ async function genPack(p){
   }
 }
 function genPanel(p){
-  if(!genOpen[p])return null;
+  if(!genOpen[p]||!IS_OWNER)return null;
   const mt=D.meta[p]||{},g=GEN[p];
   const st=el('input',{type:'text',inputmode:'decimal',placeholder:'np. 150',value:mt.gstart!=null?String(mt.gstart):'',style:'width:110px'});
   st.onchange=()=>{const v=parseSigned(st.value),m=pmeta(p);if(v==null)delete m.gstart;else{m.gstart=v;st.value=String(v)}saveD()};
   const sel=el('select',null,el('option',{value:'v2',text:'Licznik v2'}),el('option',{value:'v1',text:'Licznik v1'}));sel.value=mt.gscene||'v2';sel.onchange=()=>{pmeta(p).gscene=sel.value;saveD()};
-  const fm=el('select',null,...['mp4','gif','png','apng'].map(x=>el('option',{value:x,text:x.toUpperCase()})));fm.value=mt.gfmt||'mp4';fm.onchange=()=>{pmeta(p).gfmt=fm.value;saveD()};
+  const fm=el('select',null,...['mp4','webm','mov','gif','png','apng'].map(x=>el('option',{value:x,text:x.toUpperCase()})));fm.value=mt.gfmt||'mp4';fm.onchange=()=>{pmeta(p).gfmt=fm.value;saveD()};
   const list=el('div',{class:'genl'});
   if(g)g.items.forEach(it=>{
     const r={wait:el('span',{class:'tl',text:'oczekuje'}),work:el('span',{},el('span',{class:'spin'}),'generuję…'),skip:el('span',{class:'tl',text:'pominięto'}),err:el('span',{class:'neg',text:'błąd: '+(it.msg||'')}),

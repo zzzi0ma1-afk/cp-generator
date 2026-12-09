@@ -120,3 +120,65 @@
 @media(max-width:640px){.cdensebtn{display:block;width:100%;margin:8px 0 0}#kt-col.cdense .colgrid:not(.binder){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px 6px!important}#kt-col.cdense .cc-nm{font-size:12px;line-height:1.15}#kt-col.cdense .cc-p{font-size:11px}#kt-col:not(.cdense) .cdensebtn,#kt-col .cdensebtn{}}
 @media(max-width:640px){#kt-col .colbar{position:sticky;top:53px;z-index:6;background:rgb(10,2,4);padding-top:6px;padding-bottom:6px;box-shadow:0 6px 10px -6px rgba(0,0,0,.8)}}
 @media(max-width:640px){#kt-col .colbar .colq{font-size:0;gap:0;margin:0}#kt-col .colbar .colq input{font-size:16px}#kt-col .colbar .colq .qx{font-size:16px}}
+@media(max-width:640px){.topbtns .cloudtop[data-st=out]{font-size:11px;width:auto;max-width:96px;padding:0 8px;line-height:1.05;white-space:normal;text-align:center}.topbtns .cloudtop[data-st=out]::before{content:none}}
+@media(hover:none){button{-webkit-tap-highlight-color:transparent}button:active:not(:disabled):not(.primary){background:rgba(252,238,10,.18)}.mnav button:focus{outline:none}}
+@media(max-width:640px){.dnbtn{bottom:calc(var(--mnav) + 12px + env(safe-area-inset-bottom,0px))!important;left:8px!important;height:40px!important;z-index:55!important;opacity:.92}}
+/* 2.13: nagłówek paczki w jednej linii: „Box topper #1 · koszt [30] zł · [Zmień]” */
+.pchg{clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%);letter-spacing:.06em}
+.pricebox{font-weight:700}
+.ph2 .psum{white-space:nowrap}
+@media(max-width:640px){
+  .grp h3.ph1{flex-wrap:nowrap;gap:6px;align-items:center}
+  .grp h3.ph1:has(.pname){flex-wrap:wrap}
+  .grp h3.ph1 .pt{white-space:nowrap;font-size:16px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .grp h3.ph1 .phr{flex-wrap:nowrap;gap:6px;margin-left:auto;flex:none}
+  .grp h3.ph1 .pk{gap:4px;font-size:14px}.grp h3.ph1 .pcost{width:48px!important;padding:5px!important}
+  .grp h3.ph1 .pchg{padding:6px 9px;font-size:12px;min-height:0;line-height:1}
+  .ph2>select{font-size:13px;padding:4px 6px;max-width:120px;min-height:0}
+}
+/* 2.13: „+ box topper” i „+ paczka” obok siebie, razem tak szerokie jak „usuń box” — i tak jak przyciski paczki pod spodem */
+@media(max-width:640px){
+  .ph2.boxbar{display:grid!important;grid-template-columns:1fr 1fr;gap:8px 10px;padding:8px 23px}
+  .ph2.boxbar>.sp{display:none}
+  .ph2.boxbar>.mini{width:100%;margin:0;flex:none}
+  .ph2.boxbar>.mini:last-child{grid-column:1/-1}
+}
+/* 2.13: formularz „Dodaj kartę” — panel; podgląd tylko po wybraniu karty, jako pasek nad polami */
+@media(max-width:640px){
+  .dform{display:flex!important;flex-direction:column;gap:10px;border:1px solid rgba(252,238,10,.35);background:rgba(252,238,10,.04);padding:12px;margin-bottom:12px}
+  .dform .dpreview.empty{display:none!important}
+  .dform .dpreview{width:auto!important;order:-1;display:grid!important;grid-template-columns:56px minmax(0,1fr);column-gap:10px;align-items:center;padding:6px;background:rgba(0,0,0,.35);border-left:3px solid var(--y)}
+  .dform .dpreview .th{width:56px!important;height:78px!important;grid-row:1/span 4}
+  .dform .dpreview>:not(.th){display:block!important;grid-column:2;font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+  .dform .dpreview>:nth-child(2){display:none!important}
+  .dform .dpreview>:nth-child(3){font-weight:700;color:#fff}
+  .dform .dpreview .tl{font-size:13px}
+  .dform .dpreview{text-align:left}
+  .dform .dpreview a{font-size:13px}
+  .dform .dfields .grid label{font-size:13px}
+  #dpackhint{display:block;margin:6px 0 0;font-size:13px;line-height:1.3;text-transform:none;letter-spacing:0;color:#cfc7a8}
+  #dpackhint:empty{display:none}
+}
+/* 2.13: Binder na telefonie — jedna strona: 2 karty w poziomie × 4 w pionie */
+@media(max-width:640px){
+  .bsheet.bone{grid-template-columns:1fr!important;padding:10px}
+  .bsheet.bone .bpg{grid-template-columns:repeat(2,1fr)!important;gap:12px 10px}
+  .bsheet.bone .bcell .cc-nm{display:block;font-size:12px;line-height:1.15}
+}
+/* 2.13: „▦ 2/3 w rzędzie” tylko w Katalogu, z odstępem od „Filtry / Sortuj” */
+@media(max-width:640px){#kt-col .cdensebtn{margin:12px 0 4px!important}#kt-col:not(.cvcat) .cdensebtn{display:none!important}}
+/* 2.13: skaner wideo na telefonie — klatka z filmu obok rozpoznanej karty (szybkie porównanie), opis i pole na całą szerokość */
+@media(max-width:640px){
+  .srow{display:grid!important;grid-template-columns:22px minmax(0,1fr) minmax(0,1fr) 38px;grid-template-areas:"n a b x" "i i i i";gap:8px;align-items:start;padding:8px;border-left:3px solid #3ee07a}
+  .srow.unk{border-left-color:#ff5470}
+  .srow>.sn{grid-area:n;width:auto;font-size:15px;opacity:.8}
+  .srow>img{grid-area:a;width:100%!important;height:auto;max-height:240px;object-fit:contain;background:#000}
+  .srow>:nth-child(4){grid-area:b;width:100%!important;height:auto!important;aspect-ratio:5/7;max-height:240px}
+  .srow>span:nth-child(4){border:1px dashed rgba(255,84,112,.5);display:flex;align-items:center;justify-content:center}
+  .srow>span:nth-child(4)::after{content:'?';color:#ff5470;font-size:28px}
+  .srow>button{grid-area:x;width:38px;height:38px;min-height:0;padding:0}
+  .srow>.sinfo{grid-area:i;font-size:15px;line-height:1.3}
+  .sinfo input{font-size:16px!important;padding:10px!important}
+  .sinfo .alts{gap:6px}.sinfo .alts .mini{font-size:13px;white-space:normal;text-align:left;line-height:1.2;padding:8px 10px;flex:1 1 100%}
+  #skbar{flex-direction:column;align-items:stretch!important;gap:8px}#skbar>*{width:100%;margin:0!important;white-space:normal}
+}

@@ -1,4 +1,4 @@
-# CO-GDZIE — główna dokumentacja techniczna (wersja 2.11)
+# CO-GDZIE — główna dokumentacja techniczna (wersja 2.20)
 
 > Przeczytałeś już `START-HERE.md`? Tu jest mapa projektu. Szukaj Ctrl+F po słowie (np. „wykres”, „cena”, `renderBest`). Dokładne numery linii wszystkich funkcji: `docs/INDEKS.md` (generowany: `python3 tools/make_index.py`). Historia zmian: `docs/CHANGELOG.md`.
 
@@ -36,6 +36,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 ### Pliki JS (kolejność ładowania)
 | Plik | Zawartość |
 |---|---|
+| `02-owner.js` | właściciel strony (`OWNER_UIDS`, `OWNER_EH` = SHA-256 e-maila, `IS_OWNER`, `ownCheck`, `html.owner`, `.own-only`, `OWN_TABS`) i nicki (`nickNorm`, `nickKey`, `nickBad`, `nickFree`, `nickClaim`, `OWN_RESERVED`, Firestore `nicks/{nick}`); reguły: `docs/firestore.rules` |
 | `00-core.js` | `$`, `el(tag,attrs,…dzieci)`, `clamp`, `money`, `normS`, `uid`, `stampName`, stałe kolorów i typów kart, płynne przewijanie `smoothTo(y)`/`smoothEl(el)` |
 | `05-bars.js` | pasek odtwarzania i panel „Ustawienia eksportu” (`barHTML`/`expHTML`) dla każdej sceny |
 | `10-scene-counter.js` … `14-scene-secret.js` | sceny: Licznik v1 (ukryty), Intro, Licznik v2 (`readV2`/`renderV2`, główny), Ikony (`drawIconShape`, HIT), Secret (pikselizacja) |
@@ -63,7 +64,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `51-pack-art.js` | **dane**: `PACK_ART` (grafika paczki jako data-URL, 1 długa linia — nie otwieraj) |
 | `51-pack-open.js` | animacja otwierania paczki (`drawOpening`, `drawPack`, `drawBack`, `OPEN_T`) |
 | `60-export.js` | `exportPNG/MP4/GIF/APNG/WEBM/MOV`, dźwięk `sndLoad`/`sndTrack`, `download` |
-| `70-cloud.js` | Firebase: logowanie, synchronizacja, okno „☁ Chmura” (`openCloud`) |
+| `70-cloud.js` | Firebase: logowanie, synchronizacja, okno „☁ Chmura” (`openCloud`), przycisk nagłówka „Zaloguj / Zarejestruj” (`cloudBtnLbl`) |
 | `71-backup-all.js` | eksport/import wszystkiego |
 | `72-settings.js` | zapamiętywanie pól formularzy (`SETT`, `SET_SKIP`), „Przywróć domyślne” |
 | `73-cm-data.js` | **dane**: `CMS` (stan cen Cardmarket, 1 długa linia) — generowany automatem, nie edytować ręcznie |

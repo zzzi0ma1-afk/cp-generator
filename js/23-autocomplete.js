@@ -24,7 +24,7 @@ function acSearch(q){
   out.sort((a,b)=>a[0]-b[0]||a[1].name.localeCompare(b[1].name));return out.slice(0,8).map(x=>x[1]);
 }
 function showPrev(c,doFetch,ps){   // ps = wybrane wydanie (numer|zestaw) → okładka tego wydania (od 1.46)
-  const p=$('dprev');p.textContent='';prevCard=c||null;
+  const p=$('dprev');p.textContent='';prevCard=c||null;p.classList.toggle('empty',!c);
   if(!c){p.append(el('div',{class:'th'},el('span',{class:'ph',text:'?'})),el('div',{class:'tl',text:'podgląd karty'}));return}
   p.append(thumb(c,{edit:true,fetch:!!doFetch,ps}),el('div',{class:'tl',text:'kliknij obraz, aby zmienić okładkę'}),el('div',{text:c.name}),c.pl?el('div',{class:'tl',text:c.pl}):'',
     el('div',{class:'tl',text:(c.type?TYPE_PL[c.type]:'własna karta')+(c.cost!=null?' · '+c.cost+' €$':'')}),

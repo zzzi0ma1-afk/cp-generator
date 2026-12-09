@@ -12,14 +12,16 @@ function parseCfg(t){
 }
 const ser=(e,o)=>JSON.stringify([e.id,e.pack,e.name,e.slug||null,e.ps||null,e.price,e.ts,o,e.rar||null,e.p0==null?null:e.p0]);
 const eDoc=(e,o)=>({id:e.id,pack:e.pack,name:e.name,slug:e.slug||null,ps:e.ps||null,price:e.price,ts:e.ts,o,rar:e.rar||null,...(e.p0!=null?{p0:e.p0}:{})});
-function cmsg(t,err){CL.msg=t;CL.err=!!err;const e=$('cloudstat');if(e){e.textContent=t;e.style.color=err?'#ff5a7e':''}const b=$('cloudbtn');if(b)b.textContent='☁ Chmura'+(CL.on&&!err?' ✓':err?' ⚠':'')}
+function cmsg(t,err){CL.msg=t;CL.err=!!err;const e=$('cloudstat');if(e){e.textContent=t;e.style.color=err?'#ff5a7e':''}cloudBtnLbl()}
+// 2.12: przycisk w nagłówku — „Zaloguj / Zarejestruj” dla niezalogowanych, „☁ Konto ✓” po zalogowaniu
+function cloudBtnLbl(){const b=$('cloudbtn');if(!b)return;const inn=!!CL.user;b.dataset.st=inn?'in':'out';b.textContent=inn?'☁ Konto'+(CL.err?' ⚠':' ✓'):'Zaloguj / Zarejestruj';b.title=inn?'Chmura — konto i synchronizacja':'Zaloguj się lub załóż konto (synchronizacja kolekcji, profil publiczny)'}
 function cloudDirty(){if(!CL.on||CL.applying)return;CL.dirty=true;clearTimeout(CL.t);CL.t=setTimeout(cloudPush,900)}
 function localSave(){try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){}}
 function cloudStop(){CL.on=false;(CL.unsub||[]).forEach(f=>f());CL.unsub=[]}
 async function cloudStart(cfg){
   await fbLoad();if(!firebase.apps.length)firebase.initializeApp(cfg);
   CL.auth=firebase.auth();CL.db=firebase.firestore();
-  CL.auth.onAuthStateChanged(u=>{CL.user=u;try{if(u)localStorage.setItem('cp_cl_u','1');else localStorage.removeItem('cp_cl_u')}catch(e){}const ng=document.querySelector('.clnag');if(u&&ng)ng.remove();if(u)cloudListen();else{cloudStop();cmsg('Niezalogowano w chmurze.')}});
+  CL.auth.onAuthStateChanged(u=>{CL.user=u;try{ownCheck(u)}catch(e){}try{cloudBtnLbl()}catch(e){}try{if(u)localStorage.setItem('cp_cl_u','1');else localStorage.removeItem('cp_cl_u')}catch(e){}const ng=document.querySelector('.clnag');if(u&&ng)ng.remove();if(u)cloudListen();else{cloudStop();cmsg('Niezalogowano w chmurze.')}});
 }
 function cloudListen(){
   cloudStop();CL.root=CL.db.collection('users').doc(CL.user.uid);CL.on=true;CL.snap={};CL.synced=false;CL.dirty=false;CL.pushing=false;CL.last={e:{},a:{},m:null,s:null};CL.unsub=[];
@@ -114,7 +116,10 @@ function openCloud(){
     const submit=()=>{
       const b=$('cl-submit');
       if(mode==='in')run(()=>CL.auth.signInWithEmailAndPassword(em.value.trim(),pw.value),b);
-      else run(async()=>{const c=await CL.auth.createUserWithEmailAndPassword(em.value.trim(),pw.value);if(nk.value.trim())await c.user.updateProfile({displayName:nk.value.trim()})},b);
+      else run(async()=>{const n=nickNorm(nk.value),bad=nickBad(n);if(bad)throw new Error(bad);   // 2.12: nick musi być wolny już przy zakładaniu konta
+        if(n&&!(await nickFree(n)))throw new Error('Nick „'+n+'” jest już zajęty — wybierz inny.');
+        const c=await CL.auth.createUserWithEmailAndPassword(em.value.trim(),pw.value);
+        if(n){await c.user.updateProfile({displayName:n});try{await nickClaim(n)}catch(e){}SETT.acc=Object.assign({},SETT.acc||{},{nick:n});persistSettings()}},b);
     };
     [em,pw,nk].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}}));
     const draw=()=>{
@@ -153,4 +158,4 @@ function openCloud(){
   document.addEventListener('keydown',kk);document.body.append(ov);
 }
 
-$('cloudbtn').onclick=openCloud;
+$('cloudbtn').onclick=openCloud;cloudBtnLbl();

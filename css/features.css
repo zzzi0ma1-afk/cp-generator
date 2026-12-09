@@ -113,7 +113,7 @@ button.bsmini{min-height:0;padding:2px 10px;font-size:12px;letter-spacing:.06em;
 
 .cl-g{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 16px;background:transparent}
 .cl-g svg{width:18px;height:18px;flex:none}
-.cl-g:hover:not(:disabled){background:var(--y);color:#0a0204}
+@media(hover:hover){.cl-g:hover:not(:disabled){background:var(--y);color:#0a0204}}
 
 .cl-or{display:flex;align-items:center;gap:12px;margin:16px 0 14px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.55}
 .cl-or::before,.cl-or::after{content:'';flex:1;height:1px;background:var(--line)}
@@ -152,9 +152,9 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 
 /* ===== Ustawienia (⚙) i przełącznik źródła cen ===== */
 .wrap{position:relative}.wrap>h1{padding-right:190px}
-.topbtns{position:absolute;top:14px;right:16px;display:flex;align-items:center;gap:8px;z-index:5}.topbtns button{height:34px;min-height:34px;box-sizing:border-box}.cloudtop{padding:0 12px;font-size:17px;line-height:1;white-space:nowrap;background:transparent;color:var(--y);border:1px solid var(--y);cursor:pointer}.cloudtop:hover{background:var(--y);color:#000}
+.topbtns{position:absolute;top:14px;right:16px;display:flex;align-items:center;gap:8px;z-index:5}.topbtns button{height:34px;min-height:34px;box-sizing:border-box}.cloudtop{padding:0 12px;font-size:17px;line-height:1;white-space:nowrap;background:transparent;color:var(--y);border:1px solid var(--y);cursor:pointer}@media(hover:hover){.cloudtop:hover{background:var(--y);color:#000}}
 .gear{width:34px;padding:0;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;background:transparent;color:var(--y);border:1px solid var(--y);cursor:pointer}
-.gear:hover{background:var(--y);color:#000}
+@media(hover:hover){.gear:hover{background:var(--y);color:#000}}
 @media(max-width:640px){.topbtns{position:static;justify-content:flex-end;margin:0 0 6px}.wrap>h1{padding-right:0}}
 .setbox{max-width:460px;text-align:left}
 .sw{display:flex;align-items:center;gap:12px;cursor:pointer;font-size:17px;letter-spacing:.04em;position:relative}
@@ -208,7 +208,7 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .cpv img{height:80vh;height:80dvh;max-height:80vh;max-width:94vw;width:auto;object-fit:contain;border:2px solid var(--y);box-shadow:0 0 30px rgba(252,238,10,.25);background:#14060a}
 .cpvn{color:var(--y);font-size:18px;font-weight:700;letter-spacing:.04em;text-align:center}
 .cpvx{position:absolute;top:10px;right:12px;width:40px;height:40px;min-height:0;padding:0;font-size:20px;line-height:1;background:transparent;color:var(--y);border:1px solid var(--y);cursor:pointer}
-.cpvx:hover{background:var(--y);color:#000}
+@media(hover:hover){.cpvx:hover{background:var(--y);color:#000}}
 /* wykres bilansu: panel szczegółów punktu (rozwija się jak ściągawka rarity) */
 .chhint{opacity:.55;font-size:13px}
 .chpanel{position:relative;display:flex;gap:12px;align-items:flex-start;margin-top:8px;padding:10px 38px 10px 12px;background:#0b0509;border:1px solid var(--y);box-shadow:0 0 18px rgba(252,238,10,.18);overflow:hidden;transform-origin:top;animation:rtst .38s ease-out both}
@@ -216,7 +216,7 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .chpl{flex:1;min-width:0;font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#cfc9b0}
 .chpl .ln{display:flex;gap:10px;align-items:baseline;padding:2px 0;opacity:0;transform:translateY(-5px);transition:opacity .16s,transform .16s}.chpl .ln.show{opacity:1;transform:none}
 .chpl .k{flex:none;width:98px;white-space:nowrap;color:#8a8a8a}.chpl .k::after{content:' ─'}.chpl .v{min-width:0;overflow-wrap:anywhere}.chpl .v .rar{margin:0 6px 0 0}
-.chpx{position:absolute;top:6px;right:6px;width:28px;height:28px;min-height:0;padding:0;line-height:1;font-size:14px;background:transparent;color:var(--y);border:1px solid var(--y);cursor:pointer}.chpx:hover{background:var(--y);color:#000}
+.chpx{position:absolute;top:6px;right:6px;width:28px;height:28px;min-height:0;padding:0;line-height:1;font-size:14px;background:transparent;color:var(--y);border:1px solid var(--y);cursor:pointer}@media(hover:hover){.chpx:hover{background:var(--y);color:#000}}
 @media(max-width:640px){.chpanel .chpth{width:72px;height:101px}.chpl .k{width:90px}}
 
 /* ===== Konto: podzakładki i Kolekcja (1.34) ===== */
@@ -412,3 +412,17 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 @media(min-width:641px){.stcard .stcopy{align-self:flex-start;width:auto}}
 .bswish{margin-top:4px;font-size:13px;padding:2px 8px;min-height:0;border-color:rgba(255,122,154,.5);color:#ff7a9a}.bswish.on{background:rgba(255,122,154,.15)}
 .bsmov{margin-top:14px}
+/* 2.12: właściciel — narzędzia twórcy tylko dla html.owner; przyciski cen przeniesione do Ustawień */
+html:not(.owner) .own-only{display:none!important}
+.own-moved,#bsref,#bsall{display:none!important}
+.setown{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(255,230,0,.35)}.setown .export{gap:8px;flex-wrap:wrap}
+.accuid{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px;opacity:.8}.accuid code{font-size:12px;word-break:break-all}
+@media(max-width:640px){.bsown{gap:10px!important}.bsown button{font-size:13px!important;padding:7px 4px!important;min-height:38px}}
+/* 2.13: odznaki — okienko opisu, przypinanie, przypięte pod avatarem */
+.stbg{cursor:pointer}.stbg.pin{box-shadow:0 0 0 2px var(--y),0 0 14px rgba(252,238,10,.3)}
+.bdgtip{white-space:normal;min-width:240px;max-width:340px}.bdgtip .ln{white-space:normal;align-items:flex-start}.bdgtip .bdgi{font-size:20px;line-height:1}.bdgtip .bdgt{color:var(--y)}.bdgtip .bdgd{color:#cfc7a8;font-family:Rajdhani,system-ui,sans-serif;font-size:15px}
+.bdgtip .bdgpin{font-size:13px;padding:6px 10px;min-height:0}.bdgnote{font-size:12px;color:#ff9db0;padding:4px 10px 0;font-family:Rajdhani,system-ui,sans-serif}
+.accavc{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}
+.bdgrow{display:flex;gap:4px;justify-content:center}.bdgpb{all:unset;cursor:pointer;font-size:18px;line-height:1;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(252,238,10,.45);background:rgba(252,238,10,.08)}
+.bdgpb:focus-visible{outline:2px solid var(--y)}
+.ph2>select{width:auto!important;flex:none;max-width:200px}

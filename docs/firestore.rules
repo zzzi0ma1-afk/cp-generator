@@ -1,0 +1,45 @@
+rules_version = '2';
+// CP Generator — reguły Firestore (2.12). Wklej całość w Firebase → Firestore Database → Rules → Publish.
+// Właściciel: UID z listy (Konto → Ustawienia konta → „Twój UID”) ALBO zweryfikowany e-mail o podanym skrócie SHA-256.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner() {
+      return request.auth != null && (
+        request.auth.uid in ['WKLEJ_TU_SWOJ_UID']
+        || (request.auth.token.email_verified == true
+            && hashing.sha256(request.auth.token.email.lower()).toHexString().lower()
+               == '4dd36a534972f8f5e484082ac48f03c7ded08cb2b3eda8f2b8a1797170a8ebaf')
+      );
+    }
+    function reserved(k) {
+      return k in ['zziomaltcg', 'zziomal', 'zziomal tcg', 'admin', 'administrator', 'owner', 'wlasciciel', 'właściciel',
+                   'moderator', 'mod', 'support', 'cpgenerator', 'cp generator', 'cp-generator'];
+    }
+
+    // prywatne dane kolekcji — tylko właściciel konta
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // nicki: dokument nicks/{nick małymi literami} = { uid } — nick może mieć tylko jedna osoba
+    match /nicks/{key} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && key == key.lower() && key.size() >= 2 && key.size() <= 24
+        && (!reserved(key) || isOwner());
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow update: if false;
+    }
+
+    // profile publiczne — czyta każdy; zapisać można tylko swój i tylko z nickiem, który należy do Ciebie
+    match /pub/{uid} {
+      allow read: if true;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && (request.resource.data.nick == ''
+            || get(/databases/$(database)/documents/nicks/$(request.resource.data.nick.lower())).data.uid == uid);
+    }
+  }
+}

@@ -82,14 +82,13 @@ function renderD0(){
     Object.keys(g).map(Number).sort((a,b)=>a-b).forEach(p=>{
       const rows=g[p],s=rows.reduce((x,e)=>x+e.price,0);
       const mm=D.meta[p]||{},bal=s*rate()-pcost(p);
-      const typ=el('select',{title:'Rodzaj'},el('option',{value:'pack',text:'Paczka'}),el('option',{value:'topper',text:'Box topper'}));typ.value=ptype(p);
-      typ.onchange=()=>{pmeta(p).type=typ.value;saveD();renderD()};
+      const typ=typBtn(p);
       const nm=el('input',{class:'pname',type:'text',placeholder:'nazwa setu, np. Welcome to Night City Retail',value:mm.name||''});nm.onchange=()=>{pmeta(p).name=nm.value.trim();saveD();renderD()};
       const cs=el('input',{class:'pcost',type:'text',inputmode:'decimal',value:String(pcost(p)),title:'koszt tej paczki (zł)'});
       cs.onchange=()=>{const v=parsePrice(cs.value),mt=pmeta(p);if(cs.value.trim()===''||v==null)delete mt.cost;else mt.cost=v;saveD();renderD()};
-      out.append(el('div',{class:'grp','data-pack':p},el('h3',null,plabel(p),typ,nm,el('span',{class:'phr'},el('span',{class:'pk'},el('span',{class:'tl',text:'koszt'}),cs,el('span',{class:'tl',text:'zł'})))),
+      out.append(el('div',{class:'grp','data-pack':p},el('h3',{class:'ph1'},el('span',{class:'pt',text:plabel(p)}),nm,el('span',{class:'phr'},el('span',{class:'pk'},el('span',{class:'tl',text:'koszt'}),cs,el('span',{class:'tl',text:'zł'})),typ)),
         el('div',{class:'ph2'},el('span',{class:'tl',text:rows.length+' kart'}),el('span',{class:'sp'}),money(s),el('span',{class:bal>=0?'pos':'neg',text:' ('+(bal>=0?'+':'')+bal.toFixed(2)+' zł)'}),
-          el('button',{class:'mini',type:'button',text:'+ dodaj do tej paczki',onclick:()=>{$('dpack').value=p;dcard.focus();smoothTo(0)}}),el('button',{class:'mini',type:'button',text:genOpen[p]?'▲ Licznik':'⚙ Wygeneruj licznik',onclick:()=>{genOpen[p]=!genOpen[p];renderD()}})),genPanel(p),rows.map(entryRow)));
+          el('button',{class:'mini',type:'button',text:'+ dodaj do tej paczki',onclick:()=>{$('dpack').value=p;dcard.focus();smoothTo(0)}}),IS_OWNER?el('button',{class:'mini',type:'button',text:genOpen[p]?'▲ Licznik':'⚙ Wygeneruj licznik',onclick:()=>{genOpen[p]=!genOpen[p];renderD()}}):null),genPanel(p),rows.map(entryRow)));
     });
   }else if(dview==='list'){
     out.append(el('div',{class:'grp'},list.slice().reverse().map(entryRow)));

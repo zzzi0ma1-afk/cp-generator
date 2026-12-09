@@ -78,7 +78,7 @@ function renderScan(){
     inp.onchange=()=>{const c=findCardByText(inp.value);if(c){it.card=c;it.how='poprawione ręcznie';renderScan()}else inp.classList.add('err')};
     const info=it.card?el('div',{},'Wykryto: ',el('b',{text:it.card.name}),el('span',{class:'tl',text:' ('+it.how+(it.conf?', '+Math.round(it.conf*100)+'%':'')+')'})):el('div',{class:'neg'},it.alts.length?'Niepewne — wybierz właściwą kartę z propozycji poniżej':'Nie rozpoznano.',it.raw?el('span',{class:'tl',text:' Odczytano: „'+it.raw.slice(0,60)+'”'}):null);
     const alts=el('div',{class:'alts'});it.alts.filter(c=>c!==it.card).forEach(c=>alts.append(el('button',{class:'mini',type:'button',text:c.name,onclick:()=>{it.card=c;it.how='wybrane z propozycji';renderScan()}})));
-    L.append(el('div',{class:'srow'},el('span',{class:'sn',text:(i+1)+'.'}),el('img',{src:it.thumb,alt:''}),el('div',{class:'sinfo'},info,inp,alts),it.card?thumb(it.card,{fetch:false}):el('span'),
+    L.append(el('div',{class:'srow'+(it.card?'':' unk')},el('span',{class:'sn',text:(i+1)+'.'}),el('img',{src:it.thumb,alt:''}),el('div',{class:'sinfo'},info,inp,alts),it.card?thumb(it.card,{fetch:false}):el('span'),
       el('button',{class:'mini',type:'button',title:'Usuń z listy',text:'✕',onclick:()=>{SCN.items.splice(i,1);renderScan()}})));
   });
   const bar=$('skbar');bar.textContent='';if(!SCN.items.length)return;
