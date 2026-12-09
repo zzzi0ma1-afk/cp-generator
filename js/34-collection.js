@@ -31,6 +31,13 @@ function colSetsOf(c,o){
   if(!r.size)r.add(COL_NOSET);
   return r;
 }
+// 2.27: wszystkie rzadkości karty — podstawowa + każde wydanie z Cardmarketu (np. Iconic Legend, Nova) + to, co wpisano przy dodawaniu
+function colRarsOf(c,o){
+  const r=new Set();if(c.slug&&RAR[c.slug])r.add(RAR[c.slug]);
+  if(c.slug&&MK[c.slug]&&MK[c.slug].l)MK[c.slug].l.forEach(x=>{const k=rarKey(x[2]);if(k)r.add(k)});
+  if(o)o.es.forEach(e=>{const k=rarKey(e.rar);if(k)r.add(k)});
+  if(!r.size)r.add('inne');return r;
+}
 const colSet=ps=>{const s=String(ps||'').split('|').slice(1).join('|').replace(/^Welcome to Night City — /,'');return s||'—'};
 
 // numer karty (z indeksu numerów zestawu Welcome to Night City) i cena rynkowa wydania domyślnego (z MK — pobrane w The Best / przy dodawaniu)
@@ -92,13 +99,13 @@ function colModel(){
   return{own,cards,vg};
 }
 function colList(M){
-  const q=normS(COLS.q),rk=c=>(c.slug&&RAR[c.slug])||'inne';
+  const q=normS(COLS.q);
   const a=M.cards.filter(c=>{
     if(COLS.wonly){if(!colWish()[colKey(c)])return false}
     else if(!M.own[colKey(c)]&&!COLS.miss)return false;
     if(q&&!((c.s||normS(c.name+' '+(c.pl||''))).includes(q)))return false;
     if(COLS.types[c.type||'other']===false)return false;
-    if(COLS.rars[rk(c)]===false)return false;
+    if(![...colRarsOf(c,M.own[colKey(c)])].some(r=>COLS.rars[r]!==false))return false;   // 2.27: karta pasuje, gdy dowolne jej wydanie ma włączoną rzadkość
     if(![...colSetsOf(c,M.own[colKey(c)])].some(x=>setOn(COLS.sets,x)))return false;
     return true;
   });
