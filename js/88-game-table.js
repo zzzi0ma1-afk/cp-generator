@@ -233,13 +233,13 @@ async function gRollAnim(o,s,v){
   b.textContent=v;d.classList.add('done');if(v===s)d.classList.add('max');else if(v===1)d.classList.add('min');await gSleep(750);d.classList.add('out');setTimeout(()=>d.remove(),300);
 }
 async function gFightAnim(a,b,pa,pb){
-  if(G.fast)return;const res=pa>pb?0:pb>pa?1:2;
+  if(G.fast)return;const res=pa>pb?0:pb>pa?1:2;if(res<2)gBotSay((res===0?a:b).o===1?'kill':'lost');
   const card=(u,p,w)=>el('div',{class:'gfc'+(w?' win':' lose')},el('div',{class:'gzc'},gFace(u.d)),el('b',{class:'gfp',text:p}));
   const ov=el('div',{class:'gfight'},card(a,pa,res===0),el('div',{class:'gvs',text:'VS'}),card(b,pb,res===1));document.body.append(ov);
   await gSleep(650);ov.classList.add('hit');gSnd('hit');await gSleep(900);ov.classList.add('out');setTimeout(()=>ov.remove(),300);
 }
 async function gStealAnim(att,g){
-  if(G.fast)return;gRender();gSnd('steal');const from=[...GEL.querySelectorAll('.gmid2 .ggs')][att.o===0?0:1],to=[...GEL.querySelectorAll('.gmid2 .ggs')][att.o===0?1:0];if(!from||!to)return;
+  if(G.fast)return;gBotSay(att.o===1?'steal':'robbed');gRender();gSnd('steal');const from=[...GEL.querySelectorAll('.gmid2 .ggs')][att.o===0?0:1],to=[...GEL.querySelectorAll('.gmid2 .ggs')][att.o===0?1:0];if(!from||!to)return;
   const die=[...from.querySelectorAll('.gdie')].find(x=>x.textContent.startsWith(String(g.v)))||from;const r=die.getBoundingClientRect(),t=to.getBoundingClientRect();
   const f=el('div',{class:'gdie gfly'+(g.v===g.s?' max':'')},el('b',{text:g.v}),el('small',{text:'d'+g.s}));Object.assign(f.style,{position:'fixed',left:r.left+'px',top:r.top+'px',zIndex:106});document.body.append(f);
   await f.animate([{transform:'none'},{transform:`translate(${(t.left+t.width/2-r.left)/2}px,${(t.top-r.top)/2-60}px) scale(1.8) rotate(180deg)`},{transform:`translate(${t.left+t.width/2-r.left}px,${t.top+20-r.top}px) scale(1) rotate(360deg)`}],{duration:G.fast?1:750*(GSV.spd||1),easing:'cubic-bezier(.4,0,.2,1)'}).finished.catch(()=>0);f.remove();gFloatAt(to,'+ GIG d'+g.s,1);
@@ -529,3 +529,11 @@ const GACH=[
 function gAchCheck(won,st){GSV.ach=GSV.ach||{};const out=[];for(const[id,n,t,r,f]of GACH){if(GSV.ach[id])continue;let ok=false;try{ok=!!f(won,st||{})}catch(e){}if(ok){GSV.ach[id]=Date.now();GSV.ed+=r;out.push({n,r})}}if(out.length)gsSave();return out}
 function gAchView(b){const got=GSV.ach||{};b.append(el('h3',{class:'gsec',text:'Osiągnięcia ('+GACH.filter(a=>got[a[0]]).length+'/'+GACH.length+')'}),
   el('div',{class:'gachg'},...GACH.map(([id,n,t,r])=>el('div',{class:'gach'+(got[id]?' on':'')},el('b',{text:(got[id]?'🏅 ':'🔒 ')+n}),el('span',{text:t}),el('small',{text:'+'+r+' ED'})))))}
+
+// ---------- bot mówi ----------
+const GSAY={steal:['Dzięki za gig, choomba.','To teraz moje.','Za wolno, chombatta.','Kolejny do kolekcji.'],robbed:['Hej! To było moje!','Zapamiętam to.','Tylko szczęście…','Grr. Nie przyzwyczajaj się.'],
+  kill:['Na złom z tym.','Następny?','Preem.','Flatline.'],lost:['Ała. Dobre.','Nieźle, nieźle.','Tego nie przewidziałem.','Mój chrom…'],win:['GG. Wróć, jak podrośniesz.','Bar stawia mnie.'],lose:['Dobra gra, legendo.','Rewanż. Teraz.']};
+function gBotSay(k){if(!GEL||Math.random()<.35&&k!=='win'&&k!=='lose')return;const L=GSAY[k];if(!L)return;const t=L[Math.floor(Math.random()*L.length)];
+  GEL.querySelectorAll('.gsay').forEach(x=>x.remove());const host=GEL.querySelector('.gophand')||GEL.querySelector('.gtboard');if(!host)return;
+  const b=el('div',{class:'gsay'},el('small',{text:G.p[1].name}),el('span',{text:t}));document.body.append(b);const r=host.getBoundingClientRect();b.style.left=Math.max(8,r.left-10)+'px';b.style.top=(r.bottom+6)+'px';
+  setTimeout(()=>b.classList.add('out'),2200);setTimeout(()=>b.remove(),2600)}

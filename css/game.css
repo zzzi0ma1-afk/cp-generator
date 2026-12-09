@@ -496,3 +496,6 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gmid2 .ggs:first-child .gdie:not(.max):not(.min),.ggs.op .gdie:not(.max):not(.min){border-color:var(--red);color:#ff8a9c;box-shadow:0 3px 0 #6b0018,0 5px 8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.15)}
 .ggs .gdie.newgig{animation:gdieroll .8s cubic-bezier(.2,1.4,.4,1)}
 @keyframes gdieroll{0%{transform:translateY(-40px) rotate(-200deg) scale(.4);opacity:0}60%{transform:translateY(4px) rotate(15deg) scale(1.1);opacity:1}100%{transform:none}}
+.gsay{position:fixed;z-index:120;max-width:260px;background:#14060a;border:2px solid var(--red);color:#fff;padding:6px 12px 7px;font-size:13px;pointer-events:none;animation:gpop .25s cubic-bezier(.2,1.5,.4,1);transition:opacity .4s,transform .4s;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+.gsay small{display:block;color:#ff8a9c;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.gsay.out{opacity:0;transform:translateY(-6px)}
