@@ -472,3 +472,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gkwh{font-size:11px;line-height:1.35;opacity:.9}.gkwh b{color:var(--y)}
 .gicon.off{opacity:.4}
 .gempty{margin:auto;font-size:12px;letter-spacing:.06em;color:rgba(252,238,10,.45);text-align:center;pointer-events:none;border:1px dashed rgba(252,238,10,.25);padding:8px 14px}
+.gdaily{display:inline-block;margin-top:6px;font-size:11px;color:#111;background:var(--y);padding:2px 8px;font-weight:bold;animation:gpulse 1.6s ease-in-out infinite}.gdaily.st{background:#ff6a00;color:#fff;margin-left:4px}

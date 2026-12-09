@@ -358,7 +358,9 @@ function gMenu(b){
     el('div',{class:'ghl'},el('h1',{class:'gglitch',text:'AFTERLIFE','data-t':'AFTERLIFE'}),el('p',{text:'Cyberpunk TCG — pojedynki w barze legend Night City'})),
     el('div',{class:'gpl'},el('b',{text:nick||'Najemnik'}),el('span',{text:'Poziom '+lv(xp)}),
       (()=>{const x=el('div',{class:'goxpb'}),f=el('i');f.style.width=(xp%500)/5+'%';x.append(f);return x})(),
-      el('small',{text:GSV.stats.w+' W · '+GSV.stats.l+' L · '+GSV.ed+' ED'})));
+      el('small',{text:GSV.stats.w+' W · '+GSV.stats.l+' L · '+GSV.ed+' ED'}),
+      GSV.dwin!==new Date().toISOString().slice(0,10)?el('span',{class:'gdaily',text:'★ Pierwsza wygrana dziś: +50 ED'}):null,
+      (GSV.streak||0)>1?el('span',{class:'gdaily st',text:'Seria zwycięstw: '+GSV.streak+' 🔥'}):null));
   const row=el('div',{class:'gdecks'});
   const pick=i=>{GV.deck=i;row.querySelectorAll('.gdk').forEach((x,j)=>x.classList.toggle('on',j===i))};
   decks.forEach((d,i)=>{const bad=gDeckCheck(d).length;const t=el('div',{class:'gdk'+(i===GV.deck?' on':'')+(bad?' bad':''),title:bad?gDeckCheck(d)[0]:d.name,onclick:()=>{if(!bad)pick(i)},ondblclick:()=>{if(!bad)gStart(d)}},
