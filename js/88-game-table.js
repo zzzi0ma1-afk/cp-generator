@@ -449,3 +449,11 @@ function gPackShow(list){
     const done=el('button',{type:'button',class:'primary',text:'Odkryj wszystkie',onclick:()=>{const closed=row.querySelectorAll('.gpkc:not(.open)');if(closed.length){closed.forEach((c,i)=>setTimeout(()=>c.click(),i*120));return}ov.remove();renderGame()}});
     ov.append(el('h2',{text:'Twoja paczka'}),row,done)};
 }
+// ---------- zadania dnia z paskami ----------
+function gQuests(b){
+  b.append(el('h3',{class:'gsec',text:'Zadania dnia'}));const g=el('div',{class:'gqgrid'});
+  GSV.q.forEach(q=>{const pct=Math.min(100,q.p/q.n*100),ready=q.p>=q.n&&!q.c;
+    g.append(el('div',{class:'gqc'+(q.c?' done':ready?' ready':'')},el('b',{text:q.t}),el('div',{class:'goxpb'},(()=>{const i=el('i');i.style.width=pct+'%';return i})()),
+      el('div',{class:'gqf'},el('span',{text:Math.min(q.p,q.n)+' / '+q.n}),q.c?el('span',{class:'pos',text:'✓ odebrane'}):(()=>{const x=el('button',{type:'button',class:ready?'primary':'mini',text:'+'+q.r+' ED',onclick:()=>{q.c=1;GSV.ed+=q.r;gsSave();gSnd('win');renderGame()}});x.disabled=!ready;return x})())))});
+  b.append(g,el('p',{class:'tl',text:'Nowe zadania co dzień. Codzienne wejście: 40 ED, każdy kolejny dzień serii +10 ED (do 100 ED).'}));
+}

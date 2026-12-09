@@ -34,3 +34,9 @@ Do zrobienia (kolejność wg wpływu):
 - [x] Naprawione: w czasie początku tury dało się zagrywać karty (blokada G.busy w gLoop).
 - [ ] Sklep: podgląd maty na miniaturze stołu.
 - [ ] Animacja zagrania karty przez bota: karta leci z wachlarza rewersów (FLIP działa po gid — sprawdzić wizualnie).
+- [x] Ekran VS, talie jako kafelki, wizualny kreator talii, otwieranie paczek z animacją, licznik €$.
+- [x] CHANGELOG + CO-GDZIE dla 2.39 przygotowane (commity lokalne, NIE wypchnięte).
+
+## Stan harmonogramu (9.12, ~23:30)
+- Etap 1: pracuję do 95% limitu 5h (reset 00:40 UTC = 1:40). Bez publikacji.
+- Etap 2: po 1:40 dalej do 95%, potem: make_index, commit, `git push origin main`, `shutdown /s /t 300`.
