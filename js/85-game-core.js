@@ -254,7 +254,7 @@ async function gBotReact(o,att){
   for(const c of q){if(await GC[c.d.slug].react(o,c,att,true)){await gPay(o,gCost(o,c));p.hand.splice(p.hand.indexOf(c),1);gLog(p.name+' reaguje: '+gName(c)+'.');await GC[c.d.slug].react(o,c,att,false);p.trash.push(c);break}}
 }
 async function gBotTurn(o){
-  const p=me(o),lvl=G.opt.lvl||2,step=async()=>{if(G.onUpd)G.onUpd();await gWait(700)};
+  const p=me(o),lvl=p.lvl||G.opt.lvl||2,step=async()=>{if(G.onUpd)G.onUpd();await gWait(700)};
   // 1) przywołaj legendę, jeśli są pieniądze na coś jeszcze
   if(gCanCall(o)&&(gMoney(o)>=3||p.hand.length<3)){await gCall(o);await step()}
   // 2) sprzedaj najsłabszą kartę z Sell, jeśli mało pieniędzy
@@ -270,12 +270,12 @@ async function gBotTurn(o){
   for(const u of (typeof gSpendables==='function'?gSpendables(o):[]))if(p.legends.includes(u)&&Math.random()<.8){await gUseSpend(o,u);await step()}
   // 4) ataki: korzystne walki, potem strefa gigów
   for(let k=0;k<12&&!G.win;k++){
-    const us=p.field.filter(gCanAttack);if(!us.length)break;let best=null,bv=0;
+    const us=p.field.filter(gCanAttack);if(!us.length)break;if(lvl===1&&Math.random()<.3)break;let best=null,bv=0;const rg=riv(o).gigs.length,mg=p.gigs.length;
     const must=us.find(u=>u.flags.must);if(must){await gAttack(must,gTargets(must).sort((x,y)=>(x==='gigs'?1:0)-(y==='gigs'?1:0))[0]);await step();continue}
     for(const u of us)for(const t of gTargets(u)){
       const ap=gPow(u,{att:1});let v;
-      if(t==='gigs'){const blk=gUnits(1-o).filter(b=>!b.spent&&gHas(b,'blocker'));const bp=blk.length?Math.max(...blk.map(b=>gPow(b))):-1;v=ap<=0?-1:(bp>=ap?(lvl>2?-1:1):4+Math.floor(ap/10)*3)}
-      else{const tp=gPow(t);v=ap>tp?3+(t.d.cost||0):ap===tp&&(t.d.cost||0)>(u.d.cost||0)?1:-2}
+      if(t==='gigs'){const blk=gUnits(1-o).filter(b=>!b.spent&&gHas(b,'blocker'));const bp=blk.length?Math.max(...blk.map(b=>gPow(b))):-1;v=ap<=0?-1:(bp>=ap?(lvl>2?-1:1):4+Math.floor(ap/10)*3+(lvl>2?(rg>=4?3:0)+(mg>=5?3:0):0))}
+      else{const tp=gPow(t);v=ap>tp?3+(t.d.cost||0)+(lvl>2?tp/2:0):ap===tp&&(t.d.cost||0)>(u.d.cost||0)?1:-2}
       if(v>bv){bv=v;best=[u,t]}}
     if(!best)break;await gAttack(best[0],best[1]);await step();
   }
