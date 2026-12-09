@@ -304,3 +304,35 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gtip{position:fixed;z-index:126;max-width:300px;display:flex;flex-direction:column;gap:6px;background:#0a0204;border:2px solid #5cf;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.8);animation:gpop .3s}
 .gtip b{color:#5cf;letter-spacing:.1em;font-size:11px}.gtip button{align-self:flex-end}
 .gophand{position:absolute;right:calc(var(--cw)*1.7);top:-6px;margin:0}
+
+.goxp{width:100%;min-width:320px;display:flex;flex-direction:column;gap:4px}
+.goxpt{display:flex;justify-content:space-between;font-size:13px}.goxpt b{color:var(--y)}
+.goxpb{height:10px;background:#222;border:1px solid var(--y);overflow:hidden}.goxpb i{display:block;height:100%;background:linear-gradient(90deg,#b8ad00,var(--y));transition:width 1.2s cubic-bezier(.3,.8,.3,1)}
+/* 2.39: menu jak gra */
+.ghero{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 24px;margin-bottom:14px;background:linear-gradient(100deg,rgba(255,0,60,.25),transparent 55%),radial-gradient(ellipse at 80% 50%,rgba(252,238,10,.12),transparent 60%),#07020a;border:2px solid var(--y);clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px));position:relative;overflow:hidden}
+.ghero::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);pointer-events:none}
+.ghl h1{margin:0;font-size:clamp(40px,7vw,86px);letter-spacing:.16em;color:var(--y);text-shadow:3px 0 #ff003c,-2px 0 #00e5ff;line-height:1}
+.gglitch{position:relative;animation:gglt 4s infinite}
+@keyframes gglt{0%,92%,100%{transform:none;text-shadow:3px 0 #ff003c,-2px 0 #00e5ff}93%{transform:translate(-3px,1px) skewX(-6deg);text-shadow:-5px 0 #ff003c,4px 0 #00e5ff}95%{transform:translate(3px,-1px);text-shadow:6px 0 #ff003c,-4px 0 #00e5ff}97%{transform:none}}
+.ghl p{margin:8px 0 0;opacity:.8;letter-spacing:.06em}
+.gpl{display:flex;flex-direction:column;gap:5px;min-width:210px;background:rgba(0,0,0,.55);border:1px solid rgba(252,238,10,.4);padding:10px 14px;z-index:1}
+.gpl b{color:var(--y);font-size:18px}.gpl small{opacity:.75}
+.gsec{letter-spacing:.14em;color:var(--y);margin:8px 0}
+.gdecks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gdk{position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 8px 10px;background:rgba(255,255,255,.03);border:1px solid rgba(252,238,10,.25);transition:transform .18s,border-color .18s,background .18s;text-align:center}
+.gdk:hover{transform:translateY(-4px);border-color:var(--y)}
+.gdk.on{border:2px solid var(--y);background:rgba(252,238,10,.1);box-shadow:0 0 22px rgba(252,238,10,.35)}
+.gdk.bad{opacity:.4;cursor:not-allowed}
+.gdk b{font-size:13px;line-height:1.2}.gdk small{font-size:11px;opacity:.65}
+.gdkf{position:relative;height:96px;width:100%;margin-bottom:4px}
+.gdkc{position:absolute;left:50%;top:6px;width:58px;aspect-ratio:5/7;border-radius:4px;overflow:hidden;transform:translateX(calc(-50% + var(--k)*34px)) rotate(calc(var(--k)*9deg));transform-origin:50% 120%;box-shadow:0 4px 10px rgba(0,0,0,.7);transition:transform .2s;background:#111}
+.gdkc .gkf,.gdkc img{width:100%;height:100%;object-fit:cover}
+.gdk:hover .gdkc{transform:translateX(calc(-50% + var(--k)*40px)) rotate(calc(var(--k)*13deg)) translateY(-4px)}
+.gplayrow{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:18px 0;flex-wrap:wrap}
+.glvl{display:flex;gap:0;margin-top:4px}.glvl button{border-radius:0;padding:8px 18px;background:transparent;border:1px solid var(--y);color:var(--y);cursor:pointer;font:inherit}
+.glvl button.on{background:var(--y);color:#000;font-weight:bold}
+.gplay{font-size:26px!important;padding:16px 60px!important;letter-spacing:.2em;animation:gglow 1.6s ease-in-out infinite}
+.gmodes2{display:flex;gap:12px}.gmode2{flex:1;display:flex;justify-content:space-between;padding:10px 14px;border:1px dashed rgba(255,255,255,.2);opacity:.6}.gmode2 span{font-size:11px;color:var(--red);text-transform:uppercase}
+@media(max-width:640px){.ghero{flex-direction:column;align-items:flex-start}.gplay{width:100%}}
+.gdecks{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:160px;overflow-x:auto;padding:6px 2px 10px;scrollbar-color:var(--y) transparent}
+.ghero{padding:18px 24px}
