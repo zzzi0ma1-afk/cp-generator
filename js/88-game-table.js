@@ -269,7 +269,7 @@ function gSnd(k){
 function gOnEnd(w){
   const won=w.o===0,draw=w.o<0,ed=won?50:10;GSV.stats[won?'w':'l']++;GSV.ed+=ed;if(won)gQuest('win',1);
   const st=G.p[0].stat||{};gQuest('play',st.units||0);gQuest('steal',st.steals||0);
-  const xp0=GSV.xp||0,gain=(won?100:40)+(st.steals||0)*10+(st.units||0)*5,lv=x=>Math.floor(x/500)+1;GSV.xp=xp0+gain;const up=lv(GSV.xp)>lv(xp0);if(up)GSV.ed+=100;const today=new Date().toISOString().slice(0,10),daily=won&&GSV.dwin!==today;if(daily){GSV.dwin=today;GSV.ed+=50}GSV.streak=won?(GSV.streak||0)+1:0;GSV.hist=[{r:won?'W':draw?'D':'L',d:(GT.deck&&GT.deck.name||'').replace(/^(?:⭐|🏆)\s*/u,'').replace(/ — .*/,''),b:G.p[1].name.replace(/^Bot · /,''),t:G.turn,g:G.p[0].gigs.length+':'+G.p[1].gigs.length,at:Date.now()}].concat(GSV.hist||[]).slice(0,12);gsSave();gSnd(won?'win':'lose');
+  const xp0=GSV.xp||0,gain=(won?100:40)+(st.steals||0)*10+(st.units||0)*5,lv=x=>Math.floor(x/500)+1;GSV.xp=xp0+gain;const up=lv(GSV.xp)>lv(xp0);if(up)GSV.ed+=100;const today=new Date().toISOString().slice(0,10),daily=won&&GSV.dwin!==today;if(daily){GSV.dwin=today;GSV.ed+=50}GSV.streak=won?(GSV.streak||0)+1:0;if(GT.deck&&!draw){GSV.dst=GSV.dst||{};const x=GSV.dst[GT.deck.name]=GSV.dst[GT.deck.name]||{w:0,l:0};x[won?'w':'l']++}GSV.hist=[{r:won?'W':draw?'D':'L',d:(GT.deck&&GT.deck.name||'').replace(/^(?:⭐|🏆)\s*/u,'').replace(/ — .*/,''),b:G.p[1].name.replace(/^Bot · /,''),t:G.turn,g:G.p[0].gigs.length+':'+G.p[1].gigs.length,at:Date.now()}].concat(GSV.hist||[]).slice(0,12);gsSave();gSnd(won?'win':'lose');
   const xpEl=el('div',{class:'goxp'},el('div',{class:'goxpt'},el('b',{text:'Poziom '+lv(GSV.xp)}),el('span',{text:'+'+gain+' XP'+(up?' · AWANS! +100 ED':'')+(daily?' · Pierwsza wygrana dnia +50 ED':'')+(GSV.streak>1?' · Seria '+GSV.streak+' 🔥':'')})),(()=>{const bar=el('div',{class:'goxpb'}),f=el('i');f.style.width=(xp0%500)/5+'%';bar.append(f);setTimeout(()=>{f.style.width=(up?100:(GSV.xp%500)/5)+'%'},1300);return bar})());
   const ach=gAchCheck(won,st);
   setTimeout(()=>{
@@ -368,7 +368,7 @@ function gMenu(b){
   const pick=i=>{GV.deck=i;row.querySelectorAll('.gdk').forEach((x,j)=>x.classList.toggle('on',j===i))};
   decks.forEach((d,i)=>{const bad=gDeckCheck(d).length;const t=el('div',{class:'gdk'+(i===GV.deck?' on':'')+(bad?' bad':''),title:bad?gDeckCheck(d)[0]:d.name,onclick:()=>{if(!bad)pick(i)},ondblclick:()=>{if(!bad)gStart(d)}},
     el('div',{class:'gdkf'},...d.legends.slice(0,3).map((s,k)=>{const w=el('div',{class:'gdkc',style:'--k:'+(k-1)});if(GDATA[s])w.append(gFace(GDATA[s]));return w})),
-    el('b',{text:d.name.replace(/ — .*/,'')}),el('small',{text:(d.name.split(' — ')[1]||'')+(bad?' · niepełna':'')}));row.append(t)});
+    el('b',{text:d.name.replace(/ — .*/,'')}),el('small',{text:(d.name.split(' — ')[1]||'')+(bad?' · niepełna':'')}),(()=>{const x=(GSV.dst||{})[d.name];return x&&(x.w+x.l)?el('span',{class:'gdkst',text:x.w+'W '+x.l+'L · '+Math.round(x.w/(x.w+x.l)*100)+'%'}):null})());row.append(t)});
   const lvb=el('div',{class:'glvl'});[[1,'Łatwy'],[2,'Średni'],[3,'Trudny']].forEach(([v,t])=>lvb.append(el('button',{type:'button',class:GSV.lvl===v?'on':'',text:t,onclick:()=>{GSV.lvl=v;gsSave();lvb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.textContent===t))}})));
   b.append(hero,el('h3',{class:'gsec',text:'Wybierz talię'}),row,
     el('div',{class:'gplayrow'},el('div',{},el('span',{class:'tl',text:'Poziom bota'}),lvb),
