@@ -35,7 +35,7 @@ const GC={
   'kerry-eurodyne-the-last-rockerboy':giveSpend(0,async o=>{if(g8(o))gDraw(o,2)}),
   'meredith-stout-stone-cold-corpo':{selfPow:(u,c)=>c.vs&&c.vs.d.t==='L'?2:0,onGigTouched:async x=>{if(me(x.o).trash.length&&await yes(x.o,'Meredith: wziąć kartę z trasha do ręki?',1))await toHandFrom(x.o,me(x.o).trash,'Weź kartę z trasha')}},
   'chrome-fang':{play:async o=>{me(o).fang=G.turn+1;gLog('Do Twojej następnej tury rywal nie kradnie gigów wyższych niż jego siła.')}},
-  'el-sombrero-n-la-venganza-lenta':{attack:async(o,u)=>{if(gMoney(o)>=2&&me(o).gigs.length){gPay(o,2);buff(u,Math.max(...me(o).gigs.map(g=>g.v)))}}},
+  'el-sombrero-n-la-venganza-lenta':{attack:async(o,u)=>{if(gMoney(o)>=2&&me(o).gigs.length){await gPay(o,2);buff(u,Math.max(...me(o).gigs.map(g=>g.v)))}}},
   'royce-don-t-call-me-simon':{play:async o=>{const n=cmpCred(o)>0?3:2;await defR(o,u=>gPow(u)<=n)}},
   'screw-lovelorn-fool':{defeated:async(o,u)=>toHandFrom(o,me(o).trash,'Weź jednostkę',c=>c.d.t==='U'&&c!==u)},
   'v-roamer-of-the-badlands':{onSteal:async(x,att,g)=>{if(att===x)g.v=Math.min(g.s,g.v+5)},endTurn:async x=>{if(g8(x.o)>=2)gDraw(x.o,1)}},
@@ -92,7 +92,7 @@ const GC={
   'live-with-the-aftermath':{play:async o=>{for(const p of [me(o),riv(o)]){const u=await gChoose(p.o,p.field,'Pokonaj swoją jednostkę',false,x=>-uScore(x));if(u)await gDefeat(u)}}},
   'bootleg-black-sapphire-show':{play:async o=>{const p=me(o);if(p.deck.length){p.eddies.push({spent:false,c:p.deck.pop()})}const gs=p.gigs.map(g=>g.v%2);if(gs.includes(0)&&gs.includes(1))gDraw(o,2)}},
   // ===== ZIELONE =====
-  'jackie-welles-mama-s-favorite':{saveOther:async(x,u)=>{if(me(x.o).field.includes(x)&&gMoney(x.o)>=1&&gPow(u)>gPow(x)&&await gChoose(x.o,[1],'Jackie ginie zamiast '+gName(u)+'?',true,()=>1)){gPay(x.o,1);await gDefeat(x);return true}return false}},
+  'jackie-welles-mama-s-favorite':{saveOther:async(x,u)=>{if(me(x.o).field.includes(x)&&gMoney(x.o)>=1&&gPow(u)>gPow(x)&&await gChoose(x.o,[1],'Jackie ginie zamiast '+gName(u)+'?',true,()=>1)){await gPay(x.o,1);await gDefeat(x);return true}return false}},
   'goro-takemura-vengeful-bodyguard':{...giveSpend(1,async o=>{const u=await gChooseOwnUnit(o,u=>(u.d.cost||0)<=4,'Komu dać Blocker?');if(u){u.flags.turnBlk=1;if(gPairs(o))buff(u,1)}},1,async(o,u,att,test)=>test?gUnits(o).some(x=>!x.spent&&(x.d.cost||0)<=4&&!gHas(x,'blocker')):true),onFriendBlock:async x=>{if(me(x.o).hand.length&&await yes(x.o,'Odrzucić 1 i dobrać 1?',1)){await discardMe(x.o,1);gDraw(x.o,1)}}},
   'hanako-arasaka-daughter-of-the-emperor':{...giveSpend(0,async o=>{const a=me(o).gigs,b=riv(o).gigs;if(!a.length||!b.length)return;a.sort((x,y)=>x.v-y.v);b.sort((x,y)=>y.v-x.v);const x=a[0],y=b[0];a[0]=y;b[0]=x;gLog('Zamiana gigów: '+x.v+' ↔ '+y.v+'.');await gigTouched(1-o)}),startTurn:async x=>gDraw(x.o,gPairs(x.o))},
   'padre-man-of-the-cross':{call:async o=>oneOf(o,[async()=>gUnits(1-o).some(u=>!u.spent)?spendR(o):gDraw(o,1),async()=>gDraw(o,1)],['Zużyj jednostkę rywala','Dobierz 1']),
@@ -131,7 +131,7 @@ const GC={
   // ===== NIEBIESKIE =====
   'sasha-yakovleva-won-t-let-you-down':{attack:async(o,u)=>{const p=me(o);if(p.deck.length){const c=p.deck.pop();p.hand.push(c);buff(u,c.d.cost||0)}},defeated:async o=>discardR(o,1)},
   'alt-cunningham-soulkiller-architect':giveSpend(0,async o=>{const p=me(o);const tr=p.trash.filter(c=>c.d.t==='P');const opt=[async()=>{p.progDisc=p.gigs.filter(gMin).length;gLog('Następny Program tańszy o '+p.progDisc+' €$.')}];const lab=['Następny Program −1 €$ za każdy min Gig'];
-    if(tr.length&&gMoney(o)>=2){opt.unshift(async()=>{gPay(o,1);const c=await gChoose(o,tr.filter(c=>gMoney(o)>=gCost(o,c)),'Zagraj Program z trasha',true,x=>x.d.cost);if(c){await gPlay(o,c);const i=p.trash.indexOf(c);if(i>=0){p.trash.splice(i,1);p.deck.unshift(c)}}});lab.unshift('1 €$: zagraj Program z trasha')}
+    if(tr.length&&gMoney(o)>=2){opt.unshift(async()=>{await gPay(o,1);const c=await gChoose(o,tr.filter(c=>gMoney(o)>=gCost(o,c)),'Zagraj Program z trasha',true,x=>x.d.cost);if(c){await gPlay(o,c);const i=p.trash.indexOf(c);if(i>=0){p.trash.splice(i,1);p.deck.unshift(c)}}});lab.unshift('1 €$: zagraj Program z trasha')}
     await oneOf(o,opt,lab)}),
   'evelyn-parker-beautiful-enigma':{onSteal:async(x,att)=>{if(att.o===x.o&&(hasCls(att,'CORPO')||hasCls(att,'GANGER'))&&once(x,'st'+att.id))readyEddies(x.o,1)},...giveSpend(1,async o=>{const u=await gChooseRivalUnit(o,null,'Która jednostka rywala musi zaatakować?');if(u){u.flags.must=G.turn;gLog(gName(u)+' musi zaatakować w następnej turze.')}})},
   'jackie-welles-pour-one-out-for-me':{onPlayCard:async(x,c)=>{if(c.d.col!=='B'||(c.d.t!=='U'&&c.d.t!=='G')||!once(x,'j'))return;const l=me(x.o).gigs.filter(g=>g.v>1);if(!l.length)return;const g=await gChoose(x.o,l,'Zmniejszyć swój gig o maks. 2?',true,y=>y.v<=3?1:-1);if(!g)return;g.v=Math.max(1,g.v-2);gLog('Gig d'+g.s+' → '+g.v+'.');if(gMin(g))gDraw(x.o,1)}},
@@ -177,4 +177,4 @@ function gSpendables(o){
     for(const g of u.gear){const hg=GC[g.d.slug];if(hg&&hg.spend&&!g.spent&&gMoney(o)>=sc(g))out.push(g)}}
   return out;
 }
-async function gUseSpend(o,u,att){const h=GC[u.d.slug],c=typeof h.spend.cost==='function'?h.spend.cost(o):h.spend.cost;if(!gPay(o,c))return;u.spent=true;gLog(gName(u)+' — {Spend}.');if(u.d.t!=='G')await gSpentHook(u);await h.spend.fn(o,u,att);for(const g of u.gear){const hg=GC[g.d.slug];if(hg&&hg.onSpent)await hg.onSpent(g,u)}}
+async function gUseSpend(o,u,att){const h=GC[u.d.slug],c=typeof h.spend.cost==='function'?h.spend.cost(o):h.spend.cost;if(!(await gPay(o,c)))return;u.spent=true;gLog(gName(u)+' — {Spend}.');if(u.d.t!=='G')await gSpentHook(u);await h.spend.fn(o,u,att);for(const g of u.gear){const hg=GC[g.d.slug];if(hg&&hg.onSpent)await hg.onSpent(g,u)}}
