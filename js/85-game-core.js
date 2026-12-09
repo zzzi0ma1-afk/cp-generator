@@ -209,7 +209,7 @@ function gTargets(u){
 }
 async function gAttack(u,tgt){
   const o=u.o;u.spent=true;await gSpentHook(u);gLog(gName(u)+' atakuje '+(tgt==='gigs'?'strefę gigów':gName(tgt))+'.');
-  if(G.ui&&G.ui.announce)await G.ui.announce(o,u,'atakuje '+(tgt==='gigs'?'strefę gigów':gName(tgt)));
+  if(G.ui&&G.ui.announce)await G.ui.announce(o,u,'atakuje '+(tgt==='gigs'?'strefę gigów':gName(tgt)),tgt);
   const h=GC[u.d.slug];if(h&&h.attack)await h.attack(o,u,tgt);
   for(const x of gAllCards(o)){const hh=GC[x.d.slug];if(hh&&hh.onAttack&&x!==u)await hh.onAttack(x,u)}
   for(const g of u.gear){const hh=GC[g.d.slug];if(hh&&hh.attack)await hh.attack(o,u,tgt)}

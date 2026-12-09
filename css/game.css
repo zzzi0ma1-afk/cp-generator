@@ -457,3 +457,12 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gh{display:flex;flex-direction:column;align-items:center;width:84px;padding:6px 4px;border:1px solid #444;background:rgba(255,255,255,.03);font-size:11px}
 .gh b{font-size:18px}.gh small{opacity:.6;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .gh.W{border-color:var(--y)}.gh.W b{color:var(--y)}.gh.L{border-color:rgba(255,0,60,.6)}.gh.L b{color:#ff8a9c}
+
+.gatkarr{position:fixed;inset:0;width:100vw;height:100vh;z-index:108;pointer-events:none;filter:drop-shadow(0 0 8px rgba(252,238,10,.9))}
+.gatkarr.op{filter:drop-shadow(0 0 8px rgba(255,0,60,.9))}
+.gatkarr path:last-child{stroke-dasharray:1400;stroke-dashoffset:1400;animation:gdraw .45s ease-out forwards}
+@keyframes gdraw{to{stroke-dashoffset:0}}
+.gatk .gk{animation:gpulse .5s ease-in-out infinite;transform:translate(-50%,-56%) scale(1.08)!important}
+.gatkt{animation:ghit .3s .45s 2}.gatkt.ggs,.gatkt .gk{box-shadow:0 0 0 3px var(--red),0 0 24px var(--red)!important}
+.gatkcap{position:fixed;left:50%;top:46%;transform:translateX(-50%);z-index:109;background:rgba(10,2,4,.95);border:2px solid var(--y);color:var(--y);padding:8px 18px;font-weight:bold;letter-spacing:.04em;animation:gpop .25s;pointer-events:none}
+.gatkcap.op{border-color:var(--red);color:#ff8a9c}

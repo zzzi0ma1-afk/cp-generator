@@ -170,8 +170,8 @@ function gUiPay(o,n){
 function gPayToggle(x){const m=GT.mode;const i=m.chosen.indexOf(x);if(i>=0)m.chosen.splice(i,1);else if(m.chosen.length<m.n)m.chosen.push(x);if(m.chosen.length===m.n)return gPayDone();gRender()}
 function gPayDone(){const m=GT.mode;GT.mode=null;m.res(m.chosen)}
 // ---------- zapowiedzi ruchów (bot i Ty) ----------
-async function gAnnounce(o,c,what){
-  if(G.fast)return;gRender();gSnd('play');
+async function gAnnounce(o,c,what,tgt){
+  if(G.fast)return;gRender();if(tgt!==undefined)return gAtkShow(o,c,what,tgt);gSnd('play');
   const ov=el('div',{class:'gann'+(o?' bot':'')},el('div',{class:'gzc'},gFace(c.d,true)),el('div',{class:'gannt',text:G.p[o].name+' '+what}));
   document.body.append(ov);await gSleep(o?1500:550);ov.classList.add('out');setTimeout(()=>ov.remove(),300);
 }
@@ -472,4 +472,16 @@ function gRules(b){
     ['Zwycięstwo','7 gigów na początku Twojej tury. Po 7. turze obu graczy zaczyna się dogrywka — 7 gigów wygrywa od razu.']];
   const g=el('div',{class:'grsteps'});steps.forEach(([t,x],i)=>g.append(el('div',{class:'grs'},el('i',{text:i+1}),el('b',{text:t}),el('span',{text:x}))));
   b.append(mat,g,el('p',{class:'tl'},'Pełne zasady po polsku: ',el('a',{href:'https://gosolo.pl/zasady/',target:'_blank',rel:'noopener',text:'gosolo.pl/zasady'}),' · oficjalny poradnik: ',el('a',{href:'https://cyberpunktcg.com/gameplay-guide',target:'_blank',rel:'noopener',text:'cyberpunktcg.com'})));
+}
+
+// ---------- atak: strzałka od atakującego do celu ----------
+async function gAtkShow(o,u,what,tgt){
+  const a=GEL.querySelector('[data-gid="'+u.id+'"]'),strips=GEL.querySelectorAll('.gmid2 .ggs');
+  const t=tgt==='gigs'?strips[o===0?0:1]:GEL.querySelector('[data-gid="'+tgt.id+'"]');if(!a||!t)return;
+  gSnd('hit');a.classList.add('gatk');t.classList.add('gatkt');
+  const ra=a.getBoundingClientRect(),rt=t.getBoundingClientRect(),x1=ra.left+ra.width/2,y1=ra.top+ra.height/2,x2=rt.left+rt.width/2,y2=rt.top+rt.height/2;
+  const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','gatkarr'+(o?' op':''));
+  sv.innerHTML='<defs><marker id="gah2'+o+'" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 z" fill="'+(o?'#ff003c':'#fcee0a')+'"/></marker></defs><path fill="none" stroke="'+(o?'#ff003c':'#fcee0a')+'" stroke-width="7" stroke-linecap="round" marker-end="url(#gah2'+o+')" d="M'+x1+','+y1+' Q'+((x1+x2)/2+60)+','+((y1+y2)/2)+' '+x2+','+y2+'"/>';
+  document.body.append(sv);const cap=el('div',{class:'gatkcap'+(o?' op':''),text:G.p[o].name+': '+gName(u)+' '+what});document.body.append(cap);
+  await gSleep(o?1400:700);sv.remove();cap.remove();a.classList.remove('gatk');t.classList.remove('gatkt');
 }
