@@ -481,6 +481,7 @@ function ktShow(k){
   ktVis();
   if(COLS.kt==='col')renderCol();else if(COLS.kt==='acc'){try{accRender()}catch(e){console.error(e)}}else if(COLS.kt==='stat'){try{renderStats()}catch(e){console.error(e)}}else{try{renderD()}catch(e){}}
   try{dnBtnUpd()}catch(e){}
+  if(window.routeSync)routeSync();
 }
 document.querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>ktShow(b.dataset.kt));
 function ktVis(){['add','col','stat','acc'].forEach(k=>{const p=$('kt-'+k);if(p)p.hidden=COLS.kt!==k});document.querySelectorAll('[data-kt]').forEach(b=>b.classList.toggle('on',b.dataset.kt===COLS.kt))}

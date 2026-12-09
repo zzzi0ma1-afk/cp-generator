@@ -94,9 +94,9 @@ CHT:3, chZoomed:4, chBuild:5, chPrice:13, drawChart:14, chSetView:54, chZoom:55,
 _DANE: rewers karty jako SVG (COL_BACK_SVG: yellow = zwykła karta, dark = odwrócony rewers Legend). Od 1.49 przerysowany czysto: bryły z krawędziami w pionie/poziomie/45°, proste linie, napis z wektorowych konturów liter (Rajdhani). Jedna bardzo długa linia — NIE otwieraj tego pliku w całości. Źródłowe pliki: assets/images/rewers-*.svg. Używa ich 34-collection.js (colBackFace) i 51-pack-open.js (backImg)._
 COL_BACK_SVG:2
 
-## js/34-collection.js  (497 linii)
+## js/34-collection.js  (498 linii)
 _KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB — nic tu nie zmienia kolekcji._
-COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colWished:15, colWishToggle:16, colWishT:18, colWishHit:19, colMinPrice:20, colBase:21, colVarName:22, colRarLabel:23, COL_NOSET:25, colSetsOf:26, colRarsOf:35, RORD:42, colEntRar:43, colVariants:49, colVarSets:56, colMinPriceR:63, colOwnOf:64, colSet:65, colNumC:68, colNum:69, colMkt:73, COLC_KEY:80, COLC:81, colcSave:82, colcSrvD:83, colcLoad:84, colParseColors:91, colCI:98, colcBusy:99, colFetchColors:100, colModel:113, colList:125, colTilt:151, colTile:160, colRow:170, BIND_MQ:182, colBinder:184, BIND_PRE:203, bindPre:204, bindAnim:213, bindSnap:214, bindFlip:220, bindRO:270, bindNameH:271, COL_BACK:283, colBackFace:285, colCloudNag:289, COL_LAST:296, colOpen:297, colFB:397, colFilt:398, colUI:432, colBuild:433, colWelcome:448, renderCol:456, colVisible:475, colRefresh:476, ktShow:479, ktVis:486, colTrend:492
+COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colWished:15, colWishToggle:16, colWishT:18, colWishHit:19, colMinPrice:20, colBase:21, colVarName:22, colRarLabel:23, COL_NOSET:25, colSetsOf:26, colRarsOf:35, RORD:42, colEntRar:43, colVariants:49, colVarSets:56, colMinPriceR:63, colOwnOf:64, colSet:65, colNumC:68, colNum:69, colMkt:73, COLC_KEY:80, COLC:81, colcSave:82, colcSrvD:83, colcLoad:84, colParseColors:91, colCI:98, colcBusy:99, colFetchColors:100, colModel:113, colList:125, colTilt:151, colTile:160, colRow:170, BIND_MQ:182, colBinder:184, BIND_PRE:203, bindPre:204, bindAnim:213, bindSnap:214, bindFlip:220, bindRO:270, bindNameH:271, COL_BACK:283, colBackFace:285, colCloudNag:289, COL_LAST:296, colOpen:297, colFB:397, colFilt:398, colUI:432, colBuild:433, colWelcome:448, renderCol:456, colVisible:475, colRefresh:476, ktShow:479, ktVis:487, colTrend:493
 
 ## js/35-stats.js  (168 linii)
 _KONTO → „Statystyki” (od 1.45): podsumowanie kolekcji liczone z D.entries / D.meta (tylko odczyt): wydatki i bilans, paczki (najlepsza / najgorsza),_
@@ -118,7 +118,7 @@ NK:5, saveNum:6, numIdxAdd:7, numFromFiles:8, lev:9, simil:10, scoreName:11, ana
 _SKANER – nagrania: tryb ręczny (podgląd po pauzie, zoom, suwak klatek, ręczne dodawanie) i tryb auto (pula silników OCR, buildItems)._
 PV:3, pvDims:4, pvRect:5, pvDraw:6, pvOpen:15, pvClose:16, pvSeek:17, pvStep:22, addManualCard:41, POOL:58, poolInit:59, poolPump:60, ocrPool:61, analyzeFrame:62, buildItems:73
 
-## js/50-scene-pack-video.js  (156 linii)
+## js/50-scene-pack-video.js  (157 linii)
 _ZAKŁADKA „Wideo” (wideo z paczki) + REJESTR SCEN (const scenes), przełączanie zakładek, pętla animacji (loop)._
 cv5:3, buildBg:4, packImg:22, readPack:28, wrapText:47, drawFace:48, renderPack:56, scenes:100, active:111, sizeLabels:112, loop:115, TT_SUB:135, TAB_KEYS:136, ttLast:137
 
@@ -170,9 +170,9 @@ BF_KEY:2, MK:3, BF:4, mkSave:5, mkSet:6, BEST_MAX:7, bestAll:8, bestShort:13, be
 _WIEDZA: poradniki o TCG. Lewy spis jest przyklejony (sticky) i podświetla czytany poradnik._
 KW:5, kwObs:13, renderWiedza:14
 
-## js/99-main.js  (17 linii)
+## js/99-main.js  (45 linii)
 _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli, cloudBoot(), window.__ready. Ładowany ostatni._
-(brak deklaracji na najwyższym poziomie)
+ROUTE_TAB:4, ROUTE_KT:5, routeBusy:6, routeParse:7, routeOf:15, routeSync:21
 
 ## Identyfikatory elementów w index.html (wg zakładek)
 

@@ -1,5 +1,31 @@
 /* START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli, cloudBoot(), window.__ready. Ładowany ostatni. */
 /* ======================= START ======================= */
+// 2.35: adresy zakładek w części # adresu (strona jest statyczna na GitHub Pages, więc bez osobnych plików)
+const ROUTE_TAB={v2:'tiktok',intro:'tiktok/intro',counter:'tiktok/licznik-v1',icons:'tiktok/ikony',secret:'tiktok/secret',scan:'skaner',pack:'wideo',best:'the-best',wiedza:'wiedza',public:'publiczne',data:'konto'};
+const ROUTE_KT={add:'dodaj',col:'kolekcja',stat:'statystyki',acc:'profil'};
+let routeBusy=false;
+function routeParse(){
+  const h=decodeURIComponent(location.hash.replace(/^#\/?/,'')).toLowerCase().replace(/\/+$/,'');if(!h)return null;
+  for(const[k,v]of Object.entries(ROUTE_TAB)){
+    if(k==='data'&&(h==='konto'||h.startsWith('konto/'))){const sub=h.split('/')[1];const kt=Object.keys(ROUTE_KT).find(x=>ROUTE_KT[x]===sub);return{tab:'data',kt:kt||null}}
+    if(h===v)return{tab:k};
+  }
+  return null;
+}
+function routeOf(){
+  const on=document.querySelector('.tab.stab.on'),main=document.querySelector('.tabs .tab.on:not(.stab)');if(!main)return '';
+  let t=main.dataset.tab;if(t==='tiktok')t=on?on.dataset.tab:'v2';
+  let r=ROUTE_TAB[t]||t;if(t==='data'){try{r+='/'+ROUTE_KT[COLS.kt||'add']}catch(e){}}
+  return r;
+}
+function routeSync(){
+  if(routeBusy||!window.__ready)return;
+  const want='#/'+routeOf();if(want==='#/'||location.hash===want)return;
+  try{history.replaceState(history.state,'',location.pathname+location.search+want)}catch(e){location.hash=want}
+}
+window.routeSync=routeSync;
+window.addEventListener('hashchange',()=>{const R=routeParse();if(!R)return;routeBusy=true;
+  try{const tb=document.querySelector('.tab[data-tab="'+R.tab+'"]');if(tb&&(!OWN_TABS.includes(R.tab)&&!['v2','intro','counter','icons','secret'].includes(R.tab)||IS_OWNER))tb.click();if(R.kt)ktShow(R.kt)}finally{routeBusy=false}});
 // pierwsze wczytanie i narysowanie danych (wcześniej było w 32-data-backup.js; tu mamy pewność, że wszystkie pliki są już załadowane)
 loadD();buildDB();$('dpack').value=D.lastPack||1;showPrev(null);renderD();
 (async()=>{
@@ -7,10 +33,12 @@ loadD();buildDB();$('dpack').value=D.lastPack||1;showPrev(null);renderD();
   restoreSettings();
   readCounter();readIntro();readV2();readIcon();readPack();sizeLabels(scenes.pack);sizeLabels(scenes.counter);sizeLabels(scenes.intro);sizeLabels(scenes.v2);sizeLabels(scenes.icons);
   last=performance.now();requestAnimationFrame(loop);
-  {let go=new URLSearchParams(location.search).get('u')?'public':SETT.tab;if((!go||OWN_TABS.includes(go))&&!IS_OWNER)go='data';   // 2.12: TikTok tylko dla właściciela   // ?u=… = link do profilu publicznego (1.54)
+  // 2.35: każda zakładka ma własny adres (#/publiczne, #/konto/kolekcja…) — link można wysłać znajomemu
+  const R=routeParse();if(R){SETT.tab=R.tab;if(R.kt)try{COLS.kt=R.kt}catch(e){}}
+  {let go=new URLSearchParams(location.search).get('u')?'public':SETT.tab;if((!go||OWN_TABS.includes(go)||TT_SUB.includes(go))&&!IS_OWNER)go='data';   // 2.12: TikTok tylko dla właściciela   // ?u=… = link do profilu publicznego (1.54)
    if(go){const tb=document.querySelector('.tab[data-tab="'+go+'"]');if(tb&&!tb.classList.contains('on'))tb.click()}}
   {const cs=new URLSearchParams(location.search).get('c');   // ?c=slug = link do karty (1.91): otwiera jej szczegóły
    if(cs&&typeof bySlug!=='undefined'&&bySlug[cs])setTimeout(()=>{try{colOpen(bySlug[cs])}catch(e){}},400)}
   cloudBoot();
-  window.__ready=true;
+  window.__ready=true;routeSync();
 })();

@@ -152,4 +152,5 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
   if(active==='public'){try{renderPublic()}catch(e){console.error(e)}}
   if(active==='data'){try{colRefresh()}catch(e){}}
   const sc=scenes[active];if(sc){sc.tpos=0;sc.playing=true;$(sc.p+'play').textContent='⏸ Pauza'}
+  if(window.routeSync)routeSync();   // 2.35: adres strony = zakładka
 });
