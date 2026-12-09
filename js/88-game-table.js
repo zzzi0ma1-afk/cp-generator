@@ -271,12 +271,14 @@ function gOnEnd(w){
   const st=G.p[0].stat||{};gQuest('play',st.units||0);gQuest('steal',st.steals||0);
   const xp0=GSV.xp||0,gain=(won?100:40)+(st.steals||0)*10+(st.units||0)*5,lv=x=>Math.floor(x/500)+1;GSV.xp=xp0+gain;const up=lv(GSV.xp)>lv(xp0);if(up)GSV.ed+=100;const today=new Date().toISOString().slice(0,10),daily=won&&GSV.dwin!==today;if(daily){GSV.dwin=today;GSV.ed+=50}GSV.streak=won?(GSV.streak||0)+1:0;GSV.hist=[{r:won?'W':draw?'D':'L',d:(GT.deck&&GT.deck.name||'').replace(/^(?:⭐|🏆)\s*/u,'').replace(/ — .*/,''),b:G.p[1].name.replace(/^Bot · /,''),t:G.turn,g:G.p[0].gigs.length+':'+G.p[1].gigs.length,at:Date.now()}].concat(GSV.hist||[]).slice(0,12);gsSave();gSnd(won?'win':'lose');
   const xpEl=el('div',{class:'goxp'},el('div',{class:'goxpt'},el('b',{text:'Poziom '+lv(GSV.xp)}),el('span',{text:'+'+gain+' XP'+(up?' · AWANS! +100 ED':'')+(daily?' · Pierwsza wygrana dnia +50 ED':'')+(GSV.streak>1?' · Seria '+GSV.streak+' 🔥':'')})),(()=>{const bar=el('div',{class:'goxpb'}),f=el('i');f.style.width=(xp0%500)/5+'%';bar.append(f);setTimeout(()=>{f.style.width=(up?100:(GSV.xp%500)/5)+'%'},1300);return bar})());
+  const ach=gAchCheck(won,st);
   setTimeout(()=>{
     const ov=el('div',{class:'gover'+(won?' won':draw?'':' lost')}),
       row=(k,v)=>el('div',{class:'gor'},el('span',{text:k}),el('b',{text:v}));
     ov.append(el('div',{class:'gobox'},el('small',{text:'TURA '+G.turn+' · '+w.why}),el('h1',{text:won?'ZWYCIĘSTWO':draw?'REMIS':'PORAŻKA'}),
       el('div',{class:'gostat'},row('Twoje gigi',G.p[0].gigs.length+'/7'),row('Gigi rywala',G.p[1].gigs.length+'/7'),row('☆ Street Cred',gCred(0)??0),row('Zagrane jednostki',st.units||0),row('Kradzieże gigów',st.steals||0)),
       el('div',{class:'goed',text:'+'+ed+' ED'}),xpEl,
+      ach.length?el('div',{class:'goach'},...ach.map(a=>el('div',{class:'goa'},el('b',{text:'🏅 '+a.n}),el('span',{text:'+'+a.r+' ED'})))):null,
       el('div',{class:'gobtn'},el('button',{type:'button',class:'primary',text:'⟳ Rewanż',onclick:()=>{ov.remove();gStart(GT.deck)}}),
         el('button',{type:'button',class:'mini',text:'Menu',onclick:()=>{ov.remove();G=null;GV.scr='menu';renderGame()}}))));
     document.body.append(ov);if(won)gConfetti(ov)},900);
@@ -461,7 +463,7 @@ function gQuests(b){
   GSV.q.forEach(q=>{const pct=Math.min(100,q.p/q.n*100),ready=q.p>=q.n&&!q.c;
     g.append(el('div',{class:'gqc'+(q.c?' done':ready?' ready':'')},el('b',{text:q.t}),el('div',{class:'goxpb'},(()=>{const i=el('i');i.style.width=pct+'%';return i})()),
       el('div',{class:'gqf'},el('span',{text:Math.min(q.p,q.n)+' / '+q.n}),q.c?el('span',{class:'pos',text:'✓ odebrane'}):(()=>{const x=el('button',{type:'button',class:ready?'primary':'mini',text:'+'+q.r+' ED',onclick:()=>{q.c=1;GSV.ed+=q.r;gsSave();gSnd('win');renderGame()}});x.disabled=!ready;return x})())))});
-  b.append(g,el('p',{class:'tl',text:'Nowe zadania co dzień. Codzienne wejście: 40 ED, każdy kolejny dzień serii +10 ED (do 100 ED).'}));
+  b.append(g);b.append(el('p',{class:'tl',text:'Nowe zadania co dzień. Codzienne wejście: 40 ED, każdy kolejny dzień serii +10 ED (do 100 ED).'}));gAchView(b);
 }
 // ---------- zasady: kroki + schemat maty ----------
 function gRules(b){
@@ -512,3 +514,18 @@ function gHelp(){document.querySelectorAll('.ghelp').forEach(x=>x.remove());
   const rows=[['Przeciągnij kartę na FIELD','zagraj ją'],['Przeciągnij kartę z SELL na EDDIES','sprzedaj za +1 €$ na stałe'],['Kliknij swoją jednostkę','atak / GO SOLO / szczegóły'],['Prawy klik / przytrzymaj','podgląd karty'],['Spacja','koniec tury'],['Esc','anuluj wybór'],['Enter (w menu)','zacznij grę']];
   const ov=el('div',{class:'ghelp',onclick:()=>ov.remove()},el('div',{class:'ghelpb'},el('h3',{text:'Sterowanie'}),...rows.map(([a,b])=>el('div',{class:'ghr'},el('b',{text:a}),el('span',{text:b}))),el('small',{text:'Kliknij, aby zamknąć'})));
   document.body.append(ov)}
+
+// ---------- osiągnięcia ----------
+const GACH=[
+  ['first','Pierwsza krew','Wygraj pierwszą partię',100,(w)=>w],
+  ['w10','Weteran baru','Wygraj 10 partii',300,()=>GSV.stats.w>=10],
+  ['hard','Legenda Afterlife','Wygraj z botem Trudnym',250,(w)=>w&&G.opt&&G.opt.lvl===3],
+  ['fast','Szybka robota','Wygraj przed 10. turą',200,(w)=>w&&G.turn<10],
+  ['thief','Złodziej gigów','Ukradnij 4 gigi w jednej partii',150,(w,st)=>(st.steals||0)>=4],
+  ['army','Cały gang','Zagraj 8 jednostek w jednej partii',150,(w,st)=>(st.units||0)>=8],
+  ['clean','Czysta robota','Wygraj, gdy rywal ma najwyżej 3 gigi',200,(w)=>w&&G.p[1].gigs.length<=3],
+  ['streak','Seria','Wygraj 3 razy z rzędu',200,()=>(GSV.streak||0)>=3],
+  ['lvl5','Stały bywalec','Osiągnij poziom 5',300,()=>Math.floor((GSV.xp||0)/500)+1>=5]];
+function gAchCheck(won,st){GSV.ach=GSV.ach||{};const out=[];for(const[id,n,t,r,f]of GACH){if(GSV.ach[id])continue;let ok=false;try{ok=!!f(won,st||{})}catch(e){}if(ok){GSV.ach[id]=Date.now();GSV.ed+=r;out.push({n,r})}}if(out.length)gsSave();return out}
+function gAchView(b){const got=GSV.ach||{};b.append(el('h3',{class:'gsec',text:'Osiągnięcia ('+GACH.filter(a=>got[a[0]]).length+'/'+GACH.length+')'}),
+  el('div',{class:'gachg'},...GACH.map(([id,n,t,r])=>el('div',{class:'gach'+(got[id]?' on':'')},el('b',{text:(got[id]?'🏅 ':'🔒 ')+n}),el('span',{text:t}),el('small',{text:'+'+r+' ED'})))))}
