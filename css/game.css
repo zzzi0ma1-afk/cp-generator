@@ -466,3 +466,6 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gatkt{animation:ghit .3s .45s 2}.gatkt.ggs,.gatkt .gk{box-shadow:0 0 0 3px var(--red),0 0 24px var(--red)!important}
 .gatkcap{position:fixed;left:50%;top:46%;transform:translateX(-50%);z-index:109;background:rgba(10,2,4,.95);border:2px solid var(--y);color:var(--y);padding:8px 18px;font-weight:bold;letter-spacing:.04em;animation:gpop .25s;pointer-events:none}
 .gatkcap.op{border-color:var(--red);color:#ff8a9c}
+/* Eddies odróżnione od Legend: złoty rewers */
+.gs.ed .gk.back{background:repeating-linear-gradient(45deg,#3a3000 0 6px,#251f00 6px 12px);border-color:#ffcf3a}
+.gs.ed .gkb b{color:#ffcf3a;font-size:calc(var(--cw)*.22)}
