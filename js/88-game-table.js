@@ -457,3 +457,17 @@ function gQuests(b){
       el('div',{class:'gqf'},el('span',{text:Math.min(q.p,q.n)+' / '+q.n}),q.c?el('span',{class:'pos',text:'✓ odebrane'}):(()=>{const x=el('button',{type:'button',class:ready?'primary':'mini',text:'+'+q.r+' ED',onclick:()=>{q.c=1;GSV.ed+=q.r;gsSave();gSnd('win');renderGame()}});x.disabled=!ready;return x})())))});
   b.append(g,el('p',{class:'tl',text:'Nowe zadania co dzień. Codzienne wejście: 40 ED, każdy kolejny dzień serii +10 ED (do 100 ED).'}));
 }
+// ---------- zasady: kroki + schemat maty ----------
+function gRules(b){
+  b.append(el('h3',{class:'gsec',text:'Jak grać'}));
+  const mat=el('div',{class:'grmat'},...[['FIXER','fx','Kości d20…d4. Co turę wybierasz jedną — rzut to nowy gig.'],['FIELD','fd','Twoje jednostki. Wchodzą gotowe, ale z LAG (w tej turze nie atakują).'],['LEGENDS','lg','3 Legendy zakryte. Każda daje 1 €$ (obrót o 90°). Przywołanie odkrywa losową.'],['EDDIES','ed','Sprzedane karty (1 na turę, z SELL). Każdy Eddie = 1 €$ co turę.'],['DECK / TRASH','dk','Talia i cmentarz.'],['GIGS','gg','Twoje kości-gigi. 7 gigów na początku tury = wygrana.']].map(([n,c,t])=>el('div',{class:'grz '+c},el('b',{text:n}),el('span',{text:t}))));
+  const steps=[['Start','6 kart w ręce. Możesz raz zrobić mulligan (nowa ręka). Zaczynający ma 2 Legendy zużyte w 1. turze.'],
+    ['Początek tury','Prostujesz zużyte karty, dobierasz 1 kartę i rzucasz kością z fixera — wynik to nowy gig.'],
+    ['Pieniądze','Płacisz, obracając Eddies i Legendy (każda = 1 €$). Raz na turę możesz sprzedać kartę z SELL — zostaje Eddie na stałe.'],
+    ['Zagrywanie','Przeciągnij kartę na pole. Jednostki walczą, programy działają od razu, gear podpinasz pod jednostkę.'],
+    ['Atak','Jednostka bez LAG atakuje: strefę gigów (kradnie 1 gig + 1 za każde 10 siły) albo zużytą jednostkę rywala (większa siła wygrywa, remis — giną obie). BLOCKER może przejąć atak.'],
+    ['Legendy','Przywołanie (1 €$, raz na turę, także w reakcji) odkrywa losową Legendę. Legendy z GO SOLO wchodzą na pole jak jednostki.'],
+    ['Zwycięstwo','7 gigów na początku Twojej tury. Po 7. turze obu graczy zaczyna się dogrywka — 7 gigów wygrywa od razu.']];
+  const g=el('div',{class:'grsteps'});steps.forEach(([t,x],i)=>g.append(el('div',{class:'grs'},el('i',{text:i+1}),el('b',{text:t}),el('span',{text:x}))));
+  b.append(mat,g,el('p',{class:'tl'},'Pełne zasady po polsku: ',el('a',{href:'https://gosolo.pl/zasady/',target:'_blank',rel:'noopener',text:'gosolo.pl/zasady'}),' · oficjalny poradnik: ',el('a',{href:'https://cyberpunktcg.com/gameplay-guide',target:'_blank',rel:'noopener',text:'cyberpunktcg.com'})));
+}
