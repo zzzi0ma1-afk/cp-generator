@@ -180,7 +180,7 @@ async function gStart(deck){
   GT.deck=deck;  document.querySelectorAll('.gov').forEach(x=>x.remove());
   const pool=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length),bot=pool[Math.floor(Math.random()*pool.length)];
   const pname=(()=>{try{return accGet().nick}catch(e){return ''}})()||'Ty';
-  gNew({...deck,name:pname},{...bot,name:'Bot · '+bot.name.replace(/^(?:⭐|🏆)\s*/u,'').split(' — ')[0]},{lvl:GSVlvl()});
+  gNew({...deck,name:pname},{...bot,name:GBOTN[Math.floor(Math.random()*GBOTN.length)]},{lvl:GSVlvl()});
   G.p[1].bot=true;GV.scr='table';G.ui={choose:gUiChoose,reaction:gUiReaction,pay:gUiPay,announce:gSafe(gAnnounce),turnStart:gSafe(gTurnBanner),roll:gSafe(gRollAnim),fight:gSafe(gFightAnim),steal:gSafe(gStealAnim),toast:gToast};G.onUpd=gRender;G.onEnd=gOnEnd;G.onLog=()=>{const lg=document.querySelector('#tab-game .gtlog');if(lg){lg.append(el('div',{text:G.log[G.log.length-1]}));lg.scrollTop=lg.scrollHeight}};gQuest('games',1);
   gRender();await gVsIntro(deck,bot);if(await gMulligan()){const p=G.p[0];p.deck.push(...p.hand);p.hand=[];gShuf(p.deck);gDraw(0,6,true);gLog('Mulligan: nowa ręka.');gRender();await gMulligan(true)}
   gLoop();
@@ -485,3 +485,5 @@ async function gAtkShow(o,u,what,tgt){
   document.body.append(sv);const cap=el('div',{class:'gatkcap'+(o?' op':''),text:G.p[o].name+': '+gName(u)+' '+what});document.body.append(cap);
   await gSleep(o?1400:700);sv.remove();cap.remove();a.classList.remove('gatk');t.classList.remove('gatkt');
 }
+
+const GBOTN=['Neon Wąż','Cichy Chrom','Ripper Kid','Zero Kelvin','Nomadka Iza','Kable','Szakal z Badlands','Mgła','Doktor Lutownica','Wiktoria Bit'];
