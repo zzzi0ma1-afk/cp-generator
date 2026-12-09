@@ -52,6 +52,14 @@ function colVariants(c,o){
     if(o){const es=o.es.filter(e=>colEntRar(c,e)===r);v.vo=es.length?{c,n:es.length,sum:es.reduce((t,e)=>t+e.price,0),es}:null}else v.vo=null;
     return v});
 }
+// 2.34: zestawy danej rzadkości karty — tylko wydania tej rzadkości (np. iconic tylko z Beta → znika, gdy Beta odznaczona)
+function colVarSets(v){
+  const c=v.vbase||v,r=new Set(),base=(c.slug&&RAR[c.slug])||'inne',l=c.slug&&MK[c.slug]&&MK[c.slug].l;
+  if(l)l.forEach(x=>{if(x[0]&&(rarKey(x[2])||base)===v.vr)r.add(String(x[0]))});
+  if(v.vr===base){try{const arr=!c.ghost&&cmIndex()[normS(c.name)];if(arr)arr.forEach(t=>{if(cmEur(t)!=null)r.add(cmLabel(+t[1]))})}catch(e){}}
+  if(v.vo)v.vo.es.forEach(e=>{const s=String(e.ps||'').split('|').slice(1).join('|');if(s)r.add(s)});
+  return r.size?r:colSetsOf(c,v.vo);
+}
 function colMinPriceR(c){const l=c.slug&&MK[c.slug]&&MK[c.slug].l;if(!l||!c.vr)return colMinPrice(c);let m=null;for(const x of l)if(rarKey(x[2])===c.vr&&x[3]!=null&&(m==null||x[3]<m))m=x[3];return m!=null?m:(RAR[c.slug]===c.vr?colMinPrice(c):null)}
 const colOwnOf=(c,M)=>c.vbase?c.vo:M.own[colKey(c)];
 const colSet=ps=>{const s=String(ps||'').split('|').slice(1).join('|').replace(/^Welcome to Night City — /,'');return s||'—'};
@@ -133,6 +141,7 @@ function colList(M){
   a.sort(cmp);
   const out=[];for(const c of a)for(const v of colVariants(c,M.own[colKey(c)])){
     if(COLS.rars[v.vr]===false)continue;
+    if(![...colVarSets(v)].some(x=>setOn(COLS.sets,x)))continue;
     if(!COLS.wonly&&!v.vo&&!COLS.miss)continue;
     out.push(v)}
   return out;
@@ -185,9 +194,20 @@ function colBinder(a,M,g){
   const bd=el('div',{class:'binder'},el('div',{class:'bsheet'+(one?' bone':'')},half(part.slice(0,HP),'l'),one?null:el('div',{class:'bgap'}),one?null:half(part.slice(HP,BIND_PER),'r')),
     el('div',{class:'bfoot'},prev,el('span',{class:'bpn',text:'Strona '+(COLS.page+1)+' / '+pages}),next));
   g.append(bd);bindNameH(bd,M.cards);
+  bindPre(a.slice(Math.max(0,(COLS.page-1)*BIND_PER),COLS.page*BIND_PER).concat(a.slice((COLS.page+1)*BIND_PER,(COLS.page+2)*BIND_PER)));   // 2.34: obrazki sąsiednich stron wcześniej
   // 1.64: przesunięcie palcem po stronie Bindera = następna / poprzednia strona
   {const sh=bd.querySelector('.bsheet');let sx=0,sy=0,st=0;sh.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
    sh.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st<600&&Math.abs(dx)>60&&Math.abs(dy)<Math.abs(dx)*.5){e.stopPropagation();go(dx<0?1:-1)}})}
+}
+// 2.34: wstępne ładowanie okładek kart z sąsiednich stron, żeby przy przewracaniu były już w pamięci przeglądarki
+const BIND_PRE=new Set();
+function bindPre(cards){
+  const load=src=>{if(!src||BIND_PRE.has(src))return;BIND_PRE.add(src);const im=new Image();im.referrerPolicy='no-referrer';im.src=src};
+  for(const c of cards){
+    try{const cc=artCustom[ckey(c)];if(cc&&cc!=='rd'){load(cc);continue}
+      if(c.img){load(artUrl(c.img));continue}
+      if(c.slug&&typeof resolveArt==='function')resolveArt(c).then(f=>{if(f)load(artUrl(f))}).catch(()=>{})}catch(e){}
+  }
 }
 // 2.29: animacja przewracania strony — kopia starej strony obraca się wokół grzbietu, z tyłu ma nową stronę
 let bindAnim=null;
@@ -226,19 +246,25 @@ function bindFlip(g,snap,d){
     st.append(ff,bf);parent.append(st);parent=st;strips.push({st,fsh,bsh});
   }
   sh.append(root);parts.push(root);
+  // obrazki nowej strony ładują się w tle — przenosimy je do kopii na kartce, gdy tylko są gotowe
+  const live=one&&rev?nl:(one?null:(d>0?nl:nr));
+  let mo=null;
+  if(live){const ths=[...live.querySelectorAll('.th')],cl=[...root.querySelectorAll(one?'.bfs-f':'.bfs-b')].map(f=>[...f.querySelectorAll('.th')]);
+    const sync=()=>ths.forEach((t,i)=>{const im=t.querySelector('img');if(!im)return;cl.forEach(a=>{const c=a[i];if(c&&!c.querySelector('img')){c.textContent='';c.append(im.cloneNode())}})});
+    sync();mo=new MutationObserver(sync);mo.observe(live,{childList:true,subtree:true})}
   const T=one?620:760,ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
   let raf=0,t0=performance.now();
   const frame=now=>{
     let p=Math.min(1,(now-t0)/T);const q=rev?1-p:p,e=ease(q);
-    const th=-s*180*e,bend=Math.sin(Math.PI*q)*(one?.65:.55);   // brzeg kartki idzie przodem (jak przy chwytaniu strony palcami)
+    const th=-s*180*e,bend=Math.sin(Math.PI*q)*(one?1.15:1.05);   // brzeg kartki idzie przodem (jak przy chwytaniu strony palcami)
     let prev=0;
-    strips.forEach((x,i)=>{const A=Math.max(-180,Math.min(180,th*(1+bend*Math.pow(i/(N-1),1.4)))),rel=A-prev;prev=A;
+    strips.forEach((x,i)=>{const A=Math.max(-180,Math.min(180,th*(1+bend*Math.pow(i/(N-1),1.25)))),rel=A-prev;prev=A;
       x.st.style.transform='rotateY('+rel.toFixed(2)+'deg)';
       const lit=Math.abs(Math.sin(A*Math.PI/180));x.fsh.style.opacity=(lit*.55).toFixed(3);x.bsh.style.opacity=(lit*.55).toFixed(3)});
     if(p<1)raf=requestAnimationFrame(frame);else done();
   };
-  const done=()=>{cancelAnimationFrame(raf);parts.forEach(p=>p.remove());if(bindAnim===done)bindAnim=null};
-  bindAnim=done;frame(t0);
+  const done=()=>{cancelAnimationFrame(raf);if(mo)mo.disconnect();parts.forEach(p=>p.remove());if(bindAnim===done)bindAnim=null};
+  bindAnim=done;frame(t0);setTimeout(()=>{if(bindAnim===done)done()},T+1500);   // zapas: karta w tle nie rysuje klatek
 }
 // wysokość pola tytułu w Binderze = wysokość najdłuższej nazwy (ze wszystkich kart, więc nie skacze między stronami); liczona ponownie przy zmianie szerokości
 let bindRO=null,bindW=0;
