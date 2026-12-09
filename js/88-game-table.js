@@ -404,3 +404,36 @@ function gDecksView(b){
   g.append(el('div',{class:'gdk gdknew',onclick:()=>{GSV.decks.push({name:'Nowa talia',legends:[],cards:[]});gsSave();GV.edit=GSV.decks.length-1;gDeckEdit()}},el('div',{class:'gdkplus',text:'+'}),el('b',{text:'Nowa talia'})));
   b.append(g);
 }
+// ---------- kreator talii (wizualny) ----------
+function gDeckEdit(){
+  const dk=GSV.decks[GV.edit];if(!dk)return renderGame();gWinOn(false);GEL.textContent='';
+  const F=GT.def=GT.def||{col:'',t:'',q:''};
+  const nm=el('input',{type:'text',value:dk.name,class:'gdename'});nm.oninput=()=>{dk.name=nm.value;gsSave()};
+  const grid=el('div',{class:'gdegrid'}),side=el('div',{class:'gdeside'});
+  const add=d=>{if(d.t==='L'){if(dk.legends.length<3&&!dk.legends.includes(d.slug))dk.legends.push(d.slug);else return gToast(dk.legends.includes(d.slug)?'Ta Legenda już jest w talii.':'Masz już 3 Legendy.')}else{const n=dk.cards.filter(s=>s===d.slug).length;if(n>=3)return gToast('Maks. 3 kopie karty.');if(dk.cards.length>=50)return gToast('Maks. 50 kart.');dk.cards.push(d.slug)}gSnd('pick');gsSave();draw()};
+  const rem=d=>{if(d.t==='L')dk.legends=dk.legends.filter(s=>s!==d.slug);else{const i=dk.cards.indexOf(d.slug);if(i<0)return;dk.cards.splice(i,1)}gSnd('card');gsSave();draw()};
+  const fbar=el('div',{class:'gdefil'});
+  const fb=(k,v,t,c)=>{const b=el('button',{type:'button',class:'gdefb'+(F[k]===v?' on':'')+(c?' c'+c:''),text:t,onclick:()=>{F[k]=F[k]===v?'':v;gDeckEdit()}});return b};
+  [['R','Czerwone'],['Y','Żółte'],['G','Zielone'],['B','Niebieskie']].forEach(([v,t])=>fbar.append(fb('col',v,t,v)));
+  fbar.append(el('span',{class:'gdesep'}));[['L','Legendy'],['U','Jednostki'],['P','Programy'],['G','Gear']].forEach(([v,t])=>fbar.append(fb('t',v,t)));
+  const q=el('input',{type:'search',placeholder:'Szukaj karty…',value:F.q,class:'gdeq'});q.oninput=()=>{F.q=q.value;drawGrid()};fbar.append(q);
+  const drawGrid=()=>{grid.textContent='';const qq=(F.q||'').toLowerCase();
+    Object.values(GDATA).filter(d=>gPlayable(d)&&(!F.col||d.col===F.col)&&(!F.t||d.t===F.t)&&(!qq||(d.name+' '+(d.sub||'')).toLowerCase().includes(qq)))
+      .sort((a,b)=>(a.t==='L'?0:1)-(b.t==='L'?0:1)||(a.cost||0)-(b.cost||0)||a.name.localeCompare(b.name)).forEach(d=>{
+      const n=d.t==='L'?(dk.legends.includes(d.slug)?1:0):dk.cards.filter(s=>s===d.slug).length;
+      const t=el('div',{class:'gdec'+(n?' in':''),title:'Klik: dodaj · prawy klik: usuń'},gFace(d),n?el('span',{class:'gdecn',text:'×'+n}):null);
+      t.onclick=()=>add(d);t.oncontextmenu=e=>{e.preventDefault();rem(d)};t.onmouseenter=()=>gZoom(d);t.onmouseleave=()=>gZoom(null);grid.append(t)})};
+  const draw=()=>{drawGrid();side.textContent='';const e=gDeckCheck(dk);
+    side.append(el('div',{class:'gdecount'+(e.length?'':' ok')},el('b',{text:dk.cards.length}),el('span',{text:' / 40–50 kart'})),
+      el('small',{class:e.length?'neg':'pos',text:e.length?'⚠ '+e[0]:'✓ talia gotowa do gry'}),el('h4',{text:'Legendy '+dk.legends.length+'/3'}));
+    const lg=el('div',{class:'gdelegs'});for(let i=0;i<3;i++){const s=dk.legends[i];const w=el('div',{class:'gdeleg'+(s?'':' empty')});if(s&&GDATA[s]){w.append(gFace(GDATA[s]));w.onclick=()=>rem(GDATA[s]);w.title='Kliknij, by usunąć'}lg.append(w)}side.append(lg);
+    const curve=[0,0,0,0,0,0,0];dk.cards.forEach(s=>{const c=GDATA[s]&&GDATA[s].cost||0;curve[Math.min(6,c)]++});const mx=Math.max(1,...curve);
+    side.append(el('h4',{text:'Krzywa kosztów'}),el('div',{class:'gdecurve'},...curve.map((n,i)=>el('div',{class:'gdecb'},el('i',{style:'height:'+(n/mx*100)+'%'}),el('small',{text:i===6?'6+':String(i)}),el('b',{text:n||''})))));
+    side.append(el('h4',{text:'Karty'}));const cnt={};dk.cards.forEach(s=>cnt[s]=(cnt[s]||0)+1);
+    const ls=el('div',{class:'gdelist'});Object.keys(cnt).map(s=>GDATA[s]).filter(Boolean).sort((a,b)=>(a.cost||0)-(b.cost||0)||a.name.localeCompare(b.name)).forEach(d=>ls.append(el('div',{class:'gder c'+d.col,onclick:()=>rem(d),title:'Kliknij, by usunąć 1'},el('span',{class:'gdc',text:d.cost??'–'}),el('span',{text:d.name}),el('b',{text:'×'+cnt[d.slug]}))));
+    side.append(ls)};
+  GEL.append(el('div',{class:'ghead'},el('button',{type:'button',class:'mini',text:'← Talie',onclick:()=>{gZoom(null);GV.scr='decks';renderGame()}}),nm,
+    el('button',{type:'button',class:'mini',text:'Usuń talię',onclick:()=>{if(confirm('Usunąć talię?')){GSV.decks.splice(GV.edit,1);gsSave();GV.scr='decks';renderGame()}}})),
+    fbar,el('div',{class:'gdewrap'},grid,side));
+  draw();
+}
