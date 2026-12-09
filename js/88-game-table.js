@@ -205,11 +205,12 @@ function gWinOn(on){if(!GEL)return;GEL.classList.toggle('gwin',on);document.docu
 
 // ---------- animacje ----------
 const gSleep=ms=>new Promise(r=>setTimeout(r,G&&G.fast?0:ms*(GSV.spd||1)));
-function gFlipFirst(){const m={};if(!GEL)return m;GEL.querySelectorAll('[data-gid]').forEach(e=>{const r=e.getBoundingClientRect();if(r.width)m[e.dataset.gid]={r,field:!!e.closest('.gfield'),mine:!!e.closest('.gmat.me'),hand:!!e.closest('.gthand'),node:e.cloneNode(true)}});return m}
+function gFlipFirst(){const m={};if(!GEL)return m;GEL.querySelectorAll('[data-gid]').forEach(e=>{const r=e.getBoundingClientRect();if(r.width)m[e.dataset.gid]={r,sp:e.classList.contains('spent'),field:!!e.closest('.gfield'),mine:!!e.closest('.gmat.me'),hand:!!e.closest('.gthand'),node:e.cloneNode(true)}});return m}
 function gFlipLast(m){
   if(!m||matchMedia('(prefers-reduced-motion: reduce)').matches&&false)return;
   const seen=new Set();
   GEL.querySelectorAll('[data-gid]').forEach(e=>{const id=e.dataset.gid;seen.add(id);const o=m[id],r=e.getBoundingClientRect();
+    if(o&&o.sp!==e.classList.contains('spent')){const k=e.querySelector('.gk');if(k){const a=o.sp?90:0,b=o.sp?0:90;k.animate([{transform:`translate(-50%,-50%) rotate(${a}deg)`},{transform:`translate(-50%,-50%) rotate(${b}deg)`}],{duration:420,easing:'cubic-bezier(.3,1.3,.5,1)'})}}
     if(o){const dx=o.r.left-r.left,dy=o.r.top-r.top;if(Math.abs(dx)+Math.abs(dy)>2)e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'translate(0,0)'}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)',composite:'add'})}
     else if(e.closest('.gfield')||e.closest('.glegz')){e.animate([{opacity:0,transform:'translateY(40px) scale(.6)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,1.3,.4,1)',composite:'add'})}
     else if(e.closest('.gthand')){const dk=GEL.querySelector('.gmat.me .gpile');if(dk){const d=dk.getBoundingClientRect();e.animate([{transform:`translate(${d.left-r.left}px,${d.top-r.top}px) scale(.6)`,opacity:.3},{transform:'translate(0,0)',opacity:1}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)',composite:'add'})}}});
