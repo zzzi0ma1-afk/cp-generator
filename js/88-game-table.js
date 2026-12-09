@@ -441,7 +441,8 @@ function gDeckEdit(){
     const ls=el('div',{class:'gdelist'});Object.keys(cnt).map(s=>GDATA[s]).filter(Boolean).sort((a,b)=>(a.cost||0)-(b.cost||0)||a.name.localeCompare(b.name)).forEach(d=>ls.append(el('div',{class:'gder c'+d.col,onclick:()=>rem(d),title:'Kliknij, by usunąć 1'},el('span',{class:'gdc',text:d.cost??'–'}),el('span',{text:d.name}),el('b',{text:'×'+cnt[d.slug]}))));
     side.append(ls)};
   GEL.append(el('div',{class:'ghead'},el('button',{type:'button',class:'mini',text:'← Talie',onclick:()=>{gZoom(null);GV.scr='decks';renderGame()}}),nm,
-    el('button',{type:'button',class:'mini',text:'Usuń talię',onclick:()=>{if(confirm('Usunąć talię?')){GSV.decks.splice(GV.edit,1);gsSave();GV.scr='decks';renderGame()}}})),
+    el('button',{type:'button',class:'primary',text:'⚡ Uzupełnij do 40',title:'Dobiera karty pasujące do Legend (najpierw Twoje)',onclick:()=>{const n=gAutoFill(dk);if(n<0)return gToast('Najpierw wybierz 3 Legendy.');gToast(n?'Dodano '+n+' kart.':'Talia ma już 40+ kart.');gsSave();draw()}}),
+    el('button',{type:'button',class:'mini',text:'Usuń talię',onclick:e=>{e.stopPropagation();gBubble(e.currentTarget,[['Tak, usuń talię',()=>{GSV.decks.splice(GV.edit,1);gsSave();GV.scr='decks';renderGame()}],['Anuluj',()=>0]])}})),
     fbar,el('div',{class:'gdewrap'},grid,side));
   draw();
 }
@@ -542,3 +543,10 @@ addEventListener('pointermove',e=>{const s=e.target.closest&&e.target.closest('.
   k.style.setProperty('--ry',((x-.5)*22).toFixed(1)+'deg');k.style.setProperty('--rx',((.5-y)*22).toFixed(1)+'deg');k.style.setProperty('--gx',(x*100).toFixed(0)+'%');k.style.setProperty('--gy',(y*100).toFixed(0)+'%')},{passive:true});
 
 function gShake(n){const t=GEL&&GEL.querySelector('.gtboard');if(!t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;t.classList.remove('gshake','gshake2');void t.offsetWidth;t.classList.add(n>1?'gshake2':'gshake');setTimeout(()=>t.classList.remove('gshake','gshake2'),500)}
+
+function gAutoFill(dk){if(dk.legends.length<3)return -1;const lim={};dk.legends.forEach(x=>{const d=GDATA[x];lim[d.col]=(lim[d.col]||0)+(d.ram||0)});
+  const cnt={};dk.cards.forEach(x=>cnt[x]=(cnt[x]||0)+1);const ok=Object.values(GDATA).filter(d=>d.t!=='L'&&lim[d.col]&&(d.ram||0)<=lim[d.col]&&gPlayable(d));
+  const own=d=>(GSV.own&&GSV.own[d.slug])||0;const score=d=>own(d)*10-Math.abs((d.cost||0)-2.5)+(d.t==='U'?2:0)+Math.random();
+  const pool=ok.sort((a,b)=>score(b)-score(a));let added=0;
+  for(let pass=0;pass<3&&dk.cards.length<40;pass++)for(const d of pool){if(dk.cards.length>=40)break;if((cnt[d.slug]||0)>pass)continue;if((cnt[d.slug]||0)>=3)continue;dk.cards.push(d.slug);cnt[d.slug]=(cnt[d.slug]||0)+1;added++}
+  return added}
