@@ -46,7 +46,8 @@ Do zrobienia (kolejność wg wpływu):
 - [x] Ksywki botów, złote Eddies, dźwięk dobierania. Pełna partia z animacjami OK (23:55).
 ## Dalsze pomysły (jeszcze nie zrobione)
 - [x] Objaśnienia słów kluczowych (BLOCKER, QUICK, ADRENALINE, GO SOLO…) w podglądzie karty.
-- [ ] Tryb „gorące krzesło” (2 graczy na jednym urządzeniu).
+- [ ] Tryb „gorące krzesło” — ODŁOŻONE: stół ma 41 miejsc z perspektywą gracza 0 (G.p[0], me(0), G.act===0); wymaga refaktoru „widz = me”.
+- [x] Przełącznik rozmiaru kart S/M/L (GSV.csz → --cz).
 - [x] Muzyka tła (cicha, wyłączana).
 - [x] Lepszy bot „Trudny” (25:5 z Łatwym).
 - [x] Podpowiedzi w pustych strefach (FIELD/EDDIES). Limit 5h ~73% o 23:58.

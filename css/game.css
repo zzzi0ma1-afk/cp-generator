@@ -118,7 +118,7 @@
 .grr p{flex-basis:100%;margin:4px 0}.grr pre{white-space:pre-wrap;font-size:11px;max-height:200px;overflow:auto}
 .gwel{max-width:480px!important}
 /* ===== 2.38: stół jak mata ===== */
-#tab-game{--cw:clamp(44px,min(5.6vw,calc((100vh - 440px)/5.6)),110px)}
+#tab-game{--cw:calc(clamp(44px,min(5.6vw,calc((100vh - 440px)/5.6)),110px)*var(--cz,1))}
 .gtwrap{display:grid;grid-template-columns:230px 1fr;gap:12px;align-items:start}
 .gtlog{position:sticky;top:8px;height:calc(100vh - 30px);max-height:980px;overflow:auto;border:1px solid var(--line);background:rgba(0,0,0,.45);padding:8px;font-size:12px;line-height:1.45}
 .gtlog h4{margin:0 0 6px;color:var(--y);letter-spacing:.12em;font-size:12px}
