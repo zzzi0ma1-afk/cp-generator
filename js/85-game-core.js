@@ -105,6 +105,7 @@ async function gSteal(att,n){
     let g=await gChoose(o,legal,'Który gig ukraść?',false,x=>x.v*2+x.s/10);
     for(const x of gAllCards(1-o)){const h=GC[x.d.slug];if(h&&h.protect&&await h.protect(x,att,g)){g=null;break}}
     if(!g)continue;
+    if(G.ui&&G.ui.steal)await G.ui.steal(att,g);
     r.gigs.splice(r.gigs.indexOf(g),1);me(o).gigs.push(g);me(o).stat.steals++;att.flags.acted=1;gLog(gName(att)+' kradnie gig d'+g.s+' ('+g.v+').');
     for(const x of gAllCards(o).concat([att])){const h=GC[x.d.slug];if(h&&h.onSteal)await h.onSteal(x,att,g)}
   }
@@ -121,6 +122,7 @@ async function gStartTurn(){
   p.sold=false;G.p.forEach(x=>{x.called=false;x.progDisc=0;x.soloDisc=0});p.played={};p.solo=0;
   if(p.fang&&p.fang<G.turn)p.fang=0;if(p.westb&&p.westb<G.turn)p.westb=0;
   gLog('— Tura '+G.turn+': '+p.name+' —');
+  if(G.ui&&G.ui.turnStart)await G.ui.turnStart(o);
   if(!(G.turn===1))gDraw(o,1);else gDraw(o,1);
   if(G.win)return;
   if(p.fixer.length){
@@ -128,6 +130,7 @@ async function gStartTurn(){
     const s=await gChoose(o,opts,'Wybierz kość z fixera',false,x=>G.p[o].bot?(x===8||x===10?3:x===12?2:x===6?1:0)+Math.random():0);
     p.fixer.splice(p.fixer.indexOf(s),1);let v=roll(s);
     for(const x of gAllCards(o)){const h=GC[x.d.slug];if(h&&h.onRoll)v=await h.onRoll(x,s,v)}
+    if(G.ui&&G.ui.roll)await G.ui.roll(o,s,v);
     p.gigs.push({s,v});gLog(p.name+' rzuca d'+s+': '+v+'.');
   }
 }
@@ -232,7 +235,8 @@ async function gFight(a,b){
   const ha=GC[a.d.slug],hb=GC[b.d.slug];
   let aw=pa>pb,bw=pb>pa,tie=pa===pb;
   if(ha&&ha.winsVs&&ha.winsVs(a,b)){aw=true;bw=false;tie=false}if(hb&&hb.winsVs&&hb.winsVs(b,a)){bw=true;aw=false;tie=false}
-  gLog('Walka: '+gName(a)+' ('+pa+') vs '+gName(b)+' ('+pb+').');a.flags.acted=1;b.flags.acted=1;
+  gLog('Walka: '+gName(a)+' ('+pa+') vs '+gName(b)+' ('+pb+').');
+  if(G.ui&&G.ui.fight)await G.ui.fight(a,b,pa,pb);a.flags.acted=1;b.flags.acted=1;
   const kill=[];if(bw||tie)if(!a.flags.noFightDeath&&pb>0)kill.push(a);if(aw||tie)if(!b.flags.noFightDeath&&pa>0&&!a.flags.noKill)kill.push(b);
   if(tie&&pa===0)kill.length=0;
   for(const u of kill)await gDefeat(u,'walka');

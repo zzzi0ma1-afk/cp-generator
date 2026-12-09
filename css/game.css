@@ -118,7 +118,7 @@
 .grr p{flex-basis:100%;margin:4px 0}.grr pre{white-space:pre-wrap;font-size:11px;max-height:200px;overflow:auto}
 .gwel{max-width:480px!important}
 /* ===== 2.38: stół jak mata ===== */
-#tab-game{--cw:clamp(48px,min(4.9vw,8.2vh),86px)}
+#tab-game{--cw:clamp(48px,min(5.6vw,9.6vh),110px)}
 .gtwrap{display:grid;grid-template-columns:230px 1fr;gap:12px;align-items:start}
 .gtlog{position:sticky;top:8px;height:calc(100vh - 30px);max-height:980px;overflow:auto;border:1px solid var(--line);background:rgba(0,0,0,.45);padding:8px;font-size:12px;line-height:1.45}
 .gtlog h4{margin:0 0 6px;color:var(--y);letter-spacing:.12em;font-size:12px}
@@ -172,7 +172,7 @@
 .gcallb{position:absolute;right:4px;top:2px;font-size:10px!important;padding:2px 6px!important}
 /* ręka — wachlarz */
 .gthand{display:flex;justify-content:center;align-items:flex-end;height:calc(var(--cw)*1.75 + 30px);padding-top:24px;margin-top:2px}
-.gthand .gs.hc{--cw:clamp(64px,min(6.6vw,11vh),112px);margin:0 calc(var(--cw)*-.18);transform:rotate(var(--a)) translateY(var(--y));transform-origin:50% 120%;transition:transform .18s,margin .18s}
+.gthand .gs.hc{--cw:clamp(64px,min(7.4vw,13vh),130px);margin:0 calc(var(--cw)*-.18);transform:rotate(var(--a)) translateY(var(--y));transform-origin:50% 120%;transition:transform .18s,margin .18s}
 .gthand .gs.hc:hover{transform:rotate(0) translateY(-60px) scale(1.5);z-index:99!important;margin:0 calc(var(--cw)*.12)}
 .gthand .gs.can .gk{box-shadow:0 0 0 2px var(--y),0 0 14px rgba(252,238,10,.6)}
 .gthand.dim{opacity:.55}
@@ -214,3 +214,80 @@
 .gpileov{max-width:900px!important}
 @media(max-width:980px){.gtwrap{grid-template-columns:1fr}.gtlog{position:static;height:140px;order:2}.gzoom{display:none}}
 @media(max-width:640px){#tab-game{--cw:46px}.gmat{grid-template-columns:34px 1fr 60px}.gdi{width:28px;height:28px;font-size:8px}.glegz{min-width:0}.gprev2{grid-template-columns:1fr}}
+
+/* 2.39: znacznik LAG jak nasz przycisk — lewy górny róg, wystaje w połowie nad i w lewo */
+.glag{position:absolute;left:0;top:0;transform:translate(-45%,-45%);z-index:4;background:var(--y);color:#000;font-weight:800;font-size:calc(var(--cw)*.15);letter-spacing:.12em;padding:2px 7px 2px 8px;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px));box-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:auto;cursor:help}
+.gs.spent .glag{left:calc(var(--cw)*-.2)}
+
+/* 2.39: okno gry */
+#tab-game.gwin{position:fixed;inset:0;z-index:95;overflow:auto;margin:0;padding:10px 14px;background:radial-gradient(ellipse at 50% 0%,#1a0610,#050103 70%)}
+html.gwin-open,html.gwin-open body{overflow:hidden}
+html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
+#tab-game.gwin .ghead{margin-bottom:6px;border-bottom:1px solid var(--line);padding-bottom:6px}
+#tab-game.gwin .gtlog{top:0;height:calc(100vh - 80px)}
+.gicon{font-size:16px!important;padding:2px 8px!important}
+
+/* 2.39: animacje */
+.gturn{position:fixed;left:0;right:0;top:38%;z-index:112;display:flex;flex-direction:column;align-items:center;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(252,238,10,.92) 20%,rgba(252,238,10,.92) 80%,transparent);color:#000;padding:10px 0;animation:gturnin .45s cubic-bezier(.2,1.2,.4,1)}
+.gturn b{font-size:clamp(30px,5vw,60px);letter-spacing:.2em;font-weight:900}.gturn small{letter-spacing:.3em;font-weight:bold}
+.gturn.op{background:linear-gradient(90deg,transparent,rgba(255,0,60,.9) 20%,rgba(255,0,60,.9) 80%,transparent);color:#fff}
+.gturn.out{opacity:0;transform:scaleY(.2);transition:all .3s}
+@keyframes gturnin{from{transform:scaleY(0) translateX(-30%);opacity:0}}
+.groll{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);z-index:112;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+.groll span{background:rgba(10,2,4,.9);padding:4px 12px;border:1px solid var(--y);color:var(--y);font-size:13px}
+.grd{width:110px;height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;border:4px solid var(--y);color:var(--y);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);animation:gspin .5s linear infinite}
+.grd b{font-size:48px;line-height:1}.grd small{font-size:13px}
+.groll.op .grd{border-color:var(--red);color:#ff8a9c}
+.groll.done .grd{animation:gland .4s cubic-bezier(.2,1.6,.4,1)}.groll.max .grd{background:var(--y);color:#000}.groll.min .grd{opacity:.7}
+.groll.out{opacity:0;transition:opacity .3s}
+@keyframes gspin{to{transform:rotate(360deg)}}@keyframes gland{from{transform:scale(1.6)}}
+.gfight{position:fixed;inset:0;z-index:112;display:flex;align-items:center;justify-content:center;gap:30px;background:rgba(0,0,0,.6);pointer-events:none;animation:gpop .25s}
+.gfc{position:relative;width:min(220px,28vw);transition:transform .35s,filter .35s,opacity .35s}
+.gfc:first-child{animation:gfl .5s cubic-bezier(.3,1.4,.5,1)}.gfc:last-child{animation:gfr .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes gfl{from{transform:translateX(-60vw) rotate(-20deg)}}@keyframes gfr{from{transform:translateX(60vw) rotate(20deg)}}
+.gfp{position:absolute;right:-10px;bottom:-10px;font-size:34px;background:var(--red);color:#fff;padding:2px 12px;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.gvs{font-size:48px;font-weight:900;color:var(--y);text-shadow:0 0 20px var(--red);animation:gland .5s}
+.gfight.hit .gfc.win{transform:scale(1.12);filter:drop-shadow(0 0 18px var(--y))}
+.gfight.hit .gfc.lose{transform:scale(.85) rotate(-8deg);filter:grayscale(1) brightness(.5);animation:ghit .35s}
+@keyframes ghit{25%{translate:-10px 0}50%{translate:10px 0}75%{translate:-6px 0}}
+.gfight.out{opacity:0;transition:opacity .3s}
+.gfly{pointer-events:none;box-shadow:0 0 20px var(--y)}
+.gghost .gk{transform:none!important;position:static}
+/* 2.39: ręka przy dolnej krawędzi okna gry */
+.gpile>.gk{position:relative;left:auto;top:auto;transform:none}
+#tab-game.gwin .gthand{position:fixed;left:250px;right:0;bottom:0;height:auto;padding:0;margin:0;z-index:60;pointer-events:none;transform:translateY(42%)}
+#tab-game.gwin .gthand .gs.hc{pointer-events:auto}
+#tab-game.gwin .gthand .gs.hc:hover{transform:rotate(0) translateY(-75%) scale(1.45)}
+#tab-game.gwin .gtmain{padding-bottom:calc(min(7.4vw,13vh)*.8 + 10px)}
+#tab-game.gwin .gthand.dim{opacity:.35}
+@media(max-width:980px){#tab-game.gwin .gthand{left:0}}
+
+/* 2.39: podpowiedzi */
+.gfield .gs.can .gk{box-shadow:0 0 0 2px var(--y),0 0 16px rgba(252,238,10,.55)}
+.gtinfo{font-size:13px!important;opacity:.9!important;color:#cfe}.gtinfo.done{color:var(--y);font-weight:bold}
+.gend.glow{animation:gglow 1.2s ease-in-out infinite}
+@keyframes gglow{50%{box-shadow:0 0 0 3px var(--y),0 0 26px var(--y);transform:scale(1.05)}}
+
+/* 2.39: koniec partii */
+.gover{position:fixed;inset:0;z-index:118;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(40,30,0,.88),rgba(0,0,0,.96));animation:gpop .4s}
+.gover.lost{background:radial-gradient(ellipse at center,rgba(60,0,12,.88),rgba(0,0,0,.96))}
+.gobox{display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 40px;border:2px solid var(--y);background:rgba(8,2,4,.9);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.gover.lost .gobox{border-color:var(--red)}
+.gobox h1{margin:0;font-size:clamp(44px,8vw,96px);letter-spacing:.14em;color:var(--y);text-shadow:0 0 30px rgba(252,238,10,.6);animation:gland .6s cubic-bezier(.2,1.6,.4,1)}
+.gover.lost .gobox h1{color:var(--red);text-shadow:0 0 30px rgba(255,0,60,.6)}
+.gobox small{letter-spacing:.2em;opacity:.7}
+.gostat{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;min-width:320px}
+.gor{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(255,255,255,.08);padding:3px 0}.gor b{color:var(--y)}
+.goed{font-size:30px;font-weight:900;color:var(--y);animation:gland .8s .3s both}
+.gobtn{display:flex;gap:12px}.gobtn button{font-size:16px;padding:10px 24px}
+
+/* 2.39: przeciąganie */
+.gthand .gs.hc{touch-action:none}
+.gthand .gs.dragging{opacity:.25}
+.gdragc{position:fixed;z-index:140;width:clamp(90px,8vw,140px);aspect-ratio:5/7;border-radius:7px;overflow:hidden;pointer-events:none;transform:translate(-50%,-60%) rotate(-4deg) scale(1.05);box-shadow:0 18px 40px rgba(0,0,0,.85),0 0 0 2px var(--y)}
+.gdragc img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.gz.nodrop{opacity:.55}
+.gz.drop.over{background:rgba(252,238,10,.14);box-shadow:inset 0 0 40px rgba(252,238,10,.5)}
+.gk img{-webkit-user-drag:none;user-select:none}
+.gtbar{position:relative;z-index:61}
+.gtinfo{order:-1;flex-basis:100%;text-align:center;background:rgba(0,0,0,.55);border:1px solid rgba(252,238,10,.25);padding:4px 10px}
