@@ -43,3 +43,9 @@ Do zrobienia (kolejność wg wpływu):
 - [x] Zadania z paskami, zasady ze schematem, historia partii, animowany obrót, poddanie dymkiem.
 - [x] Atak: strzałka do celu + podpis (gAtkShow), zamiast dużej karty.
 - Uwaga: zrzuty z podglądu bywają nieaktualne, gdy panel jest ukryty — weryfikować przez DOM.
+- [x] Ksywki botów, złote Eddies, dźwięk dobierania. Pełna partia z animacjami OK (23:55).
+## Dalsze pomysły (jeszcze nie zrobione)
+- [ ] Objaśnienia słów kluczowych (BLOCKER, QUICK, ADRENALINE, GO SOLO…) w podglądzie karty.
+- [ ] Tryb „gorące krzesło” (2 graczy na jednym urządzeniu).
+- [ ] Muzyka tła (cicha, wyłączana).
+- [ ] Lepszy bot „Trudny”.
