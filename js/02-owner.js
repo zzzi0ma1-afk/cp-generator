@@ -5,7 +5,7 @@
 const OWNER_UIDS=['4Bbh2AK99bXtTQyBdjFe0EOQN4g1'];   // UID właściciela (Konto → Ustawienia konta → „Twój UID”); wpisać też w docs/firestore.rules
 const OWNER_EH=['4dd36a534972f8f5e484082ac48f03c7ded08cb2b3eda8f2b8a1797170a8ebaf'];
 // nicki zarezerwowane — może je wziąć tylko właściciel (ta sama lista jest w regułach Firestore)
-const OWN_RESERVED=['zziomaltcg','zziomal','zziomal tcg','admin','administrator','owner','wlasciciel','właściciel','moderator','mod','support','cpgenerator','cp generator','cp-generator'];
+const OWN_RESERVED=['zzzi0ma1','zzziomal','zzzioma1','zzzi0mal','zzzi0ma1 tcg','zzziomal tcg','zziomaltcg','zziomal','zziomal tcg','admin','administrator','owner','wlasciciel','właściciel','moderator','mod','support','cpgenerator','cp generator','cp-generator'];
 const OWN_TABS=['tiktok'];   // zakładki tylko dla właściciela
 let IS_OWNER=document.documentElement.classList.contains('owner');
 async function ownSha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}

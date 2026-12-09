@@ -13,7 +13,8 @@ service cloud.firestore {
       );
     }
     function reserved(k) {
-      return k in ['zziomaltcg', 'zziomal', 'zziomal tcg', 'admin', 'administrator', 'owner', 'wlasciciel', 'właściciel',
+      return k in ['zzzi0ma1', 'zzziomal', 'zzzioma1', 'zzzi0mal', 'zzzi0ma1 tcg', 'zzziomal tcg', 
+                   'zziomaltcg', 'zziomal', 'zziomal tcg', 'admin', 'administrator', 'owner', 'wlasciciel', 'właściciel',
                    'moderator', 'mod', 'support', 'cpgenerator', 'cp generator', 'cp-generator'];
     }
 
