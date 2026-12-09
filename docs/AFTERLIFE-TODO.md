@@ -40,3 +40,4 @@ Do zrobienia (kolejność wg wpływu):
 ## Stan harmonogramu (9.12, ~23:30)
 - Etap 1: pracuję do 95% limitu 5h (reset 00:40 UTC = 1:40). Bez publikacji.
 - Etap 2: po 1:40 dalej do 95%, potem: make_index, commit, `git push origin main`, `shutdown /s /t 300`.
+- [x] Zadania z paskami, zasady ze schematem, historia partii, animowany obrót, poddanie dymkiem.
