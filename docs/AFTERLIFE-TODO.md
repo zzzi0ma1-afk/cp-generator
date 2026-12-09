@@ -56,3 +56,4 @@ Do zrobienia (kolejność wg wpływu):
 - Testy: preview „cpgen”, zrzuty bywają nieaktualne przy ukrytym panelu → weryfikacja przez DOM (javascript_tool).
 - Przy 95%: przestać pracować, poczekać do 00:40 UTC (1:40), potem pracować do 95% i: python tools/make_index.py, commit, git push origin main, shutdown /s /t 300.
 - [x] Bonus pierwszej wygranej dnia, seria zwycięstw, ostrzeżenie o niewykorzystanych atakach.
+- [x] Osiągnięcia (9), pomoc „?”, Enter w menu, ostrzeżenie 6–7 gigów, kości-bryły, bot komentuje (gBotSay). Limit ~84% o 00:43.
