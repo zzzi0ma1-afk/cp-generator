@@ -2,7 +2,7 @@
    Właściciel = zalogowany w Chmurze z UID z OWNER_UIDS albo z e-mailem, którego skrót SHA-256 jest w OWNER_EH
    (sam e-mail nie trafia do kodu). Klasa html.owner pokazuje narzędzia twórcy (TikTok, liczniki, pobieranie cen).
    To tylko ukrycie w przeglądarce — prawdziwą blokadę (zajęte i zarezerwowane nicki) robią reguły Firestore: docs/firestore.rules. */
-const OWNER_UIDS=[];   // UID właściciela (Konto → Ustawienia konta → „Twój UID”); wpisać też w docs/firestore.rules
+const OWNER_UIDS=['4Bbh2AK99bXtTQyBdjFe0EOQN4g1'];   // UID właściciela (Konto → Ustawienia konta → „Twój UID”); wpisać też w docs/firestore.rules
 const OWNER_EH=['4dd36a534972f8f5e484082ac48f03c7ded08cb2b3eda8f2b8a1797170a8ebaf'];
 // nicki zarezerwowane — może je wziąć tylko właściciel (ta sama lista jest w regułach Firestore)
 const OWN_RESERVED=['zziomaltcg','zziomal','zziomal tcg','admin','administrator','owner','wlasciciel','właściciel','moderator','mod','support','cpgenerator','cp generator','cp-generator'];
