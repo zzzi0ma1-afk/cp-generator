@@ -53,7 +53,7 @@ function gZoom(d,u){
 function gRender(){
   if(!G||!GEL)return;const my=G.act===0&&!G.win&&!G.busy&&!GT.mode;const sx=GEL.scrollTop;const flip=gFlipFirst();GEL.textContent='';gWinOn(true);GEL.style.setProperty('--cz',GSV.csz||1);
   const head=el('div',{class:'ghead'},el('div',{class:'glogo'},el('b',{text:'AFTERLIFE'}),el('span',{text:'Tura '+G.turn+(G.over?' · DOGRYWKA':'')+' · '+(G.win?'koniec gry':G.act===0?'Twoja tura':'tura bota')})),
-    el('div',{class:'gwallet'},el('button',{type:'button',class:'mini gicon',title:'Rozmiar kart',text:'Karty '+({1:'M',0.88:'S',1.14:'L'}[GSV.csz||1]||'M'),onclick:()=>{const o=[0.88,1,1.14],i=o.indexOf(GSV.csz||1);GSV.csz=o[(i+1)%3];gsSave();gRender()}}),el('button',{type:'button',class:'mini gicon',title:'Tempo animacji',text:(GSV.spd===.5?'⏩ ×2':'▶ ×1'),onclick:()=>{GSV.spd=GSV.spd===.5?1:.5;gsSave();gRender()}}),el('button',{type:'button',class:'mini gicon'+(GSV.mus?'':' off'),title:'Muzyka tła',text:'🎵',onclick:()=>{GSV.mus=GSV.mus?0:1;gsSave();gMusic(!!GSV.mus);gRender()}}),el('button',{type:'button',class:'mini gicon',title:'Dźwięk',text:GSV.snd===0?'🔇':'🔊',onclick:()=>{GSV.snd=GSV.snd===0?1:0;gsSave();gRender()}}),el('button',{type:'button',class:'mini grep',text:'⚑ Zgłoś',onclick:()=>gReport()}),
+    el('div',{class:'gwallet'},el('button',{type:'button',class:'mini gicon',title:'Sterowanie',text:'?',onclick:gHelp}),el('button',{type:'button',class:'mini gicon',title:'Rozmiar kart',text:'Karty '+({1:'M',0.88:'S',1.14:'L'}[GSV.csz||1]||'M'),onclick:()=>{const o=[0.88,1,1.14],i=o.indexOf(GSV.csz||1);GSV.csz=o[(i+1)%3];gsSave();gRender()}}),el('button',{type:'button',class:'mini gicon',title:'Tempo animacji',text:(GSV.spd===.5?'⏩ ×2':'▶ ×1'),onclick:()=>{GSV.spd=GSV.spd===.5?1:.5;gsSave();gRender()}}),el('button',{type:'button',class:'mini gicon'+(GSV.mus?'':' off'),title:'Muzyka tła',text:'🎵',onclick:()=>{GSV.mus=GSV.mus?0:1;gsSave();gMusic(!!GSV.mus);gRender()}}),el('button',{type:'button',class:'mini gicon',title:'Dźwięk',text:GSV.snd===0?'🔇':'🔊',onclick:()=>{GSV.snd=GSV.snd===0?1:0;gsSave();gRender()}}),el('button',{type:'button',class:'mini grep',text:'⚑ Zgłoś',onclick:()=>gReport()}),
       el('label',{class:'gtr'},(()=>{const c=el('input',{type:'checkbox'});c.checked=GSV.tr;c.onchange=()=>{GSV.tr=c.checked;gsSave();gRender()};return c})(),' Tłumacz karty (PL)'),
       el('button',{type:'button',class:'mini gicon',title:'Pełny ekran',text:'⛶',onclick:()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen();else GEL.requestFullscreen&&GEL.requestFullscreen().catch(()=>{})}}),
       el('button',{type:'button',class:'mini',text:'Poddaj się',onclick:e=>{e.stopPropagation();gBubble(e.currentTarget,[['Tak, poddaję partię',()=>{gEnd(1,'poddanie');if(gEndResolve){const r=gEndResolve;gEndResolve=null;r()}}],['Gram dalej',()=>0]])}})));
@@ -324,6 +324,7 @@ function gArrow(){
 }
 // ---------- klawiatura ----------
 addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName||'')){const pb=document.querySelector('#tab-game .gplay');if(pb&&pb.offsetParent&&!(GEL&&GEL.classList.contains('gwin'))){e.preventDefault();pb.click();return}}
   if(!G||!GEL||!GEL.classList.contains('gwin')||/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;
   if(e.key==='Escape'){document.querySelectorAll('.gbub').forEach(x=>x.remove());const m=GT.mode;if(m&&m.pay){GT.mode=null;gRender();m.res(null)}else if(m&&m.optional)gPick(null)}
   if(e.key===' '||e.code==='Space'){const b=GEL.querySelector('.gend');if(b&&!b.disabled&&!GT.mode){e.preventDefault();b.click()}}
@@ -369,7 +370,7 @@ function gMenu(b){
   const lvb=el('div',{class:'glvl'});[[1,'Łatwy'],[2,'Średni'],[3,'Trudny']].forEach(([v,t])=>lvb.append(el('button',{type:'button',class:GSV.lvl===v?'on':'',text:t,onclick:()=>{GSV.lvl=v;gsSave();lvb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.textContent===t))}})));
   b.append(hero,el('h3',{class:'gsec',text:'Wybierz talię'}),row,
     el('div',{class:'gplayrow'},el('div',{},el('span',{class:'tl',text:'Poziom bota'}),lvb),
-      el('button',{type:'button',class:'primary gplay',text:'▶ GRAJ',onclick:()=>gStart(decks[GV.deck])})),
+      el('button',{type:'button',class:'primary gplay',text:'▶ GRAJ',title:'Enter',onclick:()=>gStart(decks[GV.deck])})),
     (GSV.hist&&GSV.hist.length)?el('div',{class:'ghist'},el('h3',{class:'gsec',text:'Ostatnie partie'}),el('div',{class:'ghrow'},...GSV.hist.map(h=>el('div',{class:'gh '+h.r,title:h.d+' vs '+h.b+' · tura '+h.t},el('b',{text:h.r==='W'?'W':h.r==='L'?'P':'R'}),el('span',{text:h.g}),el('small',{text:h.d}))))):null,
     el('div',{class:'gmodes2'},el('div',{class:'gmode2'},el('b',{text:'Graj ze znajomym'}),el('span',{text:'wkrótce'})),el('div',{class:'gmode2'},el('b',{text:'Ranking'}),el('span',{text:'wkrótce'}))));
 }
@@ -506,3 +507,8 @@ function gMusic(on){
       for(let k=0;k<8;k++){const o=a.createOscillator(),e=a.createGain(),tt=t+k*.5;o.type='square';o.frequency.value=c[k%4]*2*(k%3===2?1.5:1);e.gain.setValueAtTime(0,tt);e.gain.linearRampToValueAtTime(.035,tt+.02);e.gain.exponentialRampToValueAtTime(.0001,tt+.35);o.connect(e).connect(lp);o.start(tt);o.stop(tt+.4)}};
     play();GMUS={a,g,t:setInterval(play,4000)}}catch(e){}
 }
+
+function gHelp(){document.querySelectorAll('.ghelp').forEach(x=>x.remove());
+  const rows=[['Przeciągnij kartę na FIELD','zagraj ją'],['Przeciągnij kartę z SELL na EDDIES','sprzedaj za +1 €$ na stałe'],['Kliknij swoją jednostkę','atak / GO SOLO / szczegóły'],['Prawy klik / przytrzymaj','podgląd karty'],['Spacja','koniec tury'],['Esc','anuluj wybór'],['Enter (w menu)','zacznij grę']];
+  const ov=el('div',{class:'ghelp',onclick:()=>ov.remove()},el('div',{class:'ghelpb'},el('h3',{text:'Sterowanie'}),...rows.map(([a,b])=>el('div',{class:'ghr'},el('b',{text:a}),el('span',{text:b}))),el('small',{text:'Kliknij, aby zamknąć'})));
+  document.body.append(ov)}

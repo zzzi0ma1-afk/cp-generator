@@ -478,3 +478,7 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .ggs.gdanger .gzl{color:var(--y);font-weight:bold}.ggs.gdanger.op .gzl{color:#ff8a9c}
 @keyframes gdang{50%{box-shadow:0 0 18px rgba(252,238,10,.55)}}
 @keyframes gdangr{50%{box-shadow:0 0 22px rgba(255,0,60,.7)}}
+.ghelp{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;animation:gpop .2s}
+.ghelpb{background:#0b0d10;border:2px solid var(--y);padding:18px 22px;min-width:340px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.ghelpb h3{margin:0 0 10px;color:var(--y);letter-spacing:.1em}.ghr{display:flex;justify-content:space-between;gap:20px;padding:5px 0;border-bottom:1px solid #222;font-size:13px}
+.ghr b{color:var(--y)}.ghelpb small{display:block;margin-top:10px;opacity:.5}
