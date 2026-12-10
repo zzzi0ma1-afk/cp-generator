@@ -18,7 +18,7 @@ function mobSync(){
   nav.querySelectorAll('button').forEach(b=>{const on=b.dataset.m===cur||(b.dataset.m==='more'&&MOB_TOOLS.has(cur));b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   document.querySelectorAll('.msheet [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===cur));
   // podtytuł w nagłówku: nazwa bieżącej sekcji
-  const H={data:'kolekcja',best:'rynek',public:'publiczne',wiedza:'wiedza',tiktok:'tiktok',scan:'skaner',pack:'wideo'},h=document.querySelector('.wrap>h1');
+  const H={home:'start',game:'afterlife',data:'kolekcja',best:'rynek',public:'publiczne',wiedza:'wiedza',tiktok:'tiktok',scan:'skaner',pack:'wideo'},h=document.querySelector('.wrap>h1');
   if(h)h.dataset.t=H[cur]||'kolekcja';
   // avatar z profilu zamiast ikony kolekcji
   const a=(typeof accGet==='function')?accGet():{},ic=nav.querySelector('[data-m="data"] .mic');
