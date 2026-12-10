@@ -129,4 +129,5 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - [x] (5h 38%) podtytuł nagłówka home/game, .cdpos padding, edytor talii: .gdepill + szersza nazwa. Sprawdzone OK: Start, Dodaj (autocomplete stuknięciem), Statystyki, Rynek, okno karty.
 - DALEJ do 85% (5h): Publiczne, Wiedza, Profil konta, Wideo/Skaner na telefonie; Afterlife: Arena/Kampania/Sklep/Zadania/Kolekcja na 375 px; desktop regresja.
 - [x] (5h ~63%) przegląd telefon/tablet/poziom: Afterlife (kampania, zakładki, Arena 2 stuknięcia + fix .gkpl, edytor talii −/przytrzymaj/podpowiedź, Kolekcja/Karta dnia/talia Areny podgląd, Sterowanie dotykowe), pola 16 px, cele dotyku, placeholdery, Wiedza spis, Skaner/Wideo przyciski, telefon w poziomie w grze = prośba o obrót.
-- POMYSŁ NA PÓŹNIEJ: prawdziwy układ stołu w poziomie na telefonie (teraz tylko komunikat „obróć”); ikonka rarity — dymek tylko na hover.
+- [x] Układ stołu w poziomie na telefonie (css/game.css, blok „telefon w poziomie”; test 812×375 i 667×375: zagranie, płatność, tura bota, ekran końca przewijany).
+- POMYSŁ NA PÓŹNIEJ: ikonka rarity — dymek tylko na hover.
