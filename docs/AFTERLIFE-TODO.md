@@ -70,3 +70,9 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - [x] Hot-seat przetestowany: 14 tur auto-gry bez błędów, ekran końca bez nagród, powrót GME=0.
 - [x] Changelog uzupełniony (hot-seat, Kolekcja, talie bota).
 - Publikacja przy 95%: make_index, commit, git push origin main (pull --rebase gdy odrzuci), shutdown /s /t 300. Limit 18% o 01:00 UTC.
+- [x] (01:30) Ranga RP (gRank/GRANKS, GSV.rp), rekord serii GSV.wbest, holo Legend w Kolekcji, Arena (gArena/gArOpts/gArPick/gArDeck, GSV.arena, zakładka w 87) — przetestowane. Limit 22%.
+## Następne pomysły
+- [ ] Efekt zagrania programu (kolorowy błysk wg koloru karty).
+- [ ] Ekran Arena: podgląd talii (lista kart) przed meczem.
+- [ ] Sprawdzić wygląd nowych ekranów na telefonie (Arena, Kolekcja, hot-seat).
+- [ ] Na koniec: pełna partia z animacjami + make_index + push + shutdown.
