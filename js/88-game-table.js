@@ -700,7 +700,7 @@ function gTutStart(){const decks=gDecks();const d=decks.find(x=>x.demo&&!gDeckCh
   const keep=GSV.lvl;GSV.lvl=1;gStart(d);GSV.lvl=keep;GT.tut={i:0};GT.tutAtk=0;}
 function gTutTick(){const T=GT.tut;if(!T||!G||G.win)return;let st=GTUT[T.i];
   while(st&&!st[3]&&st[2]()){T.i++;st=GTUT[T.i];if(st)gSnd('pick')}
-  if(T.i>=GTUT.length-1)GSV.tutDone=1;
+  if(T.i>=GTUT.length-1&&!GSV.tutDone){GSV.tutDone=1;GSV.ed+=100;gsSave();gToast('🎓 Samouczek ukończony: +100 ED');gSnd('lvl')}
   document.querySelectorAll('.gtut').forEach(x=>x.remove());if(!st)return;
   const box=el('div',{class:'gtut'},el('small',{text:'SAMOUCZEK '+(T.i+1)+'/'+GTUT.length}),el('b',{text:st[0]}),el('p',{text:st[1]}),
     st[3]?el('button',{type:'button',class:'primary',text:T.i===GTUT.length-1?'Zamknij':'Dalej ▶',onclick:()=>{if(T.i===GTUT.length-1){GT.tut=null;GSV.tutDone=1;gsSave();box.remove();return}T.i++;gTutTick()}}):null,
