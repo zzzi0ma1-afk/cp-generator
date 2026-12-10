@@ -90,3 +90,4 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - [x] Cięcie/glitch w walce, tworzenie kart (gCraftCost), auto-koniec, kampania w menu. Limit 44%.
 - [x] Wykres gigów (gGigChart, GT.gh), fix: animacja kradzieży z limitem czasu (ukryta karta). Pełna partia 15 tur OK.
 - [x] Teksty bossów kampanii (GCAMPT), wymiana zadania (GSV.qr), splash gSplash (87 renderGame woła). Limit ~48%.
+- [x] Odznaka rangi (grkb), podpowiedź gSuggest (💡/H), ⚙ gmore na telefonie. Limit 52%.
