@@ -91,3 +91,7 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - [x] Wykres gigów (gGigChart, GT.gh), fix: animacja kradzieży z limitem czasu (ukryta karta). Pełna partia 15 tur OK.
 - [x] Teksty bossów kampanii (GCAMPT), wymiana zadania (GSV.qr), splash gSplash (87 renderGame woła). Limit ~48%.
 - [x] Odznaka rangi (grkb), podpowiedź gSuggest (💡/H), ⚙ gmore na telefonie. Limit 52%.
+- [x] Nagrody za poziomy (GLVR/gLvReward/gLvNext) — przetestowane. Limit 54% (02:30 PL).
+## Stan (02:30 PL)
+- Wszystko w lokalnych commitach, NIE wypchnięte. Dalej: dopracowanie Afterlife do 95%, potem: pełna partia testowa, python tools/make_index.py, commit, git push origin main, shutdown /s /t 300, wrap_up + podsumowanie PL.
+- Testy w podglądzie: po fetch(cache:'reload') NIE odpalaj kolejnego skryptu przed przeładowaniem (wyścig) — czekaj w osobnym wywołaniu. Przeglądarka ma prefers-reduced-motion=on (animacje CSS off w testach).
