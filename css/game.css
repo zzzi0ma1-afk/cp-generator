@@ -666,3 +666,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 #tab-game.gwin .gnav button{clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);background:rgba(255,255,255,.04)!important;padding:9px 18px!important;letter-spacing:.06em;text-transform:uppercase;font-size:12px;font-weight:bold;transition:background .15s,color .15s}
 #tab-game.gwin .gnav button:hover{background:rgba(252,238,10,.12)!important;opacity:1}
 #tab-game.gwin .gnav button.on{background:var(--y)!important;color:#000;box-shadow:0 0 18px rgba(252,238,10,.35)}
+.gqtimer{margin:8px 0;color:var(--y);font-size:13px;letter-spacing:.04em}
