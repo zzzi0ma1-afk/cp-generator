@@ -727,3 +727,11 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 }
 @media(max-width:640px){#tab-game.gwin .gthand .gs.hc,#tab-game.gwin .gthand .gs.hc:hover{transform:rotate(calc(var(--a)*.5)) translateY(calc(var(--y)*.35))}}
 @media(max-width:640px){#tab-game.gwin .gthand{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));height:120px}#tab-game.gwin .gtbar{bottom:calc(118px + env(safe-area-inset-bottom,0px))}#tab-game.gwin .gtmain{padding-bottom:200px}}
+.gdepill{display:none}
+@media(max-width:640px){
+  .gdepill{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--mnav,64px) + 10px + env(safe-area-inset-bottom,0px));z-index:45;font-size:13px;padding:8px 14px;background:#0a0204;color:var(--y);border:2px solid var(--y);white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.7)}
+  .gdepill.ok{background:var(--y);color:#0a0204}
+  #tab-game .ghead .gdename{flex:1 1 140px;min-width:120px}
+  #tab-game .gdegrid{max-height:none!important;overflow:visible!important}
+  #tab-game .gdewrap{padding-bottom:70px}
+}

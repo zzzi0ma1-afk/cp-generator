@@ -459,7 +459,8 @@ function gDeckEdit(){
       const n=d.t==='L'?(dk.legends.includes(d.slug)?1:0):dk.cards.filter(s=>s===d.slug).length;
       const t=el('div',{class:'gdec'+(n?' in':''),title:'Klik: dodaj · prawy klik: usuń'},gFace(d),n?el('span',{class:'gdecn',text:'×'+n}):null);
       t.onclick=()=>add(d);t.oncontextmenu=e=>{e.preventDefault();rem(d)};t.onmouseenter=()=>gZoom(d);t.onmouseleave=()=>gZoom(null);grid.append(t)})};
-  const draw=()=>{drawGrid();side.textContent='';const e=gDeckCheck(dk);
+  const pill=el('button',{type:'button',class:'gdepill',onclick:()=>side.scrollIntoView({behavior:'smooth',block:'start'})});   // 2.40: telefon — licznik talii zawsze widoczny
+  const draw=()=>{drawGrid();side.textContent='';const e=gDeckCheck(dk);pill.textContent='🃏 '+dk.cards.length+' / 40–50 · Legendy '+dk.legends.length+'/3 ▾';pill.classList.toggle('ok',!e.length);
     side.append(el('div',{class:'gdecount'+(e.length?'':' ok')},el('b',{text:dk.cards.length}),el('span',{text:' / 40–50 kart'})),
       el('small',{class:e.length?'neg':'pos',text:e.length?'⚠ '+e[0]:'✓ talia gotowa do gry'}),el('h4',{text:'Legendy '+dk.legends.length+'/3'}));
     const lg=el('div',{class:'gdelegs'});for(let i=0;i<3;i++){const s=dk.legends[i];const w=el('div',{class:'gdeleg'+(s?'':' empty')});if(s&&GDATA[s]){w.append(gFace(GDATA[s]));w.onclick=()=>rem(GDATA[s]);w.title='Kliknij, by usunąć'}lg.append(w)}side.append(lg);
@@ -471,7 +472,7 @@ function gDeckEdit(){
   GEL.append(el('div',{class:'ghead'},el('button',{type:'button',class:'mini',text:'← Talie',onclick:()=>{gZoom(null);GV.scr='decks';renderGame()}}),nm,
     el('button',{type:'button',class:'primary',text:'⚡ Uzupełnij do 40',title:'Dobiera karty pasujące do Legend (najpierw Twoje)',onclick:()=>{const n=gAutoFill(dk);if(n<0)return gToast('Najpierw wybierz 3 Legendy.');gToast(n?'Dodano '+n+' kart.':'Talia ma już 40+ kart.');gsSave();draw()}}),
     el('button',{type:'button',class:'mini',text:'Usuń talię',onclick:e=>{e.stopPropagation();gBubble(e.currentTarget,[['Tak, usuń talię',()=>{GSV.decks.splice(GV.edit,1);gsSave();GV.scr='decks';renderGame()}],['Anuluj',()=>0]])}})),
-    fbar,el('div',{class:'gdewrap'},grid,side));
+    fbar,el('div',{class:'gdewrap'},grid,side),pill);
   draw();
 }
 // ---------- otwieranie paczki ----------
