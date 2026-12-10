@@ -656,3 +656,5 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
   #tab-game.gwin.gshowopt .gmore{background:var(--y);color:#000}
 }
 .gslvl{display:block;font-size:10px;opacity:.65;margin:2px 0 4px}
+.gwinb{margin:0 8px;border-color:var(--y);color:var(--y)}
+#tab-game.gwin:not(.on){display:none}

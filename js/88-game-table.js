@@ -801,3 +801,7 @@ document.addEventListener('keydown',e=>{if((e.key==='h'||e.key==='H')&&!e.ctrlKe
 const GLVR={2:['ed',100,'+100 ED'],3:['slv','neon','koszulka Neon Blue'],5:['ed',300,'+300 ED'],7:['slv','toxic','koszulka Toxic Green'],10:['slv','gold','koszulka Afterlife Gold'],15:['slv','glitch','koszulka Glitch'],20:['ed',1000,'+1000 ED']};
 function gLvReward(a,b){const got=[];for(let l=a+1;l<=b;l++){const r=GLVR[l];if(!r)continue;if(r[0]==='ed')GSV.ed+=r[1];else{GSV.slvs=GSV.slvs||['red'];if(!GSV.slvs.includes(r[1]))GSV.slvs.push(r[1])}got.push(r[2])}return got.join(', ')}
 function gLvNext(){const l=Math.floor((GSV.xp||0)/500)+1,k=Object.keys(GLVR).map(Number).find(x=>x>l);return k?{l:k,t:GLVR[k][2]}:null}
+
+// ---------- okno gry: zdejmij blokadę strony, gdy zakładka Afterlife nie jest widoczna ----------
+(()=>{const t=document.getElementById('tab-game');if(!t||!window.MutationObserver)return;
+  new MutationObserver(()=>{document.documentElement.classList.toggle('gwin-open',t.classList.contains('on')&&t.classList.contains('gwin'))}).observe(t,{attributes:true,attributeFilter:['class']})})();

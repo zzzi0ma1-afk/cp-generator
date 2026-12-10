@@ -56,10 +56,10 @@ async function renderGame(){
   if(typeof gSplash==='function')gSplash();
   if(!GDATA){GEL.textContent='';GEL.append(el('p',{class:'tl',text:'Wczytywanie kart…'}));try{await gLoad();await gLoadPL()}catch(e){GEL.textContent='Nie udało się wczytać danych gry.';return}}
   if(G&&!G.win&&GV.scr==='table')return gRender();
-  if(typeof gWinOn==='function')gWinOn(false);if(typeof gMusic==='function')gMusic(false);
+  if(typeof gWinOn==='function')gWinOn(GSV.fullwin!==0);if(typeof gMusic==='function')gMusic(false);
   const bonus=gDaily();GEL.textContent='';
   const top=el('div',{class:'ghead'},el('div',{class:'glogo'},el('b',{text:'AFTERLIFE'}),el('span',{text:'Cyberpunk TCG — graj online'})),
-    el('div',{class:'gwallet'},el('span',{class:'ged',text:GSV.ed+' ED'}),el('label',{class:'gtr'},(()=>{const c=el('input',{type:'checkbox'});c.checked=GSV.tr;c.onchange=()=>{GSV.tr=c.checked;gsSave()};return c})(),' Tłumacz karty (PL)')));
+    el('div',{class:'gwallet'},el('span',{class:'ged',text:GSV.ed+' ED'}),el('button',{type:'button',class:'mini gwinb',title:GSV.fullwin!==0?'Wróć do zwykłej strony':'Otwórz Afterlife jako pełne okno gry',text:GSV.fullwin!==0?'✕ Wyjdź z okna gry':'⛶ Okno gry',onclick:()=>{GSV.fullwin=GSV.fullwin!==0?0:1;gsSave();renderGame()}}),el('label',{class:'gtr'},(()=>{const c=el('input',{type:'checkbox'});c.checked=GSV.tr;c.onchange=()=>{GSV.tr=c.checked;gsSave()};return c})(),' Tłumacz karty (PL)')));
   GEL.append(top);
   if(bonus)GEL.append(el('div',{class:'gbonus',text:'Nagroda za codzienne wejście: +'+bonus.r+' ED (seria: '+bonus.s+' '+(bonus.s===1?'dzień':'dni')+')'}));
   const tabs=[['menu','Graj'],['camp','Kampania'],['decks','Talie'],['arena','Arena'],['coll','Kolekcja'],['shop','Sklep'],['quests','Zadania'],['rules','Zasady']];if(typeof IS_OWNER!=='undefined'&&IS_OWNER)tabs.push(['reports','Zgłoszenia']);
