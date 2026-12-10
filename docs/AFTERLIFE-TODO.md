@@ -104,3 +104,4 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - Wszystko w lokalnych commitach, NIE wypchnięte. Do 95%: dalsze drobne dopracowania Afterlife; potem pełna partia testowa (normalna, gwin), python tools/make_index.py, commit, git push origin main, `shutdown /s /t 300`, wrap_up + podsumowanie PL.
 - [x] Łup po wygranej (gloot) — przetestowany na kampanii.
 - [x] NOWA w Kolekcji (GSV.seen, kropka coll), poziom bota przy nicku (grkb blN). Limit 66%.
+- [x] Dźwięk awansu (gSnd lvl), poziom Koszmar (lvl 4: dodatkowa karta bota, ED 90, RP 50/-20, osiągnięcie hard liczy >=3). Limit ~68%.
