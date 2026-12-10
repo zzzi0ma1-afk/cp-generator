@@ -153,6 +153,7 @@ function openSettings(){
   box.append(el('h3',{text:'Ustawienia',style:'margin:0 0 14px'}),
     el('p',{class:'note',style:'margin:0 0 8px',text:'Źródło cen kart'}),
     el('label',{class:'sw'},lr,cb,el('span',{class:'trk'}),lc),note,
+    el('div',{class:'setdata'},el('p',{class:'note',style:'margin:16px 0 8px',text:'Dane i kopia zapasowa'}),el('div',{style:'display:flex;flex-wrap:wrap;gap:8px'},el('button',{type:'button',class:'mini',text:'⬇ Eksport wszystkiego',onclick:()=>$('exall').click()}),el('button',{type:'button',class:'mini',text:'⬆ Import wszystkiego',onclick:()=>$('imall').click()}),IS_OWNER?el('button',{type:'button',class:'mini',text:'↺ Ustawienia domyślne',onclick:()=>$('resetset').click()}):null)),   // 2.41: przeniesione ze stopki
     IS_OWNER?(()=>{   // 2.12: pobieranie cen i kolorów z zewnętrznych stron — tylko właściciel
       const go=(tab,id)=>{close();const t=document.querySelector('.tab[data-tab="'+tab+'"]');if(t)t.click();if(tab==='data')try{ktShow('add')}catch(e){}setTimeout(()=>$(id).click(),150)};
       return el('div',{class:'setown'},el('p',{class:'note',style:'margin:0 0 8px',text:'🔒 Właściciel strony — pobieranie cen'}),

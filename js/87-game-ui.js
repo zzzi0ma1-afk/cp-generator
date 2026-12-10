@@ -28,9 +28,16 @@ function gDeckCheck(dk){
   if(dk.cards.length<40||dk.cards.length>50)err.push('talia: 40–50 kart (masz '+dk.cards.length+')');
   const cnt={};dk.cards.forEach(s=>cnt[s]=(cnt[s]||0)+1);if(Object.values(cnt).some(n=>n>3))err.push('maks. 3 kopie karty');
   const lim={};dk.legends.forEach(s=>{const d=GDATA[s];lim[d.col]=(lim[d.col]||0)+(d.ram||0)});
+  if(!dk.starter&&!dk.arena){const m=gMissing(dk).n;if(m)err.push('brakuje '+m+' kart w kolekcji')}
   const bad=[...new Set(dk.cards)].filter(s=>(GDATA[s].ram||0)>(lim[GDATA[s].col]||0));if(bad.length)err.push(bad.length+' kart przekracza RAM legend w swoim kolorze');
   return err;
 }
+// 2.41: na start masz karty z dwóch starterów; własną talię składasz z posiadanych kart
+const GDECK_MAX=20;
+const gOwn=s=>(GSV.own&&GSV.own[s])||0;
+function gMissing(dk){const c={};dk.legends.concat(dk.cards).forEach(s=>c[s]=(c[s]||0)+1);const l=Object.keys(c).filter(s=>GDATA[s]&&gOwn(s)<c[s]).map(s=>({d:GDATA[s],n:c[s]-gOwn(s)}));return{l,n:l.reduce((t,x)=>t+x.n,0),all:dk.legends.length+dk.cards.length,cost:l.reduce((t,x)=>t+x.n*gSellVal(x.d)*10,0)}}
+function gGrantStart(){const st=GDECKS.filter(d=>d.demo);if(GSV.base||!st.length)return;const c={};st.forEach(d=>d.legends.concat(d.cards).forEach(s=>c[s]=(c[s]||0)+1));Object.keys(c).forEach(s=>{GSV.own[s]=gOwn(s)+Math.min(3,c[s]);if(GSV.seen)GSV.seen[s]=1});GSV.base=1;gsSave()}
+const gMyDecks=()=>gDecks().filter(d=>d.demo||!d.starter);
 const gDecks=()=>GDECKS.map(d=>({...d,name:(d.demo?'⭐ ':d.top?'🏆 ':'')+d.name,starter:true})).concat(['R','Y','G','B'].map(gStarter),GSV.decks);
 // ---------- nagrody: dzienne wejście + zadania ----------
 const QUESTS=[['win','Wygraj partię',1,60],['play','Zagraj 8 jednostek',8,40],['steal','Ukradnij 4 gigi',4,40],['games','Rozegraj 2 partie',2,30],['call','Przywołaj 3 legendy',3,30]];
@@ -54,7 +61,7 @@ let GV={scr:'menu'},GEL=null;
 async function renderGame(){
   GEL=$('tab-game');if(!GEL)return;
   if(typeof gSplash==='function')gSplash();
-  if(!GDATA){GEL.textContent='';GEL.append(el('p',{class:'tl',text:'Wczytywanie kart…'}));try{await gLoad();await gLoadPL()}catch(e){GEL.textContent='Nie udało się wczytać danych gry.';return}}
+  if(!GDATA){GEL.textContent='';GEL.append(el('p',{class:'tl',text:'Wczytywanie kart…'}));try{await gLoad();await gLoadPL();gGrantStart()}catch(e){GEL.textContent='Nie udało się wczytać danych gry.';return}}
   if(G&&!G.win&&GV.scr==='table')return gRender();
   GEL.classList.remove('gperil','gnear');
   if(typeof gWinOn==='function')gWinOn(GSV.fullwin!==0);if(typeof gMusic==='function')gMusic(false);
@@ -111,7 +118,7 @@ function gRules(b){
   ['Talia: 3 Legendy + 40–50 kart. Na start 6 kart w ręce, możesz raz wziąć nową rękę.',
    'Wygrywasz, gdy na początku Twojej tury masz 7 gigów (kości). Co turę rzucasz jedną kością z fixera (d4…d12, d20 na końcu) — to Twój nowy gig.',
    'Pieniądze (€$): sprzedaj 1 kartę z ikoną SELL na turę (staje się Eddie), albo zużyj zakrytą Legendę.',
-   'Przywołanie Legendy: 1 €$, odkrywa losową Legendę (raz na turę). Legendy z GO SOLO możesz zagrać jako jednostkę (koszt z karty).',
+   'Przywołanie Legendy: 1 €$, odkrywa wybraną zakrytą Legendę (raz na turę). Legendy z GO SOLO możesz zagrać jako jednostkę (koszt z karty).',
    'Jednostka w turze zagrania nie atakuje (chyba że ma ADRENALINE). Atakujesz zużyte jednostki rywala albo jego strefę gigów.',
    'Walka: większa siła wygrywa, remis — giną obie. Atak na gigi kradnie 1 gig + 1 za każde 10 siły. BLOCKER może przejąć atak (wtedy bez kradzieży).',
    'Gdy kości się skończą — dogrywka: kto pierwszy ma 7 gigów, wygrywa od razu.'].forEach(t=>b.append(el('p',{text:'• '+t})));
@@ -179,7 +186,7 @@ async function gUiReaction(o,att){
     me(o).hand.filter(c=>c.d.t==='P'&&c.d.kw.quick&&GC[c.d.slug]&&GC[c.d.slug].react&&gMoney(o)>=gCost(o,c)).forEach(c=>opts.push({label:'QUICK: '+gName(c)+' ('+gCost(o,c)+' €$)',v:c}));
     gSpendables(o).filter(u=>GC[u.d.slug].spend.quick).forEach(u=>opts.push({label:'QUICK {Spend}: '+gName(u),v:{sp:u}}));
     if(!opts.length)return;gRender();
-    const c=await gUiChoose(o,opts,'Reakcja na atak '+gName(att)+' (siła '+gPow(att,{att:1})+')',true);
+    const c=await G.ui.choose(o,opts,'Reakcja na atak '+gName(att)+' (siła '+gPow(att,{att:1})+')',true);
     if(!c)return;
     if(c==='call')await gCall(o);
     else if(c.sp)await gUseSpend(o,c.sp,att);
@@ -190,7 +197,7 @@ async function gUiReaction(o,att){
 function gWelcome(){
   const st=gDecks().filter(d=>d.demo);if(!st.length)return;
   const ov=el('div',{class:'artov gov'}),box=el('div',{class:'artbox gwel'},el('h3',{text:'Witaj w Afterlife!'}),
-    el('p',{text:'Na start polecamy jedną z dwóch oficjalnych talii startowych — są krótsze (30 kart) i łatwe do ogarnięcia:'}),
+    el('p',{text:'Zaczynasz z dwiema oficjalnymi taliami startowymi (3 Legendy + 27 kart — krótsze niż zwykłe 40–50, dobre do nauki). Kolejne karty zdobędziesz w paczkach i za wygrane:'}),
     ...st.map(d=>el('button',{type:'button',class:'primary gmb',text:'▶ Zagraj talią '+d.name.replace(/^⭐ /,''),onclick:()=>{GSV.welcome=1;gsSave();ov.remove();gStart(d)}})),
     el('button',{type:'button',class:'mini',text:'Najpierw przeczytam zasady',onclick:()=>{GSV.welcome=1;gsSave();ov.remove();GV.scr='rules';renderGame()}}),
     el('button',{type:'button',class:'mini',text:'Zamknij',onclick:()=>{GSV.welcome=1;gsSave();ov.remove()}}));

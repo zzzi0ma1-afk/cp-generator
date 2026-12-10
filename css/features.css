@@ -437,3 +437,8 @@ html:not(.owner) .own-only{display:none!important}
 .bfs{position:absolute;top:0;left:0;height:100%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:rgb(24,8,12)}
 .bfs-b{transform:rotateY(180deg)}
 .bfs-sh{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+/* 2.41: nowa stopka */
+.foot{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:22px 18px 26px}
+.ftop{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 14px}.ftop span{opacity:.75}.flogo{color:var(--y);letter-spacing:.16em;font-size:19px}
+.fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}.fnav button{background:none;border:0;clip-path:none;box-shadow:none;padding:4px 0;color:var(--y);text-transform:uppercase;letter-spacing:.08em;font-size:15px}.fnav button:hover{text-decoration:underline;background:none;color:var(--y)}
+.fleg{margin:0;font-size:13px;opacity:.6;max-width:720px;line-height:1.45}

@@ -42,3 +42,5 @@ loadD();buildDB();$('dpack').value=D.lastPack||1;showPrev(null);renderD();
   cloudBoot();
   window.__ready=true;routeSync();
 })();
+// 2.41: odnośniki w stopce przełączają istniejące zakładki
+{const n=document.querySelector('.fnav');if(n)[['home','Start'],['game','Afterlife'],['best','The Best'],['wiedza','Wiedza'],['public','Publiczne'],['data','Konto']].forEach(([k,x])=>n.append(el('button',{type:'button',text:x,onclick:()=>{const b=document.querySelector('.tab[data-tab="'+k+'"]');if(b)b.click();scrollTo({top:0})}})))}

@@ -131,3 +131,4 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - [x] (5h ~63%) przegląd telefon/tablet/poziom: Afterlife (kampania, zakładki, Arena 2 stuknięcia + fix .gkpl, edytor talii −/przytrzymaj/podpowiedź, Kolekcja/Karta dnia/talia Areny podgląd, Sterowanie dotykowe), pola 16 px, cele dotyku, placeholdery, Wiedza spis, Skaner/Wideo przyciski, telefon w poziomie w grze = prośba o obrót.
 - [x] Układ stołu w poziomie na telefonie (css/game.css, blok „telefon w poziomie”; test 812×375 i 667×375: zagranie, płatność, tura bota, ekran końca przewijany).
 - POMYSŁ NA PÓŹNIEJ: ikonka rarity — dymek tylko na hover.
+- [x] 2.41: gra online (PeerJS), talie/startery/kopiowanie, rewersy, ręka, blok, płacenie, Kiroshi, stopka. POMYSŁY: TURN dla sieci blokujących połączenia bezpośrednie, wznawianie po rozłączeniu.

@@ -92,9 +92,10 @@ async function gGigUp(o,n,who,q){   // „Increase a Gig by up to n” — wybie
 }
 async function gGigDown(o,n){const all=G.p.flatMap(p=>p.gigs.map(g=>({g,o:p.o})));if(!all.length)return;
   const c=await gChoose(o,all,'Który gig zmniejszyć (o '+n+')?',false,x=>x.o!==o?x.g.v:-50);if(!c)return;c.g.v=Math.max(1,c.g.v-n);gLog('Gig d'+c.g.s+' → '+c.g.v+'.');if(c.o!==o)await gigTouched(c.o)}
-async function gGigAdj(o,n){const all=G.p.flatMap(p=>p.gigs.map(g=>({g,o:p.o})));if(!all.length)return;
-  const c=await gChoose(o,all,'Który gig zmienić o '+n+'?',false,x=>x.o===o?(x.g.s-x.g.v):x.g.v-1);if(!c)return;
-  const up=c.o===o;c.g.v=Math.max(1,Math.min(c.g.s,c.g.v+(up?n:-n)));gLog('Gig d'+c.g.s+' → '+c.g.v+'.');if(c.o!==o)await gigTouched(c.o)}
+async function gGigAdj(o,n,src){const all=G.p.flatMap(p=>p.gigs.map(g=>({g,o:p.o})));if(!all.length)return;
+  const c=await gChoose(o,all,(src?src+': w':'W')+'ybierz gig (Twój albo rywala), którego wartość zmienisz o '+n,true,x=>x.o===o?(x.g.s-x.g.v):x.g.v-1);if(!c)return;
+  let up=c.o===o;if(!G.p[o].bot&&!G.auto&&c.g.v>1&&c.g.v<c.g.s)up=!!(await G.ui.choose(o,[{label:'▲ Zwiększ o '+n,v:1},{label:'▼ Zmniejsz o '+n,v:0}],'Gig d'+c.g.s+' ('+c.g.v+'): w którą stronę?',false));
+  c.g.v=Math.max(1,Math.min(c.g.s,c.g.v+(up?n:-n)));gLog('Gig d'+c.g.s+' → '+c.g.v+'.');if(c.o!==o)await gigTouched(c.o)}
 const gMin=g=>g.v===1,gMax=g=>g.v===g.s;
 const gPairs=o=>{const c={};me(o).gigs.forEach(g=>c[g.v]=(c[g.v]||0)+1);return Object.values(c).reduce((s,n)=>s+Math.floor(n/2),0)};
 const g8=o=>me(o).gigs.filter(g=>g.v>=8).length;
@@ -131,7 +132,7 @@ async function gStartTurn(){
     p.fixer.splice(p.fixer.indexOf(s),1);let v=roll(s);
     for(const x of gAllCards(o)){const h=GC[x.d.slug];if(h&&h.onRoll)v=await h.onRoll(x,s,v)}
     if(G.ui&&G.ui.roll)await G.ui.roll(o,s,v);
-    p.gigs.push({s,v});gLog(p.name+' rzuca d'+s+': '+v+'.');
+    p.gigs.push({s,v,id:gUid++});gLog(p.name+' rzuca d'+s+': '+v+'.');
   }
 }
 async function gEndTurn(){
@@ -180,8 +181,8 @@ const gFreeCall=o=>G.act===o&&gAllCards(o).some(x=>GC[x.d.slug]&&GC[x.d.slug].fr
 const gCanCall=(o,react)=>(react||G.act===o)&&!me(o).called&&me(o).legends.some(l=>!l.up)&&(gMoney(o)>=1||gFreeCall(o));
 async function gCall(o,free,pick){
   const p=me(o),down=p.legends.filter(l=>!l.up);if(!down.length||p.called)return false;
+  const l=pick&&down.includes(pick)?pick:down.length<2?down[0]:await gChoose(o,down,'Którą zakrytą Legendę odkryć?',false,()=>Math.random());if(!l)return false;   // 2.41: gracz wskazuje, którą odkrywa (treści nie zna); bot losowo
   if(!free&&!gFreeCall(o)){if(!(await gPay(o,1)))return false}
-  const l=pick&&down.includes(pick)?pick:down[Math.floor(Math.random()*down.length)];;   // losowo, bez podglądania
   l.up=true;p.called=true;gLog(p.name+' przywołuje legendę: '+gName(l)+'.');
   if(G.ui&&G.ui.announce)await G.ui.announce(o,l,'przywołuje Legendę');
   const h=GC[l.d.slug];if(h&&h.call)await h.call(o,l);return true;
@@ -220,7 +221,7 @@ async function gAttack(u,tgt){
   const blk=unblock?[]:gUnits(1-o).filter(b=>!b.spent&&b!==tgt&&(gHas(b,'blocker')||b.flags.turnBlk));
   let redirected=false;
   if(blk.length){
-    const b=await gChoose(1-o,blk,'Zablokować atak '+gName(u)+' (siła '+gPow(u,{att:1})+')?',true,x=>{const ap=gPow(u,{att:1}),bp=gPow(x);return tgt==='gigs'?(bp>ap?5:bp===ap?2:(riv(1-o).gigs.length>=5?1:-1)):(bp>=ap?3:-1)});
+    const bq='Zablokować atak '+gName(u)+' (siła '+gPow(u,{att:1})+') na '+(tgt==='gigs'?'Twoje gigi':gName(tgt))+'?',b=!G.p[1-o].bot&&!G.auto&&G.ui&&G.ui.block?await G.ui.block(1-o,blk,bq):await gChoose(1-o,blk,bq,true,x=>{const ap=gPow(u,{att:1}),bp=gPow(x);return tgt==='gigs'?(bp>ap?5:bp===ap?2:(riv(1-o).gigs.length>=5?1:-1)):(bp>=ap?3:-1)});
     if(b){b.spent=true;await gSpentHook(b);tgt=b;redirected=true;gLog(gName(b)+' blokuje!');const hb=GC[b.d.slug];if(hb&&hb.onBlock)await hb.onBlock(1-o,b);for(const x of gAllCards(1-o)){const hh=GC[x.d.slug];if(hh&&hh.onFriendBlock&&x!==b)await hh.onFriendBlock(x,b)}}
   }
   if(G.ui&&G.ui.reaction&&!G.p[1-o].bot)await G.ui.reaction(1-o,u);   // szybkie programy obrońcy

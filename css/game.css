@@ -467,7 +467,6 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gatkcap{position:fixed;left:50%;top:46%;transform:translateX(-50%);z-index:109;background:rgba(10,2,4,.95);border:2px solid var(--y);color:var(--y);padding:8px 18px;font-weight:bold;letter-spacing:.04em;animation:gpop .25s;pointer-events:none}
 .gatkcap.op{border-color:var(--red);color:#ff8a9c}
 /* Eddies odróżnione od Legend: złoty rewers */
-.gs.ed .gk.back{background:repeating-linear-gradient(45deg,#3a3000 0 6px,#251f00 6px 12px);border-color:#ffcf3a}
 .gs.ed .gkb b{color:#ffcf3a;font-size:calc(var(--cw)*.22)}
 .gkwh{font-size:11px;line-height:1.35;opacity:.9}.gkwh b{color:var(--y)}
 .gicon.off{opacity:.4}
@@ -583,7 +582,6 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gprof{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:16px}
 .gprt{border:1px solid #333;padding:8px 10px;background:rgba(255,255,255,.03)}.gprt small{display:block;font-size:10px;letter-spacing:.12em;opacity:.65;text-transform:uppercase}.gprt b{color:var(--y);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 #tab-game .gk.back{background:var(--slv,repeating-linear-gradient(45deg,#3a0008 0 6px,#25000a 6px 12px));border-color:var(--slvb,#ff003c)}
-#tab-game .gs.ed .gk.back{background:repeating-linear-gradient(45deg,#3a3000 0 6px,#251f00 6px 12px);border-color:#ffcf3a}
 .gslvc{width:56px;height:78px;border:2px solid;border-radius:5px;margin:0 auto 6px;box-shadow:0 4px 10px rgba(0,0,0,.5)}
 .gslvp.on{outline:2px solid var(--y)}
 .gsndp{position:fixed;z-index:160;background:#0b0d10;border:1px solid var(--y);padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:170px;box-shadow:0 8px 24px rgba(0,0,0,.6);animation:gpop .2s}
@@ -789,3 +787,32 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 @media(hover:none){#tab-game .gdegrid::before{content:'Stuknij kartę: dodaj · przytrzymaj: podgląd · −: usuń';grid-column:1/-1;font-size:12px;opacity:.7;padding:2px 0}}
 /* 2.40: ekran końca partii przewija się, gdy jest wyższy niż okno (telefon w poziomie, niskie okno) */
 .gover{overflow-y:auto;align-items:flex-start;padding:10px 0}.gover>.gobox{margin:auto}
+/* 2.41: ręka — pole najechania (.gs) się nie rusza, unosi się tylko obrazek w środku (.gk), więc karta nie ucieka spod kursora i nie drży */
+@media(hover:hover){
+  #tab-game .gthand .gs.hc,#tab-game .gthand .gs.hc:hover,#tab-game.gwin .gthand .gs.hc:hover{transform:rotate(var(--a)) translateY(var(--y));margin:0 calc(var(--cw)*-.18)}
+  #tab-game .gthand .gs.hc .gk{transition:transform .16s ease-out;transform-origin:50% 100%}
+  #tab-game .gthand .gs.hc:hover .gk,#tab-game.gwin .gthand .gs.hc:hover .gk{transform:translate(-50%,-50%) rotate(calc(var(--a)*-1)) translateY(-34%) scale(1.16)}
+  #tab-game .gthand .gs.hc:hover{z-index:99!important}
+}
+/* 2.41: prawdziwe rewersy */
+.gk.back.by,#tab-game .gk.back.by{background:var(--bky) center/100% 100% no-repeat;border:0}
+.gk.back.bl,#tab-game .gk.back.bl{background:var(--bkd) center/100% 100% no-repeat;border:0}
+#tab-game.gslvx .gmat.me .gk.back.by{background:var(--slv);border:2px solid var(--slvb)}
+.gdcnt{position:absolute;right:3px;bottom:3px;background:rgba(0,0,0,.85);color:var(--y);font-size:12px;padding:1px 5px;border-radius:3px}
+/* 2.41: gear przy karcie, podejrzana Legenda, pytanie o blok */
+.ggears{position:absolute;left:-8%;bottom:-9%;display:flex;gap:2px;z-index:5}
+.ggear1{width:calc(var(--cw)*.4);height:calc(var(--cw)*.56);border:1px solid var(--y);border-radius:3px;overflow:hidden;cursor:zoom-in;box-shadow:0 2px 6px #000}
+.ggear1:hover{box-shadow:0 0 0 2px var(--y)}.ggear1 .gkph{font-size:0;padding:0}
+.gk:has(~ .ggears) .gkg{display:none}
+.gseen{position:absolute;right:-4px;top:-6px;z-index:4;font-size:14px;background:#000c;border-radius:50%;padding:1px 3px}
+.gpgear{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.gpgear small{width:100%;opacity:.75;letter-spacing:.1em}
+.gpgearc{width:84px;aspect-ratio:5/7;border:1px solid var(--y);border-radius:5px;overflow:hidden;cursor:zoom-in}
+#tab-game .gbanner.def{position:fixed!important;left:50%!important;right:auto!important;top:14%!important;bottom:auto!important;transform:translateX(-50%)!important;animation:none;z-index:90;border-color:var(--red);box-shadow:0 0 0 2px var(--red),0 10px 40px #000;max-width:min(620px,94vw);font-size:16px;padding:14px 18px}
+
+/* 2.41: talie (posiadane karty) i gra ze znajomymi */
+.gdno .gkf{filter:grayscale(1) brightness(.45)}.gdown{position:absolute;right:3px;bottom:3px;background:rgba(0,0,0,.85);color:var(--y);font-size:10px;padding:1px 5px;z-index:2;pointer-events:none}.gdno .gdown{color:#ff8a9c}
+.gdlock .gdkf{filter:grayscale(.7) brightness(.7)}.gmissl{max-height:46vh;overflow:auto;margin:8px 0}
+.gcd{color:var(--y)!important;opacity:.9!important}
+.gfr{display:flex;flex-direction:column;gap:10px;width:min(440px,94vw)}.gfr .ghotl{max-height:150px;overflow:auto}.gfr .ghotl .on{background:var(--y);color:#000}
+.gfrb{display:flex;flex-direction:column;gap:10px}.gfrj{display:flex;gap:8px}.gfrj .gfrc{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.3em;text-align:center;font-weight:bold}
+.gfrk{text-align:center;border:2px solid var(--y);padding:8px}.gfrk small{display:block;letter-spacing:.2em;opacity:.8}.gfrk b{font-size:44px;letter-spacing:.2em;color:var(--y);line-height:1.1}
