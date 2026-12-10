@@ -594,3 +594,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gmvp small{display:block;color:var(--y);font-size:10px;letter-spacing:.2em;font-weight:bold}.gmvp b{display:block;font-size:15px}.gmvp span{font-size:12px;opacity:.8}
 .gmvpc{width:58px;flex:none;transform:rotate(-4deg);filter:drop-shadow(0 0 10px rgba(252,238,10,.5))}.gmvpc img,.gmvpc .gkf{width:100%;border-radius:5px;display:block}
 .goed.done{animation:gpop .3s;text-shadow:0 0 14px var(--y)}
+.gdragc{transform:translate(-50%,-60%) rotate(calc(-4deg + var(--dr,0deg))) scale(1.08);transition:transform .08s linear}

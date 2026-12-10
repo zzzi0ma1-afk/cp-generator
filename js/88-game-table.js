@@ -302,9 +302,9 @@ function gDragStart(e,c,s){
   if(e.button>0)return;const x0=e.clientX,y0=e.clientY;let gh=null;
   const mv=ev=>{
     if(!gh){if(Math.hypot(ev.clientX-x0,ev.clientY-y0)<10)return;
-      gh=el('div',{class:'gdragc'},gFace(c.d));document.body.append(gh);GT.drag=c;s.classList.add('dragging');gZoom(null);
+      GT.dr=0;GT.dx=null;gh=el('div',{class:'gdragc'},gFace(c.d));document.body.append(gh);GT.drag=c;s.classList.add('dragging');gZoom(null);
       document.querySelectorAll('#tab-game [data-drop]').forEach(z=>{const ok=z.dataset.drop==='play'?gCanPlay(GME,c):gCanSell(GME,c);z.classList.add(ok?'drop':'nodrop')})}
-    gh.style.left=ev.clientX+'px';gh.style.top=ev.clientY+'px';
+    gh.style.left=ev.clientX+'px';gh.style.top=ev.clientY+'px';GT.dr=(GT.dr||0)*.7+Math.max(-22,Math.min(22,(ev.clientX-(GT.dx??ev.clientX))*1.4))*.3;GT.dx=ev.clientX;gh.style.setProperty('--dr',GT.dr.toFixed(1)+'deg');
     const z=document.elementsFromPoint(ev.clientX,ev.clientY).find(x=>x.dataset&&x.dataset.drop);
     document.querySelectorAll('#tab-game [data-drop]').forEach(x=>x.classList.toggle('over',x===z));
   };
