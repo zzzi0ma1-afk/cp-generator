@@ -278,7 +278,7 @@ function gSnd(k){
 function gOnEnd(w){
   if(GT.hot)return gHotEnd(w);
   if(GT.arena&&GSV.arena&&!(w.o<0)){const A=GSV.arena;A[w.o===GME?'w':'l']++;GSV.arbest=Math.max(GSV.arbest||0,A.w);if(A.w>=5||A.l>=3)A.done=1}
-  const ed00=GSV.ed;const won=w.o===0,draw=w.o<0,ed=(won?((G.opt&&G.opt.lvl)===4?90:50):10)*(won&&gWknd()?2:1);if(!draw)GSV.stats[won?'w':'l']++;GSV.ed+=ed;const qr0=new Set((GSV.q||[]).filter(q=>q.p>=q.n).map(q=>q.id));if(won)gQuest('win',1);
+  const ed00=GSV.ed;const won=w.o===0,draw=w.o<0,ed=(won?((G.opt&&G.opt.lvl)===4?90:50):10)*(won&&gWknd()?2:1);if(!draw)GSV.stats[won?'w':'l']++;GSV.ed+=ed;if(!GT.hot){const me=G.p[GME].name+' zagrywa ';GSV.fcard=GSV.fcard||{};G.log.forEach(t=>{if(t.startsWith(me)){const n=t.slice(me.length).replace(/\.$/,'').replace(/ \(.*$/,'');if(n&&n.length<60)GSV.fcard[n]=(GSV.fcard[n]||0)+1}})}const qr0=new Set((GSV.q||[]).filter(q=>q.p>=q.n).map(q=>q.id));if(won)gQuest('win',1);
   let campNew=0;if(GT.camp!=null&&won&&GT.camp===(GSV.camp||0)){campNew=GCAMP[GT.camp][3];GSV.camp=GT.camp+1;GSV.ed+=campNew}
   let loot=null;if(won&&(campNew||Math.random()<.35)){const pool=Object.values(GDATA).filter(d=>gPlayable(d)&&d.t!=='L'),lp=Object.values(GDATA).filter(d=>gPlayable(d)&&d.t==='L');const arr=Math.random()<.15&&lp.length?lp:pool;loot=arr[Math.floor(Math.random()*arr.length)];if(loot){GSV.own=GSV.own||{};GSV.own[loot.slug]=(GSV.own[loot.slug]||0)+1}}
   const st=G.p[GME].stat||{};gQuest('play',st.units||0);gQuest('steal',st.steals||0);
@@ -492,7 +492,7 @@ function gQuests(b){
    const tile=(k,v)=>el('div',{class:'gprt'},el('small',{text:k}),el('b',{text:v}));
    let acc='';try{acc=accGet().nick||''}catch(e){}
    b.append(el('h3',{class:'gsec',text:'Profil'}),acc?null:(()=>{const i=el('input',{type:'text',class:'gnick',maxlength:'20',placeholder:'Twoja ksywka (bez konta)',value:GSV.nick||''});i.onchange=()=>{GSV.nick=i.value.trim().slice(0,20);gsSave();gToast('Ksywka zapisana')};return el('label',{class:'gnickl'},el('small',{text:'KSYWKA'}),i)})(),el('div',{class:'gprof'},tile('Partie',String(n)),tile('Wygrane',n?Math.round(st.w/n*100)+'%':'–'),tile('Ranga',rk.n),tile('Poziom',String(Math.floor((GSV.xp||0)/500)+1)),
-     tile('Rekord serii',String(GSV.wbest||0)),tile('Rekord Areny',(GSV.arbest||0)+'/5'),tile('Następna nagroda',(n=>n?'poz. '+n.l+': '+n.t:'wszystkie zdobyte')(gLvNext())),tile('Ulubiona talia',fav?fav[0].replace(/^(?:⭐|🏆|⚔)\s*/u,'').replace(/ — .*/,''):'–')))}
+     tile('Rekord serii',String(GSV.wbest||0)),tile('Rekord Areny',(GSV.arbest||0)+'/5'),tile('Następna nagroda',(n=>n?'poz. '+n.l+': '+n.t:'wszystkie zdobyte')(gLvNext())),tile('Ulubiona talia',fav?fav[0].replace(/^(?:⭐|🏆|⚔)\s*/u,'').replace(/ — .*/,''):'–'),tile('Ulubiona karta',(f=>f?f[0]+' ×'+f[1]:'–')(Object.entries(GSV.fcard||{}).sort((a,b)=>b[1]-a[1])[0]))))}
   b.append(el('h3',{class:'gsec',text:'Zadania dnia'}));const g=el('div',{class:'gqgrid'});
   GSV.q.forEach(q=>{const pct=Math.min(100,q.p/q.n*100),ready=q.p>=q.n&&!q.c;
     g.append(el('div',{class:'gqc'+(q.c?' done':ready?' ready':'')},el('b',{text:q.t}),el('div',{class:'goxpb'},(()=>{const i=el('i');i.style.width=pct+'%';return i})()),
