@@ -536,7 +536,7 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gcollg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:10px 0}
 .gcc{position:relative;aspect-ratio:5/7;cursor:pointer;transition:transform .15s}.gcc:hover{transform:translateY(-4px) scale(1.04);z-index:2}
 .gcc .gkf,.gcc img{width:100%;height:100%;object-fit:cover;border-radius:6px;display:block}
-.gcc.miss{filter:grayscale(1) brightness(.45)}.gcc.leg:not(.miss){box-shadow:0 0 12px rgba(252,238,10,.45);border-radius:6px}
+.gcc.miss>:not(.gccraft){filter:grayscale(1) brightness(.45)}.gcc.leg:not(.miss){box-shadow:0 0 12px rgba(252,238,10,.45);border-radius:6px}
 .gccn{position:absolute;right:4px;bottom:4px;background:#000;color:var(--y);border:1px solid var(--y);font-size:11px;padding:1px 6px}
 .gccn.miss{color:#aaa;border-color:#555}
 .gs.rdy .gk{box-shadow:0 0 0 2px var(--y),0 0 16px rgba(252,238,10,.55)}
