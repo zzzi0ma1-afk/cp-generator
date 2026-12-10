@@ -111,3 +111,8 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - [x] Talia rywala po partii. Limit ~72%.
 - [x] Animowane saldo ED (.ged up/down, window.__led). Limit ~72%.
 - [x] Napis walki z bossem (gcombo.boss). Limit ~73%. NASTĘPNIE: dalsze drobne poprawki albo finał (test, make_index, push, shutdown).
+- [x] Nagroda +100 ED za samouczek (raz). Limit 74% (≈02:45 PL).
+## Stan (02:45 PL) — po kompresji czytaj od tutaj
+- Wszystko w lokalnych commitach, NIE wypchnięte. CHANGELOG 2.39 i CO-GDZIE na bieżąco.
+- Do ~93%: drobne dopracowania tylko Afterlife. Pomysły: kolorowe tło kart w Arenie wg koloru, statystyki kart, lepszy wygląd zakładki Talie/Zasady w oknie gry.
+- FINAŁ przy ~93–95%: pełna partia testowa (gwin, bez błędów konsoli) → `python tools/make_index.py` → commit → `git push origin main` (przy odrzuceniu `git pull --rebase origin main`) → `shutdown /s /t 300` → wrap_up + podsumowanie PL.
