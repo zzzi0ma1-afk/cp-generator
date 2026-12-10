@@ -540,7 +540,7 @@ function gMusic(on){
 }
 
 function gHelp(){document.querySelectorAll('.ghelp').forEach(x=>x.remove());
-  const rows=[['Przeciągnij kartę na FIELD','zagraj ją'],['Przeciągnij kartę z SELL na EDDIES','sprzedaj za +1 €$ na stałe'],['Kliknij swoją jednostkę','atak / GO SOLO / szczegóły'],['Prawy klik / przytrzymaj','podgląd karty'],['Spacja','koniec tury'],['H','podpowiedź ruchu (💡)'],['Esc','anuluj wybór'],['Enter (w menu)','zacznij grę']];
+  const rows=[['Przeciągnij kartę na FIELD','zagraj ją'],['Przeciągnij kartę z SELL na EDDIES','sprzedaj za +1 €$ na stałe'],['Kliknij swoją jednostkę','atak / GO SOLO / szczegóły'],['Prawy klik / przytrzymaj','podgląd karty'],['Spacja','koniec tury'],['H','podpowiedź ruchu (💡)'],['1–9','karta z ręki'],['Esc','anuluj wybór'],['Enter (w menu)','zacznij grę']];
   const ov=el('div',{class:'ghelp',onclick:()=>ov.remove()},el('div',{class:'ghelpb'},el('h3',{text:'Sterowanie'}),...rows.map(([a,b])=>el('div',{class:'ghr'},el('b',{text:a}),el('span',{text:b}))),el('small',{text:'Kliknij, aby zamknąć'})));
   document.body.append(ov)}
 
@@ -818,3 +818,5 @@ function gCombo(n){const t=['','','PODWÓJNA KRADZIEŻ!','POTRÓJNA KRADZIEŻ!',
   const b=el('div',{class:'gcombo'},el('b',{text:t}),el('small',{text:'×'+n+' w tej turze'}));document.body.append(b);gSnd('win');gShake(1);setTimeout(()=>b.classList.add('out'),1300);setTimeout(()=>b.remove(),1700)}
 
 const gWknd=()=>{const d=new Date().getDay();return d===0||d===6};
+document.addEventListener('keydown',e=>{if(!/^[1-9]$/.test(e.key)||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||''))return;if(!G||G.win||GV.scr!=='table'||!GEL)return;
+  const c=GEL.querySelectorAll('.gthand .gs')[+e.key-1];if(c){e.preventDefault();c.click();c.classList.add('ghintx');setTimeout(()=>c.classList.remove('ghintx'),900)}});
