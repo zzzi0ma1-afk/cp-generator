@@ -83,7 +83,7 @@ function renderD0(){
       const rows=g[p],s=rows.reduce((x,e)=>x+e.price,0);
       const mm=D.meta[p]||{},bal=s*rate()-pcost(p);
       const typ=typBtn(p);
-      const nm=el('input',{class:'pname',type:'text',placeholder:'nazwa setu, np. Welcome to Night City Retail',value:mm.name||''});nm.onchange=()=>{pmeta(p).name=nm.value.trim();saveD();renderD()};
+      const nm=el('input',{class:'pname',type:'text',placeholder:'np. Welcome to Night City Retail',value:mm.name||''});nm.onchange=()=>{pmeta(p).name=nm.value.trim();saveD();renderD()};
       const cs=el('input',{class:'pcost',type:'text',inputmode:'decimal',value:String(pcost(p)),title:'koszt tej paczki (zł)'});
       cs.onchange=()=>{const v=parsePrice(cs.value),mt=pmeta(p);if(cs.value.trim()===''||v==null)delete mt.cost;else mt.cost=v;saveD();renderD()};
       out.append(el('div',{class:'grp','data-pack':p},el('h3',{class:'ph1'},el('span',{class:'pt',text:plabel(p)}),nm,el('span',{class:'phr'},el('span',{class:'pk'},el('span',{class:'tl',text:'koszt'}),cs,el('span',{class:'tl',text:'zł'})),typ)),
