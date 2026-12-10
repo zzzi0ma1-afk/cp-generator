@@ -97,3 +97,4 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - Testy w podglądzie: po fetch(cache:'reload') NIE odpalaj kolejnego skryptu przed przeładowaniem (wyścig) — czekaj w osobnym wywołaniu. Przeglądarka ma prefers-reduced-motion=on (animacje CSS off w testach).
 - [x] Afterlife jako pełne okno gry (GSV.fullwin, .gwinb, MutationObserver zdejmuje gwin-open). Info o koszulkach z poziomów.
 - [x] Zakładki z ikonami/kropkami, dźwięk zakładek, odliczanie zadań (gqtimer), rekord Areny (GSV.arbest). Limit 59%.
+- [x] Combo kradzieży (gCombo, GT.tst), winieta gperil/gnear, ksywka GSV.nick. Limit ~61%.
