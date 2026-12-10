@@ -531,3 +531,11 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .glvup small{letter-spacing:.4em;color:#fff;font-weight:bold}.glvup b{font-size:46px;color:var(--y);text-shadow:0 0 24px var(--y),3px 3px 0 var(--red)}.glvup span{color:var(--y);font-weight:bold}
 .glvup.out{opacity:0}
 @keyframes glvin{from{opacity:0;transform:scale(1.6)}}
+.gcollh{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px}.gcollh span{color:var(--y);font-weight:bold}
+.gcollb{width:min(320px,40vw)}
+.gcollg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:10px 0}
+.gcc{position:relative;aspect-ratio:5/7;cursor:pointer;transition:transform .15s}.gcc:hover{transform:translateY(-4px) scale(1.04);z-index:2}
+.gcc .gkf,.gcc img{width:100%;height:100%;object-fit:cover;border-radius:6px;display:block}
+.gcc.miss{filter:grayscale(1) brightness(.45)}.gcc.leg:not(.miss){box-shadow:0 0 12px rgba(252,238,10,.45);border-radius:6px}
+.gccn{position:absolute;right:4px;bottom:4px;background:#000;color:var(--y);border:1px solid var(--y);font-size:11px;padding:1px 6px}
+.gccn.miss{color:#aaa;border-color:#555}

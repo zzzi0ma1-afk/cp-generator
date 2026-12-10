@@ -556,3 +556,19 @@ function gAutoFill(dk){if(dk.legends.length<3)return -1;const lim={};dk.legends.
   return added}
 
 function gChal(){const pool=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length);if(!pool.length)return null;const t=new Date().toISOString().slice(0,10);let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return{bot:pool[h%pool.length],name:GBOTN[(h>>>3)%GBOTN.length]}}
+
+// ---------- kolekcja ----------
+function gColl(b){
+  const F=GT.cf=GT.cf||{col:'',own:''};const all=Object.values(GDATA).filter(gPlayable).sort((a,b)=>(a.t==='L'?0:1)-(b.t==='L'?0:1)||(a.col||'').localeCompare(b.col||'')||(a.cost||0)-(b.cost||0)||a.name.localeCompare(b.name));
+  const own=d=>(GSV.own&&GSV.own[d.slug])||0,got=all.filter(d=>own(d)>0).length;
+  const cols=[...new Set(all.map(d=>d.col).filter(Boolean))];
+  const fb=(k,v,t)=>el('button',{type:'button',class:'gdefb'+(F[k]===v?' on':'')+(k==='col'&&v?' c'+v:''),text:t,onclick:()=>{F[k]=F[k]===v?'':v;renderGame()}});
+  const pct=Math.round(got/Math.max(1,all.length)*100);
+  b.append(el('div',{class:'gcollh'},el('div',{},el('h3',{class:'gsec',text:'Kolekcja'}),el('span',{text:got+' / '+all.length+' kart ('+pct+'%)'})),
+    (()=>{const x=el('div',{class:'goxpb gcollb'}),i=el('i');i.style.width=pct+'%';x.append(i);return x})()),
+    el('div',{class:'gdefil'},...cols.map(c=>fb('col',c,c)),fb('own','y','Posiadane'),fb('own','n','Brakujące')));
+  const g=el('div',{class:'gcollg'});
+  all.filter(d=>(!F.col||d.col===F.col)&&(!F.own||(F.own==='y')===(own(d)>0))).forEach(d=>{const n=own(d);
+    const c=el('div',{class:'gcc'+(n?'':' miss')+(d.t==='L'?' leg':''),onclick:()=>gZoom(d)},gFace(d),n?el('b',{class:'gccn',text:'×'+n}):el('b',{class:'gccn miss',text:'brak'}));g.append(c)});
+  b.append(g,el('p',{class:'tl',text:'Brakujące karty zdobędziesz w paczkach (zakładka Sklep). Kliknij kartę, by ją powiększyć.'}));
+}
