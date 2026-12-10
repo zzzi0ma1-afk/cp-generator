@@ -215,3 +215,4 @@
 @media(max-width:640px){.panel .export{align-items:stretch}.panel .export>button,.panel .export>.filebtn{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}}
 @media(max-width:640px){body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),body select,body textarea{font-size:max(16px,1em)}}   /* 2.40: iOS nie powiększa strony przy stuknięciu w pole */
 @media(max-width:640px){body .ph2>select{font-size:16px}}
+@media(max-width:640px){.panel .bar>#wplay{min-height:44px;font-size:15px}}
