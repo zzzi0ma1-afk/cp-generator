@@ -200,7 +200,7 @@ function gMulligan(after){
     ov.append(el('h2',{text:(GT.hot?G.p[GME].name+' — ':'')+(after?'Twoja nowa ręka':'Twoja ręka startowa')}),fan,
       el('div',{class:'gmbtns'},after?el('button',{type:'button',class:'primary',text:'Gramy! ▶',onclick:()=>done(0)}):el('button',{type:'button',class:'primary',text:'Zostaw rękę ▶',onclick:()=>done(0)}),after?null:el('button',{type:'button',class:'',text:'Mulligan*',onclick:()=>done(1)})),
       after?null:el('p',{class:'gmnote',text:'* Mulligan — raz na początku gry możesz wtasować całą rękę z powrotem do talii i dobrać 6 nowych kart.'}),
-      el('p',{class:'gmnote',text:(G.first===GME?'Zaczynasz Ty — Twoje 2 lewe Legendy są zużyte w 1. turze.':GT.hot?'Zaczyna '+G.p[1-GME].name+'.':'Zaczyna bot.')+' Najedź na kartę, by ją przeczytać.'}));
+      el('p',{class:'gmnote',text:(G.first===GME?'Zaczynasz Ty — Twoje 2 lewe Legendy są zużyte w 1. turze.':GT.hot?'Zaczyna '+G.p[1-GME].name+'.':'Zaczyna bot.')+''+(matchMedia('(hover:none)').matches?' Stuknij kartę, by ją p':' Najedź na kartę, by ją p')+'rzeczytać.'}));
     document.body.append(ov);
   });
 }

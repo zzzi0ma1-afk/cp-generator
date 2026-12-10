@@ -704,3 +704,24 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .goach.gq .goa{border-color:#2aa8ff}
 .gcotd{display:flex;gap:16px;align-items:center;padding:12px;border:1px solid #fcee0a;background:linear-gradient(90deg,rgba(252,238,10,.08),transparent);margin-bottom:14px}.gcotdf{width:120px;flex:none;filter:drop-shadow(0 0 12px rgba(252,238,10,.45))}.gcotd>div:last-child{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .glvl{flex-wrap:wrap;max-width:100%}@media(max-width:640px){.glvl button{flex:1 1 40%;padding-left:6px;padding-right:6px}}
+/* 2.40: telefon — ręka w pełni widoczna przy dole, pasek akcji nad nią (wcześniej pasek przykrywał karty i nie dało się ich stuknąć) */
+@media(max-width:640px){
+  #tab-game.gwin .gthand{transform:none;bottom:0;padding:0 0 calc(4px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(0,0,0,.92) 45%);height:104px;align-items:flex-end;pointer-events:none}
+  #tab-game.gwin .gthand .gs.hc{--cw:56px;margin:0 -9px}
+  #tab-game.gwin .gthand .gs.hc:hover{transform:rotate(var(--a)) translateY(var(--y))}
+  #tab-game.gwin .gthand .gs.hc.sel,#tab-game.gwin .gthand .gs.hc:active{transform:translateY(-14px) scale(1.12);z-index:99!important}
+  #tab-game.gwin .gtbar{position:fixed;left:6px;right:6px;bottom:calc(106px + env(safe-area-inset-bottom,0px));z-index:61;flex-wrap:nowrap;gap:6px;margin:0;padding:6px;background:rgba(0,0,0,.88);border:1px solid rgba(252,238,10,.3)}
+  #tab-game.gwin .gtbar .gmoney{padding:2px 8px}#tab-game.gwin .gtbar .gmoney b{font-size:18px}
+  #tab-game.gwin .gtbar .mini{flex:1 1 auto;min-width:0;font-size:11px;padding:7px 6px;white-space:normal;line-height:1.15}
+  #tab-game.gwin .gtbar .gend{font-size:12px;padding:8px 10px;white-space:nowrap;flex:none}
+  #tab-game.gwin .gtmain{padding-bottom:190px}
+  #tab-game.gwin .gtinfo{top:-8px}
+  .gmc{width:23vw;margin:0 -5.5vw}
+}
+@media(max-width:640px){
+  #tab-game.gwin .gthand{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));height:112px}
+  #tab-game.gwin .gtbar{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+  #tab-game.gwin .gtboard>.gbanner{position:fixed;top:76px;bottom:auto;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;z-index:66;font-size:13px}
+  .gobox{padding:18px 14px;max-width:96vw;box-sizing:border-box}.gostat{min-width:0;width:100%;gap:4px 12px;font-size:12px}
+  .gobtn{flex-wrap:wrap;justify-content:center}.gobtn button{font-size:13px;padding:8px 12px}
+}
