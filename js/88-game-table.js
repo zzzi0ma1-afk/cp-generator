@@ -59,7 +59,7 @@ function gRender(){
       el('label',{class:'gtr'},(()=>{const c=el('input',{type:'checkbox'});c.checked=GSV.tr;c.onchange=()=>{GSV.tr=c.checked;gsSave();gRender()};return c})(),' Tłumacz karty (PL)'),
       el('button',{type:'button',class:'mini gicon',title:'Pełny ekran',text:'⛶',onclick:()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen();else GEL.requestFullscreen&&GEL.requestFullscreen().catch(()=>{})}}),
       el('button',{type:'button',class:'mini',text:'Poddaj się',onclick:e=>{e.stopPropagation();gBubble(e.currentTarget,[['Tak, poddaję partię',()=>{gEnd(1-GME,'poddanie');if(gEndResolve){const r=gEndResolve;gEndResolve=null;r()}}],['Gram dalej',()=>0]])}})));
-  const log=el('div',{class:'gtlog'},el('h4',{text:'Przebieg gry'}),...G.log.map(t=>el('div',{class:t.startsWith('—')?'gtl-t':t.startsWith(G.p[1-GME].name)?'gtl-b':'',text:t})));
+  const log=el('div',{class:'gtlog'},el('h4',{text:'Przebieg gry'}),...G.log.map(t=>el('div',{class:(t.startsWith('—')?'gtl-t':t.startsWith(G.p[1-GME].name)?'gtl-b':'')+(t.includes(' kradnie gig')?' gtl-s':''),text:t})));
   const board=el('div',{class:'gtboard',style:'--matbg:'+gMat().bg});
   board.append(gMatEl(1-GME),gMidEl(),gMatEl(GME));
   if(GT.mode)board.append(gBanner());
