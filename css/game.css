@@ -695,3 +695,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .grkb.bl4{border-color:#b400ff;color:#d07bff;box-shadow:0 0 8px rgba(180,0,255,.5)}
 .gachp{display:flex;gap:6px;align-items:center;margin:3px 0}.gachp .goxpb{flex:1;height:5px}.gachp small{font-size:10px;opacity:.7;white-space:nowrap}
 .gwknd{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 14px;margin:10px 0;border:1px solid #ff00d4;background:linear-gradient(90deg,rgba(255,0,212,.15),transparent);animation:gpop .4s}.gwknd b{color:#ff7be8;letter-spacing:.1em}
+.ged.up{animation:gedup .8s}.ged.down{animation:geddn .8s}@keyframes gedup{30%{color:#1aff7a;transform:scale(1.15)}}@keyframes geddn{30%{color:#ff003c;transform:scale(.92)}}.ged{display:inline-block}
