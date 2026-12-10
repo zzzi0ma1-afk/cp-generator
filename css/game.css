@@ -686,3 +686,8 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gstd.got{border-color:var(--y);background:rgba(252,238,10,.08)}.gstd.got span{color:var(--y);opacity:1}
 .gstd.now{box-shadow:0 0 14px rgba(252,238,10,.35);transform:translateY(-2px)}
 @media (max-width:480px){.gstd b{font-size:10px}.gstd small{font-size:8px}}
+.gloot{display:flex;gap:12px;align-items:center;margin:8px auto;padding:8px 14px;border:1px solid #2aa8ff;background:rgba(42,168,255,.08);text-align:left;animation:gpop .5s .9s backwards}
+.gloot small{display:block;color:#2aa8ff;font-size:10px;letter-spacing:.2em;font-weight:bold}.gloot b{display:block;font-size:15px}.gloot span{font-size:12px;opacity:.8}
+.gloot.leg{border-color:var(--y);background:rgba(252,238,10,.1)}.gloot.leg small{color:var(--y)}
+.glootc{width:58px;flex:none;transform:rotate(4deg);animation:glootf 1s 1s ease-out backwards}.glootc img,.glootc .gkf{width:100%;border-radius:5px;display:block}
+@keyframes glootf{from{transform:rotateY(180deg) scale(.6);opacity:0}}
