@@ -592,8 +592,8 @@ function gColl(b){
     el('div',{class:'gdefil'},...cols.map(c=>fb('col',c,c)),fb('own','y','Posiadane'),fb('own','n','Brakujące')));
   const g=el('div',{class:'gcollg'});
   all.filter(d=>(!F.col||d.col===F.col)&&(!F.own||(F.own==='y')===(own(d)>0))).forEach(d=>{const n=own(d);
-    const c=el('div',{class:'gcc'+(n?'':' miss')+(d.t==='L'?' leg':''),onclick:()=>gZoom(d)},gFace(d),n?el('b',{class:'gccn',text:'×'+n}):el('b',{class:'gccn miss',text:'brak'}));g.append(c)});
-  b.append(g,el('p',{class:'tl',text:'Brakujące karty zdobędziesz w paczkach (zakładka Sklep). Kliknij kartę, by ją powiększyć.'}));
+    const c=el('div',{class:'gcc'+(n?'':' miss')+(d.t==='L'?' leg':''),onclick:()=>gZoom(d)},gFace(d),n?el('b',{class:'gccn',text:'×'+n}):el('b',{class:'gccn miss',text:'brak'}),n<3?el('button',{type:'button',class:'gccraft'+(n?'':' miss'),title:'Stwórz kopię za '+gCraftCost(d)+' ED',text:(n?'+1 · ':'Stwórz · ')+gCraftCost(d)+' ED',onclick:ev=>{ev.stopPropagation();const k=gCraftCost(d);gBubble(ev.currentTarget,[['Stwórz „'+d.name+'” za '+k+' ED',()=>{if(GSV.ed<k)return gToast('Za mało ED.');GSV.ed-=k;GSV.own[d.slug]=(GSV.own[d.slug]||0)+1;gsSave();gSnd('win');gToast('Stworzono: '+d.name);renderGame()},GSV.ed<k],['Anuluj',()=>0]])}}):null);g.append(c)});
+  b.append(g,el('p',{class:'tl',text:'Brakujące karty zdobędziesz w paczkach (zakładka Sklep) albo stworzysz za ED (do 3 kopii). Kliknij kartę, by ją powiększyć.'}));
 }
 // ---------- narzędzie deweloperskie: szybka symulacja bot-vs-bot (konsola: await gSimBots(400,3,2)) ----------
 async function gSimBots(N,la,lb,filt){const ost=window.setTimeout;window.setTimeout=(f,ms,...a)=>ms?ost(f,ms,...a):(queueMicrotask(()=>f(...a)),0);
@@ -763,3 +763,5 @@ function gCamp(b){const cur=GSV.camp||0,all=gDecks(),decks=all.filter(d=>!gDeckC
 // ---------- auto-koniec tury ----------
 function gAutoEnd(){clearTimeout(GT.aeT);if(!GSV.autoend||GT.hot||GT.tut)return;const ok=()=>G&&!G.win&&G.act===GME&&!G.busy&&!GT.mode&&!GT.drag&&/^Nic/.test(gHint().t);
   if(!ok())return;GT.aeT=setTimeout(()=>{if(!ok())return;const b=GEL&&GEL.querySelector('.gend');if(b&&!b.disabled){gToast('Brak ruchów — koniec tury');b.click()}},1600)}
+
+const gCraftCost=d=>gSellVal(d)*10;
