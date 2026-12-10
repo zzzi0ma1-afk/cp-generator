@@ -805,3 +805,4 @@ function gLvNext(){const l=Math.floor((GSV.xp||0)/500)+1,k=Object.keys(GLVR).map
 // ---------- okno gry: zdejmij blokadę strony, gdy zakładka Afterlife nie jest widoczna ----------
 (()=>{const t=document.getElementById('tab-game');if(!t||!window.MutationObserver)return;
   new MutationObserver(()=>{document.documentElement.classList.toggle('gwin-open',t.classList.contains('on')&&t.classList.contains('gwin'))}).observe(t,{attributes:true,attributeFilter:['class']})})();
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tab-game .gnav button');if(b&&!b.classList.contains('on'))gSnd('pick')},true);
