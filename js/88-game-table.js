@@ -93,7 +93,7 @@ function gMatEl(o){
     el('div',{class:'gpile',title:'Trash'},p.trash.length?gK(p.trash[p.trash.length-1],{noid:1}):el('div',{class:'gk empty'}),el('span',{class:'gzl',text:'TRASH '+p.trash.length})));
   side.querySelectorAll('.gpile')[1].onclick=()=>gPileShow(p.trash,'Trash — '+p.name);
   const m=el('div',{class:'gmat'+(mine?' me':' op')},fx,el('div',{class:'gmain'},mine?field:el('div',{class:'gmrow'},legs,ed),mine?el('div',{class:'gmrow'},legs,ed):field),side);
-  const nm=el('div',{class:'gmname'},el('b',{text:p.name+(G.act===o&&!G.win?' ◀':'')}),!mine&&G.act===1&&!G.win?el('span',{class:'gthink',text:'myśli'}):null,el('span',{text:'Ręka '+p.hand.length+' · ☆ '+(gCred(o)??0)+' · €$ '+gMoney(o)}));
+  const nm=el('div',{class:'gmname'},mine&&!GT.hot?el('span',{class:'grkb r'+gRank(GSV.rp).i,title:'Ranga: '+gRank(GSV.rp).n,text:gRank(GSV.rp).n}):null,el('b',{text:p.name+(G.act===o&&!G.win?' ◀':'')}),!mine&&G.act===1&&!G.win?el('span',{class:'gthink',text:'myśli'}):null,el('span',{text:'Ręka '+p.hand.length+' · ☆ '+(gCred(o)??0)+' · €$ '+gMoney(o)}));
   if(!mine){const oh=el('div',{class:'gophand'});p.hand.forEach((c,i)=>{const b=el('div',{class:'gs ophc',style:'--a:'+((i-(p.hand.length-1)/2)*5)+'deg'},el('div',{class:'gk back'},el('div',{class:'gkb'},el('b',{text:'CP'}))));b.dataset.gid=c.id;oh.append(b)});nm.append(oh)}
   m.prepend(nm);
   return m;

@@ -643,3 +643,5 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 @keyframes gspg{0%{clip-path:inset(0 0 70% 0)}25%{clip-path:inset(40% 0 30% 0)}50%{clip-path:inset(70% 0 5% 0)}75%{clip-path:inset(15% 0 60% 0)}100%{clip-path:inset(0 0 70% 0)}}
 .gsplash small{opacity:.5;letter-spacing:.2em;font-size:11px;margin-top:14px}
 @media (prefers-reduced-motion:reduce){.gspl2::before,.gspl2::after{animation:none}}
+.grkb{font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:1px 6px;margin-right:6px;border:1px solid #777;color:#bbb;vertical-align:middle}
+.grkb.r1{border-color:#2aa8ff;color:#2aa8ff}.grkb.r2{border-color:#3ddc6a;color:#3ddc6a}.grkb.r3{border-color:#fcee0a;color:#fcee0a}.grkb.r4{border-color:#ff003c;color:#ff003c;box-shadow:0 0 8px rgba(255,0,60,.5)}
