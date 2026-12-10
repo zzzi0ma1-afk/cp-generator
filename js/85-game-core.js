@@ -253,6 +253,7 @@ async function gBotReact(o,att){
   for(const u of gSpendables(o).filter(u=>GC[u.d.slug].spend.quick&&GC[u.d.slug].spend.react)){if(await GC[u.d.slug].spend.react(o,u,att,true)){await gUseSpend(o,u,att);break}}const q=p.hand.filter(c=>c.d.t==='P'&&c.d.kw.quick&&GC[c.d.slug]&&GC[c.d.slug].react&&gMoney(o)>=gCost(o,c));
   for(const c of q){if(await GC[c.d.slug].react(o,c,att,true)){await gPay(o,gCost(o,c));p.hand.splice(p.hand.indexOf(c),1);gLog(p.name+' reaguje: '+gName(c)+'.');await GC[c.d.slug].react(o,c,att,false);p.trash.push(c);break}}
 }
+const GBOT={km:.5,gb:0,rg:3,mg:3,bk:4};
 async function gBotTurn(o){
   const p=me(o),lvl=p.lvl||G.opt.lvl||2,step=async()=>{if(G.onUpd)G.onUpd();await gWait(700)};
   // 1) przywołaj legendę, jeśli są pieniądze na coś jeszcze
@@ -274,9 +275,9 @@ async function gBotTurn(o){
     const must=us.find(u=>u.flags.must);if(must){await gAttack(must,gTargets(must).sort((x,y)=>(x==='gigs'?1:0)-(y==='gigs'?1:0))[0]);await step();continue}
     for(const u of us)for(const t of gTargets(u)){
       const ap=gPow(u,{att:1});let v;
-      if(t==='gigs'){const blk=gUnits(1-o).filter(b=>!b.spent&&gHas(b,'blocker'));const bp=blk.length?Math.max(...blk.map(b=>gPow(b))):-1;v=ap<=0?-1:(bp>=ap?(lvl>2?-1:1):4+Math.floor(ap/10)*3+(lvl>2?(rg>=4?3:0)+(mg>=5?3:0):0))}
-      else{const tp=gPow(t);v=ap>tp?3+(t.d.cost||0)+(lvl>2?tp/2+(gHas(t,'blocker')?3:0):0):ap===tp&&(t.d.cost||0)>(u.d.cost||0)?1:-2}
-      if(lvl>2&&gHas(u,'blocker')&&mg>=4&&gUnits(1-o).some(r=>gPow(r)<=gPow(u)&&gPow(r)>0)&&!(t==='gigs'&&mg>=6))v-=4;
+      if(t==='gigs'){const blk=gUnits(1-o).filter(b=>!b.spent&&gHas(b,'blocker'));const bp=blk.length?Math.max(...blk.map(b=>gPow(b))):-1;v=ap<=0?-1:(bp>=ap?(lvl>2?-1:1):4+Math.floor(ap/10)*3+(lvl>2?GBOT.gb+(rg>=4?GBOT.rg:0)+(mg>=5?GBOT.mg:0):0))}
+      else{const tp=gPow(t);v=ap>tp?3+(t.d.cost||0)+(lvl>2?tp*GBOT.km:0):ap===tp&&(t.d.cost||0)>(u.d.cost||0)?1:-2}
+      if(lvl>2&&gHas(u,'blocker')&&mg>=4&&gUnits(1-o).some(r=>gPow(r)<=gPow(u)&&gPow(r)>0)&&!(t==='gigs'&&mg>=6))v-=GBOT.bk;
       if(v>bv){bv=v;best=[u,t]}}
     if(!best)break;await gAttack(best[0],best[1]);await step();
   }
