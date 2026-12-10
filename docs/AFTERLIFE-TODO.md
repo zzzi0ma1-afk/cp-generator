@@ -46,7 +46,7 @@ Do zrobienia (kolejność wg wpływu):
 - [x] Ksywki botów, złote Eddies, dźwięk dobierania. Pełna partia z animacjami OK (23:55).
 ## Dalsze pomysły (jeszcze nie zrobione)
 - [x] Objaśnienia słów kluczowych (BLOCKER, QUICK, ADRENALINE, GO SOLO…) w podglądzie karty.
-- [ ] Tryb „gorące krzesło” — ODŁOŻONE: stół ma 41 miejsc z perspektywą gracza 0 (G.p[0], me(0), G.act===0); wymaga refaktoru „widz = me”.
+- [x] Tryb „gorące krzesło” — ZROBIONY 01:2x (GME = widok, gStartHot/gHotTurn/gPassScreen/gHotEnd/gHotPick). Wcześniej: ODŁOŻONE: stół ma 41 miejsc z perspektywą gracza 0 (G.p[0], me(0), G.act===0); wymaga refaktoru „widz = me”.
 - [x] Przełącznik rozmiaru kart S/M/L (GSV.csz → --cz).
 - [x] Muzyka tła (cicha, wyłączana).
 - [x] Lepszy bot „Trudny” (25:5 z Łatwym).
@@ -66,3 +66,7 @@ Do zrobienia (kolejność wg wpływu):
 - [x] (po 1:40) Awans z animacją, zakładka Kolekcja, karta bota z ręki, znacznik ⚔.
 ## Test silnika (szybki, odporny na ukrytą kartę)
 Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 partii bot-vs-bot w <1 s. Zwykłe setTimeout w ukrytej karcie są dławione → fałszywe „zawieszenia”.
+- [x] (po 1:40) Talie bota wg poziomu (Łatwy: startowe/szybkie, Trudny i wyzwanie: 🏆), seria zwycięstw → GSV.wstreak (GSV.streak = seria wejść z 87!), gSimBots (dev), GBOT parametry (tuning nic nie dał, ~54%).
+- [ ] Hot-seat: dokończyć test pełnej partii (gHotEnd, bez nagród: GSV.ed bez zmian) — test w toku o ~01:25.
+- [ ] Changelog: dopisać Kolekcję (jest), hot-seat, talie bota wg poziomu, wstreak.
+- Publikacja przy 95%: make_index, commit, git push origin main (pull --rebase gdy odrzuci), shutdown /s /t 300. Limit 18% o 01:00 UTC.
