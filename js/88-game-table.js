@@ -487,8 +487,8 @@ function gQuests(b){
   b.append(el('h3',{class:'gsec',text:'Zadania dnia'}));const g=el('div',{class:'gqgrid'});
   GSV.q.forEach(q=>{const pct=Math.min(100,q.p/q.n*100),ready=q.p>=q.n&&!q.c;
     g.append(el('div',{class:'gqc'+(q.c?' done':ready?' ready':'')},el('b',{text:q.t}),el('div',{class:'goxpb'},(()=>{const i=el('i');i.style.width=pct+'%';return i})()),
-      el('div',{class:'gqf'},el('span',{text:Math.min(q.p,q.n)+' / '+q.n}),q.c?el('span',{class:'pos',text:'✓ odebrane'}):(()=>{const x=el('button',{type:'button',class:ready?'primary':'mini',text:'+'+q.r+' ED',onclick:()=>{q.c=1;GSV.ed+=q.r;gsSave();gSnd('win');renderGame()}});x.disabled=!ready;return x})())))});
-  b.append(g);b.append(el('p',{class:'tl',text:'Nowe zadania co dzień. Codzienne wejście: 40 ED, każdy kolejny dzień serii +10 ED (do 100 ED).'}));gAchView(b);
+      el('div',{class:'gqf'},el('span',{text:Math.min(q.p,q.n)+' / '+q.n}),q.c?el('span',{class:'pos',text:'✓ odebrane'}):(()=>{const x=el('button',{type:'button',class:ready?'primary':'mini',text:'+'+q.r+' ED',onclick:()=>{q.c=1;GSV.ed+=q.r;gsSave();gSnd('win');renderGame()}});x.disabled=!ready;return x})(),!q.c&&q.p<q.n&&GSV.qr!==today()?el('button',{type:'button',class:'mini gqrr',title:'Wymień zadanie (1× dziennie)',text:'↻',onclick:()=>{const have=new Set(GSV.q.map(x=>x.id)),opt=QUESTS.filter(x=>!have.has(x[0]));if(!opt.length)return gToast('Brak innych zadań.');const [id,t,n,r]=opt[Math.floor(Math.random()*opt.length)];Object.assign(q,{id,t,n,r,p:0,c:0});GSV.qr=today();gsSave();gSnd('pick');renderGame()}}):null)))});
+  b.append(g);b.append(el('p',{class:'tl',text:'Raz dziennie możesz wymienić jedno zadanie (↻). Nowe zadania co dzień. Codzienne wejście: 40 ED, każdy kolejny dzień serii +10 ED (do 100 ED).'}));gAchView(b);
 }
 // ---------- zasady: kroki + schemat maty ----------
 function gRules(b){

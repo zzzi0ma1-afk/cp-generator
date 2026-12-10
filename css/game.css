@@ -631,3 +631,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 @keyframes gdraw{to{stroke-dashoffset:0}}
 .gchl{display:flex;gap:12px;justify-content:center;font-size:11px}.gchl span::before{content:'';display:inline-block;width:12px;height:3px;margin-right:4px;vertical-align:middle;background:currentColor}.gchl .me{color:#fcee0a}.gchl .op{color:#ff003c}
 @media (prefers-reduced-motion:reduce){.gchart path{animation:none;stroke-dashoffset:0}}
+.gqrr{padding:2px 8px;margin-left:6px}
