@@ -598,9 +598,9 @@ function gColl(b){
   const pct=Math.round(got/Math.max(1,all.length)*100);
   b.append(el('div',{class:'gcollh'},el('div',{},el('h3',{class:'gsec',text:'Kolekcja'}),el('span',{text:got+' / '+all.length+' kart ('+pct+'%)'})),
     (()=>{const x=el('div',{class:'goxpb gcollb'}),i=el('i');i.style.width=pct+'%';x.append(i);return x})()),
-    el('div',{class:'gdefil'},...cols.map(c=>fb('col',c,c)),fb('own','y','Posiadane'),fb('own','n','Brakujące')));
+    el('div',{class:'gdefil'},...cols.map(c=>fb('col',c,c)),fb('own','y','Posiadane'),fb('own','n','Brakujące'),fb('own','c','💰 Stać mnie')));
   const g=el('div',{class:'gcollg'});
-  all.filter(d=>(!F.col||d.col===F.col)&&(!F.own||(F.own==='y')===(own(d)>0))).forEach(d=>{const n=own(d);
+  all.filter(d=>(!F.col||d.col===F.col)&&(!F.own||(F.own==='c'?own(d)<3&&GSV.ed>=gCraftCost(d):(F.own==='y')===(own(d)>0)))).forEach(d=>{const n=own(d);
     const c=el('div',{class:'gcc'+(n?'':' miss')+(d.t==='L'?' leg':''),onclick:()=>gZoom(d)},gFace(d),n&&seen&&!seen[d.slug]?el('span',{class:'gpknew',text:'NOWA'}):null,n?el('b',{class:'gccn',text:'×'+n}):el('b',{class:'gccn miss',text:'brak'}),n<3?el('button',{type:'button',class:'gccraft'+(n?'':' miss'),title:'Stwórz kopię za '+gCraftCost(d)+' ED',text:(n?'+1 · ':'Stwórz · ')+gCraftCost(d)+' ED',onclick:ev=>{ev.stopPropagation();const k=gCraftCost(d);gBubble(ev.currentTarget,[['Stwórz „'+d.name+'” za '+k+' ED',()=>{if(GSV.ed<k)return gToast('Za mało ED.');GSV.ed-=k;GSV.own[d.slug]=(GSV.own[d.slug]||0)+1;gsSave();gSnd('win');gToast('Stworzono: '+d.name);renderGame()},GSV.ed<k],['Anuluj',()=>0]])}}):null);g.append(c)});
   b.append(g,el('p',{class:'tl',text:'Brakujące karty zdobędziesz w paczkach (zakładka Sklep) albo stworzysz za ED (do 3 kopii). Kliknij kartę, by ją powiększyć.'}));
 }
