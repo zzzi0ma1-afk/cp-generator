@@ -586,3 +586,5 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 #tab-game .gs.ed .gk.back{background:repeating-linear-gradient(45deg,#3a3000 0 6px,#251f00 6px 12px);border-color:#ffcf3a}
 .gslvc{width:56px;height:78px;border:2px solid;border-radius:5px;margin:0 auto 6px;box-shadow:0 4px 10px rgba(0,0,0,.5)}
 .gslvp.on{outline:2px solid var(--y)}
+.gsndp{position:fixed;z-index:160;background:#0b0d10;border:1px solid var(--y);padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:170px;box-shadow:0 8px 24px rgba(0,0,0,.6);animation:gpop .2s}
+.gsndp .mini.on{border-color:var(--y);color:var(--y)}.gsndp label small{display:block;font-size:10px;letter-spacing:.12em;opacity:.7}.gsndp input[type=range]{width:100%;accent-color:#fcee0a}

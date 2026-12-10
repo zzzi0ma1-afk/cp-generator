@@ -55,7 +55,7 @@ function gZoom(d,u){
 function gRender(){
   if(!G||!GEL)return;const my=G.act===GME&&!G.win&&!G.busy&&!GT.mode;const sx=GEL.scrollTop;const flip=gFlipFirst();GEL.textContent='';gWinOn(true);GEL.style.setProperty('--cz',GSV.csz||1);{const sl=gSlv();GEL.style.setProperty('--slv',sl.bg);GEL.style.setProperty('--slvb',sl.b)}
   const head=el('div',{class:'ghead'},el('div',{class:'glogo'},el('b',{text:'AFTERLIFE'}),el('span',{text:'Tura '+G.turn+(G.over?' · DOGRYWKA':'')+' · '+(G.win?'koniec gry':G.act===GME?'Twoja tura':'tura bota')})),
-    el('div',{class:'gwallet'},el('button',{type:'button',class:'mini gicon',title:'Emotki',text:'💬',onclick:e=>{e.stopPropagation();gBubble(e.currentTarget,GEMO.map(t=>[t,()=>gEmote(t)]))}}),el('button',{type:'button',class:'mini gicon',title:'Sterowanie',text:'?',onclick:gHelp}),el('button',{type:'button',class:'mini gicon',title:'Rozmiar kart',text:'Karty '+({1:'M',0.88:'S',1.14:'L'}[GSV.csz||1]||'M'),onclick:()=>{const o=[0.88,1,1.14],i=o.indexOf(GSV.csz||1);GSV.csz=o[(i+1)%3];gsSave();gRender()}}),el('button',{type:'button',class:'mini gicon',title:'Tempo animacji',text:(GSV.spd===.5?'⏩ ×2':'▶ ×1'),onclick:()=>{GSV.spd=GSV.spd===.5?1:.5;gsSave();gRender()}}),el('button',{type:'button',class:'mini gicon'+(GSV.mus?'':' off'),title:'Muzyka tła',text:'🎵',onclick:()=>{GSV.mus=GSV.mus?0:1;gsSave();gMusic(!!GSV.mus);gRender()}}),el('button',{type:'button',class:'mini gicon',title:'Dźwięk',text:GSV.snd===0?'🔇':'🔊',onclick:()=>{GSV.snd=GSV.snd===0?1:0;gsSave();gRender()}}),el('button',{type:'button',class:'mini grep',text:'⚑ Zgłoś',onclick:()=>gReport()}),
+    el('div',{class:'gwallet'},el('button',{type:'button',class:'mini gicon',title:'Emotki',text:'💬',onclick:e=>{e.stopPropagation();gBubble(e.currentTarget,GEMO.map(t=>[t,()=>gEmote(t)]))}}),el('button',{type:'button',class:'mini gicon',title:'Sterowanie',text:'?',onclick:gHelp}),el('button',{type:'button',class:'mini gicon',title:'Rozmiar kart',text:'Karty '+({1:'M',0.88:'S',1.14:'L'}[GSV.csz||1]||'M'),onclick:()=>{const o=[0.88,1,1.14],i=o.indexOf(GSV.csz||1);GSV.csz=o[(i+1)%3];gsSave();gRender()}}),el('button',{type:'button',class:'mini gicon',title:'Tempo animacji',text:(GSV.spd===.5?'⏩ ×2':'▶ ×1'),onclick:()=>{GSV.spd=GSV.spd===.5?1:.5;gsSave();gRender()}}),el('button',{type:'button',class:'mini gicon'+(GSV.mus?'':' off'),title:'Muzyka tła',text:'🎵',onclick:()=>{GSV.mus=GSV.mus?0:1;gsSave();gMusic(!!GSV.mus);gRender()}}),el('button',{type:'button',class:'mini gicon',title:'Dźwięk i muzyka',text:GSV.snd===0?'🔇':'🔊',onclick:e=>{e.stopPropagation();gSndPanel(e.currentTarget)}}),el('button',{type:'button',class:'mini grep',text:'⚑ Zgłoś',onclick:()=>gReport()}),
       el('label',{class:'gtr'},(()=>{const c=el('input',{type:'checkbox'});c.checked=GSV.tr;c.onchange=()=>{GSV.tr=c.checked;gsSave();gRender()};return c})(),' Tłumacz karty (PL)'),
       el('button',{type:'button',class:'mini gicon',title:'Pełny ekran',text:'⛶',onclick:()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen();else GEL.requestFullscreen&&GEL.requestFullscreen().catch(()=>{})}}),
       el('button',{type:'button',class:'mini',text:'Poddaj się',onclick:e=>{e.stopPropagation();gBubble(e.currentTarget,[['Tak, poddaję partię',()=>{gEnd(1-GME,'poddanie');if(gEndResolve){const r=gEndResolve;gEndResolve=null;r()}}],['Gram dalej',()=>0]])}})));
@@ -269,7 +269,7 @@ function gSnd(k){
   const S={play:[[520,.0,.07,'triangle'],[780,.06,.09,'triangle']],card:[[300,0,.05,'square']],turn:[[392,0,.12,'sawtooth'],[587,.11,.18,'sawtooth']],
     roll:[[200,0,.03,'square'],[260,.05,.03,'square'],[320,.1,.03,'square'],[700,.2,.12,'triangle']],hit:[[110,0,.18,'sawtooth'],[70,.05,.25,'square']],
     win:[[523,0,.15,'triangle'],[659,.15,.15,'triangle'],[784,.3,.3,'triangle']],lose:[[300,0,.2,'sawtooth'],[220,.2,.35,'sawtooth']],steal:[[880,0,.06,'square'],[660,.07,.06,'square'],[990,.14,.12,'square']],pick:[[660,0,.04,'sine']]}[k];
-  if(!S)return;S.forEach(([f,d,l,w])=>{const o=a.createOscillator(),g=a.createGain();o.type=w;o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.08,t+d+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d+l);o.connect(g).connect(a.destination);o.start(t+d);o.stop(t+d+l+.02)})}catch(e){}
+  if(!S)return;S.forEach(([f,d,l,w])=>{const o=a.createOscillator(),g=a.createGain();o.type=w;o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(Math.max(.0002,.08*gVol()),t+d+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d+l);o.connect(g).connect(a.destination);o.start(t+d);o.stop(t+d+l+.02)})}catch(e){}
 }
 
 // ---------- ekran końca partii ----------
@@ -521,7 +521,7 @@ function gKwHelp(d){const o=[];for(const k in GKWH)if(d.kw&&d.kw[k])o.push(el('s
 let GMUS=null;
 function gMusic(on){
   if(!on){if(GMUS){clearInterval(GMUS.t);GMUS.g.gain.setTargetAtTime(0,GMUS.a.currentTime,.4);const m=GMUS;setTimeout(()=>{try{m.a.close()}catch(e){}},1500);GMUS=null}return}
-  if(GMUS)return;try{const a=new (window.AudioContext||window.webkitAudioContext)(),g=a.createGain();g.gain.value=0;g.gain.setTargetAtTime(.05,a.currentTime,1.5);
+  if(GMUS)return;try{const a=new (window.AudioContext||window.webkitAudioContext)(),g=a.createGain();g.gain.value=0;g.gain.setTargetAtTime(.05*gVol(),a.currentTime,1.5);
     const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.connect(g).connect(a.destination);
     const chords=[[110,164.8,220,261.6],[98,146.8,196,246.9],[87.3,130.8,174.6,220],[103.8,155.6,207.7,246.9]];let i=0;
     const play=()=>{const t=a.currentTime,c=chords[i++%chords.length];
@@ -703,3 +703,15 @@ const gSlv=()=>SLEEVES.find(x=>x.id===GSV.slv)||SLEEVES[0];
 function gSleevesShop(b){b.append(el('h3',{text:'Koszulki (rewers kart)'}));const r=el('div',{class:'gpacks'});GSV.slvs=GSV.slvs||['red'];
   SLEEVES.forEach(m=>{const own=GSV.slvs.includes(m.id),on=gSlv().id===m.id;r.append(el('div',{class:'gpack gslvp'+(on?' on':'')},el('div',{class:'gslvc',style:'background:'+m.bg+';border-color:'+m.b}),el('b',{text:m.n}),
     el('button',{type:'button',class:on?'mini':'primary',text:on?'✓ używana':own?'Użyj':m.c+' ED',onclick:()=>{if(!own){if(GSV.ed<m.c)return gToast('Za mało ED.');GSV.ed-=m.c;GSV.slvs.push(m.id)}GSV.slv=m.id;gsSave();renderGame()}})))});b.append(r)}
+
+// ---------- panel dźwięku ----------
+const gVol=()=>GSV.vol==null?1:GSV.vol;
+function gSndPanel(btn){document.querySelectorAll('.gsndp').forEach(x=>x.remove());const r=btn.getBoundingClientRect();
+  const rng=el('input',{type:'range',min:0,max:100,value:Math.round(gVol()*100)});
+  rng.oninput=()=>{GSV.vol=rng.value/100;if(GMUS)GMUS.g.gain.setTargetAtTime(.05*GSV.vol,GMUS.a.currentTime,.1);gsSave()};rng.onchange=()=>gSnd('pick');
+  const tg=(lab,on,f)=>el('button',{type:'button',class:'mini'+(on?' on':''),text:lab+(on?': wł.':': wył.'),onclick:()=>{f();gsSave();p.remove();gSndPanel(btn)}});
+  const p=el('div',{class:'gsndp',onclick:e=>e.stopPropagation()},el('b',{text:'Dźwięk'}),
+    tg('Efekty',GSV.snd!==0,()=>{GSV.snd=GSV.snd===0?1:0;btn.textContent=GSV.snd===0?'🔇':'🔊'}),
+    el('label',{},el('small',{text:'Głośność'}),rng));
+  document.body.append(p);p.style.top=(r.bottom+6)+'px';p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.right-p.offsetWidth))+'px';
+  setTimeout(()=>document.addEventListener('click',function c(){p.remove();document.removeEventListener('click',c)}),0)}
