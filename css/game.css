@@ -566,3 +566,9 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .garo:hover{transform:translateY(-8px) scale(1.04)}.garo .gkf,.garo img{width:100%;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.6)}.garo:hover img{box-shadow:0 0 0 3px var(--y),0 0 24px rgba(252,238,10,.5)}
 .garo small{text-align:center;font-size:12px}
 .garlegs{display:flex;gap:8px}.garlegs .gdkc{width:70px;position:static;transform:none}
+/* zagranie programu: rozbłysk w kolorze karty */
+.gann .gburst{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);--bc:#fcee0a;box-shadow:0 0 0 0 var(--bc);animation:gburst .7s ease-out forwards;pointer-events:none}
+.gann.cR .gburst{--bc:#ff2a4a}.gann.cB .gburst{--bc:#2aa8ff}.gann.cG .gburst{--bc:#3ddc6a}.gann.cY .gburst{--bc:#fcee0a}
+@keyframes gburst{0%{box-shadow:0 0 0 0 var(--bc),0 0 0 0 var(--bc);opacity:1}100%{box-shadow:0 0 0 260px transparent,0 0 120px 180px transparent;opacity:0}}
+.gann.prog .gzc{animation:gprogin .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes gprogin{from{transform:scale(.6) rotate(-6deg);filter:brightness(2.5)}}
