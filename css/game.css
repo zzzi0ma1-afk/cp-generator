@@ -667,3 +667,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 #tab-game.gwin .gnav button:hover{background:rgba(252,238,10,.12)!important;opacity:1}
 #tab-game.gwin .gnav button.on{background:var(--y)!important;color:#000;box-shadow:0 0 18px rgba(252,238,10,.35)}
 .gqtimer{margin:8px 0;color:var(--y);font-size:13px;letter-spacing:.04em}
+.garrec{color:var(--y);font-weight:bold;margin:0}

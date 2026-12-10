@@ -277,7 +277,7 @@ function gSnd(k){
 // ---------- ekran końca partii ----------
 function gOnEnd(w){
   if(GT.hot)return gHotEnd(w);
-  if(GT.arena&&GSV.arena&&!(w.o<0)){const A=GSV.arena;A[w.o===GME?'w':'l']++;if(A.w>=5||A.l>=3)A.done=1}
+  if(GT.arena&&GSV.arena&&!(w.o<0)){const A=GSV.arena;A[w.o===GME?'w':'l']++;GSV.arbest=Math.max(GSV.arbest||0,A.w);if(A.w>=5||A.l>=3)A.done=1}
   const ed00=GSV.ed;const won=w.o===0,draw=w.o<0,ed=won?50:10;if(!draw)GSV.stats[won?'w':'l']++;GSV.ed+=ed;if(won)gQuest('win',1);
   let campNew=0;if(GT.camp!=null&&won&&GT.camp===(GSV.camp||0)){campNew=GCAMP[GT.camp][3];GSV.camp=GT.camp+1;GSV.ed+=campNew}
   const st=G.p[GME].stat||{};gQuest('play',st.units||0);gQuest('steal',st.steals||0);
@@ -483,7 +483,7 @@ function gQuests(b){
   {const st=GSV.stats||{w:0,l:0},n=st.w+st.l,dst=GSV.dst||{},fav=Object.entries(dst).sort((x,y)=>(y[1].w+y[1].l)-(x[1].w+x[1].l))[0],rk=gRank(GSV.rp);
    const tile=(k,v)=>el('div',{class:'gprt'},el('small',{text:k}),el('b',{text:v}));
    b.append(el('h3',{class:'gsec',text:'Profil'}),el('div',{class:'gprof'},tile('Partie',String(n)),tile('Wygrane',n?Math.round(st.w/n*100)+'%':'–'),tile('Ranga',rk.n),tile('Poziom',String(Math.floor((GSV.xp||0)/500)+1)),
-     tile('Rekord serii',String(GSV.wbest||0)),tile('Następna nagroda',(n=>n?'poz. '+n.l+': '+n.t:'wszystkie zdobyte')(gLvNext())),tile('Ulubiona talia',fav?fav[0].replace(/^(?:⭐|🏆|⚔)\s*/u,'').replace(/ — .*/,''):'–')))}
+     tile('Rekord serii',String(GSV.wbest||0)),tile('Rekord Areny',(GSV.arbest||0)+'/5'),tile('Następna nagroda',(n=>n?'poz. '+n.l+': '+n.t:'wszystkie zdobyte')(gLvNext())),tile('Ulubiona talia',fav?fav[0].replace(/^(?:⭐|🏆|⚔)\s*/u,'').replace(/ — .*/,''):'–')))}
   b.append(el('h3',{class:'gsec',text:'Zadania dnia'}));const g=el('div',{class:'gqgrid'});
   GSV.q.forEach(q=>{const pct=Math.min(100,q.p/q.n*100),ready=q.p>=q.n&&!q.c;
     g.append(el('div',{class:'gqc'+(q.c?' done':ready?' ready':'')},el('b',{text:q.t}),el('div',{class:'goxpb'},(()=>{const i=el('i');i.style.width=pct+'%';return i})()),
@@ -646,7 +646,7 @@ function gArDeck(){const A=GSV.arena;return{name:'⚔ Arena — '+A.legs.map(s=>
 function gArena(b){
   const A=GSV.arena;b.append(el('h3',{class:'gsec',text:'Arena'}));
   if(!A){b.append(el('div',{class:'garbox'},el('p',{text:'Zbuduj talię na ślepo: wybierz 3 Legendy, potem '+GAR_PICKS+' razy jedną z trzech kart (każdy wybór = 2 kopie). Graj, aż zdobędziesz 5 wygranych albo zaliczysz 3 porażki.'}),
-    el('p',{class:'tl',text:'Wejście: '+GAR_COST+' ED. Nagroda: 40 ED + 60 ED za każdą wygraną (5 wygranych = 340 ED + 150 ED bonusu).'}),
+    el('p',{class:'garrec',text:'🏆 Twój rekord: '+(GSV.arbest||0)+' / 5 wygranych'}),el('p',{class:'tl',text:'Wejście: '+GAR_COST+' ED. Nagroda: 40 ED + 60 ED za każdą wygraną (5 wygranych = 340 ED + 150 ED bonusu).'}),
     el('button',{type:'button',class:'primary gplay',text:'Wejdź na Arenę ('+GAR_COST+' ED)',onclick:()=>{if(GSV.ed<GAR_COST)return gToast('Za mało ED.');GSV.ed-=GAR_COST;GSV.arena={legs:[],cards:[],w:0,l:0};gsSave();renderGame()}})));return}
   if(A.done){const r=40+A.w*60+(A.w>=5?150:0);b.append(el('div',{class:'garbox'},el('h2',{text:A.w>=5?'ARENA ZDOBYTA!':'Koniec Areny'}),el('p',{text:'Wynik: '+A.w+' wygranych · '+A.l+' porażek'}),
     el('button',{type:'button',class:'primary gplay',text:'Odbierz '+r+' ED',onclick:()=>{GSV.ed+=r;GSV.arena=null;gsSave();gToast('+'+r+' ED');renderGame()}})));return}
