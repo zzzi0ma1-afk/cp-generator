@@ -288,6 +288,7 @@ function gOnEnd(w){
     ov.append(el('div',{class:'gobox'},el('small',{text:'TURA '+G.turn+' · '+w.why}),el('h1',{text:won?'ZWYCIĘSTWO':draw?'REMIS':'PORAŻKA'}),
       el('div',{class:'gostat'},row('Twoje gigi',G.p[GME].gigs.length+'/7'),row('Gigi rywala',G.p[1-GME].gigs.length+'/7'),row('☆ Street Cred',gCred(GME)??0),row('Zagrane jednostki',st.units||0),row('Kradzieże gigów',st.steals||0)),
       el('div',{class:'goed',text:'+'+ed+' ED'}),xpEl,
+      gMvp(),
       GT.arena&&GSV.arena?el('div',{class:'gork up'},el('span',{text:'ARENA: '+GSV.arena.w+' wygr. · '+GSV.arena.l+' por.'+(GSV.arena.done?' — koniec! Odbierz nagrodę w zakładce Arena':'')}),el('b',{text:'⚔'})):null,
       el('div',{class:'gork'+(rkUp?' up':'')},el('span',{text:'Ranga: '+gRank(GSV.rp).n+(rkUp?' — AWANS RANGI!':'')}),el('b',{text:(GSV.rp-rp0>=0?'+':'')+(GSV.rp-rp0)+' RP'}),(()=>{const r=gRank(GSV.rp),x=el('div',{class:'goxpb'}),i=el('i');i.style.width=r.pct+'%';x.append(i);return x})()),
       ach.length?el('div',{class:'goach'},...ach.map(a=>el('div',{class:'goa'},el('b',{text:'🏅 '+a.n}),el('span',{text:'+'+a.r+' ED'})))):null,
@@ -725,3 +726,9 @@ function gRecap(L){if(!L.length)return;const on=G.p[1-GME].name;
   if(!parts.length)parts.push('spasował');
   document.querySelectorAll('.grecap').forEach(x=>x.remove());const b=el('div',{class:'grecap'+(st?' bad':'')},el('small',{text:'TURA RYWALA'}),el('span',{text:parts.join(' · ')}));
   document.body.append(b);setTimeout(()=>b.classList.add('out'),4500);setTimeout(()=>b.remove(),5000)}
+
+// ---------- MVP partii ----------
+function gMvp(){try{const dk=GT.deck;if(!dk)return null;const mine={};[...dk.legends,...dk.cards].forEach(x=>{const d=GDATA[x];if(d)mine[d.name+(d.sub?': '+d.sub:'')]=d});
+  const cnt={};G.log.forEach(l=>{const i=l.indexOf(' kradnie gig');if(i>0){const n=l.slice(0,i);if(mine[n])cnt[n]=(cnt[n]||0)+1}});
+  const best=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];if(!best)return null;const d=mine[best[0]];
+  return el('div',{class:'gmvp'},el('div',{class:'gmvpc'},gFace(d,true)),el('div',{},el('small',{text:'MVP PARTII'}),el('b',{text:d.name}),el('span',{text:'ukradł '+best[1]+(best[1]===1?' gig':best[1]<5?' gigi':' gigów')})))}catch(e){return null}}
