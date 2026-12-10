@@ -149,7 +149,7 @@ function gCardEl(u,o){
   o=o||{};const d=u.d,pw=d.t==='U'||u.solo||(d.t==='L'&&u.up&&G&&G.p[u.o]&&G.p[u.o].field.includes(u))?gPowSafe(u):(d.t==='G'?d.pow:null);
   const e=el('div',{class:'gcard c'+d.col+(u.spent?' spent':'')+(u.lag&&!u.flags.adrTurn&&!u.solo?' lag':'')+(o.big?' big':'')+(o.back?' back':'')});
   if(o.back){e.append(el('div',{class:'gbk',text:'CP'}));return e}
-  e.append(gArt(d),el('span',{class:'gcost',text:d.t==='L'&&!u.solo?'L':(d.cost??'–')}),pw!=null?el('span',{class:'gpow'+(pw>(d.pow||0)?' up':pw<(d.pow||0)?' dn':''),text:String(pw)}):null,
+  e.append(gArt(d),el('span',{class:'gcost',text:d.t==='L'&&!u.solo?'L':(d.cost??'–')}),pw!=null?el('span',{class:'gpow'+(pw>(d.pow||0)?' up':pw<(d.pow||0)?' dn':''),text:String(pw)}):'',
     u.gear&&u.gear.length?el('span',{class:'ggear',text:'⚙'+u.gear.length}):null,el('div',{class:'gnm',text:d.name}));
   e.title=d.name+(d.sub?': '+d.sub:'');return e;
 }
