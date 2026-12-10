@@ -278,7 +278,7 @@ function gSnd(k){
 function gOnEnd(w){
   if(GT.hot)return gHotEnd(w);
   if(GT.arena&&GSV.arena&&!(w.o<0)){const A=GSV.arena;A[w.o===GME?'w':'l']++;GSV.arbest=Math.max(GSV.arbest||0,A.w);if(A.w>=5||A.l>=3)A.done=1}
-  const ed00=GSV.ed;const won=w.o===0,draw=w.o<0,ed=won?((G.opt&&G.opt.lvl)===4?90:50):10;if(!draw)GSV.stats[won?'w':'l']++;GSV.ed+=ed;if(won)gQuest('win',1);
+  const ed00=GSV.ed;const won=w.o===0,draw=w.o<0,ed=(won?((G.opt&&G.opt.lvl)===4?90:50):10)*(won&&gWknd()?2:1);if(!draw)GSV.stats[won?'w':'l']++;GSV.ed+=ed;if(won)gQuest('win',1);
   let campNew=0;if(GT.camp!=null&&won&&GT.camp===(GSV.camp||0)){campNew=GCAMP[GT.camp][3];GSV.camp=GT.camp+1;GSV.ed+=campNew}
   let loot=null;if(won&&(campNew||Math.random()<.35)){const pool=Object.values(GDATA).filter(d=>gPlayable(d)&&d.t!=='L'),lp=Object.values(GDATA).filter(d=>gPlayable(d)&&d.t==='L');const arr=Math.random()<.15&&lp.length?lp:pool;loot=arr[Math.floor(Math.random()*arr.length)];if(loot){GSV.own=GSV.own||{};GSV.own[loot.slug]=(GSV.own[loot.slug]||0)+1}}
   const st=G.p[GME].stat||{};gQuest('play',st.units||0);gQuest('steal',st.steals||0);
@@ -394,7 +394,7 @@ function gMenu(b){
     el('button',{type:'button',class:chDone?'mini':'primary',text:chDone?'Zagraj ponownie':'Podejmij wyzwanie',onclick:()=>{const d=decks[GV.deck];if(!d||gDeckCheck(d).length)return gToast('Wybierz gotową talię.');gStart(d,ch)}})):null;
   const lvb=el('div',{class:'glvl'});[[1,'Łatwy'],[2,'Średni'],[3,'Trudny'],[4,'☠ Koszmar']].forEach(([v,t])=>lvb.append(el('button',{type:'button',class:GSV.lvl===v?'on':'',text:t,onclick:()=>{GSV.lvl=v;gsSave();lvb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.textContent===t))}})));
   b.append(hero,el('h3',{class:'gsec',text:'Wybierz talię'}),row,
-    chal,(()=>{const c=GSV.camp||0;if(c>=GCAMP.length)return null;return el('div',{class:'gchal gcampc'},el('div',{},el('small',{text:'KAMPANIA · ETAP '+(c+1)+'/'+GCAMP.length}),el('b',{text:'Następny rywal: '+GCAMP[c][0]}),el('span',{text:GCAMP[c][1]+' Nagroda: +'+GCAMP[c][3]+' ED'})),el('button',{type:'button',class:'primary',text:'🗺 Do kampanii',onclick:()=>{GV.scr='camp';renderGame()}}))})(),el('div',{class:'gplayrow'},el('div',{},el('span',{class:'tl',text:'Poziom bota'}),lvb),
+    gWknd()?el('div',{class:'gwknd'},el('b',{text:'🎉 WEEKEND W AFTERLIFE'}),el('span',{text:'Podwójne ED za każdą wygraną partię z botem.'})):null,chal,(()=>{const c=GSV.camp||0;if(c>=GCAMP.length)return null;return el('div',{class:'gchal gcampc'},el('div',{},el('small',{text:'KAMPANIA · ETAP '+(c+1)+'/'+GCAMP.length}),el('b',{text:'Następny rywal: '+GCAMP[c][0]}),el('span',{text:GCAMP[c][1]+' Nagroda: +'+GCAMP[c][3]+' ED'})),el('button',{type:'button',class:'primary',text:'🗺 Do kampanii',onclick:()=>{GV.scr='camp';renderGame()}}))})(),el('div',{class:'gplayrow'},el('div',{},el('span',{class:'tl',text:'Poziom bota'}),lvb),
       el('div',{class:'gplaycol'},el('button',{type:'button',class:'primary gplay',text:'▶ GRAJ',title:'Enter',onclick:()=>gStart(decks[GV.deck])}),el('button',{type:'button',class:'mini ghotb',text:'👥 2 graczy na jednym urządzeniu',onclick:gHotPick}),el('button',{type:'button',class:'mini ghotb'+(GSV.tutDone?'':' gnew'),text:'🎓 Samouczek'+(GSV.tutDone?'':' — zacznij tutaj!'),onclick:gTutStart}))),
     (GSV.hist&&GSV.hist.length)?el('div',{class:'ghist'},el('h3',{class:'gsec',text:'Ostatnie partie'}),el('div',{class:'ghrow'},...GSV.hist.map(h=>el('div',{class:'gh '+h.r,title:h.d+' vs '+h.b+' · tura '+h.t},el('b',{text:h.r==='W'?'W':h.r==='L'?'P':'R'}),el('span',{text:h.g}),el('small',{text:h.d}))))):null,
     el('div',{class:'gmodes2'},el('div',{class:'gmode2'},el('b',{text:'Graj ze znajomym'}),el('span',{text:'wkrótce'})),el('div',{class:'gmode2'},el('b',{text:'Ranking'}),el('span',{text:'wkrótce'}))));
@@ -815,3 +815,5 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 function gCombo(n){const t=['','','PODWÓJNA KRADZIEŻ!','POTRÓJNA KRADZIEŻ!','POCZWÓRNA KRADZIEŻ!'][n]||('KRADZIEŻ ×'+n+'!');document.querySelectorAll('.gcombo').forEach(x=>x.remove());
   const b=el('div',{class:'gcombo'},el('b',{text:t}),el('small',{text:'×'+n+' w tej turze'}));document.body.append(b);gSnd('win');gShake(1);setTimeout(()=>b.classList.add('out'),1300);setTimeout(()=>b.remove(),1700)}
+
+const gWknd=()=>{const d=new Date().getDay();return d===0||d===6};
