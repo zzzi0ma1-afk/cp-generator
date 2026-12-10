@@ -573,3 +573,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gann.prog .gzc{animation:gprogin .45s cubic-bezier(.2,1.5,.4,1)}
 @keyframes gprogin{from{transform:scale(.6) rotate(-6deg);filter:brightness(2.5)}}
 .garlist{columns:2 260px;max-width:640px;margin:10px 0}.garlist .gder{break-inside:avoid}
+.gsay.me{border-color:var(--y)}.gsay.me small{color:var(--y)}
