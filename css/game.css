@@ -539,3 +539,6 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gcc.miss{filter:grayscale(1) brightness(.45)}.gcc.leg:not(.miss){box-shadow:0 0 12px rgba(252,238,10,.45);border-radius:6px}
 .gccn{position:absolute;right:4px;bottom:4px;background:#000;color:var(--y);border:1px solid var(--y);font-size:11px;padding:1px 6px}
 .gccn.miss{color:#aaa;border-color:#555}
+.gs.rdy .gk{box-shadow:0 0 0 2px var(--y),0 0 16px rgba(252,238,10,.55)}
+.grdy{position:absolute;right:calc(var(--cw)*-.12);top:calc(var(--cw)*-.12);z-index:4;width:22px;height:22px;display:flex;align-items:center;justify-content:center;background:var(--y);color:#000;font-size:13px;border-radius:50%;box-shadow:0 0 10px var(--y);animation:gpulse 1.2s ease-in-out infinite;pointer-events:none}
+.gs.spent .grdy{display:none}
