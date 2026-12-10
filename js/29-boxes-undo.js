@@ -38,7 +38,7 @@ function boxBlock(b,byPack,idx){
   const ib=el('button',{class:'boxicon',type:'button',title:'Dodaj lub zmień ikonkę setu'});if(bx.icon){const im=new Image();im.src=bx.icon;ib.append(im)}else ib.textContent='🖼';
   const fi=el('input',{type:'file',accept:'image/*'});fi.hidden=true;ib.onclick=()=>fi.click();
   fi.onchange=async()=>{const f=fi.files[0];fi.value='';if(!f)return;try{bx.icon=await iconFromBlob(f,64);saveD();renderD()}catch(e){dMsg('Nie udało się wczytać obrazu.',true)}};
-  const nm=el('input',{class:'pname',type:'text',placeholder:'nazwa setu, np. Welcome to Night City - Retail',value:bx.name||''});nm.onchange=()=>{bx.name=nm.value.trim();saveD();renderD()};
+  const nm=el('input',{class:'pname',type:'text',placeholder:'np. Welcome to Night City - Retail',value:bx.name||''});nm.onchange=()=>{bx.name=nm.value.trim();saveD();renderD()};
   let sum=0,cost=0,n=0;packs.forEach(p=>{const r=byPack[p]||[];n+=r.length;sum+=r.reduce((t,e)=>t+e.price,0);cost+=pcost(p)});const bal=sum*rate()-cost;
   const head=el('div',{class:'boxh'},ib,nm,el('span',{class:'tl',text:n+' kart · '+money(sum)+' · koszt '+cost.toFixed(0)+' zł'}),el('b',{class:bal>=0?'pos':'neg',text:(bal>=0?'+':'')+bal.toFixed(2)+' zł'}),fi);
   const bar=el('div',{class:'ph2 boxbar'},el('button',{class:'mini',type:'button',text:'+ box topper',onclick:()=>addPackTo(b,'topper')}),el('button',{class:'mini',type:'button',text:'+ paczka',onclick:()=>addPackTo(b,'pack')}),el('span',{class:'sp'}),

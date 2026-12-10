@@ -177,3 +177,7 @@ document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest
   window.addEventListener('online',upd);window.addEventListener('offline',upd);window.addEventListener('load',upd)})();
 // 1.104 (2.04): „Szukaj” na klawiaturze telefonu chowa klawiaturę (wyniki są już przefiltrowane w trakcie pisania)
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!MOB_MQ.matches)return;const t=e.target;if(t&&t.matches&&t.matches('.colq input, .pubq input, #dfilter'))t.blur()});
+// 2.40: krótsze podpowiedzi w polach na wąskim ekranie (długie były ucięte w połowie)
+(()=>{const S={bsq:'Wykres ceny karty — wpisz nazwę',skadd:'Dodaj kartę ręcznie (nazwa + Enter)'},L={};
+  const upd=()=>{for(const id in S){const i=$(id);if(!i)continue;if(!(id in L))L[id]=i.placeholder;i.placeholder=MOB_MQ.matches?S[id]:L[id]}};
+  upd();MOB_MQ.addEventListener?MOB_MQ.addEventListener('change',upd):MOB_MQ.addListener(upd)})();
