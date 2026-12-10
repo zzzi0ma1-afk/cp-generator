@@ -88,3 +88,4 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - [x] MVP partii (gMvp), licznik ED (gCountUp), przechył przeciąganej karty, neonowy deszcz (#tab-game.gwin::before). Limit 37%.
 - [x] Kampania (gCamp/GCAMP, GSV.camp, zakładka w 87, osiągnięcie camp) — przetestowane desktop+mobile. Limit 40%.
 - [x] Cięcie/glitch w walce, tworzenie kart (gCraftCost), auto-koniec, kampania w menu. Limit 44%.
+- [x] Wykres gigów (gGigChart, GT.gh), fix: animacja kradzieży z limitem czasu (ukryta karta). Pełna partia 15 tur OK.
