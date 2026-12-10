@@ -179,10 +179,11 @@ function colRow(c,M){
   return r;
 }
 // widok „Binder”: 18 kart na stronie (3×3 | przerwa | 3×3), strzałki i numer strony
-const BIND_MQ=window.matchMedia?matchMedia('(max-width:640px)'):null,bindHalf=()=>BIND_MQ&&BIND_MQ.matches?8:9;   // 2.13: telefon — jedna strona 2×4 (8 kart), komputer — rozkładówka 3×3 | 3×3   // 1.47: na telefonie strona 2×2 (więcej stron), na komputerze 3×3
+const BIND_MQ=window.matchMedia?matchMedia('(max-width:640px)'):null,bindHalf=()=>BIND_MQ&&BIND_MQ.matches?8:9;   // 2.40: telefon — rozkładówka 2×4 | 2×4 (16 kart), komputer — rozkładówka 3×3 | 3×3   // 1.47: na telefonie strona 2×2 (więcej stron), na komputerze 3×3
 try{BIND_MQ&&BIND_MQ.addEventListener('change',()=>{if(COLS.view==='binder'&&COLS.kt==='col'){COLS.page=0;renderCol()}})}catch(e){}
 function colBinder(a,M,g){
-  const one=!!(BIND_MQ&&BIND_MQ.matches),HP=bindHalf(),BIND_PER=one?HP:HP*2,pages=Math.max(1,Math.ceil(a.length/BIND_PER));
+  const one=false,HP=bindHalf(),   // 2.40: telefon też pokazuje rozkładówkę: 2×4 | 2×4 (16 kart)
+  BIND_PER=one?HP:HP*2,pages=Math.max(1,Math.ceil(a.length/BIND_PER));
   COLS.page=Math.max(0,Math.min(pages-1,+COLS.page||0));
   const go=d=>{const n=Math.max(0,Math.min(pages-1,COLS.page+d));if(n===COLS.page)return;const snap=bindSnap(g);COLS.page=n;colSave();renderCol();bindFlip(g,snap,d)};
   const part=a.slice(COLS.page*BIND_PER,COLS.page*BIND_PER+BIND_PER);
