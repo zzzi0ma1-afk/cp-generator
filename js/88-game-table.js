@@ -552,7 +552,7 @@ function gAchView(b){const got=GSV.ach||{};b.append(el('h3',{class:'gsec',text:'
 // ---------- bot mówi ----------
 const GSAY={steal:['Dzięki za gig, choomba.','To teraz moje.','Za wolno, chombatta.','Kolejny do kolekcji.'],robbed:['Hej! To było moje!','Zapamiętam to.','Tylko szczęście…','Grr. Nie przyzwyczajaj się.'],
   kill:['Na złom z tym.','Następny?','Preem.','Flatline.'],lost:['Ała. Dobre.','Nieźle, nieźle.','Tego nie przewidziałem.','Mój chrom…'],win:['GG. Wróć, jak podrośniesz.','Bar stawia mnie.'],lose:['Dobra gra, legendo.','Rewanż. Teraz.']};
-function gBotSay(k){if(GT.hot||!GEL||Math.random()<.35&&k!=='win'&&k!=='lose')return;const L=GSAY[k];if(!L)return;const t=L[Math.floor(Math.random()*L.length)];
+function gBotSay(k,force){if(GT.hot||!GEL||!force&&Math.random()<.35&&k!=='win'&&k!=='lose')return;const L=Array.isArray(k)?k:GSAY[k];if(!L)return;const t=L[Math.floor(Math.random()*L.length)];
   GEL.querySelectorAll('.gsay').forEach(x=>x.remove());const host=GEL.querySelector('.gophand')||GEL.querySelector('.gtboard');if(!host)return;
   const b=el('div',{class:'gsay'},el('small',{text:G.p[1-GME].name}),el('span',{text:t}));document.body.append(b);const r=host.getBoundingClientRect();b.style.left=Math.max(8,r.left-10)+'px';b.style.top=(r.bottom+6)+'px';
   setTimeout(()=>b.classList.add('out'),2200);setTimeout(()=>b.remove(),2600)}
@@ -664,4 +664,4 @@ const GEMOR={'Cześć, choomba!':['Siema. Siadaj, przegrasz szybko.','Witaj w Af
 function gEmote(t){if(!GEL)return;const host=GEL.querySelector('.gtbar')||GEL;GEL.querySelectorAll('.gsay.me').forEach(x=>x.remove());const r=host.getBoundingClientRect();
   const b=el('div',{class:'gsay me'},el('small',{text:G.p[GME].name}),el('span',{text:t}));document.body.append(b);b.style.left=(r.left+20)+'px';b.style.top=Math.max(8,r.top-60)+'px';
   setTimeout(()=>b.classList.add('out'),2200);setTimeout(()=>b.remove(),2600);
-  if(!GT.hot){const L=GEMOR[t]||['…'];setTimeout(()=>{const k='emo'+Date.now();GSAY[k]=[L[Math.floor(Math.random()*L.length)]];const keep=Math.random;Math.random=()=>.99;try{gBotSay(k)}finally{Math.random=keep;delete GSAY[k]}},1100)}}
+  if(!GT.hot){const L=GEMOR[t]||['…'];setTimeout(()=>gBotSay(L,true),1100)}}
