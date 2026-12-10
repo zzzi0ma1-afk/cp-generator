@@ -274,8 +274,8 @@ function gSnd(k){
 function gOnEnd(w){
   const won=w.o===0,draw=w.o<0,ed=won?50:10;if(!draw)GSV.stats[won?'w':'l']++;GSV.ed+=ed;if(won)gQuest('win',1);
   const st=G.p[0].stat||{};gQuest('play',st.units||0);gQuest('steal',st.steals||0);
-  const xp0=GSV.xp||0,gain=(won?100:40)+(st.steals||0)*10+(st.units||0)*5,lv=x=>Math.floor(x/500)+1;GSV.xp=xp0+gain;const up=lv(GSV.xp)>lv(xp0);if(up)GSV.ed+=100;const today=new Date().toISOString().slice(0,10),daily=won&&GSV.dwin!==today;if(daily){GSV.dwin=today;GSV.ed+=50}const chalWon=won&&GT.chal&&GSV.chal!==today;if(chalWon){GSV.chal=today;GSV.ed+=150}GSV.streak=won?(GSV.streak||0)+1:0;if(GT.deck&&!draw){GSV.dst=GSV.dst||{};const x=GSV.dst[GT.deck.name]=GSV.dst[GT.deck.name]||{w:0,l:0};x[won?'w':'l']++}GSV.hist=[{r:won?'W':draw?'D':'L',d:(GT.deck&&GT.deck.name||'').replace(/^(?:⭐|🏆)\s*/u,'').replace(/ — .*/,''),b:G.p[1].name.replace(/^Bot · /,''),t:G.turn,g:G.p[0].gigs.length+':'+G.p[1].gigs.length,at:Date.now()}].concat(GSV.hist||[]).slice(0,12);gsSave();gSnd(won?'win':'lose');
-  const xpEl=el('div',{class:'goxp'},el('div',{class:'goxpt'},el('b',{text:'Poziom '+lv(GSV.xp)}),el('span',{text:'+'+gain+' XP'+(up?' · AWANS! +100 ED':'')+(daily?' · Pierwsza wygrana dnia +50 ED':'')+(chalWon?' · WYZWANIE DNIA +150 ED':'')+(GSV.streak>1?' · Seria '+GSV.streak+' 🔥':'')})),(()=>{const bar=el('div',{class:'goxpb'}),f=el('i');f.style.width=(xp0%500)/5+'%';bar.append(f);setTimeout(()=>{f.style.width=(up?100:(GSV.xp%500)/5)+'%'},1300);if(up)setTimeout(()=>{gSnd('win');const L=el('div',{class:'glvup'},el('small',{text:'AWANS'}),el('b',{text:'POZIOM '+lv(GSV.xp)}),el('span',{text:'+100 ED'}));const box=bar.closest('.gobox');if(box){box.append(L);setTimeout(()=>{L.classList.add('out');f.style.transition='none';f.style.width='0%';void f.offsetWidth;f.style.transition='';f.style.width=(GSV.xp%500)/5+'%'},1900);setTimeout(()=>L.remove(),2400)}},2300);return bar})());
+  const xp0=GSV.xp||0,gain=(won?100:40)+(st.steals||0)*10+(st.units||0)*5,lv=x=>Math.floor(x/500)+1;GSV.xp=xp0+gain;const up=lv(GSV.xp)>lv(xp0);if(up)GSV.ed+=100;const today=new Date().toISOString().slice(0,10),daily=won&&GSV.dwin!==today;if(daily){GSV.dwin=today;GSV.ed+=50}const chalWon=won&&GT.chal&&GSV.chal!==today;if(chalWon){GSV.chal=today;GSV.ed+=150}GSV.wstreak=won?(GSV.wstreak||0)+1:0;if(GT.deck&&!draw){GSV.dst=GSV.dst||{};const x=GSV.dst[GT.deck.name]=GSV.dst[GT.deck.name]||{w:0,l:0};x[won?'w':'l']++}GSV.hist=[{r:won?'W':draw?'D':'L',d:(GT.deck&&GT.deck.name||'').replace(/^(?:⭐|🏆)\s*/u,'').replace(/ — .*/,''),b:G.p[1].name.replace(/^Bot · /,''),t:G.turn,g:G.p[0].gigs.length+':'+G.p[1].gigs.length,at:Date.now()}].concat(GSV.hist||[]).slice(0,12);gsSave();gSnd(won?'win':'lose');
+  const xpEl=el('div',{class:'goxp'},el('div',{class:'goxpt'},el('b',{text:'Poziom '+lv(GSV.xp)}),el('span',{text:'+'+gain+' XP'+(up?' · AWANS! +100 ED':'')+(daily?' · Pierwsza wygrana dnia +50 ED':'')+(chalWon?' · WYZWANIE DNIA +150 ED':'')+(GSV.wstreak>1?' · Seria '+GSV.wstreak+' 🔥':'')})),(()=>{const bar=el('div',{class:'goxpb'}),f=el('i');f.style.width=(xp0%500)/5+'%';bar.append(f);setTimeout(()=>{f.style.width=(up?100:(GSV.xp%500)/5)+'%'},1300);if(up)setTimeout(()=>{gSnd('win');const L=el('div',{class:'glvup'},el('small',{text:'AWANS'}),el('b',{text:'POZIOM '+lv(GSV.xp)}),el('span',{text:'+100 ED'}));const box=bar.closest('.gobox');if(box){box.append(L);setTimeout(()=>{L.classList.add('out');f.style.transition='none';f.style.width='0%';void f.offsetWidth;f.style.transition='';f.style.width=(GSV.xp%500)/5+'%'},1900);setTimeout(()=>L.remove(),2400)}},2300);return bar})());
   const ach=gAchCheck(won,st);
   setTimeout(()=>{
     const ov=el('div',{class:'gover'+(won?' won':draw?'':' lost')}),
@@ -368,7 +368,7 @@ function gMenu(b){
       (()=>{const x=el('div',{class:'goxpb'}),f=el('i');f.style.width=(xp%500)/5+'%';x.append(f);return x})(),
       el('small',{text:GSV.stats.w+' W · '+GSV.stats.l+' L · '+GSV.ed+' ED'}),
       GSV.dwin!==new Date().toISOString().slice(0,10)?el('span',{class:'gdaily',text:'★ Pierwsza wygrana dziś: +50 ED'}):null,
-      (GSV.streak||0)>1?el('span',{class:'gdaily st',text:'Seria zwycięstw: '+GSV.streak+' 🔥'}):null));
+      (GSV.wstreak||0)>1?el('span',{class:'gdaily st',text:'Seria zwycięstw: '+GSV.wstreak+' 🔥'}):null));
   const row=el('div',{class:'gdecks'});
   const pick=i=>{GV.deck=i;row.querySelectorAll('.gdk').forEach((x,j)=>x.classList.toggle('on',j===i))};
   decks.forEach((d,i)=>{const bad=gDeckCheck(d).length;const t=el('div',{class:'gdk'+(i===GV.deck?' on':'')+(bad?' bad':''),title:bad?gDeckCheck(d)[0]:d.name,onclick:()=>{if(!bad)pick(i)},ondblclick:()=>{if(!bad)gStart(d)}},
@@ -533,7 +533,7 @@ const GACH=[
   ['thief','Złodziej gigów','Ukradnij 4 gigi w jednej partii',150,(w,st)=>(st.steals||0)>=4],
   ['army','Cały gang','Zagraj 8 jednostek w jednej partii',150,(w,st)=>(st.units||0)>=8],
   ['clean','Czysta robota','Wygraj, gdy rywal ma najwyżej 3 gigi',200,(w)=>w&&G.turn>=4&&G.p[1].gigs.length<=3],
-  ['streak','Seria','Wygraj 3 razy z rzędu',200,()=>(GSV.streak||0)>=3],
+  ['streak','Seria','Wygraj 3 razy z rzędu',200,()=>(GSV.wstreak||0)>=3],
   ['lvl5','Stały bywalec','Osiągnij poziom 5',300,()=>Math.floor((GSV.xp||0)/500)+1>=5]];
 function gAchCheck(won,st){GSV.ach=GSV.ach||{};const out=[];for(const[id,n,t,r,f]of GACH){if(GSV.ach[id])continue;let ok=false;try{ok=!!f(won,st||{})}catch(e){}if(ok){GSV.ach[id]=Date.now();GSV.ed+=r;out.push({n,r})}}if(out.length)gsSave();return out}
 function gAchView(b){const got=GSV.ach||{};b.append(el('h3',{class:'gsec',text:'Osiągnięcia ('+GACH.filter(a=>got[a[0]]).length+'/'+GACH.length+')'}),
