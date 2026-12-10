@@ -746,3 +746,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .garo.sel{transform:translateY(-6px);outline:2px solid var(--y);outline-offset:3px}.garo.sel::after{content:'Stuknij ponownie, by wybrać';font-size:11px;color:var(--y);text-align:center}
 .garo .gkf{position:relative}
 .gder,.gcotdf{cursor:pointer}
+@media(hover:none){#tab-game .gdegrid::before{content:'Stuknij kartę: dodaj · przytrzymaj: podgląd · −: usuń';grid-column:1/-1;font-size:12px;opacity:.7;padding:2px 0}}
