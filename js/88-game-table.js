@@ -230,6 +230,7 @@ function gFlipLast(m){
 }
 async function gTurnBanner(o){
   if(G.fast)return;gRender();gSnd('turn');const mine=o===GME;
+  if(!mine)GT.lstart=G.log.length;else if(GT.lstart!=null){gRecap(G.log.slice(GT.lstart));GT.lstart=null}
   const b=el('div',{class:'gturn'+(mine?'':' op')},el('small',{text:'TURA '+G.turn+(G.over?' · DOGRYWKA':'')}),el('b',{text:mine?'TWOJA TURA':'TURA RYWALA'}));
   document.body.append(b);await gSleep(mine?1100:900);b.classList.add('out');setTimeout(()=>b.remove(),350);
 }
@@ -715,3 +716,12 @@ function gSndPanel(btn){document.querySelectorAll('.gsndp').forEach(x=>x.remove(
     el('label',{},el('small',{text:'Głośność'}),rng));
   document.body.append(p);p.style.top=(r.bottom+6)+'px';p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.right-p.offsetWidth))+'px';
   setTimeout(()=>document.addEventListener('click',function c(){p.remove();document.removeEventListener('click',c)}),0)}
+
+// ---------- podsumowanie tury rywala ----------
+function gRecap(L){if(!L.length)return;const on=G.p[1-GME].name;
+  const plays=L.filter(l=>l.startsWith(on+' zagrywa ')).map(l=>l.slice((on+' zagrywa ').length).replace(/\.$/,'').split(':')[0]);
+  const atk=L.filter(l=>l.includes(' atakuje ')).length,st=L.filter(l=>l.includes(' kradnie gig')).length;
+  const parts=[];if(plays.length)parts.push('zagrał: '+plays.slice(0,4).join(', ')+(plays.length>4?' +'+(plays.length-4):''));if(atk)parts.push(atk+(atk===1?' atak':' ataki'));if(st)parts.push('ukradł '+st+(st===1?' gig':' gigi'));
+  if(!parts.length)parts.push('spasował');
+  document.querySelectorAll('.grecap').forEach(x=>x.remove());const b=el('div',{class:'grecap'+(st?' bad':'')},el('small',{text:'TURA RYWALA'}),el('span',{text:parts.join(' · ')}));
+  document.body.append(b);setTimeout(()=>b.classList.add('out'),4500);setTimeout(()=>b.remove(),5000)}
