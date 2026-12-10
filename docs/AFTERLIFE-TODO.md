@@ -110,3 +110,4 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - [x] Osiągnięcie Koszmar (14), klawisze 1–9. Limit ~71%.
 - [x] Talia rywala po partii. Limit ~72%.
 - [x] Animowane saldo ED (.ged up/down, window.__led). Limit ~72%.
+- [x] Napis walki z bossem (gcombo.boss). Limit ~73%. NASTĘPNIE: dalsze drobne poprawki albo finał (test, make_index, push, shutdown).
