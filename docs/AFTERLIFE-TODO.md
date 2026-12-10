@@ -87,3 +87,4 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - [x] Panel dźwięku (gSndPanel, GSV.vol), podsumowanie tury rywala (gRecap) — pełna partia OK.
 - [x] MVP partii (gMvp), licznik ED (gCountUp), przechył przeciąganej karty, neonowy deszcz (#tab-game.gwin::before). Limit 37%.
 - [x] Kampania (gCamp/GCAMP, GSV.camp, zakładka w 87, osiągnięcie camp) — przetestowane desktop+mobile. Limit 40%.
+- [x] Cięcie/glitch w walce, tworzenie kart (gCraftCost), auto-koniec, kampania w menu. Limit 44%.

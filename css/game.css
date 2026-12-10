@@ -625,3 +625,9 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gcc{position:relative}.gccraft{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:10px;padding:3px 7px;background:#0b0d10;color:var(--y);border:1px solid var(--y);cursor:pointer;white-space:nowrap;opacity:0;transition:opacity .15s;z-index:2}
 .gcc:hover .gccraft,.gccraft.miss{opacity:1}.gccraft:hover{background:var(--y);color:#000}
 @media (hover:none){.gccraft{opacity:1}}
+.gchartw{margin:8px auto;max-width:300px}.gchartw small{display:block;font-size:10px;letter-spacing:.15em;opacity:.65}
+.gchart{width:100%;height:auto;display:block}.gchart path{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:600;animation:gdraw 1.4s .5s ease-out forwards}
+.gchart path.me{stroke:#fcee0a}.gchart path.op{stroke:#ff003c;opacity:.8}.gchart .g7{stroke:#555;stroke-dasharray:3 3}
+@keyframes gdraw{to{stroke-dashoffset:0}}
+.gchl{display:flex;gap:12px;justify-content:center;font-size:11px}.gchl span::before{content:'';display:inline-block;width:12px;height:3px;margin-right:4px;vertical-align:middle;background:currentColor}.gchl .me{color:#fcee0a}.gchl .op{color:#ff003c}
+@media (prefers-reduced-motion:reduce){.gchart path{animation:none;stroke-dashoffset:0}}

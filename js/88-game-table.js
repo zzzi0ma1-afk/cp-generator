@@ -184,7 +184,7 @@ async function gAnnounce(o,c,what,tgt){
 }
 // ---------- start, mulligan, pętla ----------
 async function gStart(deck,chal){
-  GT.hot=null;GT.arena=null;GT.tut=null;GT.camp=null;GME=0;GT.deck=deck;GT.chal=chal||null;  document.querySelectorAll('.gov').forEach(x=>x.remove());
+  GT.hot=null;GT.arena=null;GT.tut=null;GT.camp=null;GT.gh=[];GME=0;GT.deck=deck;GT.chal=chal||null;  document.querySelectorAll('.gov').forEach(x=>x.remove());
   const all=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length),lv=GSVlvl(),tier=all.filter(d=>lv===3?/🏆/u.test(d.name):lv===1?!/🏆/u.test(d.name):true),pool=tier.length?tier:all,bot=chal?chal.bot:pool[Math.floor(Math.random()*pool.length)];
   const pname=(()=>{try{return accGet().nick}catch(e){return ''}})()||'Ty';
   gNew({...deck,name:pname},{...bot,name:chal?chal.name:GBOTN[Math.floor(Math.random()*GBOTN.length)]},{lvl:chal?(chal.lvl||3):GSVlvl()});
@@ -230,6 +230,7 @@ function gFlipLast(m){
 }
 async function gTurnBanner(o){
   if(G.fast)return;gRender();gSnd('turn');const mine=o===GME;
+  (GT.gh=GT.gh||[]).push([G.p[GME].gigs.length,G.p[1-GME].gigs.length]);
   if(!mine)GT.lstart=G.log.length;else if(GT.lstart!=null){gRecap(G.log.slice(GT.lstart));GT.lstart=null}
   const b=el('div',{class:'gturn'+(mine?'':' op')},el('small',{text:'TURA '+G.turn+(G.over?' · DOGRYWKA':'')}),el('b',{text:mine?'TWOJA TURA':'TURA RYWALA'}));
   document.body.append(b);await gSleep(mine?1100:900);b.classList.add('out');setTimeout(()=>b.remove(),350);
@@ -289,7 +290,7 @@ function gOnEnd(w){
     ov.append(el('div',{class:'gobox'},el('small',{text:'TURA '+G.turn+' · '+w.why}),el('h1',{text:won?'ZWYCIĘSTWO':draw?'REMIS':'PORAŻKA'}),
       el('div',{class:'gostat'},row('Twoje gigi',G.p[GME].gigs.length+'/7'),row('Gigi rywala',G.p[1-GME].gigs.length+'/7'),row('☆ Street Cred',gCred(GME)??0),row('Zagrane jednostki',st.units||0),row('Kradzieże gigów',st.steals||0)),
       gCountUp(el('div',{class:'goed',text:'+0 ED'}),GSV.ed-ed00),xpEl,
-      gMvp(),
+      gGigChart(),gMvp(),
       GT.camp!=null?el('div',{class:'gork'+(campNew?' up':'')},el('span',{text:'KAMPANIA: '+GCAMP[GT.camp][0]+(campNew?(GT.camp===GCAMP.length-1?' — KAMPANIA UKOŃCZONA!':' — etap zaliczony!'):won?'':' — spróbuj jeszcze raz')}),el('b',{text:campNew?'+'+campNew+' ED':'🗺'})):null,
       GT.arena&&GSV.arena?el('div',{class:'gork up'},el('span',{text:'ARENA: '+GSV.arena.w+' wygr. · '+GSV.arena.l+' por.'+(GSV.arena.done?' — koniec! Odbierz nagrodę w zakładce Arena':'')}),el('b',{text:'⚔'})):null,
       el('div',{class:'gork'+(rkUp?' up':'')},el('span',{text:'Ranga: '+gRank(GSV.rp).n+(rkUp?' — AWANS RANGI!':'')}),el('b',{text:(GSV.rp-rp0>=0?'+':'')+(GSV.rp-rp0)+' RP'}),(()=>{const r=gRank(GSV.rp),x=el('div',{class:'goxpb'}),i=el('i');i.style.width=r.pct+'%';x.append(i);return x})()),
@@ -765,3 +766,10 @@ function gAutoEnd(){clearTimeout(GT.aeT);if(!GSV.autoend||GT.hot||GT.tut)return;
   if(!ok())return;GT.aeT=setTimeout(()=>{if(!ok())return;const b=GEL&&GEL.querySelector('.gend');if(b&&!b.disabled){gToast('Brak ruchów — koniec tury');b.click()}},1600)}
 
 const gCraftCost=d=>gSellVal(d)*10;
+
+// ---------- wykres gigów w partii ----------
+function gGigChart(){const h=(GT.gh||[]).concat([[G.p[GME].gigs.length,G.p[1-GME].gigs.length]]);if(h.length<3)return null;
+  const W=260,H=70,n=h.length-1,x=i=>(i/n*(W-10)+5).toFixed(1),y=v=>(H-6-v/7*(H-12)).toFixed(1),line=k=>h.map((p,i)=>(i?'L':'M')+x(i)+' '+y(p[k])).join(' ');
+  const ns='http://www.w3.org/2000/svg',sv=document.createElementNS(ns,'svg');sv.setAttribute('viewBox','0 0 '+W+' '+H);sv.setAttribute('class','gchart');
+  sv.innerHTML='<line x1="5" x2="'+(W-5)+'" y1="'+y(7)+'" y2="'+y(7)+'" class="g7"/><path d="'+line(1)+'" class="op"/><path d="'+line(0)+'" class="me"/>';
+  return el('div',{class:'gchartw'},el('small',{text:'PRZEBIEG PARTII — gigi'}),sv,el('div',{class:'gchl'},el('span',{class:'me',text:'Ty'}),el('span',{class:'op',text:'Rywal'})))}
