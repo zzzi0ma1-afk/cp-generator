@@ -58,7 +58,7 @@ function gRender(){
     el('div',{class:'gwallet'},el('button',{type:'button',class:'mini gicon',title:'Sterowanie',text:'?',onclick:gHelp}),el('button',{type:'button',class:'mini gicon',title:'Rozmiar kart',text:'Karty '+({1:'M',0.88:'S',1.14:'L'}[GSV.csz||1]||'M'),onclick:()=>{const o=[0.88,1,1.14],i=o.indexOf(GSV.csz||1);GSV.csz=o[(i+1)%3];gsSave();gRender()}}),el('button',{type:'button',class:'mini gicon',title:'Tempo animacji',text:(GSV.spd===.5?'⏩ ×2':'▶ ×1'),onclick:()=>{GSV.spd=GSV.spd===.5?1:.5;gsSave();gRender()}}),el('button',{type:'button',class:'mini gicon'+(GSV.mus?'':' off'),title:'Muzyka tła',text:'🎵',onclick:()=>{GSV.mus=GSV.mus?0:1;gsSave();gMusic(!!GSV.mus);gRender()}}),el('button',{type:'button',class:'mini gicon',title:'Dźwięk',text:GSV.snd===0?'🔇':'🔊',onclick:()=>{GSV.snd=GSV.snd===0?1:0;gsSave();gRender()}}),el('button',{type:'button',class:'mini grep',text:'⚑ Zgłoś',onclick:()=>gReport()}),
       el('label',{class:'gtr'},(()=>{const c=el('input',{type:'checkbox'});c.checked=GSV.tr;c.onchange=()=>{GSV.tr=c.checked;gsSave();gRender()};return c})(),' Tłumacz karty (PL)'),
       el('button',{type:'button',class:'mini gicon',title:'Pełny ekran',text:'⛶',onclick:()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen();else GEL.requestFullscreen&&GEL.requestFullscreen().catch(()=>{})}}),
-      el('button',{type:'button',class:'mini',text:'Poddaj się',onclick:e=>{e.stopPropagation();gBubble(e.currentTarget,[['Tak, poddaję partię',()=>{gEnd(1,'poddanie');if(gEndResolve){const r=gEndResolve;gEndResolve=null;r()}}],['Gram dalej',()=>0]])}})));
+      el('button',{type:'button',class:'mini',text:'Poddaj się',onclick:e=>{e.stopPropagation();gBubble(e.currentTarget,[['Tak, poddaję partię',()=>{gEnd(1-GME,'poddanie');if(gEndResolve){const r=gEndResolve;gEndResolve=null;r()}}],['Gram dalej',()=>0]])}})));
   const log=el('div',{class:'gtlog'},el('h4',{text:'Przebieg gry'}),...G.log.map(t=>el('div',{class:t.startsWith('—')?'gtl-t':t.startsWith(G.p[1-GME].name)?'gtl-b':'',text:t})));
   const board=el('div',{class:'gtboard',style:'--matbg:'+gMat().bg});
   board.append(gMatEl(1-GME),gMidEl(),gMatEl(GME));
@@ -150,6 +150,7 @@ const gOnBoard=x=>typeof x==='number'||x==='gigs'||(x&&x.d&&G.p.some(p=>p.field.
 function gUiChoose(o,opts,q,optional){
   return new Promise(res=>{
     const board=opts.every(gOnBoard);
+    if(GT.hot&&o!==GME)q=G.p[o].name+' — '+q;
     GT.mode={q,optional,res,set:board?new Set(opts):null,opts,dice:opts.every(x=>typeof x==='number')};
     gZoom(null);gRender();
     const f=document.querySelector('#tab-game .gtboard .pick, #tab-game .gbanner');if(f)f.scrollIntoView({block:'nearest',behavior:'smooth'});
@@ -183,7 +184,7 @@ async function gAnnounce(o,c,what,tgt){
 }
 // ---------- start, mulligan, pętla ----------
 async function gStart(deck,chal){
-  GT.deck=deck;GT.chal=chal||null;  document.querySelectorAll('.gov').forEach(x=>x.remove());
+  GT.hot=null;GME=0;GT.deck=deck;GT.chal=chal||null;  document.querySelectorAll('.gov').forEach(x=>x.remove());
   const all=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length),lv=GSVlvl(),tier=all.filter(d=>lv===3?/🏆/u.test(d.name):lv===1?!/🏆/u.test(d.name):true),pool=tier.length?tier:all,bot=chal?chal.bot:pool[Math.floor(Math.random()*pool.length)];
   const pname=(()=>{try{return accGet().nick}catch(e){return ''}})()||'Ty';
   gNew({...deck,name:pname},{...bot,name:chal?chal.name:GBOTN[Math.floor(Math.random()*GBOTN.length)]},{lvl:chal?3:GSVlvl()});
@@ -196,10 +197,10 @@ function gMulligan(after){
     const hand=G.p[GME].hand,ov=el('div',{class:'gmull'}),fan=el('div',{class:'gmfan'});
     hand.forEach((c,i)=>{const a=(i-(hand.length-1)/2)*8,y=Math.abs(i-(hand.length-1)/2)**2*4;const w=el('div',{class:'gmc',style:'--a:'+a+'deg;--y:'+y+'px;z-index:'+(10+i)},gFace(c.d,true));fan.append(w)});
     const done=v=>{ov.classList.add('out');setTimeout(()=>ov.remove(),250);res(v)};
-    ov.append(el('h2',{text:after?'Twoja nowa ręka':'Twoja ręka startowa'}),fan,
+    ov.append(el('h2',{text:(GT.hot?G.p[GME].name+' — ':'')+(after?'Twoja nowa ręka':'Twoja ręka startowa')}),fan,
       el('div',{class:'gmbtns'},after?el('button',{type:'button',class:'primary',text:'Gramy! ▶',onclick:()=>done(0)}):el('button',{type:'button',class:'primary',text:'Zostaw rękę ▶',onclick:()=>done(0)}),after?null:el('button',{type:'button',class:'',text:'Mulligan*',onclick:()=>done(1)})),
       after?null:el('p',{class:'gmnote',text:'* Mulligan — raz na początku gry możesz wtasować całą rękę z powrotem do talii i dobrać 6 nowych kart.'}),
-      el('p',{class:'gmnote',text:(G.first===GME?'Zaczynasz Ty — Twoje 2 lewe Legendy są zużyte w 1. turze.':'Zaczyna bot.')+' Najedź na kartę, by ją przeczytać.'}));
+      el('p',{class:'gmnote',text:(G.first===GME?'Zaczynasz Ty — Twoje 2 lewe Legendy są zużyte w 1. turze.':GT.hot?'Zaczyna '+G.p[1-GME].name+'.':'Zaczyna bot.')+' Najedź na kartę, by ją przeczytać.'}));
     document.body.append(ov);
   });
 }
@@ -273,6 +274,7 @@ function gSnd(k){
 
 // ---------- ekran końca partii ----------
 function gOnEnd(w){
+  if(GT.hot)return gHotEnd(w);
   const won=w.o===0,draw=w.o<0,ed=won?50:10;if(!draw)GSV.stats[won?'w':'l']++;GSV.ed+=ed;if(won)gQuest('win',1);
   const st=G.p[GME].stat||{};gQuest('play',st.units||0);gQuest('steal',st.steals||0);
   const xp0=GSV.xp||0,gain=(won?100:40)+(st.steals||0)*10+(st.units||0)*5,lv=x=>Math.floor(x/500)+1;GSV.xp=xp0+gain;const up=lv(GSV.xp)>lv(xp0);if(up)GSV.ed+=100;const today=new Date().toISOString().slice(0,10),daily=won&&GSV.dwin!==today;if(daily){GSV.dwin=today;GSV.ed+=50}const chalWon=won&&GT.chal&&GSV.chal!==today;if(chalWon){GSV.chal=today;GSV.ed+=150}GSV.wstreak=won?(GSV.wstreak||0)+1:0;if(GT.deck&&!draw){GSV.dst=GSV.dst||{};const x=GSV.dst[GT.deck.name]=GSV.dst[GT.deck.name]||{w:0,l:0};x[won?'w':'l']++}GSV.hist=[{r:won?'W':draw?'D':'L',d:(GT.deck&&GT.deck.name||'').replace(/^(?:⭐|🏆)\s*/u,'').replace(/ — .*/,''),b:G.p[1-GME].name.replace(/^Bot · /,''),t:G.turn,g:G.p[GME].gigs.length+':'+G.p[1-GME].gigs.length,at:Date.now()}].concat(GSV.hist||[]).slice(0,12);gsSave();gSnd(won?'win':'lose');
@@ -381,7 +383,7 @@ function gMenu(b){
   const lvb=el('div',{class:'glvl'});[[1,'Łatwy'],[2,'Średni'],[3,'Trudny']].forEach(([v,t])=>lvb.append(el('button',{type:'button',class:GSV.lvl===v?'on':'',text:t,onclick:()=>{GSV.lvl=v;gsSave();lvb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.textContent===t))}})));
   b.append(hero,el('h3',{class:'gsec',text:'Wybierz talię'}),row,
     chal,el('div',{class:'gplayrow'},el('div',{},el('span',{class:'tl',text:'Poziom bota'}),lvb),
-      el('button',{type:'button',class:'primary gplay',text:'▶ GRAJ',title:'Enter',onclick:()=>gStart(decks[GV.deck])})),
+      el('div',{class:'gplaycol'},el('button',{type:'button',class:'primary gplay',text:'▶ GRAJ',title:'Enter',onclick:()=>gStart(decks[GV.deck])}),el('button',{type:'button',class:'mini ghotb',text:'👥 2 graczy na jednym urządzeniu',onclick:gHotPick}))),
     (GSV.hist&&GSV.hist.length)?el('div',{class:'ghist'},el('h3',{class:'gsec',text:'Ostatnie partie'}),el('div',{class:'ghrow'},...GSV.hist.map(h=>el('div',{class:'gh '+h.r,title:h.d+' vs '+h.b+' · tura '+h.t},el('b',{text:h.r==='W'?'W':h.r==='L'?'P':'R'}),el('span',{text:h.g}),el('small',{text:h.d}))))):null,
     el('div',{class:'gmodes2'},el('div',{class:'gmode2'},el('b',{text:'Graj ze znajomym'}),el('span',{text:'wkrótce'})),el('div',{class:'gmode2'},el('b',{text:'Ranking'}),el('span',{text:'wkrótce'}))));
 }
@@ -583,3 +585,29 @@ async function gSimBots(N,la,lb,filt){const ost=window.setTimeout;window.setTime
   try{for(let n=0;n<N;n++){const a=decks[n%decks.length],b=decks[Math.floor(n/2)%decks.length],sw=n%2;gNew(sw?b:a,sw?a:b,{lvl:2});G.p[GME].bot=G.p[1-GME].bot=true;G.p[sw].lvl=la;G.p[1-sw].lvl=lb;G.fast=true;G.ui={toast:()=>0};const g=G;let r=null;
     (async()=>{let k=0;while(!g.win&&k<300){await gStartTurn();if(g.win)break;await gBotTurn(g.act);if(!g.win)await gEndTurn();k++}return 1})().catch(()=>0).then(x=>r=x);for(let q=0;q<8000&&r===null;q++)await Promise.resolve();
     if(!g.win||g.win.o<0)w[2]++;else w[g.win.o===sw?0:1]++}}finally{window.setTimeout=ost;G=G0}return w}
+
+// ---------- tryb 2 graczy na jednym urządzeniu (hot-seat) ----------
+function gPassScreen(o,txt){return new Promise(res=>{document.querySelectorAll('.gpass').forEach(x=>x.remove());
+  const ov=el('div',{class:'gpass'},el('small',{text:txt||'PRZEKAŻ URZĄDZENIE'}),el('h2',{text:G.p[o].name}),el('p',{text:'Druga osoba niech nie patrzy na ekran — zaraz pokażemy Twoją rękę.'}),
+    el('button',{type:'button',class:'primary',text:'Jestem gotów ▶',onclick:()=>{ov.remove();res()}}));document.body.append(ov)})}
+async function gHotTurn(o){GME=o;gRender();await gPassScreen(o,'TURA '+G.turn+' · PRZEKAŻ URZĄDZENIE');gRender();return gTurnBanner(o)}
+async function gStartHot(d1,d2){
+  GT.hot={d1,d2};GT.chal=null;GT.deck=d1;GME=0;document.querySelectorAll('.gov').forEach(x=>x.remove());
+  gNew({...d1,name:'Gracz 1'},{...d2,name:'Gracz 2'},{lvl:2});G.p[0].bot=G.p[1].bot=false;GV.scr='table';
+  G.ui={choose:gUiChoose,reaction:gUiReaction,pay:gUiPay,announce:gSafe(gAnnounce),turnStart:gSafe(gHotTurn),roll:gSafe(gRollAnim),fight:gSafe(gFightAnim),steal:gSafe(gStealAnim),toast:gToast};
+  G.onUpd=gRender;G.onEnd=gOnEnd;G.onLog=()=>{const lg=document.querySelector('#tab-game .gtlog');if(lg)gRender()};
+  gRender();if(GSV.mus)gMusic(true);await gVsIntro(d1,d2);
+  for(const o of [0,1]){GME=o;gRender();if(o)await gPassScreen(o,'MULLIGAN');if(await gMulligan()){const p=G.p[o];p.deck.push(...p.hand);p.hand=[];gShuf(p.deck);gDraw(o,6,true);gLog(p.name+': mulligan.');gRender();await gMulligan(true)}}
+  GME=G.act;gLoop();
+}
+function gHotEnd(w){gWinOn(true);const draw=w.o<0;
+  setTimeout(()=>{const ov=el('div',{class:'gover won'});
+    ov.append(el('div',{class:'gobox'},el('small',{text:'TURA '+G.turn+' · '+w.why}),el('h1',{text:draw?'REMIS':'WYGRYWA '+G.p[w.o].name.toUpperCase()}),
+      el('div',{class:'gostat'},...[0,1].map(o=>el('div',{class:'gor'},el('span',{text:G.p[o].name}),el('b',{text:G.p[o].gigs.length+'/7 gigów'})))),
+      el('div',{class:'gobtn'},el('button',{type:'button',class:'primary',text:'⟳ Rewanż',onclick:()=>{ov.remove();gStartHot(GT.hot.d1,GT.hot.d2)}}),
+        el('button',{type:'button',class:'mini',text:'Menu',onclick:()=>{ov.remove();G=null;GT.hot=null;GME=0;GV.scr='menu';renderGame()}}))));
+    document.body.append(ov);gConfetti(ov);gSnd('win')},900)}
+function gHotPick(e){const decks=gDecks().filter(d=>!gDeckCheck(d).length);const d1=gDecks()[GV.deck];if(!d1||gDeckCheck(d1).length)return gToast('Gracz 1: wybierz gotową talię.');
+  document.querySelectorAll('.ghelp').forEach(x=>x.remove());
+  const ov=el('div',{class:'ghelp',onclick:ev=>{if(ev.target===ov)ov.remove()}},el('div',{class:'ghelpb'},el('h3',{text:'2 graczy — jedno urządzenie'}),el('p',{class:'tl',text:'Gracz 1: '+d1.name.replace(/^(?:⭐|🏆)\s*/u,'')+'. Wybierz talię Gracza 2:'}),
+    el('div',{class:'ghotl'},...decks.map(d=>el('button',{type:'button',class:'mini',text:d.name.replace(/^(?:⭐|🏆)\s*/u,''),onclick:()=>{ov.remove();gStartHot(d1,d)}})))));document.body.append(ov)}

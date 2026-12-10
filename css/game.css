@@ -542,3 +542,8 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gs.rdy .gk{box-shadow:0 0 0 2px var(--y),0 0 16px rgba(252,238,10,.55)}
 .grdy{position:absolute;right:calc(var(--cw)*-.12);top:calc(var(--cw)*-.12);z-index:4;width:22px;height:22px;display:flex;align-items:center;justify-content:center;background:var(--y);color:#000;font-size:13px;border-radius:50%;box-shadow:0 0 10px var(--y);animation:gpulse 1.2s ease-in-out infinite;pointer-events:none}
 .gs.spent .grdy{display:none}
+.gplaycol{display:flex;flex-direction:column;align-items:stretch;gap:6px}.ghotb{font-size:11px}
+.gpass{position:fixed;inset:0;z-index:300;background:radial-gradient(circle at 50% 40%,#1a0610,#050203 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;animation:gpop .25s}
+.gpass small{letter-spacing:.35em;color:#ff8a9c;font-weight:bold}.gpass h2{font-size:48px;margin:0;color:var(--y);text-shadow:0 0 22px rgba(252,238,10,.6),3px 3px 0 var(--red)}
+.gpass p{opacity:.7;max-width:340px}.gpass button{font-size:18px;padding:12px 28px}
+.ghotl{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto}.ghotl button{text-align:left}
