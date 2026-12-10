@@ -76,3 +76,8 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - [x] Ekran Arena: podgląd talii (lista kart) przed meczem.
 - [x] Sprawdzić wygląd nowych ekranów na telefonie (Arena, Kolekcja, hot-seat).
 - [ ] Na koniec: pełna partia z animacjami + make_index + push + shutdown.
+- [x] (01:40) 3 nowe osiągnięcia (Arena/Edgerunner/Kolekcjoner = 12), Arena: gArPlay (od 2 wygranych talie 🏆, od 3 Trudny), przycisk „Następny mecz Areny”. CO-GDZIE zaktualizowane. Limit 26% o 01:05 UTC.
+## Stan na kompresję (01:40 PL)
+- Wszystko w lokalnych commitach, NIE wypchnięte. Kontynuować Afterlife do 95% 5h limitu, potem: test (pełna partia), python tools/make_index.py, commit, git push origin main, shutdown /s /t 300, wrap_up + podsumowanie PL.
+- Pomysły dalej: samouczek (prowadzona pierwsza partia), statystyki gracza, dźwięk głośność, animacja tasowania talii na starcie, emotki gracza (dymki do bota).
+- Cache przeglądarki: po edycji JS rób fetch(url,{cache:'reload'}) przed reload (?v=2.39 trzyma stare pliki).
