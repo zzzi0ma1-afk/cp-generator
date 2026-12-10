@@ -668,3 +668,8 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 #tab-game.gwin .gnav button.on{background:var(--y)!important;color:#000;box-shadow:0 0 18px rgba(252,238,10,.35)}
 .gqtimer{margin:8px 0;color:var(--y);font-size:13px;letter-spacing:.04em}
 .garrec{color:var(--y);font-weight:bold;margin:0}
+.gcombo{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);z-index:170;text-align:center;pointer-events:none;animation:gcomboin .45s cubic-bezier(.2,1.6,.4,1);transition:opacity .4s,transform .4s}
+.gcombo b{display:block;font-size:clamp(28px,6vw,56px);font-weight:900;color:#fcee0a;letter-spacing:.04em;text-shadow:3px 3px 0 #ff003c,-2px -2px 0 #00f0ff,0 0 30px rgba(252,238,10,.6);transform:skewX(-8deg)}
+.gcombo small{color:#fff;letter-spacing:.2em;font-size:12px}
+.gcombo.out{opacity:0;transform:translate(-50%,-80%)}
+@keyframes gcomboin{from{transform:translate(-50%,-50%) scale(2.2);opacity:0}}

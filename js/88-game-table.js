@@ -230,7 +230,7 @@ function gFlipLast(m){
 }
 async function gTurnBanner(o){
   if(G.fast)return;gRender();gSnd('turn');const mine=o===GME;
-  (GT.gh=GT.gh||[]).push([G.p[GME].gigs.length,G.p[1-GME].gigs.length]);
+  GT.tst=0;(GT.gh=GT.gh||[]).push([G.p[GME].gigs.length,G.p[1-GME].gigs.length]);
   if(!mine)GT.lstart=G.log.length;else if(GT.lstart!=null){gRecap(G.log.slice(GT.lstart));GT.lstart=null}
   const b=el('div',{class:'gturn'+(mine?'':' op')},el('small',{text:'TURA '+G.turn+(G.over?' · DOGRYWKA':'')}),el('b',{text:mine?'TWOJA TURA':'TURA RYWALA'}));
   document.body.append(b);await gSleep(mine?1100:900);b.classList.add('out');setTimeout(()=>b.remove(),350);
@@ -248,7 +248,7 @@ async function gFightAnim(a,b,pa,pb){
   await gSleep(650);ov.classList.add('hit');gSnd('hit');await gSleep(900);ov.classList.add('out');setTimeout(()=>ov.remove(),300);
 }
 async function gStealAnim(att,g){
-  if(G.fast)return;gBotSay(att.o!==GME?'steal':'robbed');gShake(1);gRender();gSnd('steal');const from=[...GEL.querySelectorAll('.gmid2 .ggs')][att.o===GME?0:1],to=[...GEL.querySelectorAll('.gmid2 .ggs')][att.o===GME?1:0];if(!from||!to)return;
+  if(G.fast)return;if(att.o===GME&&!GT.hot){GT.tst=(GT.tst||0)+1;if(GT.tst>=2)setTimeout(()=>gCombo(GT.tst),700)}gBotSay(att.o!==GME?'steal':'robbed');gShake(1);gRender();gSnd('steal');const from=[...GEL.querySelectorAll('.gmid2 .ggs')][att.o===GME?0:1],to=[...GEL.querySelectorAll('.gmid2 .ggs')][att.o===GME?1:0];if(!from||!to)return;
   const die=[...from.querySelectorAll('.gdie')].find(x=>x.textContent.startsWith(String(g.v)))||from;const r=die.getBoundingClientRect(),t=to.getBoundingClientRect();
   const f=el('div',{class:'gdie gfly'+(g.v===g.s?' max':'')},el('b',{text:g.v}),el('small',{text:'d'+g.s}));Object.assign(f.style,{position:'fixed',left:r.left+'px',top:r.top+'px',zIndex:106});document.body.append(f);
   await Promise.race([gSleep(1000),f.animate([{transform:'none'},{transform:`translate(${(t.left+t.width/2-r.left)/2}px,${(t.top-r.top)/2-60}px) scale(1.8) rotate(180deg)`},{transform:`translate(${t.left+t.width/2-r.left}px,${t.top+20-r.top}px) scale(1) rotate(360deg)`}],{duration:G.fast?1:750*(GSV.spd||1),easing:'cubic-bezier(.4,0,.2,1)'}).finished]).catch(()=>0);f.remove();gFloatAt(to,'+ GIG d'+g.s,1);
@@ -806,3 +806,6 @@ function gLvNext(){const l=Math.floor((GSV.xp||0)/500)+1,k=Object.keys(GLVR).map
 (()=>{const t=document.getElementById('tab-game');if(!t||!window.MutationObserver)return;
   new MutationObserver(()=>{document.documentElement.classList.toggle('gwin-open',t.classList.contains('on')&&t.classList.contains('gwin'))}).observe(t,{attributes:true,attributeFilter:['class']})})();
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#tab-game .gnav button');if(b&&!b.classList.contains('on'))gSnd('pick')},true);
+
+function gCombo(n){const t=['','','PODWÓJNA KRADZIEŻ!','POTRÓJNA KRADZIEŻ!','POCZWÓRNA KRADZIEŻ!'][n]||('KRADZIEŻ ×'+n+'!');document.querySelectorAll('.gcombo').forEach(x=>x.remove());
+  const b=el('div',{class:'gcombo'},el('b',{text:t}),el('small',{text:'×'+n+' w tej turze'}));document.body.append(b);gSnd('win');gShake(1);setTimeout(()=>b.classList.add('out'),1300);setTimeout(()=>b.remove(),1700)}
