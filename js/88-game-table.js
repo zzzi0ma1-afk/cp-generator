@@ -576,3 +576,9 @@ function gColl(b){
     const c=el('div',{class:'gcc'+(n?'':' miss')+(d.t==='L'?' leg':''),onclick:()=>gZoom(d)},gFace(d),n?el('b',{class:'gccn',text:'×'+n}):el('b',{class:'gccn miss',text:'brak'}));g.append(c)});
   b.append(g,el('p',{class:'tl',text:'Brakujące karty zdobędziesz w paczkach (zakładka Sklep). Kliknij kartę, by ją powiększyć.'}));
 }
+// ---------- narzędzie deweloperskie: szybka symulacja bot-vs-bot (konsola: await gSimBots(400,3,2)) ----------
+async function gSimBots(N,la,lb,filt){const ost=window.setTimeout;window.setTimeout=(f,ms,...a)=>ms?ost(f,ms,...a):(queueMicrotask(()=>f(...a)),0);
+  const decks=gDecks().filter(d=>!gDeckCheck(d).length&&(filt?filt(d):/🏆/u.test(d.name)));const w=[0,0,0];const G0=G;
+  try{for(let n=0;n<N;n++){const a=decks[n%decks.length],b=decks[Math.floor(n/2)%decks.length],sw=n%2;gNew(sw?b:a,sw?a:b,{lvl:2});G.p[0].bot=G.p[1].bot=true;G.p[sw].lvl=la;G.p[1-sw].lvl=lb;G.fast=true;G.ui={toast:()=>0};const g=G;let r=null;
+    (async()=>{let k=0;while(!g.win&&k<300){await gStartTurn();if(g.win)break;await gBotTurn(g.act);if(!g.win)await gEndTurn();k++}return 1})().catch(()=>0).then(x=>r=x);for(let q=0;q<8000&&r===null;q++)await Promise.resolve();
+    if(!g.win||g.win.o<0)w[2]++;else w[g.win.o===sw?0:1]++}}finally{window.setTimeout=ost;G=G0}return w}
