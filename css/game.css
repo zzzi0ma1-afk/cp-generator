@@ -693,3 +693,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 @keyframes glootf{from{transform:rotateY(180deg) scale(.6);opacity:0}}
 .grkb.bl1{border-color:#3ddc6a;color:#3ddc6a}.grkb.bl2{border-color:#fcee0a;color:#fcee0a}.grkb.bl3{border-color:#ff003c;color:#ff003c}
 .grkb.bl4{border-color:#b400ff;color:#d07bff;box-shadow:0 0 8px rgba(180,0,255,.5)}
+.gachp{display:flex;gap:6px;align-items:center;margin:3px 0}.gachp .goxpb{flex:1;height:5px}.gachp small{font-size:10px;opacity:.7;white-space:nowrap}

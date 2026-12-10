@@ -561,7 +561,8 @@ const GACH=[
   ['coll50','Kolekcjoner','Miej 50 różnych kart',250,()=>Object.keys(GSV.own||{}).filter(k=>GSV.own[k]>0&&GDATA[k]&&gPlayable(GDATA[k])).length>=50]];
 function gAchCheck(won,st){GSV.ach=GSV.ach||{};const out=[];for(const[id,n,t,r,f]of GACH){if(GSV.ach[id])continue;let ok=false;try{ok=!!f(won,st||{})}catch(e){}if(ok){GSV.ach[id]=Date.now();GSV.ed+=r;out.push({n,r})}}if(out.length)gsSave();return out}
 function gAchView(b){const got=GSV.ach||{};b.append(el('h3',{class:'gsec',text:'Osiągnięcia ('+GACH.filter(a=>got[a[0]]).length+'/'+GACH.length+')'}),
-  el('div',{class:'gachg'},...GACH.map(([id,n,t,r])=>el('div',{class:'gach'+(got[id]?' on':'')},el('b',{text:(got[id]?'🏅 ':'🔒 ')+n}),el('span',{text:t}),el('small',{text:'+'+r+' ED'})))))}
+  el('div',{class:'gachg'},...GACH.map(([id,n,t,r])=>{const pr=!got[id]&&GACHP[id]?GACHP[id]():null;return el('div',{class:'gach'+(got[id]?' on':'')},el('b',{text:(got[id]?'🏅 ':'🔒 ')+n}),el('span',{text:t}),pr?el('div',{class:'gachp'},el('div',{class:'goxpb'},(()=>{const i=el('i');i.style.width=Math.min(100,pr[0]/pr[1]*100)+'%';return i})()),el('small',{text:Math.min(pr[0],pr[1])+' / '+pr[1]})):null,el('small',{text:'+'+r+' ED'}))})))}
+const GACHP={coll50:()=>[Object.keys(GSV.own||{}).filter(k=>GSV.own[k]>0&&GDATA[k]&&gPlayable(GDATA[k])).length,50],lvl5:()=>[Math.floor((GSV.xp||0)/500)+1,5],edge:()=>[GSV.rp||0,500],arena:()=>[GSV.arbest||0,5],camp:()=>[GSV.camp||0,8]};
 
 // ---------- bot mówi ----------
 const GSAY={steal:['Dzięki za gig, choomba.','To teraz moje.','Za wolno, chombatta.','Kolejny do kolekcji.'],robbed:['Hej! To było moje!','Zapamiętam to.','Tylko szczęście…','Grr. Nie przyzwyczajaj się.'],
