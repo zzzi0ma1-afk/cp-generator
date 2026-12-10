@@ -582,3 +582,7 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .ghotb.gnew{border-color:var(--y);color:var(--y);animation:gpulse 1.6s ease-in-out infinite}
 .gprof{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:16px}
 .gprt{border:1px solid #333;padding:8px 10px;background:rgba(255,255,255,.03)}.gprt small{display:block;font-size:10px;letter-spacing:.12em;opacity:.65;text-transform:uppercase}.gprt b{color:var(--y);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#tab-game .gk.back{background:var(--slv,repeating-linear-gradient(45deg,#3a0008 0 6px,#25000a 6px 12px));border-color:var(--slvb,#ff003c)}
+#tab-game .gs.ed .gk.back{background:repeating-linear-gradient(45deg,#3a3000 0 6px,#251f00 6px 12px);border-color:#ffcf3a}
+.gslvc{width:56px;height:78px;border:2px solid;border-radius:5px;margin:0 auto 6px;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.gslvp.on{outline:2px solid var(--y)}

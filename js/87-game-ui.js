@@ -92,6 +92,7 @@ function gShop(b){
   MATS.forEach(m=>{const own=GSV.mats.includes(m.id),on=gMat().id===m.id;mr.append(el('div',{class:'gpack gmatp'+(on?' on':''),style:'background:'+m.bg},el('b',{text:m.n}),
     el('button',{type:'button',class:on?'mini':'primary',text:on?'✓ używana':own?'Użyj':m.c+' ED',onclick:()=>{if(!own){if(GSV.ed<m.c)return gToast('Za mało ED.');GSV.ed-=m.c;GSV.mats.push(m.id)}GSV.mat=m.id;gsSave();renderGame()}})))});
   b.append(mr);
+  if(typeof gSleevesShop==='function')gSleevesShop(b);
   const dup=Object.entries(GSV.own).filter(([s,n])=>n>3&&GDATA[s]);
   if(dup.length){const v=dup.reduce((t,[s,n])=>t+(n-3)*gSellVal(GDATA[s]),0);b.append(el('button',{type:'button',class:'mini',text:'Sprzedaj duplikaty ponad 3 kopie (+'+v+' ED)',onclick:()=>{dup.forEach(([s])=>GSV.own[s]=3);GSV.ed+=v;gsSave();renderGame()}}))}
   b.append(el('p',{class:'tl',text:'Masz cyfrowo '+Object.values(GSV.own).reduce((a,b)=>a+b,0)+' kart z paczek.'}));

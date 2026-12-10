@@ -53,7 +53,7 @@ function gZoom(d,u){
 }
 // ---------- render ----------
 function gRender(){
-  if(!G||!GEL)return;const my=G.act===GME&&!G.win&&!G.busy&&!GT.mode;const sx=GEL.scrollTop;const flip=gFlipFirst();GEL.textContent='';gWinOn(true);GEL.style.setProperty('--cz',GSV.csz||1);
+  if(!G||!GEL)return;const my=G.act===GME&&!G.win&&!G.busy&&!GT.mode;const sx=GEL.scrollTop;const flip=gFlipFirst();GEL.textContent='';gWinOn(true);GEL.style.setProperty('--cz',GSV.csz||1);{const sl=gSlv();GEL.style.setProperty('--slv',sl.bg);GEL.style.setProperty('--slvb',sl.b)}
   const head=el('div',{class:'ghead'},el('div',{class:'glogo'},el('b',{text:'AFTERLIFE'}),el('span',{text:'Tura '+G.turn+(G.over?' · DOGRYWKA':'')+' · '+(G.win?'koniec gry':G.act===GME?'Twoja tura':'tura bota')})),
     el('div',{class:'gwallet'},el('button',{type:'button',class:'mini gicon',title:'Emotki',text:'💬',onclick:e=>{e.stopPropagation();gBubble(e.currentTarget,GEMO.map(t=>[t,()=>gEmote(t)]))}}),el('button',{type:'button',class:'mini gicon',title:'Sterowanie',text:'?',onclick:gHelp}),el('button',{type:'button',class:'mini gicon',title:'Rozmiar kart',text:'Karty '+({1:'M',0.88:'S',1.14:'L'}[GSV.csz||1]||'M'),onclick:()=>{const o=[0.88,1,1.14],i=o.indexOf(GSV.csz||1);GSV.csz=o[(i+1)%3];gsSave();gRender()}}),el('button',{type:'button',class:'mini gicon',title:'Tempo animacji',text:(GSV.spd===.5?'⏩ ×2':'▶ ×1'),onclick:()=>{GSV.spd=GSV.spd===.5?1:.5;gsSave();gRender()}}),el('button',{type:'button',class:'mini gicon'+(GSV.mus?'':' off'),title:'Muzyka tła',text:'🎵',onclick:()=>{GSV.mus=GSV.mus?0:1;gsSave();gMusic(!!GSV.mus);gRender()}}),el('button',{type:'button',class:'mini gicon',title:'Dźwięk',text:GSV.snd===0?'🔇':'🔊',onclick:()=>{GSV.snd=GSV.snd===0?1:0;gsSave();gRender()}}),el('button',{type:'button',class:'mini grep',text:'⚑ Zgłoś',onclick:()=>gReport()}),
       el('label',{class:'gtr'},(()=>{const c=el('input',{type:'checkbox'});c.checked=GSV.tr;c.onchange=()=>{GSV.tr=c.checked;gsSave();gRender()};return c})(),' Tłumacz karty (PL)'),
@@ -692,3 +692,14 @@ function gTutTick(){const T=GT.tut;if(!T||!G||G.win)return;let st=GTUT[T.i];
     st[3]?el('button',{type:'button',class:'primary',text:T.i===GTUT.length-1?'Zamknij':'Dalej ▶',onclick:()=>{if(T.i===GTUT.length-1){GT.tut=null;GSV.tutDone=1;gsSave();box.remove();return}T.i++;gTutTick()}}):null,
     el('button',{type:'button',class:'mini gtutx',text:'Pomiń samouczek',onclick:()=>{GT.tut=null;GSV.tutDone=1;gsSave();box.remove()}}));
   document.body.append(box)}
+
+// ---------- koszulki (rewersy kart) ----------
+const SLEEVES=[{id:'red',n:'Arasaka Red',c:0,bg:'repeating-linear-gradient(45deg,#3a0008 0 6px,#25000a 6px 12px)',b:'#ff003c'},
+  {id:'neon',n:'Neon Blue',c:150,bg:'repeating-linear-gradient(45deg,#00203a 0 6px,#001326 6px 12px)',b:'#2aa8ff'},
+  {id:'toxic',n:'Toxic Green',c:150,bg:'repeating-linear-gradient(-45deg,#0b2a10 0 5px,#061a09 5px 10px)',b:'#3ddc6a'},
+  {id:'gold',n:'Afterlife Gold',c:300,bg:'linear-gradient(135deg,#3a2c00,#1a1200 50%,#3a2c00)',b:'#ffcf3a'},
+  {id:'glitch',n:'Glitch',c:400,bg:'repeating-linear-gradient(0deg,#1a0020 0 3px,#00141a 3px 6px,#20000a 6px 9px)',b:'#ff00d4'}];
+const gSlv=()=>SLEEVES.find(x=>x.id===GSV.slv)||SLEEVES[0];
+function gSleevesShop(b){b.append(el('h3',{text:'Koszulki (rewers kart)'}));const r=el('div',{class:'gpacks'});GSV.slvs=GSV.slvs||['red'];
+  SLEEVES.forEach(m=>{const own=GSV.slvs.includes(m.id),on=gSlv().id===m.id;r.append(el('div',{class:'gpack gslvp'+(on?' on':'')},el('div',{class:'gslvc',style:'background:'+m.bg+';border-color:'+m.b}),el('b',{text:m.n}),
+    el('button',{type:'button',class:on?'mini':'primary',text:on?'✓ używana':own?'Użyj':m.c+' ED',onclick:()=>{if(!own){if(GSV.ed<m.c)return gToast('Za mało ED.');GSV.ed-=m.c;GSV.slvs.push(m.id)}GSV.slv=m.id;gsSave();renderGame()}})))});b.append(r)}
