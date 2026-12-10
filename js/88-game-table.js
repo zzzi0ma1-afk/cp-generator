@@ -536,7 +536,7 @@ function gMusic(on){
 }
 
 function gHelp(){document.querySelectorAll('.ghelp').forEach(x=>x.remove());
-  const rows=[['Przeciągnij kartę na FIELD','zagraj ją'],['Przeciągnij kartę z SELL na EDDIES','sprzedaj za +1 €$ na stałe'],['Kliknij swoją jednostkę','atak / GO SOLO / szczegóły'],['Prawy klik / przytrzymaj','podgląd karty'],['Spacja','koniec tury'],['Esc','anuluj wybór'],['Enter (w menu)','zacznij grę']];
+  const rows=[['Przeciągnij kartę na FIELD','zagraj ją'],['Przeciągnij kartę z SELL na EDDIES','sprzedaj za +1 €$ na stałe'],['Kliknij swoją jednostkę','atak / GO SOLO / szczegóły'],['Prawy klik / przytrzymaj','podgląd karty'],['Spacja','koniec tury'],['H','podpowiedź ruchu (💡)'],['Esc','anuluj wybór'],['Enter (w menu)','zacznij grę']];
   const ov=el('div',{class:'ghelp',onclick:()=>ov.remove()},el('div',{class:'ghelpb'},el('h3',{text:'Sterowanie'}),...rows.map(([a,b])=>el('div',{class:'ghr'},el('b',{text:a}),el('span',{text:b}))),el('small',{text:'Kliknij, aby zamknąć'})));
   document.body.append(ov)}
 
