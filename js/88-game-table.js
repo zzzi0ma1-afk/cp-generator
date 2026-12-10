@@ -552,6 +552,7 @@ const GACH=[
   ['lvl5','Stały bywalec','Osiągnij poziom 5',300,()=>Math.floor((GSV.xp||0)/500)+1>=5],
   ['arena','Król Areny','Zdobądź 5 wygranych na Arenie',400,()=>GSV.arena&&GSV.arena.w>=5],
   ['edge','Edgerunner','Osiągnij rangę Edgerunner',300,()=>(GSV.rp||0)>=500],
+  ['camp','Król Afterlife','Ukończ Kampanię',500,()=>(GSV.camp||0)>=8],
   ['coll50','Kolekcjoner','Miej 50 różnych kart',250,()=>Object.keys(GSV.own||{}).filter(k=>GSV.own[k]>0&&GDATA[k]&&gPlayable(GDATA[k])).length>=50]];
 function gAchCheck(won,st){GSV.ach=GSV.ach||{};const out=[];for(const[id,n,t,r,f]of GACH){if(GSV.ach[id])continue;let ok=false;try{ok=!!f(won,st||{})}catch(e){}if(ok){GSV.ach[id]=Date.now();GSV.ed+=r;out.push({n,r})}}if(out.length)gsSave();return out}
 function gAchView(b){const got=GSV.ach||{};b.append(el('h3',{class:'gsec',text:'Osiągnięcia ('+GACH.filter(a=>got[a[0]]).length+'/'+GACH.length+')'}),
