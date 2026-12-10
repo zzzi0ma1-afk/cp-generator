@@ -170,7 +170,7 @@ function dMsg(t,err){const e=$('dmsg');e.textContent=t||'';e.className='msg'+(er
 function loadD(){try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j&&Array.isArray(j.entries))D=Object.assign(D,j)}catch(e){}}
 let CL={on:false},lastUidV=0;
 let Wv={w:1080,h:1920,cards:[],total:6,sumS:3,tok:0,bgc:null,bgk:'',bgimg:null,dirty:true,pack:0,dur:1.3,hit:3};
-function saveD(){Wv.dirty=true;cloudDirty();try{localStorage.setItem(LS,JSON.stringify(D));dNote('Zapisano na tym komputerze ✓')}catch(e){dNote('Nie udało się zapisać w przeglądarce — pobierz kopię JSON.',true)}}
+function saveD(){Wv.dirty=true;cloudDirty();try{localStorage.setItem(LS,JSON.stringify(D));dNote('Zapisano na tym urządzeniu ✓')}catch(e){dNote('Nie udało się zapisać w przeglądarce — pobierz kopię JSON.',true)}}
 const parsePrice=s=>{const v=parseFloat(String(s).replace(/[€\s]/g,'').replace(',','.'));return isFinite(v)&&v>=0?v:null};
 const parseSigned=s=>{const v=parseFloat(String(s).replace(/[\s\u00a0€zł]/g,'').replace(/[\u2212\u2013\u2014]/g,'-').replace(',','.'));return isFinite(v)?v:null};
 paLoad();

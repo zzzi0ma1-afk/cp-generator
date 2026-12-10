@@ -241,7 +241,7 @@ try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('ow
       <button type="button" data-kt="acc" role="tab"><span class="lf">Ustawienia konta</span><span class="ls">Profil</span></button>
     </div>
     <div class="ktp" id="kt-add">
-    <p class="sub">Spis kart z paczek: wpisz kartę (podpowiedzi z obrazkiem), numer paczki i cenę. Wszystko zapisuje się automatycznie na tym komputerze, w przeglądarce.</p>
+    <p class="sub">Spis kart z paczek: wpisz kartę (podpowiedzi z obrazkiem), numer paczki i cenę. Wszystko zapisuje się automatycznie na tym urządzeniu, w przeglądarce.</p>
     <div class="dform">
       <div class="dpreview" id="dprev"></div>
       <div class="dfields">
@@ -284,7 +284,7 @@ try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('ow
       </div>
       <p class="hint" id="dbinfo"></p>
       <p class="hint">Import kart: plik JSON (lista obiektów z polami typu <code>en</code>/<code>name</code>, <code>pl</code>, opcjonalnie <code>img</code>) albo CSV/TXT z kolumnami „nazwa angielska; nazwa polska; adres obrazka”. Karty pasujące do bazy dostają polską nazwę (podpowiedzi działają też po polsku), pozostałe są dodawane jako nowe.</p>
-      <p class="hint">Dane są zapisane w pamięci przeglądarki na tym komputerze. Po zmianie przeglądarki lub wyczyszczeniu danych strony zniknęłyby — dlatego od czasu do czasu pobierz kopię JSON.</p>
+      <p class="hint">Dane są zapisane w pamięci przeglądarki na tym urządzeniu. Po zmianie przeglądarki lub wyczyszczeniu danych strony zniknęłyby — dlatego od czasu do czasu pobierz kopię JSON.</p>
     </details>
     </div>
     <div class="ktp" id="kt-col" hidden></div>
@@ -294,8 +294,8 @@ try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('ow
 
   <footer class="foot">
   <p class="note">Wszystko liczy się lokalnie w przeglądarce — nic nie jest nigdzie wysyłane. MP4 wymaga nowoczesnej przeglądarki (Chrome, Edge, Safari 16.4+). PNG to czysta klatka końcowa (bez glitchy).</p>
-  <p class="note" style="margin-top:8px">Ustawienia (kwoty, czasy, tło, klatki/s itd.) zapamiętują się same na tym komputerze. <button type="button" id="resetset" class="mini">↺ Przywróć domyślne</button></p>
-  <p class="note" style="margin-top:8px">Przenoszenie danych (karty, ustawienia, własne obrazy) między przeglądarkami lub komputerami: <button type="button" id="exall" class="mini">⬇ Eksport wszystkiego</button> <label class="filebtn" style="padding:2px 9px;font-size:16px;background:transparent;color:var(--y)">⬆ Import wszystkiego<input id="imall" type="file" accept=".json,application/json" hidden></label></p>
+  <p class="note" style="margin-top:8px">Ustawienia (kwoty, czasy, tło, klatki/s itd.) zapamiętują się same na tym urządzeniu. <button type="button" id="resetset" class="mini">↺ Przywróć domyślne</button></p>
+  <p class="note" style="margin-top:8px">Przenoszenie danych (karty, ustawienia, własne obrazy) między przeglądarkami lub urządzeniami: <button type="button" id="exall" class="mini">⬇ Eksport wszystkiego</button> <label class="filebtn" style="padding:2px 9px;font-size:16px;background:transparent;color:var(--y)">⬆ Import wszystkiego<input id="imall" type="file" accept=".json,application/json" hidden></label></p>
   </footer>
 </div>
 <div class="appver" id="appver"></div>
