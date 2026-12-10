@@ -184,7 +184,7 @@ async function gAnnounce(o,c,what,tgt){
 }
 // ---------- start, mulligan, pętla ----------
 async function gStart(deck,chal){
-  GT.hot=null;GT.arena=null;GT.tut=null;GT.camp=null;GT.gh=[];GME=0;GT.deck=deck;GT.chal=chal||null;  document.querySelectorAll('.gov').forEach(x=>x.remove());
+  GT.hot=null;GT.arena=null;GT.tut=null;GT.camp=null;GT.gh=[];GME=0;GT.deck=deck;GT.chal=chal||null;  document.querySelectorAll('.gov,.gover').forEach(x=>x.remove());
   const all=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length),lv=GSVlvl(),tier=all.filter(d=>lv>=3?/🏆/u.test(d.name):lv===1?!/🏆/u.test(d.name):true),pool=tier.length?tier:all,bot=chal?chal.bot:pool[Math.floor(Math.random()*pool.length)];
   const pname=(()=>{try{return accGet().nick}catch(e){return ''}})()||GSV.nick||'Ty';
   gNew({...deck,name:pname},{...bot,name:chal?chal.name:GBOTN[Math.floor(Math.random()*GBOTN.length)]},{lvl:chal?(chal.lvl||3):GSVlvl()});if(G.opt.lvl===4)gDraw(1-GME,1,true);
