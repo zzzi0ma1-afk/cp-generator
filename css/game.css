@@ -742,3 +742,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
   #tab-game.gwin:has(.gtboard)::after{content:'📱 Obróć telefon pionowo\A Stół Afterlife jest ułożony pod ekran w pionie.';white-space:pre-line;position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(8,2,4,.96);color:var(--y);font:700 20px/1.6 var(--fd,inherit);letter-spacing:.06em}
 }
 @media(max-width:640px){#tab-game .gwinb{min-height:34px}}
+.gdecm{display:none}@media(hover:none),(max-width:640px){.gdec{position:relative}.gdecm{display:flex;position:absolute;left:4px;bottom:4px;width:34px;height:34px;min-height:0;padding:0;align-items:center;justify-content:center;font-size:22px;line-height:1;background:#0a0204;color:var(--y);border:2px solid var(--y);z-index:3}}
