@@ -615,3 +615,10 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gcn.cur{background:linear-gradient(90deg,rgba(252,238,10,.08),transparent)}
 .gcwin{color:var(--y);font-weight:bold}
 .gcampc{border-color:#2aa8ff}.gcampc small{color:#2aa8ff}
+/* pokonanie: cięcie + glitch */
+.gfc{position:relative}
+.gfight.hit .gfc.lose::after{content:'';position:absolute;left:-10%;top:48%;width:120%;height:5px;background:#ff003c;box-shadow:0 0 14px #ff003c,0 0 30px #ff003c;transform:rotate(-28deg) scaleX(0);animation:gslash .22s .05s ease-out forwards;z-index:3}
+@keyframes gslash{to{transform:rotate(-28deg) scaleX(1)}}
+.gfight.hit .gfc.lose .gzc{animation:gglitchd .7s .3s steps(7) forwards}
+@keyframes gglitchd{0%{clip-path:inset(0);transform:none}20%{clip-path:inset(10% 0 55% 0);transform:translateX(-6px)}40%{clip-path:inset(45% 0 20% 0);transform:translateX(7px)}60%{clip-path:inset(0 0 70% 0);transform:translateX(-4px);opacity:.8}80%{clip-path:inset(60% 0 0 0);transform:translateX(5px);opacity:.5}100%{clip-path:inset(50% 0 50% 0);opacity:0}}
+@media (prefers-reduced-motion:reduce){.gfight.hit .gfc.lose .gzc{animation:none}}
