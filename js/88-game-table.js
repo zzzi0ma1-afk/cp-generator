@@ -608,7 +608,7 @@ async function gSimBots(N,la,lb,filt){const ost=window.setTimeout;window.setTime
 // ---------- tryb 2 graczy na jednym urządzeniu (hot-seat) ----------
 function gPassScreen(o,txt){return new Promise(res=>{document.querySelectorAll('.gpass').forEach(x=>x.remove());
   const ov=el('div',{class:'gpass'},el('small',{text:txt||'PRZEKAŻ URZĄDZENIE'}),el('h2',{text:G.p[o].name}),el('p',{text:'Druga osoba niech nie patrzy na ekran — zaraz pokażemy Twoją rękę.'}),
-    el('button',{type:'button',class:'primary',text:'Jestem gotów ▶',onclick:()=>{ov.remove();res()}}));document.body.append(ov)})}
+    el('button',{type:'button',class:'primary',text:'Gotowe ▶',onclick:()=>{ov.remove();res()}}));document.body.append(ov)})}
 async function gHotTurn(o){GME=o;gRender();await gPassScreen(o,'TURA '+G.turn+' · PRZEKAŻ URZĄDZENIE');gRender();return gTurnBanner(o)}
 async function gStartHot(d1,d2){
   GT.hot={d1,d2};GT.chal=null;GT.deck=d1;GME=0;document.querySelectorAll('.gov').forEach(x=>x.remove());
