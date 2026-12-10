@@ -318,7 +318,7 @@ function gDragStart(e,c,s){
     const z=document.elementsFromPoint(ev.clientX,ev.clientY).find(x=>x.dataset&&x.dataset.drop);gh.remove();GT.drag=null;
     s.addEventListener('click',k=>{k.stopPropagation()},{once:true,capture:true});
     if(z&&z.dataset.drop==='play'){if(gCanPlay(GME,c))return gAct(()=>gPlay(GME,c));gToast(gMoney(GME)<gCost(GME,c)?'Za mało €$ (potrzeba '+gCost(GME,c)+').':'Tej karty nie możesz teraz zagrać.')}
-    else if(z&&z.dataset.drop==='sell'){if(gCanSell(GME,c)){gSell(GME,c);gSnd('card');gRender();return gFloatAt('.gmat.me .geddz','+1 €$')}gToast(me(GME).sold?'W tej turze już sprzedałeś kartę.':'Ta karta nie ma SELL.')}
+    else if(z&&z.dataset.drop==='sell'){if(gCanSell(GME,c)){gSell(GME,c);gSnd('card');gRender();return gFloatAt('.gmat.me .geddz','+1 €$')}gToast(me(GME).sold?'W tej turze karta została już sprzedana.':'Ta karta nie ma SELL.')}
     gRender();
   };
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
