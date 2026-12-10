@@ -737,3 +737,7 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 }
 @media(max-width:640px){#tab-game .gplay{font-size:20px!important;padding:14px 16px!important;letter-spacing:.12em}}
 @media(hover:none) and (min-width:641px){#tab-game .gthand{transform:translateY(15%)}#tab-game .gtmain{padding-bottom:60px}}
+/* 2.40: telefon w poziomie — stół jest ułożony pod pion */
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  #tab-game.gwin:has(.gtboard)::after{content:'📱 Obróć telefon pionowo\A Stół Afterlife jest ułożony pod ekran w pionie.';white-space:pre-line;position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(8,2,4,.96);color:var(--y);font:700 20px/1.6 var(--fd,inherit);letter-spacing:.06em}
+}
