@@ -276,6 +276,7 @@ async function gBotTurn(o){
       const ap=gPow(u,{att:1});let v;
       if(t==='gigs'){const blk=gUnits(1-o).filter(b=>!b.spent&&gHas(b,'blocker'));const bp=blk.length?Math.max(...blk.map(b=>gPow(b))):-1;v=ap<=0?-1:(bp>=ap?(lvl>2?-1:1):4+Math.floor(ap/10)*3+(lvl>2?(rg>=4?3:0)+(mg>=5?3:0):0))}
       else{const tp=gPow(t);v=ap>tp?3+(t.d.cost||0)+(lvl>2?tp/2:0):ap===tp&&(t.d.cost||0)>(u.d.cost||0)?1:-2}
+      if(lvl>2&&gHas(u,'blocker')&&mg>=4&&gUnits(1-o).some(r=>gPow(r)<=gPow(u)&&gPow(r)>0)&&!(t==='gigs'&&mg>=6))v-=4;
       if(v>bv){bv=v;best=[u,t]}}
     if(!best)break;await gAttack(best[0],best[1]);await step();
   }
