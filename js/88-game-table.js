@@ -672,8 +672,8 @@ function gShufAnim(){if(!GEL)return;GEL.querySelectorAll('.gpile').forEach(p=>{p
 const GTUT=[
   ['Cel gry','Wygrywa ten, kto na początku swojej tury ma 7 gigów (kości na pasku między matami). Zaczynamy!',()=>true,1],
   ['Wybierz kość','Na początku tury wybierasz kość z FIXERA (lewa kolumna). Rzut daje Ci nowy gig. Kliknij podświetloną kość.',()=>G.p[GME].gigs.length>0],
-  ['Zagraj jednostkę','Przeciągnij kartę z ręki (świeci na żółto = stać Cię) na pole FIELD. Płacisz €$ obracając Eddies albo Legendy.',()=>G.p[GME].field.length>0||((G.p[GME].stat||{}).units||0)>0],
-  ['LAG','Nowa jednostka ma znaczek LAG — w tej turze nie zaatakuje. Zakończ turę przyciskiem „Koniec tury” albo Spacją.',()=>G.act!==GME],
+  ['Zagraj kartę','Przeciągnij kartę z ręki (świeci na żółto = stać Cię) na pole FIELD. Jednostki zostają na polu, programy działają od razu, sprzęt (gear) zakładasz na jednostkę. Płacisz €$ obracając Eddies albo Legendy.',()=>G.p[GME].field.length>0||G.log.some(l=>l.startsWith(G.p[GME].name+' zagrywa'))],
+  ['LAG i koniec tury','Nowa jednostka ma znaczek LAG — w tej turze nie zaatakuje. Zakończ turę przyciskiem „Koniec tury” albo Spacją.',()=>G.act!==GME],
   ['Tura rywala','Bot gra swoją turę. Patrz, co robi — jego ruchy pokazujemy strzałkami i dużymi kartami.',()=>G.act===GME&&!G.busy],
   ['Atak!','Jednostki ze znaczkiem ⚔ mogą atakować. Kliknij ją i wybierz „Atakuj”, a potem cel: pasek gigów rywala (kradniesz gig) albo jego jednostkę.',()=>!!GT.tutAtk],
   ['Legendy','Za 1 €$ (raz na turę) możesz odkryć Legendę — dostajesz jej efekt, a gdy ma GO SOLO, może wejść na pole. Spróbuj „Przywołaj Legendę” na dole.',()=>G.p[GME].legends.some(l=>l.up)],
