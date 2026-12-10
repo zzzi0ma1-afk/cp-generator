@@ -746,7 +746,7 @@ const GCAMP=[['Szczur z Zaułka','Drobny złodziejaszek. Na rozgrzewkę.',1,60],
 function gCampBot(i){const all=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length).sort((a,b)=>a.name.localeCompare(b.name));const weak=all.filter(d=>!/🏆/u.test(d.name)),strong=all.filter(d=>/🏆/u.test(d.name));
   const pool=i<3?(weak.length?weak:all):(strong.length?strong:all);return pool[(i*5+3)%pool.length]}
 function gCampPlay(i,deck){const c=GCAMP[i];gStart(deck,{bot:gCampBot(i),name:'👤 '+c[0],lvl:c[2]});GT.chal=null;GT.camp=i}
-function gCamp(b){const cur=GSV.camp||0,decks=gDecks().filter(d=>!gDeckCheck(d).length);const all=gDecks();
+function gCamp(b){const cur=GSV.camp||0,all=gDecks(),decks=all.filter(d=>!gDeckCheck(d).length);
   b.append(el('h3',{class:'gsec',text:'Kampania — Droga do Afterlife ('+Math.min(cur,GCAMP.length)+'/'+GCAMP.length+')'}));
   const sel=el('select',{class:'gcsel'},...decks.map(d=>{const o=el('option',{value:all.indexOf(d),text:d.name});if(all.indexOf(d)===GV.deck)o.selected=true;return o}));sel.onchange=()=>{GV.deck=+sel.value};
   if(!decks.includes(all[GV.deck])&&decks.length)GV.deck=all.indexOf(decks[0]);
