@@ -707,7 +707,7 @@ const SLEEVES=[{id:'red',n:'Arasaka Red',c:0,bg:'repeating-linear-gradient(45deg
   {id:'glitch',n:'Glitch',c:400,bg:'repeating-linear-gradient(0deg,#1a0020 0 3px,#00141a 3px 6px,#20000a 6px 9px)',b:'#ff00d4'}];
 const gSlv=()=>SLEEVES.find(x=>x.id===GSV.slv)||SLEEVES[0];
 function gSleevesShop(b){b.append(el('h3',{text:'Koszulki (rewers kart)'}));const r=el('div',{class:'gpacks'});GSV.slvs=GSV.slvs||['red'];
-  SLEEVES.forEach(m=>{const own=GSV.slvs.includes(m.id),on=gSlv().id===m.id;r.append(el('div',{class:'gpack gslvp'+(on?' on':'')},el('div',{class:'gslvc',style:'background:'+m.bg+';border-color:'+m.b}),el('b',{text:m.n}),!own&&(k=>k?el('small',{class:'gslvl',text:'albo za darmo na poz. '+k}):null)(Object.keys(GLVR).find(l=>GLVR[l][1]===m.id)),
+  SLEEVES.forEach(m=>{const own=GSV.slvs.includes(m.id),on=gSlv().id===m.id;r.append(el('div',{class:'gpack gslvp'+(on?' on':'')},el('div',{class:'gslvc',style:'background:'+m.bg+';border-color:'+m.b}),el('b',{text:m.n}),own?null:(k=>k?el('small',{class:'gslvl',text:'albo za darmo na poz. '+k}):null)(Object.keys(GLVR).find(l=>GLVR[l][1]===m.id)),
     el('button',{type:'button',class:on?'mini':'primary',text:on?'✓ używana':own?'Użyj':m.c+' ED',onclick:()=>{if(!own){if(GSV.ed<m.c)return gToast('Za mało ED.');GSV.ed-=m.c;GSV.slvs.push(m.id)}GSV.slv=m.id;gsSave();renderGame()}})))});b.append(r)}
 
 // ---------- panel dźwięku ----------
