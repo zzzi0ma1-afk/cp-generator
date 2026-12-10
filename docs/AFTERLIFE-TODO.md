@@ -83,3 +83,4 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - Cache przeglądarki: po edycji JS rób fetch(url,{cache:'reload'}) przed reload (?v=2.39 trzyma stare pliki).
 - [x] (01:55) Emotki gracza 💬 (GEMO, gBotSay(k,force)), tasowanie gShufAnim, Samouczek (GTUT/gTutStart/gTutTick, GSV.tutDone) — przetestowane.
 - [x] Profil gracza w Zadaniach. Regresja gSimBots OK (mirror 49:51, Trudny–Łatwy 79%).
+- [x] Koszulki kart (SLEEVES, GSV.slv/slvs) w Sklepie — przetestowane.
