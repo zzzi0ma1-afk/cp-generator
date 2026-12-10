@@ -128,14 +128,15 @@ window.addEventListener('load',()=>setTimeout(()=>{try{whatsNew()}catch(e){}},90
 (function(){
   let skip=0,depth=0;const isOv=n=>n.nodeType===1&&n.classList.contains('artov');
   const push=()=>{depth++;try{history.pushState({cpov:depth},'')}catch(e){}};
-  const pop=()=>{if(depth<=0)return;depth--;skip++;try{history.back()}catch(e){skip--}};
+  // 2.40: zapamiętaj adres sprzed cofnięcia — gdy w międzyczasie zmieniła się zakładka (np. „Strona główna” z arkusza), history.back() przywracał stary adres i router wracał do poprzedniej zakładki
+  let keep=null;const pop=()=>{if(depth<=0)return;depth--;skip++;keep=location.hash;try{history.back()}catch(e){skip--;keep=null}};
   new MutationObserver(ms=>{if(!MOB_MQ.matches)return;let net=0;
     ms.forEach(m=>{if(m.type==='childList'){m.addedNodes.forEach(n=>{if(isOv(n))net++});m.removedNodes.forEach(n=>{if(isOv(n)&&!n._cpPop)net--})}
       else if(m.attributeName==='class'){const on=document.body.classList.contains('msopen'),was=/(^|\s)msopen(\s|$)/.test(m.oldValue||'');if(on&&!was)net++;else if(!on&&was&&!document.body._cpPop)net--;document.body._cpPop=false}});
     for(;net>0;net--)push();for(;net<0;net++)pop();
   }).observe(document.body,{childList:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
   window.addEventListener('popstate',()=>{
-    if(skip>0){skip--;return}if(depth<=0)return;depth--;
+    if(skip>0){skip--;if(keep&&location.hash!==keep){try{history.replaceState(history.state,'',location.pathname+location.search+keep)}catch(e){}window.__ignoreHash=true}keep=null;return}if(depth<=0)return;depth--;
     const ovs=document.querySelectorAll('body>.artov'),top=ovs[ovs.length-1];
     if(top){top._cpPop=true;document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));if(top.isConnected)top.remove();return}
     if(document.body.classList.contains('msopen')){document.body._cpPop=true;mobSheet(false)}

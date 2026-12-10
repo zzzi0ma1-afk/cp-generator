@@ -24,7 +24,7 @@ function routeSync(){
   try{history.replaceState(history.state,'',location.pathname+location.search+want)}catch(e){location.hash=want}
 }
 window.routeSync=routeSync;
-window.addEventListener('hashchange',()=>{const R=routeParse();if(!R)return;routeBusy=true;
+window.addEventListener('hashchange',()=>{if(window.__ignoreHash){window.__ignoreHash=false;return}const R=routeParse();if(!R)return;routeBusy=true;
   try{const tb=document.querySelector('.tab[data-tab="'+R.tab+'"]');if(tb&&(!OWN_TABS.includes(R.tab)&&!['v2','intro','counter','icons','secret'].includes(R.tab)||IS_OWNER))tb.click();if(R.kt)ktShow(R.kt)}finally{routeBusy=false}});
 // pierwsze wczytanie i narysowanie danych (wcześniej było w 32-data-backup.js; tu mamy pewność, że wszystkie pliki są już załadowane)
 loadD();buildDB();$('dpack').value=D.lastPack||1;showPrev(null);renderD();
