@@ -119,3 +119,4 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - [x] Poświata Arena (garo cX), kradzieże w dzienniku (gtl-s). Limit ~75%.
 - [x] Filtr „Stać mnie” w Kolekcji. Limit 74% (≈02:50 PL). Dalej wg sekcji „Stan (02:45 PL)”.
 - [x] Samouczek w Zasadach, wykonane zadania na ekranie końca (goach.gq).
+- [x] Bilans talii w Talie, beforeunload w trakcie partii. Limit ~81%.
