@@ -53,6 +53,7 @@ const gSellVal=d=>d.t==='L'?20:(d.cost||0)>=6?15:8;
 let GV={scr:'menu'},GEL=null;
 async function renderGame(){
   GEL=$('tab-game');if(!GEL)return;
+  if(typeof gSplash==='function')gSplash();
   if(!GDATA){GEL.textContent='';GEL.append(el('p',{class:'tl',text:'Wczytywanie kart…'}));try{await gLoad();await gLoadPL()}catch(e){GEL.textContent='Nie udało się wczytać danych gry.';return}}
   if(G&&!G.win&&GV.scr==='table')return gRender();
   if(typeof gWinOn==='function')gWinOn(false);if(typeof gMusic==='function')gMusic(false);
