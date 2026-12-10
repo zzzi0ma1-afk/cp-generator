@@ -277,7 +277,7 @@ function gSnd(k){
 function gOnEnd(w){
   if(GT.hot)return gHotEnd(w);
   if(GT.arena&&GSV.arena&&!(w.o<0)){const A=GSV.arena;A[w.o===GME?'w':'l']++;if(A.w>=5||A.l>=3)A.done=1}
-  const won=w.o===0,draw=w.o<0,ed=won?50:10;if(!draw)GSV.stats[won?'w':'l']++;GSV.ed+=ed;if(won)gQuest('win',1);
+  const ed00=GSV.ed;const won=w.o===0,draw=w.o<0,ed=won?50:10;if(!draw)GSV.stats[won?'w':'l']++;GSV.ed+=ed;if(won)gQuest('win',1);
   const st=G.p[GME].stat||{};gQuest('play',st.units||0);gQuest('steal',st.steals||0);
   const xp0=GSV.xp||0,gain=(won?100:40)+(st.steals||0)*10+(st.units||0)*5,lv=x=>Math.floor(x/500)+1;GSV.xp=xp0+gain;const up=lv(GSV.xp)>lv(xp0);if(up)GSV.ed+=100;const today=new Date().toISOString().slice(0,10),daily=won&&GSV.dwin!==today;if(daily){GSV.dwin=today;GSV.ed+=50}const lvG=(G.opt&&G.opt.lvl)||2,rp0=GSV.rp||0,rk0=gRank(rp0);GSV.rp=Math.max(0,rp0+(draw?0:won?[0,10,25,35][lvG]:-[0,5,12,15][lvG]));const rkUp=gRank(GSV.rp).i>rk0.i;const chalWon=won&&GT.chal&&GSV.chal!==today;if(chalWon){GSV.chal=today;GSV.ed+=150}GSV.wstreak=won?(GSV.wstreak||0)+1:0;GSV.wbest=Math.max(GSV.wbest||0,GSV.wstreak);if(GT.deck&&!draw){GSV.dst=GSV.dst||{};const x=GSV.dst[GT.deck.name]=GSV.dst[GT.deck.name]||{w:0,l:0};x[won?'w':'l']++}GSV.hist=[{r:won?'W':draw?'D':'L',d:(GT.deck&&GT.deck.name||'').replace(/^(?:⭐|🏆)\s*/u,'').replace(/ — .*/,''),b:G.p[1-GME].name.replace(/^Bot · /,''),t:G.turn,g:G.p[GME].gigs.length+':'+G.p[1-GME].gigs.length,at:Date.now()}].concat(GSV.hist||[]).slice(0,12);gsSave();gSnd(won?'win':'lose');
   const xpEl=el('div',{class:'goxp'},el('div',{class:'goxpt'},el('b',{text:'Poziom '+lv(GSV.xp)}),el('span',{text:'+'+gain+' XP'+(up?' · AWANS! +100 ED':'')+(daily?' · Pierwsza wygrana dnia +50 ED':'')+(chalWon?' · WYZWANIE DNIA +150 ED':'')+(GSV.wstreak>1?' · Seria '+GSV.wstreak+' 🔥':'')})),(()=>{const bar=el('div',{class:'goxpb'}),f=el('i');f.style.width=(xp0%500)/5+'%';bar.append(f);setTimeout(()=>{f.style.width=(up?100:(GSV.xp%500)/5)+'%'},1300);if(up)setTimeout(()=>{gSnd('win');const L=el('div',{class:'glvup'},el('small',{text:'AWANS'}),el('b',{text:'POZIOM '+lv(GSV.xp)}),el('span',{text:'+100 ED'}));const box=bar.closest('.gobox');if(box){box.append(L);setTimeout(()=>{L.classList.add('out');f.style.transition='none';f.style.width='0%';void f.offsetWidth;f.style.transition='';f.style.width=(GSV.xp%500)/5+'%'},1900);setTimeout(()=>L.remove(),2400)}},2300);return bar})());
@@ -287,7 +287,7 @@ function gOnEnd(w){
       row=(k,v)=>el('div',{class:'gor'},el('span',{text:k}),el('b',{text:v}));
     ov.append(el('div',{class:'gobox'},el('small',{text:'TURA '+G.turn+' · '+w.why}),el('h1',{text:won?'ZWYCIĘSTWO':draw?'REMIS':'PORAŻKA'}),
       el('div',{class:'gostat'},row('Twoje gigi',G.p[GME].gigs.length+'/7'),row('Gigi rywala',G.p[1-GME].gigs.length+'/7'),row('☆ Street Cred',gCred(GME)??0),row('Zagrane jednostki',st.units||0),row('Kradzieże gigów',st.steals||0)),
-      el('div',{class:'goed',text:'+'+ed+' ED'}),xpEl,
+      gCountUp(el('div',{class:'goed',text:'+0 ED'}),GSV.ed-ed00),xpEl,
       gMvp(),
       GT.arena&&GSV.arena?el('div',{class:'gork up'},el('span',{text:'ARENA: '+GSV.arena.w+' wygr. · '+GSV.arena.l+' por.'+(GSV.arena.done?' — koniec! Odbierz nagrodę w zakładce Arena':'')}),el('b',{text:'⚔'})):null,
       el('div',{class:'gork'+(rkUp?' up':'')},el('span',{text:'Ranga: '+gRank(GSV.rp).n+(rkUp?' — AWANS RANGI!':'')}),el('b',{text:(GSV.rp-rp0>=0?'+':'')+(GSV.rp-rp0)+' RP'}),(()=>{const r=gRank(GSV.rp),x=el('div',{class:'goxpb'}),i=el('i');i.style.width=r.pct+'%';x.append(i);return x})()),
@@ -732,3 +732,7 @@ function gMvp(){try{const dk=GT.deck;if(!dk)return null;const mine={};[...dk.leg
   const cnt={};G.log.forEach(l=>{const i=l.indexOf(' kradnie gig');if(i>0){const n=l.slice(0,i);if(mine[n])cnt[n]=(cnt[n]||0)+1}});
   const best=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];if(!best)return null;const d=mine[best[0]];
   return el('div',{class:'gmvp'},el('div',{class:'gmvpc'},gFace(d,true)),el('div',{},el('small',{text:'MVP PARTII'}),el('b',{text:d.name}),el('span',{text:'ukradł '+best[1]+(best[1]===1?' gig':best[1]<5?' gigi':' gigów')})))}catch(e){return null}}
+
+function gCountUp(e,n){const t0=performance.now()+700,dur=Math.min(1600,400+n*3);let last=-1;
+  const f=now=>{if(!e.isConnected&&now>t0+3000)return;const k=Math.max(0,Math.min(1,(now-t0)/dur)),v=Math.round(n*(1-Math.pow(1-k,3)));
+    if(v!==last){e.textContent='+'+v+' ED';if(k>0&&k<1&&Math.floor(v/10)!==Math.floor(last/10))gSnd('pick');last=v}if(k<1)requestAnimationFrame(f);else e.classList.add('done')};requestAnimationFrame(f);return e}
