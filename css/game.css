@@ -526,3 +526,8 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gchal small{display:block;color:#ff8a9c;letter-spacing:.12em;font-size:10px;font-weight:bold}.gchal b{display:block;font-size:14px;margin:2px 0}.gchal span{font-size:12px;color:var(--y)}
 .gchal.done{border-color:#444;background:rgba(255,255,255,.03)}.gchal.done span{color:#7c7}
 @media(max-width:640px){.gchal{flex-direction:column;align-items:stretch}}
+.gobox{position:relative}
+.glvup{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:radial-gradient(circle,rgba(252,238,10,.35),rgba(0,0,0,.88) 65%);z-index:5;animation:glvin .5s cubic-bezier(.2,1.5,.4,1);transition:opacity .45s}
+.glvup small{letter-spacing:.4em;color:#fff;font-weight:bold}.glvup b{font-size:46px;color:var(--y);text-shadow:0 0 24px var(--y),3px 3px 0 var(--red)}.glvup span{color:var(--y);font-weight:bold}
+.glvup.out{opacity:0}
+@keyframes glvin{from{opacity:0;transform:scale(1.6)}}
