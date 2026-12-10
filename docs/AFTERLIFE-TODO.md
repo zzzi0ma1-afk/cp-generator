@@ -63,3 +63,6 @@ Do zrobienia (kolejność wg wpływu):
 - [ ] Ekran „Kolekcja” w grze: ile kart z ilu posiadasz, z filtrami.
 - [ ] Dźwięk/efekt przy awansie poziomu na ekranie końca.
 - [ ] Pełny test regresji + publikacja + shutdown /s /t 300.
+- [x] (po 1:40) Awans z animacją, zakładka Kolekcja, karta bota z ręki, znacznik ⚔.
+## Test silnika (szybki, odporny na ukrytą kartę)
+Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 partii bot-vs-bot w <1 s. Zwykłe setTimeout w ukrytej karcie są dławione → fałszywe „zawieszenia”.
