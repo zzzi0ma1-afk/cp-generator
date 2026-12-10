@@ -114,7 +114,7 @@
 @media(max-width:640px){.cdv .cdbox{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))!important}}
 @media(max-width:640px){.msheet .minst{width:100%;display:flex;align-items:center;gap:10px;justify-content:center;margin:4px 0 10px;border-color:var(--y);color:var(--y)}.msheet .minst[hidden]{display:none}}
 @media(max-width:640px){.tl{font-size:13px}small{font-size:12px}.stb small,.stbadges small{font-size:12px}}
-@media(max-width:640px){#totop{width:34px!important;height:34px!important;right:6px!important;opacity:.6}#totop:active{opacity:1}}
+@media(max-width:640px){#totop{width:34px!important;height:34px!important;right:6px!important}#totop.show{opacity:.6}#totop.show:active{opacity:1}#totop:not(.show){opacity:0}}
 @media(max-width:640px){.mnav button{position:relative}.mnav button.mhit .mic::after{content:'';position:absolute;top:6px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;background:#3ee07a;box-shadow:0 0 0 2px #0a0204}}
 .cdensebtn{display:none}
 @media(max-width:640px){.cdensebtn{display:block;width:100%;margin:8px 0 0}#kt-col.cdense .colgrid:not(.binder){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px 6px!important}#kt-col.cdense .cc-nm{font-size:12px;line-height:1.15}#kt-col.cdense .cc-p{font-size:11px}#kt-col:not(.cdense) .cdensebtn,#kt-col .cdensebtn{}}
