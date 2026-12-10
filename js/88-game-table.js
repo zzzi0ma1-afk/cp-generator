@@ -183,7 +183,7 @@ async function gAnnounce(o,c,what,tgt){
 // ---------- start, mulligan, pętla ----------
 async function gStart(deck,chal){
   GT.deck=deck;GT.chal=chal||null;  document.querySelectorAll('.gov').forEach(x=>x.remove());
-  const pool=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length),bot=chal?chal.bot:pool[Math.floor(Math.random()*pool.length)];
+  const all=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length),lv=GSVlvl(),tier=all.filter(d=>lv===3?/🏆/u.test(d.name):lv===1?!/🏆/u.test(d.name):true),pool=tier.length?tier:all,bot=chal?chal.bot:pool[Math.floor(Math.random()*pool.length)];
   const pname=(()=>{try{return accGet().nick}catch(e){return ''}})()||'Ty';
   gNew({...deck,name:pname},{...bot,name:chal?chal.name:GBOTN[Math.floor(Math.random()*GBOTN.length)]},{lvl:chal?3:GSVlvl()});
   G.p[1].bot=true;GV.scr='table';G.ui={choose:gUiChoose,reaction:gUiReaction,pay:gUiPay,announce:gSafe(gAnnounce),turnStart:gSafe(gTurnBanner),roll:gSafe(gRollAnim),fight:gSafe(gFightAnim),steal:gSafe(gStealAnim),toast:gToast};G.onUpd=gRender;G.onEnd=gOnEnd;G.onLog=()=>{const lg=document.querySelector('#tab-game .gtlog');if(lg){lg.append(el('div',{text:G.log[G.log.length-1]}));lg.scrollTop=lg.scrollHeight}};gQuest('games',1);
@@ -559,7 +559,7 @@ function gAutoFill(dk){if(dk.legends.length<3)return -1;const lim={};dk.legends.
   for(let pass=0;pass<3&&dk.cards.length<40;pass++)for(const d of pool){if(dk.cards.length>=40)break;if((cnt[d.slug]||0)>pass)continue;if((cnt[d.slug]||0)>=3)continue;dk.cards.push(d.slug);cnt[d.slug]=(cnt[d.slug]||0)+1;added++}
   return added}
 
-function gChal(){const pool=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length);if(!pool.length)return null;const t=new Date().toISOString().slice(0,10);let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return{bot:pool[h%pool.length],name:GBOTN[(h>>>3)%GBOTN.length]}}
+function gChal(){const pool=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length&&/🏆/u.test(d.name));if(!pool.length)return null;const t=new Date().toISOString().slice(0,10);let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return{bot:pool[h%pool.length],name:GBOTN[(h>>>3)%GBOTN.length]}}
 
 // ---------- kolekcja ----------
 function gColl(b){
