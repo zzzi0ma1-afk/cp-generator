@@ -725,3 +725,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
   .gobox{padding:18px 14px;max-width:96vw;box-sizing:border-box}.gostat{min-width:0;width:100%;gap:4px 12px;font-size:12px}
   .gobtn{flex-wrap:wrap;justify-content:center}.gobtn button{font-size:13px;padding:8px 12px}
 }
+@media(max-width:640px){#tab-game.gwin .gthand .gs.hc,#tab-game.gwin .gthand .gs.hc:hover{transform:rotate(calc(var(--a)*.5)) translateY(calc(var(--y)*.35))}}
