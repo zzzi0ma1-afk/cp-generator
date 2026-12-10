@@ -595,3 +595,10 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gmvpc{width:58px;flex:none;transform:rotate(-4deg);filter:drop-shadow(0 0 10px rgba(252,238,10,.5))}.gmvpc img,.gmvpc .gkf{width:100%;border-radius:5px;display:block}
 .goed.done{animation:gpop .3s;text-shadow:0 0 14px var(--y)}
 .gdragc{transform:translate(-50%,-60%) rotate(calc(-4deg + var(--dr,0deg))) scale(1.08);transition:transform .08s linear}
+/* klimat: neonowy deszcz w tle stołu */
+#tab-game.gwin::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.18;
+  background-image:repeating-linear-gradient(100deg,transparent 0 46px,rgba(120,200,255,.55) 46px 47px,transparent 47px 140px),repeating-linear-gradient(100deg,transparent 0 83px,rgba(255,0,80,.35) 83px 84px,transparent 84px 210px);
+  background-size:140px 90px,210px 140px;animation:grain .9s linear infinite}
+#tab-game.gwin>*{position:relative;z-index:1}
+@keyframes grain{to{background-position:-30px 90px,-45px 140px}}
+@media (prefers-reduced-motion:reduce){#tab-game.gwin::before{animation:none;opacity:.08}}
