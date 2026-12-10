@@ -108,3 +108,4 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - [x] Postęp osiągnięć (GACHP). Limit ~70%.
 - [x] Weekend ×2 ED (gWknd, .gwknd). Limit ~71%.
 - [x] Osiągnięcie Koszmar (14), klawisze 1–9. Limit ~71%.
+- [x] Talia rywala po partii. Limit ~72%.
