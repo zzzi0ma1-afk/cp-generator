@@ -184,7 +184,7 @@ async function gAnnounce(o,c,what,tgt){
 }
 // ---------- start, mulligan, pętla ----------
 async function gStart(deck,chal){
-  GT.hot=null;GME=0;GT.deck=deck;GT.chal=chal||null;  document.querySelectorAll('.gov').forEach(x=>x.remove());
+  GT.hot=null;GT.arena=null;GME=0;GT.deck=deck;GT.chal=chal||null;  document.querySelectorAll('.gov').forEach(x=>x.remove());
   const all=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length),lv=GSVlvl(),tier=all.filter(d=>lv===3?/🏆/u.test(d.name):lv===1?!/🏆/u.test(d.name):true),pool=tier.length?tier:all,bot=chal?chal.bot:pool[Math.floor(Math.random()*pool.length)];
   const pname=(()=>{try{return accGet().nick}catch(e){return ''}})()||'Ty';
   gNew({...deck,name:pname},{...bot,name:chal?chal.name:GBOTN[Math.floor(Math.random()*GBOTN.length)]},{lvl:chal?3:GSVlvl()});
@@ -275,6 +275,7 @@ function gSnd(k){
 // ---------- ekran końca partii ----------
 function gOnEnd(w){
   if(GT.hot)return gHotEnd(w);
+  if(GT.arena&&GSV.arena&&!(w.o<0)){const A=GSV.arena;A[w.o===GME?'w':'l']++;if(A.w>=5||A.l>=3)A.done=1}
   const won=w.o===0,draw=w.o<0,ed=won?50:10;if(!draw)GSV.stats[won?'w':'l']++;GSV.ed+=ed;if(won)gQuest('win',1);
   const st=G.p[GME].stat||{};gQuest('play',st.units||0);gQuest('steal',st.steals||0);
   const xp0=GSV.xp||0,gain=(won?100:40)+(st.steals||0)*10+(st.units||0)*5,lv=x=>Math.floor(x/500)+1;GSV.xp=xp0+gain;const up=lv(GSV.xp)>lv(xp0);if(up)GSV.ed+=100;const today=new Date().toISOString().slice(0,10),daily=won&&GSV.dwin!==today;if(daily){GSV.dwin=today;GSV.ed+=50}const lvG=(G.opt&&G.opt.lvl)||2,rp0=GSV.rp||0,rk0=gRank(rp0);GSV.rp=Math.max(0,rp0+(draw?0:won?[0,10,25,35][lvG]:-[0,5,12,15][lvG]));const rkUp=gRank(GSV.rp).i>rk0.i;const chalWon=won&&GT.chal&&GSV.chal!==today;if(chalWon){GSV.chal=today;GSV.ed+=150}GSV.wstreak=won?(GSV.wstreak||0)+1:0;GSV.wbest=Math.max(GSV.wbest||0,GSV.wstreak);if(GT.deck&&!draw){GSV.dst=GSV.dst||{};const x=GSV.dst[GT.deck.name]=GSV.dst[GT.deck.name]||{w:0,l:0};x[won?'w':'l']++}GSV.hist=[{r:won?'W':draw?'D':'L',d:(GT.deck&&GT.deck.name||'').replace(/^(?:⭐|🏆)\s*/u,'').replace(/ — .*/,''),b:G.p[1-GME].name.replace(/^Bot · /,''),t:G.turn,g:G.p[GME].gigs.length+':'+G.p[1-GME].gigs.length,at:Date.now()}].concat(GSV.hist||[]).slice(0,12);gsSave();gSnd(won?'win':'lose');
@@ -617,3 +618,33 @@ function gHotPick(e){const decks=gDecks().filter(d=>!gDeckCheck(d).length);const
 // ---------- ranga (RP za partie z botem) ----------
 const GRANKS=[[0,'Ulica'],[100,'Najemnik'],[250,'Solo'],[500,'Edgerunner'],[900,'Legenda Afterlife']];
 function gRank(rp){rp=rp||0;let i=0;for(let k=0;k<GRANKS.length;k++)if(rp>=GRANKS[k][0])i=k;const lo=GRANKS[i][0],nx=GRANKS[i+1];return{i,n:GRANKS[i][1],next:nx?nx[0]:null,pct:nx?Math.round((rp-lo)/(nx[0]-lo)*100):100}}
+
+// ---------- Arena (draft) ----------
+const GAR_COST=100,GAR_PICKS=20;
+function gArRand(list,n){const a=list.slice();gShuf(a);return a.slice(0,n)}
+function gArOpts(){const A=GSV.arena;if(A.opts&&A.opts.length)return A.opts;
+  if(A.legs.length<3){const used=new Set(A.legs.map(s=>GDATA[s].name));A.opts=gArRand(Object.values(GDATA).filter(d=>d.t==='L'&&gPlayable(d)&&!used.has(d.name)),3).map(d=>d.slug)}
+  else{const lim={};A.legs.forEach(x=>{const d=GDATA[x];lim[d.col]=(lim[d.col]||0)+(d.ram||0)});const cnt={};A.cards.forEach(x=>cnt[x]=(cnt[x]||0)+1);
+    A.opts=gArRand(Object.values(GDATA).filter(d=>d.t!=='L'&&gPlayable(d)&&lim[d.col]&&(d.ram||0)<=lim[d.col]&&(cnt[d.slug]||0)<=1),3).map(d=>d.slug)}
+  gsSave();return A.opts}
+function gArPick(slug){const A=GSV.arena;if(A.legs.length<3)A.legs.push(slug);else A.cards.push(slug,slug);A.opts=null;gSnd('pick');gsSave();renderGame()}
+function gArDeck(){const A=GSV.arena;return{name:'⚔ Arena — '+A.legs.map(s=>GDATA[s].name.split(':')[0]).join(' / '),legends:A.legs.slice(),cards:A.cards.slice()}}
+function gArena(b){
+  const A=GSV.arena;b.append(el('h3',{class:'gsec',text:'Arena'}));
+  if(!A){b.append(el('div',{class:'garbox'},el('p',{text:'Zbuduj talię na ślepo: wybierz 3 Legendy, potem '+GAR_PICKS+' razy jedną z trzech kart (każdy wybór = 2 kopie). Graj, aż zdobędziesz 5 wygranych albo zaliczysz 3 porażki.'}),
+    el('p',{class:'tl',text:'Wejście: '+GAR_COST+' ED. Nagroda: 40 ED + 60 ED za każdą wygraną (5 wygranych = 340 ED + 150 ED bonusu).'}),
+    el('button',{type:'button',class:'primary gplay',text:'Wejdź na Arenę ('+GAR_COST+' ED)',onclick:()=>{if(GSV.ed<GAR_COST)return gToast('Za mało ED.');GSV.ed-=GAR_COST;GSV.arena={legs:[],cards:[],w:0,l:0};gsSave();renderGame()}})));return}
+  if(A.done){const r=40+A.w*60+(A.w>=5?150:0);b.append(el('div',{class:'garbox'},el('h2',{text:A.w>=5?'ARENA ZDOBYTA!':'Koniec Areny'}),el('p',{text:'Wynik: '+A.w+' wygranych · '+A.l+' porażek'}),
+    el('button',{type:'button',class:'primary gplay',text:'Odbierz '+r+' ED',onclick:()=>{GSV.ed+=r;GSV.arena=null;gsSave();gToast('+'+r+' ED');renderGame()}})));return}
+  const pips=(n,m,c)=>el('div',{class:'garpips'},...Array.from({length:m},(_,i)=>el('i',{class:i<n?c:''})));
+  const head=el('div',{class:'garhead'},el('div',{},el('small',{text:'WYGRANE'}),pips(A.w,5,'w')),el('div',{},el('small',{text:'PORAŻKI'}),pips(A.l,3,'l')),
+    el('div',{},el('small',{text:'TALIA'}),el('b',{text:A.legs.length+'/3 Legend · '+A.cards.length+'/'+GAR_PICKS*2+' kart'})));b.append(head);
+  if(A.legs.length<3||A.cards.length<GAR_PICKS*2){const o=gArOpts();
+    b.append(el('p',{class:'garq',text:A.legs.length<3?'Wybierz Legendę '+(A.legs.length+1)+'/3':'Wybierz kartę '+(A.cards.length/2+1)+'/'+GAR_PICKS+' (dostajesz 2 kopie)'}),
+      el('div',{class:'garopts'},...o.map(s=>{const d=GDATA[s];return el('div',{class:'garo',onclick:()=>gArPick(s),onmouseenter:()=>gZoom(d),onmouseleave:()=>gZoom(null)},gFace(d,true),el('small',{text:d.name}))})));
+    if(A.legs.length)b.append(el('div',{class:'garlegs'},...A.legs.map(s=>{const w=el('div',{class:'gdkc'});w.append(gFace(GDATA[s]));return w})));return}
+  const dk=gArDeck();
+  b.append(el('div',{class:'garbox'},el('p',{text:'Talia gotowa: '+dk.name.replace('⚔ Arena — ','')}),
+    el('button',{type:'button',class:'primary gplay',text:'▶ Graj mecz Areny ('+(A.w+A.l+1)+')',onclick:()=>{gStart(dk);GT.arena=true}}),
+    el('button',{type:'button',class:'mini',text:'Zrezygnuj (odbierz nagrodę teraz)',onclick:e=>{e.stopPropagation();gBubble(e.currentTarget,[['Tak, zakończ Arenę',()=>{A.done=1;gsSave();renderGame()}],['Anuluj',()=>0]])}})));
+}

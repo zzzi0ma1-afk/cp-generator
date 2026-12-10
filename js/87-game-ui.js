@@ -61,11 +61,11 @@ async function renderGame(){
     el('div',{class:'gwallet'},el('span',{class:'ged',text:GSV.ed+' ED'}),el('label',{class:'gtr'},(()=>{const c=el('input',{type:'checkbox'});c.checked=GSV.tr;c.onchange=()=>{GSV.tr=c.checked;gsSave()};return c})(),' Tłumacz karty (PL)')));
   GEL.append(top);
   if(bonus)GEL.append(el('div',{class:'gbonus',text:'Nagroda za codzienne wejście: +'+bonus.r+' ED (seria: '+bonus.s+' '+(bonus.s===1?'dzień':'dni')+')'}));
-  const tabs=[['menu','Graj'],['decks','Talie'],['coll','Kolekcja'],['shop','Sklep'],['quests','Zadania'],['rules','Zasady']];if(typeof IS_OWNER!=='undefined'&&IS_OWNER)tabs.push(['reports','Zgłoszenia']);
+  const tabs=[['menu','Graj'],['decks','Talie'],['arena','Arena'],['coll','Kolekcja'],['shop','Sklep'],['quests','Zadania'],['rules','Zasady']];if(typeof IS_OWNER!=='undefined'&&IS_OWNER)tabs.push(['reports','Zgłoszenia']);
   const nav=el('div',{class:'gnav'});tabs.forEach(([k,t])=>nav.append(el('button',{type:'button',class:GV.scr===k?'on':'',text:t,onclick:()=>{GV.scr=k;renderGame()}})));
   nav.append(el('button',{type:'button',class:'grep',text:'⚑ Zgłoś',onclick:()=>gReport()}));GEL.append(nav);
   const body=el('div',{class:'gbody'});GEL.append(body);
-  ({menu:gMenu,decks:gDecksView,coll:(typeof gColl==='function'?gColl:gMenu),shop:gShop,quests:gQuests,rules:gRules,reports:gReports}[GV.scr]||gMenu)(body);
+  ({menu:gMenu,decks:gDecksView,coll:(typeof gColl==='function'?gColl:gMenu),arena:(typeof gArena==='function'?gArena:gMenu),shop:gShop,quests:gQuests,rules:gRules,reports:gReports}[GV.scr]||gMenu)(body);
   if(!GSV.welcome)gWelcome();
 }
 function gMenu(b){

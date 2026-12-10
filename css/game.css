@@ -555,3 +555,14 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gcc.leg:not(.miss):hover::after{opacity:1;animation:gholo 1.4s linear infinite}
 @keyframes gholo{from{background-position:100% 0}to{background-position:-50% 0}}
 .gwbest{display:block;margin-top:4px;opacity:.6;font-size:11px}
+.garbox{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px;border:1px solid #333;background:rgba(255,255,255,.03);max-width:640px}
+.garbox h2{margin:0;color:var(--y)}
+.garhead{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:12px}.garhead small{display:block;font-size:10px;letter-spacing:.15em;opacity:.7}.garhead b{color:var(--y)}
+.garpips{display:flex;gap:5px;margin-top:4px}.garpips i{width:18px;height:18px;border:2px solid #555;transform:skewX(-12deg)}.garpips i.w{background:var(--y);border-color:var(--y);box-shadow:0 0 8px var(--y)}.garpips i.l{background:var(--red);border-color:var(--red)}
+.garq{font-weight:bold;letter-spacing:.06em;color:var(--y)}
+.garopts{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0 16px}
+.garo{width:min(200px,28vw);cursor:pointer;display:flex;flex-direction:column;gap:6px;align-items:center;transition:transform .15s;animation:gpop .35s backwards}
+.garo:nth-child(2){animation-delay:.08s}.garo:nth-child(3){animation-delay:.16s}
+.garo:hover{transform:translateY(-8px) scale(1.04)}.garo .gkf,.garo img{width:100%;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.6)}.garo:hover img{box-shadow:0 0 0 3px var(--y),0 0 24px rgba(252,238,10,.5)}
+.garo small{text-align:center;font-size:12px}
+.garlegs{display:flex;gap:8px}.garlegs .gdkc{width:70px;position:static;transform:none}
