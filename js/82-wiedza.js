@@ -27,7 +27,7 @@ function renderWiedza(){
   if(!KW.length||!('IntersectionObserver'in window))return;
   // podświetlanie w spisie tego poradnika, który jest teraz na ekranie
   kwObs=new IntersectionObserver(es=>{
-    es.forEach(en=>{if(en.isIntersecting){Object.values(links).forEach(x=>x.classList.remove('on'));links[en.target.id.slice(3)].classList.add('on')}});
+    es.forEach(en=>{if(en.isIntersecting){Object.values(links).forEach(x=>x.classList.remove('on'));const l=links[en.target.id.slice(3)];l.classList.add('on');if(nav.scrollWidth>nav.clientWidth+4)nav.scrollTo({left:Math.max(0,l.offsetLeft-(nav.clientWidth-l.offsetWidth)/2),behavior:'smooth'})}});
   },{rootMargin:'-15% 0px -70% 0px'});
   main.querySelectorAll('.kwart').forEach(a=>kwObs.observe(a));
   links[KW[0].id].classList.add('on');
