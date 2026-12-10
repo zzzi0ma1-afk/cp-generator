@@ -106,3 +106,4 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - [x] NOWA w Kolekcji (GSV.seen, kropka coll), poziom bota przy nicku (grkb blN). Limit 66%.
 - [x] Dźwięk awansu (gSnd lvl), poziom Koszmar (lvl 4: dodatkowa karta bota, ED 90, RP 50/-20, osiągnięcie hard liczy >=3). Limit ~68%.
 - [x] Postęp osiągnięć (GACHP). Limit ~70%.
+- [x] Weekend ×2 ED (gWknd, .gwknd). Limit ~71%.
