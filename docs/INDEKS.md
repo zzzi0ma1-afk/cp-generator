@@ -94,9 +94,9 @@ CHT:3, chZoomed:4, chBuild:5, chPrice:13, drawChart:14, chSetView:54, chZoom:55,
 _DANE: rewers karty jako SVG (COL_BACK_SVG: yellow = zwykła karta, dark = odwrócony rewers Legend). Od 1.49 przerysowany czysto: bryły z krawędziami w pionie/poziomie/45°, proste linie, napis z wektorowych konturów liter (Rajdhani). Jedna bardzo długa linia — NIE otwieraj tego pliku w całości. Źródłowe pliki: assets/images/rewers-*.svg. Używa ich 34-collection.js (colBackFace) i 51-pack-open.js (backImg)._
 COL_BACK_SVG:2
 
-## js/34-collection.js  (498 linii)
+## js/34-collection.js  (499 linii)
 _KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB — nic tu nie zmienia kolekcji._
-COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colWished:15, colWishToggle:16, colWishT:18, colWishHit:19, colMinPrice:20, colBase:21, colVarName:22, colRarLabel:23, COL_NOSET:25, colSetsOf:26, colRarsOf:35, RORD:42, colEntRar:43, colVariants:49, colVarSets:56, colMinPriceR:63, colOwnOf:64, colSet:65, colNumC:68, colNum:69, colMkt:73, COLC_KEY:80, COLC:81, colcSave:82, colcSrvD:83, colcLoad:84, colParseColors:91, colCI:98, colcBusy:99, colFetchColors:100, colModel:113, colList:125, colTilt:151, colTile:160, colRow:170, BIND_MQ:182, colBinder:184, BIND_PRE:203, bindPre:204, bindAnim:213, bindSnap:214, bindFlip:220, bindRO:270, bindNameH:271, COL_BACK:283, colBackFace:285, colCloudNag:289, COL_LAST:296, colOpen:297, colFB:397, colFilt:398, colUI:432, colBuild:433, colWelcome:448, renderCol:456, colVisible:475, colRefresh:476, ktShow:479, ktVis:487, colTrend:493
+COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colWished:15, colWishToggle:16, colWishT:18, colWishHit:19, colMinPrice:20, colBase:21, colVarName:22, colRarLabel:23, COL_NOSET:25, colSetsOf:26, colRarsOf:35, RORD:42, colEntRar:43, colVariants:49, colVarSets:56, colMinPriceR:63, colOwnOf:64, colSet:65, colNumC:68, colNum:69, colMkt:73, COLC_KEY:80, COLC:81, colcSave:82, colcSrvD:83, colcLoad:84, colParseColors:91, colCI:98, colcBusy:99, colFetchColors:100, colModel:113, colList:125, colTilt:151, colTile:160, colRow:170, BIND_MQ:182, colBinder:184, BIND_PRE:204, bindPre:205, bindAnim:214, bindSnap:215, bindFlip:221, bindRO:271, bindNameH:272, COL_BACK:284, colBackFace:286, colCloudNag:290, COL_LAST:297, colOpen:298, colFB:398, colFilt:399, colUI:433, colBuild:434, colWelcome:449, renderCol:457, colVisible:476, colRefresh:477, ktShow:480, ktVis:488, colTrend:494
 
 ## js/35-stats.js  (168 linii)
 _KONTO → „Statystyki” (od 1.45): podsumowanie kolekcji liczone z D.entries / D.meta (tylko odczyt): wydatki i bilans, paczki (najlepsza / najgorsza),_
@@ -106,9 +106,9 @@ renderStats:3, stBadgeData:66, stBadges:88, stMissing:97, stCopyBtn:114, stDupes
 _KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publiczny, przycisk Zapisz), baner profilu (Statystyki, Kolekcja),_
 ACC_DEF:4, accGet:5, accSummary:11, accOwned:17, accAv:18, accStats:19, accProg:29, accBanner:32, accTabBtn:42, accImg:49, accRender:51, accPublish:83, pubLink:96, pubShare:97, pubCard:100, pubTry:122, renderPublic:123, pubMyCnt:154
 
-## js/37-mobile.js  (179 linii)
+## js/37-mobile.js  (180 linii)
 _1.50: wersja na telefon — dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy._
-MOB_MQ:4, MOB_IC:5, MOB_TABS:12, MOB_TOOLS:13, mobTab:14, mobCur:15, mobSync:16, mobWishHits:29, mobSheet:30, mobBuild:31, MOB_KT:58, mobSwipe:59, mobFilt:69, mobDense:81, mobFilters:87, mobInit:91, WN_VER:107, whatsNew:115, MOB_BIP:146, mobStandalone:147, mobIOS:148, mobCanInstall:149, mobInstall:152, qxAdd:162, QX_SEL:166, qxScan:167
+MOB_MQ:4, MOB_IC:5, MOB_TABS:12, MOB_TOOLS:13, mobTab:14, mobCur:15, mobSync:16, mobWishHits:29, mobSheet:30, mobBuild:31, MOB_KT:58, mobSwipe:59, mobFilt:69, mobDense:81, mobFilters:87, mobInit:91, WN_VER:107, whatsNew:115, MOB_BIP:147, mobStandalone:148, mobIOS:149, mobCanInstall:150, mobInstall:153, qxAdd:163, QX_SEL:167, qxScan:168
 
 ## js/40-scanner.js  (117 linii)
 _SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki._
@@ -138,9 +138,9 @@ cancel:3, sleep:4, setMsg:5, setProg:6, busy:7, download:8, scaled:9, endT:10, e
 _CHMURA Firebase: logowanie (Google/e-mail), synchronizacja kart/paczek/ustawień/okładek (cloudApply/cloudPush), okno ☁ Chmura._
 CK:3, FB_DEFAULT:4, fbErr:5, loadScript:6, fbLoad:7, parseCfg:8, ser:13, eDoc:14, cmsg:15, cloudBtnLbl:17, cloudDirty:18, localSave:19, cloudStop:20, cloudStart:21, cloudListen:26, cloudApply:32, cloudPush:57, cloudBoot:74, CLI:77, clIco:86, openCloud:88
 
-## js/71-backup-all.js  (39 linii)
+## js/71-backup-all.js  (44 linii)
 _„Eksport wszystkiego” i „Import wszystkiego” (JSON ze wszystkimi danymi i ustawieniami)._
-BK_KEYS:3
+BK_KEYS:3, imAllFile:15
 
 ## js/72-settings.js  (29 linii)
 _Zapamiętywanie ustawień pól formularzy w przeglądarce (SETT) i przycisk „Przywróć domyślne”._
@@ -186,9 +186,9 @@ buff:4, discardR:5, discardMe:6, trashTop:7, toHandFrom:8, searchTop:9, defR:10,
 _AFTERLIFE — interfejs: lobby (graj z botem / ze znajomym / ranking), talie, sklep (ED), nagrody dzienne i zadania, stół do gry, tłumaczenie kart._
 GS_KEY:2, GSV:3, gsSave:5, today:6, GPL:7, gLoadPL:8, COLN:10, gText:11, gFmt:12, gTextEl:13, gStarter:15, gDeckCheck:25, gDecks:34, QUESTS:36, gDaily:37, gQuest:42, PACKS:44, gOpenPack:45, gSellVal:51, GV:53, renderGame:54, gMenu:74, gQuests:84, gShop:90, gPackShow:104, gRules:109, gDecksView:120, gDeckEdit:128, gArt:147, gCardEl:148, gPowSafe:156, gEndResolve:158, GSVlvl:159, gLoop:160, gOnEnd:169, gUiReaction:175, gWelcome:190, gReport:200, gReports:225
 
-## js/88-game-table.js  (838 linii)
+## js/88-game-table.js  (839 linii)
 _AFTERLIFE 2.38 — stół jak prawdziwa mata (fixer z lewej, pole, Legendy + Eddies pod polem, talia/trash z prawej, paski gigów przy krawędzi),_
-GME:1, GT:5, MATS:6, gMat:11, GIMG:13, gImgUrl:14, gFace:20, gTrOver:27, gK:31, gZoom:48, gRender:55, gMatEl:74, gMidEl:101, gFan:111, gBubble:121, gHandMenu:128, gUnitMenu:132, gPreview:139, gPileShow:146, gToast:147, gOnBoard:149, gUiChoose:150, gPick:159, gBanner:160, gAutoPay:168, gUiPay:169, gPayToggle:174, gPayDone:175, gAnnounce:177, gStart:186, gMulligan:195, gAct:207, gPickTarget:208, gWinOn:211, gSleep:214, gFlipFirst:215, gFlipLast:216, gTurnBanner:231, gRollAnim:238, gFightAnim:244, gStealAnim:250, gSafe:257, gHint:260, GAC:268, gSnd:269, gOnEnd:278, gDragStart:311, gFloatAt:334, GMX:339, gArrow:341, gTip:358, gTips:363, gById:374, GLP:376, gMenu:380, gConfetti:407, gLoop:409, gVsIntro:420, gDecksView:429, gDeckEdit:444, gPackShow:478, gQuests:490, gRules:503, gAtkShow:519, GBOTN:530, GKWH:532, gKwHelp:533, GMUS:536, gMusic:537, gHelp:548, GACH:554, gAchCheck:569, gAchView:570, GACHP:572, GSAY:575, gBotSay:577, gShake:585, gAutoFill:587, gChal:594, gColl:597, gSimBots:613, gPassScreen:620, gHotTurn:623, gStartHot:624, gHotEnd:633, gHotPick:640, GRANKS:646, gRank:647, GAR_COST:650, gArRand:651, gArOpts:652, gArPick:657, gArDeck:658, gArena:659, gArPlay:681, GEMO:685, GEMOR:686, gEmote:687, gShufAnim:692, GTUT:695, gTutStart:704, gTutTick:706, SLEEVES:716, gSlv:721, gSleevesShop:722, gVol:727, gSndPanel:728, gRecap:739, gMvp:748, gCountUp:753, GCAMP:758, gCampBot:761, GCAMPT:763, gCampPlay:764, gCamp:765, gAutoEnd:779, gCraftCost:782, gGigChart:785, gSplash:792, gSuggest:798, GLVR:814, gLvReward:815, gLvNext:816, gCombo:823, gWknd:826, gCotd:832
+GME:1, GT:5, MATS:6, gMat:11, GIMG:13, gImgUrl:14, gFace:20, gTrOver:27, gK:31, gZoom:48, gRender:55, gMatEl:74, gMidEl:101, gFan:111, gBubble:121, gHandMenu:128, gUnitMenu:132, gPreview:139, gPileShow:146, gToast:147, gOnBoard:149, gUiChoose:150, gPick:159, gBanner:160, gAutoPay:168, gUiPay:169, gPayToggle:174, gPayDone:175, gAnnounce:177, gStart:186, gMulligan:195, gAct:207, gPickTarget:208, gWinOn:211, gSleep:214, gFlipFirst:215, gFlipLast:216, gTurnBanner:231, gRollAnim:238, gFightAnim:244, gStealAnim:250, gSafe:257, gHint:260, GAC:268, gSnd:269, gOnEnd:278, gDragStart:311, gFloatAt:334, GMX:339, gArrow:341, gTip:358, gTips:363, gById:374, GLP:376, gMenu:380, gConfetti:407, gLoop:409, gVsIntro:420, gDecksView:429, gDeckEdit:444, gPackShow:478, gQuests:490, gRules:503, gAtkShow:519, GBOTN:530, GKWH:532, gKwHelp:533, GMUS:536, gMusic:537, gHelp:548, GACH:554, gAchCheck:569, gAchView:570, GACHP:572, GSAY:575, gBotSay:577, gShake:585, gAutoFill:587, gChal:594, gColl:597, gSimBots:613, gPassScreen:620, gHotTurn:623, gStartHot:624, gHotEnd:633, gHotPick:640, GRANKS:646, gRank:647, GAR_COST:650, gArRand:651, gArOpts:652, gArPick:657, gArDeck:658, gArena:659, gArPlay:681, GEMO:685, GEMOR:686, gEmote:687, gShufAnim:692, GTUT:695, gTutStart:704, gTutTick:706, SLEEVES:716, gSlv:721, gSleevesShop:722, gVol:727, gSndPanel:728, gRecap:739, gMvp:748, gCountUp:753, GCAMP:758, gCampBot:761, GCAMPT:763, gCampPlay:764, gCamp:765, gAutoEnd:779, gCraftCost:782, gGigChart:785, gSplash:792, gSuggest:798, GLVR:814, gLvReward:815, gLvNext:816, gCombo:823, gWknd:826, gCotd:832, gApp:838
 
 ## js/99-main.js  (45 linii)
 _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli, cloudBoot(), window.__ready. Ładowany ostatni._
