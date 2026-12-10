@@ -744,7 +744,7 @@ const GCAMP=[['Szczur z Zaułka','Drobny złodziejaszek. Na rozgrzewkę.',1,60],
   ['Pani Fixerka','Zna każdego i każdemu coś wisi.',2,120],['Widmo z Sieci','Netrunner, którego nikt nie widział.',2,150],['Psychol z Pustkowi','Więcej chromu niż człowieka.',3,180],
   ['Korpo-Egzekutor','Garnitur, uśmiech i karabin.',3,220],['Król Afterlife','Ostatni stolik w klubie. Wygraj i zostań legendą.',3,500]];
 function gCampBot(i){const all=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length).sort((a,b)=>a.name.localeCompare(b.name));const weak=all.filter(d=>!/🏆/u.test(d.name)),strong=all.filter(d=>/🏆/u.test(d.name));
-  const pool=i<3?(weak.length?weak:all):(strong.length?strong:all);return pool[(i*5+3)%pool.length]}
+  const pool=i<3?(weak.length?weak:all):(strong.length?strong:all);return pool[(i<3?i:i-3)%pool.length]}
 function gCampPlay(i,deck){const c=GCAMP[i];gStart(deck,{bot:gCampBot(i),name:'👤 '+c[0],lvl:c[2]});GT.chal=null;GT.camp=i}
 function gCamp(b){const cur=GSV.camp||0,all=gDecks(),decks=all.filter(d=>!gDeckCheck(d).length);
   b.append(el('h3',{class:'gsec',text:'Kampania — Droga do Afterlife ('+Math.min(cur,GCAMP.length)+'/'+GCAMP.length+')'}));
