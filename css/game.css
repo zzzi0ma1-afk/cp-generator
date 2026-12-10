@@ -614,3 +614,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gcinfo{flex:1;min-width:0}.gcinfo b{display:block}.gcinfo small{display:block;opacity:.7;font-size:12px}.gcinfo span{font-size:11px;color:var(--y)}
 .gcn.cur{background:linear-gradient(90deg,rgba(252,238,10,.08),transparent)}
 .gcwin{color:var(--y);font-weight:bold}
+.gcampc{border-color:#2aa8ff}.gcampc small{color:#2aa8ff}
