@@ -85,3 +85,4 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - [x] Profil gracza w Zadaniach. Regresja gSimBots OK (mirror 49:51, Trudny–Łatwy 79%).
 - [x] Koszulki kart (SLEEVES, GSV.slv/slvs) w Sklepie — przetestowane.
 - [x] Panel dźwięku (gSndPanel, GSV.vol), podsumowanie tury rywala (gRecap) — pełna partia OK.
+- [x] MVP partii (gMvp), licznik ED (gCountUp), przechył przeciąganej karty, neonowy deszcz (#tab-game.gwin::before). Limit 37%.
