@@ -701,3 +701,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .garo .gkf,.garo img{box-shadow:0 6px 18px rgba(0,0,0,.6),0 0 0 2px color-mix(in srgb,var(--gc) 45%,transparent)}
 .garo:hover img,.garo:hover .gkf{box-shadow:0 0 0 3px var(--gc),0 0 26px var(--gc)}
 .gtlog .gtl-s{color:#ffcf3a;font-weight:bold}.gtlog .gtl-s::before{content:'🎲 '}
+.goach.gq .goa{border-color:#2aa8ff}
