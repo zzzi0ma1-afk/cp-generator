@@ -102,3 +102,4 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - [x] QA hot-seat z nowościami OK (11 tur, bez nagród, GME=0). Neutralne formy: „Gotowe ▶”, boss „ty w pojedynkę”. Limit 64% (≈02:40 PL).
 ## Stan (02:40 PL)
 - Wszystko w lokalnych commitach, NIE wypchnięte. Do 95%: dalsze drobne dopracowania Afterlife; potem pełna partia testowa (normalna, gwin), python tools/make_index.py, commit, git push origin main, `shutdown /s /t 300`, wrap_up + podsumowanie PL.
+- [x] Łup po wygranej (gloot) — przetestowany na kampanii.
