@@ -174,7 +174,10 @@ function gPayDone(){const m=GT.mode;GT.mode=null;m.res(m.chosen)}
 async function gAnnounce(o,c,what,tgt){
   if(G.fast)return;gRender();if(tgt!==undefined)return gAtkShow(o,c,what,tgt);gSnd('play');
   const ov=el('div',{class:'gann'+(o?' bot':'')},el('div',{class:'gzc'},gFace(c.d,true)),el('div',{class:'gannt',text:G.p[o].name+' '+what}));
-  document.body.append(ov);await gSleep(o?1500:550);ov.classList.add('out');setTimeout(()=>ov.remove(),300);
+  document.body.append(ov);
+  if(o){const h=GEL.querySelector('.gophand'),z=ov.querySelector('.gzc');if(h&&z){const hr=h.getBoundingClientRect(),zr=z.getBoundingClientRect();
+    z.animate([{transform:`translate(${hr.left+hr.width/2-zr.left-zr.width/2}px,${hr.top+hr.height/2-zr.top-zr.height/2}px) scale(.25) rotateY(180deg)`},{transform:'translate(0,0) scale(1.05) rotateY(0)',offset:.8},{transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.9,.3,1)'})}}
+  await gSleep(o?1500:550);ov.classList.add('out');setTimeout(()=>ov.remove(),300);
 }
 // ---------- start, mulligan, pętla ----------
 async function gStart(deck,chal){
