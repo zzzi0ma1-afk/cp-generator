@@ -63,7 +63,8 @@ async function renderGame(){
   GEL.append(top);
   if(bonus)GEL.append(el('div',{class:'gbonus',text:'Nagroda za codzienne wejście: +'+bonus.r+' ED (seria: '+bonus.s+' '+(bonus.s===1?'dzień':'dni')+')'}));
   const tabs=[['menu','Graj'],['camp','Kampania'],['decks','Talie'],['arena','Arena'],['coll','Kolekcja'],['shop','Sklep'],['quests','Zadania'],['rules','Zasady']];if(typeof IS_OWNER!=='undefined'&&IS_OWNER)tabs.push(['reports','Zgłoszenia']);
-  const nav=el('div',{class:'gnav'});tabs.forEach(([k,t])=>nav.append(el('button',{type:'button',class:GV.scr===k?'on':'',text:t,onclick:()=>{GV.scr=k;renderGame()}})));
+  const nav=el('div',{class:'gnav'});const ICO={menu:'▶',camp:'🗺',decks:'🂠',arena:'⚔',coll:'📚',shop:'🛒',quests:'🏅',rules:'📖',reports:'⚑'},DOT={quests:(GSV.q||[]).some(q=>q.p>=q.n&&!q.c),arena:!!(GSV.arena&&GSV.arena.done)};
+  tabs.forEach(([k,t])=>nav.append(el('button',{type:'button',class:(GV.scr===k?'on':'')+(DOT[k]?' gdot':''),'data-i':ICO[k]||'',text:t,onclick:()=>{GV.scr=k;renderGame()}})));
   nav.append(el('button',{type:'button',class:'grep',text:'⚑ Zgłoś',onclick:()=>gReport()}));GEL.append(nav);
   const body=el('div',{class:'gbody'});GEL.append(body);
   ({menu:gMenu,decks:gDecksView,coll:(typeof gColl==='function'?gColl:gMenu),arena:(typeof gArena==='function'?gArena:gMenu),camp:(typeof gCamp==='function'?gCamp:gMenu),shop:gShop,quests:gQuests,rules:gRules,reports:gReports}[GV.scr]||gMenu)(body);

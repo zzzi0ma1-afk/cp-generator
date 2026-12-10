@@ -658,3 +658,11 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gslvl{display:block;font-size:10px;opacity:.65;margin:2px 0 4px}
 .gwinb{margin:0 8px;border-color:var(--y);color:var(--y)}
 #tab-game.gwin:not(.on){display:none}
+/* menu gry: zakładki jak przyciski gry */
+.gnav button::before{content:attr(data-i);margin-right:6px;opacity:.85}
+.gnav button{position:relative}
+.gnav button.gdot::after{content:'';position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#ff003c;box-shadow:0 0 8px #ff003c;animation:gpulse 1.4s infinite}
+#tab-game.gwin .gnav{border:none;gap:6px;padding-bottom:4px}
+#tab-game.gwin .gnav button{clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);background:rgba(255,255,255,.04)!important;padding:9px 18px!important;letter-spacing:.06em;text-transform:uppercase;font-size:12px;font-weight:bold;transition:background .15s,color .15s}
+#tab-game.gwin .gnav button:hover{background:rgba(252,238,10,.12)!important;opacity:1}
+#tab-game.gwin .gnav button.on{background:var(--y)!important;color:#000;box-shadow:0 0 18px rgba(252,238,10,.35)}
