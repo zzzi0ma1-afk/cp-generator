@@ -824,3 +824,4 @@ function gCombo(n){const t=['','','PODWÓJNA KRADZIEŻ!','POTRÓJNA KRADZIEŻ!',
 const gWknd=()=>{const d=new Date().getDay();return d===0||d===6};
 document.addEventListener('keydown',e=>{if(!/^[1-9]$/.test(e.key)||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||''))return;if(!G||G.win||GV.scr!=='table'||!GEL)return;
   const c=GEL.querySelectorAll('.gthand .gs')[+e.key-1];if(c){e.preventDefault();c.click();c.classList.add('ghintx');setTimeout(()=>c.classList.remove('ghintx'),900)}});
+addEventListener('beforeunload',e=>{if(typeof G!=='undefined'&&G&&!G.win&&GV.scr==='table'&&G.turn>1){e.preventDefault();e.returnValue=''}});
