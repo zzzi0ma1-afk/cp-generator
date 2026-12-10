@@ -81,3 +81,4 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - Wszystko w lokalnych commitach, NIE wypchnięte. Kontynuować Afterlife do 95% 5h limitu, potem: test (pełna partia), python tools/make_index.py, commit, git push origin main, shutdown /s /t 300, wrap_up + podsumowanie PL.
 - Pomysły dalej: samouczek (prowadzona pierwsza partia), statystyki gracza, dźwięk głośność, animacja tasowania talii na starcie, emotki gracza (dymki do bota).
 - Cache przeglądarki: po edycji JS rób fetch(url,{cache:'reload'}) przed reload (?v=2.39 trzyma stare pliki).
+- [x] (01:55) Emotki gracza 💬 (GEMO, gBotSay(k,force)), tasowanie gShufAnim, Samouczek (GTUT/gTutStart/gTutTick, GSV.tutDone) — przetestowane.
