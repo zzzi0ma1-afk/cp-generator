@@ -56,6 +56,7 @@ async function renderGame(){
   if(typeof gSplash==='function')gSplash();
   if(!GDATA){GEL.textContent='';GEL.append(el('p',{class:'tl',text:'Wczytywanie kart…'}));try{await gLoad();await gLoadPL()}catch(e){GEL.textContent='Nie udało się wczytać danych gry.';return}}
   if(G&&!G.win&&GV.scr==='table')return gRender();
+  GEL.classList.remove('gperil','gnear');
   if(typeof gWinOn==='function')gWinOn(GSV.fullwin!==0);if(typeof gMusic==='function')gMusic(false);
   const bonus=gDaily();GEL.textContent='';
   const top=el('div',{class:'ghead'},el('div',{class:'glogo'},el('b',{text:'AFTERLIFE'}),el('span',{text:'Cyberpunk TCG — graj online'})),

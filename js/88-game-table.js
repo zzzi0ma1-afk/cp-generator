@@ -69,7 +69,7 @@ function gRender(){
     GT.mode?null:el('span',{class:'gtinfo'+(my&&!gHint().n?' done':''),text:G.win?'':G.act===GME?gHint().t:'Rywal wykonuje ruch…'}),
     (()=>{const x=el('button',{type:'button',class:'primary gend'+(my&&!gHint().n?' glow':''),text:G.win?'Koniec gry':G.act===GME?'Koniec tury ▶':GT.hot?'Tura rywala…':'Tura bota…',onclick:ev=>{const m=G.p[GME].field.find(u=>u.flags.must&&gCanAttack(u));if(m)return gToast(gName(m)+' musi zaatakować w tej turze.');const fin=()=>{if(gEndResolve){const r=gEndResolve;gEndResolve=null;r()}};const ra=G.p[GME].field.filter(u=>gCanAttack(u)&&gPow(u,{att:1})>0).length;if(ra&&GT.endAsk!==G.turn){GT.endAsk=G.turn;ev.stopPropagation();return gBubble(ev.currentTarget,[[ra+(ra>1?' jednostki mogą':' jednostka może')+' jeszcze atakować',()=>0,1],['Zakończ mimo to',fin],['Wracam do gry',()=>0]])}fin()}});x.disabled=!my;return x})());
   GEL.append(head,el('div',{class:'gtwrap'},log,el('div',{class:'gtmain'},board,bar,hand)));
-  const lg=GEL.querySelector('.gtlog');lg.scrollTop=lg.scrollHeight;GEL.scrollTop=sx;gFlipLast(flip);gArrow();setTimeout(gTips,400);if(GT.tut)gTutTick();gAutoEnd();
+  const lg=GEL.querySelector('.gtlog');lg.scrollTop=lg.scrollHeight;GEL.scrollTop=sx;gFlipLast(flip);gArrow();setTimeout(gTips,400);if(GT.tut)gTutTick();gAutoEnd();GEL.classList.toggle('gperil',!G.win&&G.p[1-GME].gigs.length>=6);GEL.classList.toggle('gnear',!G.win&&G.p[GME].gigs.length>=6);
 }
 function gMatEl(o){
   const p=G.p[o],mine=o===GME,my=mine&&G.act===GME&&!G.win&&!G.busy&&!GT.mode;
