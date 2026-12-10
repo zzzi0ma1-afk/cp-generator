@@ -645,3 +645,6 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 @media (prefers-reduced-motion:reduce){.gspl2::before,.gspl2::after{animation:none}}
 .grkb{font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:1px 6px;margin-right:6px;border:1px solid #777;color:#bbb;vertical-align:middle}
 .grkb.r1{border-color:#2aa8ff;color:#2aa8ff}.grkb.r2{border-color:#3ddc6a;color:#3ddc6a}.grkb.r3{border-color:#fcee0a;color:#fcee0a}.grkb.r4{border-color:#ff003c;color:#ff003c;box-shadow:0 0 8px rgba(255,0,60,.5)}
+.ghintx{outline:3px solid #00f0ff!important;outline-offset:3px;box-shadow:0 0 22px rgba(0,240,255,.7)!important;animation:ghintp .6s ease-in-out 4!important;z-index:5}
+.ghintx.tgt{outline-color:#ff003c!important;box-shadow:0 0 22px rgba(255,0,60,.7)!important}
+@keyframes ghintp{50%{outline-offset:7px}}
