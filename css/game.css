@@ -602,3 +602,15 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 #tab-game.gwin>*{position:relative;z-index:1}
 @keyframes grain{to{background-position:-30px 90px,-45px 140px}}
 @media (prefers-reduced-motion:reduce){#tab-game.gwin::before{animation:none;opacity:.08}}
+/* kampania */
+.gcdeck{display:flex;gap:10px;align-items:center;margin-bottom:14px}.gcdeck small{font-size:10px;letter-spacing:.15em;opacity:.7}.gcsel{background:#0b0d10;color:inherit;border:1px solid #444;padding:6px;max-width:100%}
+.gcpath{position:relative;display:flex;flex-direction:column-reverse;gap:14px;max-width:640px;padding:6px 0}
+.gcpath::before{content:'';position:absolute;left:23px;top:20px;bottom:20px;width:3px;background:linear-gradient(#fcee0a,#ff003c)}
+.gcn{position:relative;display:flex;align-items:center;gap:12px;padding:8px 12px 8px 0;animation:gpop .35s backwards}
+.gcdot{flex:none;width:48px;height:48px;display:grid;place-items:center;font-weight:bold;font-size:18px;background:#0b0d10;border:3px solid #555;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);z-index:1}
+.gcn.done .gcdot{border-color:var(--y);color:#000;background:var(--y)}
+.gcn.cur .gcdot{border-color:var(--y);color:var(--y);animation:gpulse 1.4s ease-in-out infinite}
+.gcn.lock{opacity:.45}.gcn.boss .gcdot{width:58px;height:58px;margin-left:-5px;border-color:#ff003c;color:#ff003c;font-size:24px}
+.gcinfo{flex:1;min-width:0}.gcinfo b{display:block}.gcinfo small{display:block;opacity:.7;font-size:12px}.gcinfo span{font-size:11px;color:var(--y)}
+.gcn.cur{background:linear-gradient(90deg,rgba(252,238,10,.08),transparent)}
+.gcwin{color:var(--y);font-weight:bold}

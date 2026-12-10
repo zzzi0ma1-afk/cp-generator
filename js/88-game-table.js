@@ -184,7 +184,7 @@ async function gAnnounce(o,c,what,tgt){
 }
 // ---------- start, mulligan, pętla ----------
 async function gStart(deck,chal){
-  GT.hot=null;GT.arena=null;GT.tut=null;GME=0;GT.deck=deck;GT.chal=chal||null;  document.querySelectorAll('.gov').forEach(x=>x.remove());
+  GT.hot=null;GT.arena=null;GT.tut=null;GT.camp=null;GME=0;GT.deck=deck;GT.chal=chal||null;  document.querySelectorAll('.gov').forEach(x=>x.remove());
   const all=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length),lv=GSVlvl(),tier=all.filter(d=>lv===3?/🏆/u.test(d.name):lv===1?!/🏆/u.test(d.name):true),pool=tier.length?tier:all,bot=chal?chal.bot:pool[Math.floor(Math.random()*pool.length)];
   const pname=(()=>{try{return accGet().nick}catch(e){return ''}})()||'Ty';
   gNew({...deck,name:pname},{...bot,name:chal?chal.name:GBOTN[Math.floor(Math.random()*GBOTN.length)]},{lvl:chal?(chal.lvl||3):GSVlvl()});
@@ -278,6 +278,7 @@ function gOnEnd(w){
   if(GT.hot)return gHotEnd(w);
   if(GT.arena&&GSV.arena&&!(w.o<0)){const A=GSV.arena;A[w.o===GME?'w':'l']++;if(A.w>=5||A.l>=3)A.done=1}
   const ed00=GSV.ed;const won=w.o===0,draw=w.o<0,ed=won?50:10;if(!draw)GSV.stats[won?'w':'l']++;GSV.ed+=ed;if(won)gQuest('win',1);
+  let campNew=0;if(GT.camp!=null&&won&&GT.camp===(GSV.camp||0)){campNew=GCAMP[GT.camp][3];GSV.camp=GT.camp+1;GSV.ed+=campNew}
   const st=G.p[GME].stat||{};gQuest('play',st.units||0);gQuest('steal',st.steals||0);
   const xp0=GSV.xp||0,gain=(won?100:40)+(st.steals||0)*10+(st.units||0)*5,lv=x=>Math.floor(x/500)+1;GSV.xp=xp0+gain;const up=lv(GSV.xp)>lv(xp0);if(up)GSV.ed+=100;const today=new Date().toISOString().slice(0,10),daily=won&&GSV.dwin!==today;if(daily){GSV.dwin=today;GSV.ed+=50}const lvG=(G.opt&&G.opt.lvl)||2,rp0=GSV.rp||0,rk0=gRank(rp0);GSV.rp=Math.max(0,rp0+(draw?0:won?[0,10,25,35][lvG]:-[0,5,12,15][lvG]));const rkUp=gRank(GSV.rp).i>rk0.i;const chalWon=won&&GT.chal&&GSV.chal!==today;if(chalWon){GSV.chal=today;GSV.ed+=150}GSV.wstreak=won?(GSV.wstreak||0)+1:0;GSV.wbest=Math.max(GSV.wbest||0,GSV.wstreak);if(GT.deck&&!draw){GSV.dst=GSV.dst||{};const x=GSV.dst[GT.deck.name]=GSV.dst[GT.deck.name]||{w:0,l:0};x[won?'w':'l']++}GSV.hist=[{r:won?'W':draw?'D':'L',d:(GT.deck&&GT.deck.name||'').replace(/^(?:⭐|🏆)\s*/u,'').replace(/ — .*/,''),b:G.p[1-GME].name.replace(/^Bot · /,''),t:G.turn,g:G.p[GME].gigs.length+':'+G.p[1-GME].gigs.length,at:Date.now()}].concat(GSV.hist||[]).slice(0,12);gsSave();gSnd(won?'win':'lose');
   const xpEl=el('div',{class:'goxp'},el('div',{class:'goxpt'},el('b',{text:'Poziom '+lv(GSV.xp)}),el('span',{text:'+'+gain+' XP'+(up?' · AWANS! +100 ED':'')+(daily?' · Pierwsza wygrana dnia +50 ED':'')+(chalWon?' · WYZWANIE DNIA +150 ED':'')+(GSV.wstreak>1?' · Seria '+GSV.wstreak+' 🔥':'')})),(()=>{const bar=el('div',{class:'goxpb'}),f=el('i');f.style.width=(xp0%500)/5+'%';bar.append(f);setTimeout(()=>{f.style.width=(up?100:(GSV.xp%500)/5)+'%'},1300);if(up)setTimeout(()=>{gSnd('win');const L=el('div',{class:'glvup'},el('small',{text:'AWANS'}),el('b',{text:'POZIOM '+lv(GSV.xp)}),el('span',{text:'+100 ED'}));const box=bar.closest('.gobox');if(box){box.append(L);setTimeout(()=>{L.classList.add('out');f.style.transition='none';f.style.width='0%';void f.offsetWidth;f.style.transition='';f.style.width=(GSV.xp%500)/5+'%'},1900);setTimeout(()=>L.remove(),2400)}},2300);return bar})());
@@ -289,10 +290,11 @@ function gOnEnd(w){
       el('div',{class:'gostat'},row('Twoje gigi',G.p[GME].gigs.length+'/7'),row('Gigi rywala',G.p[1-GME].gigs.length+'/7'),row('☆ Street Cred',gCred(GME)??0),row('Zagrane jednostki',st.units||0),row('Kradzieże gigów',st.steals||0)),
       gCountUp(el('div',{class:'goed',text:'+0 ED'}),GSV.ed-ed00),xpEl,
       gMvp(),
+      GT.camp!=null?el('div',{class:'gork'+(campNew?' up':'')},el('span',{text:'KAMPANIA: '+GCAMP[GT.camp][0]+(campNew?(GT.camp===GCAMP.length-1?' — KAMPANIA UKOŃCZONA!':' — etap zaliczony!'):won?'':' — spróbuj jeszcze raz')}),el('b',{text:campNew?'+'+campNew+' ED':'🗺'})):null,
       GT.arena&&GSV.arena?el('div',{class:'gork up'},el('span',{text:'ARENA: '+GSV.arena.w+' wygr. · '+GSV.arena.l+' por.'+(GSV.arena.done?' — koniec! Odbierz nagrodę w zakładce Arena':'')}),el('b',{text:'⚔'})):null,
       el('div',{class:'gork'+(rkUp?' up':'')},el('span',{text:'Ranga: '+gRank(GSV.rp).n+(rkUp?' — AWANS RANGI!':'')}),el('b',{text:(GSV.rp-rp0>=0?'+':'')+(GSV.rp-rp0)+' RP'}),(()=>{const r=gRank(GSV.rp),x=el('div',{class:'goxpb'}),i=el('i');i.style.width=r.pct+'%';x.append(i);return x})()),
       ach.length?el('div',{class:'goach'},...ach.map(a=>el('div',{class:'goa'},el('b',{text:'🏅 '+a.n}),el('span',{text:'+'+a.r+' ED'})))):null,
-      el('div',{class:'gobtn'},GT.arena?el('button',{type:'button',class:'primary',text:GSV.arena&&!GSV.arena.done?'⚔ Następny mecz Areny':'⚔ Do Areny',onclick:()=>{ov.remove();if(GSV.arena&&!GSV.arena.done)gArPlay();else{G=null;GV.scr='arena';renderGame()}}}):el('button',{type:'button',class:'primary',text:'⟳ Rewanż',onclick:()=>{ov.remove();gStart(GT.deck,GT.chal)}}),
+      el('div',{class:'gobtn'},GT.camp!=null?el('button',{type:'button',class:'primary',text:won&&GT.camp+1<GCAMP.length?'▶ Etap '+(GT.camp+2)+': '+GCAMP[GT.camp+1][0]:won?'🗺 Mapa kampanii':'⟳ Spróbuj ponownie',onclick:()=>{ov.remove();const n=won?GT.camp+1:GT.camp;if(n<GCAMP.length)gCampPlay(n,GT.deck);else{G=null;GV.scr='camp';renderGame()}}}):GT.arena?el('button',{type:'button',class:'primary',text:GSV.arena&&!GSV.arena.done?'⚔ Następny mecz Areny':'⚔ Do Areny',onclick:()=>{ov.remove();if(GSV.arena&&!GSV.arena.done)gArPlay();else{G=null;GV.scr='arena';renderGame()}}}):el('button',{type:'button',class:'primary',text:'⟳ Rewanż',onclick:()=>{ov.remove();gStart(GT.deck,GT.chal)}}),
         el('button',{type:'button',class:'mini',text:'Menu',onclick:()=>{ov.remove();G=null;GV.scr='menu';renderGame()}}))));
     document.body.append(ov);if(won)gConfetti(ov)},900);
 }
@@ -736,3 +738,23 @@ function gMvp(){try{const dk=GT.deck;if(!dk)return null;const mine={};[...dk.leg
 function gCountUp(e,n){const t0=performance.now()+700,dur=Math.min(1600,400+n*3);let last=-1;
   const f=now=>{if(!e.isConnected&&now>t0+3000)return;const k=Math.max(0,Math.min(1,(now-t0)/dur)),v=Math.round(n*(1-Math.pow(1-k,3)));
     if(v!==last){e.textContent='+'+v+' ED';if(k>0&&k<1&&Math.floor(v/10)!==Math.floor(last/10))gSnd('pick');last=v}if(k<1)requestAnimationFrame(f);else e.classList.add('done')};requestAnimationFrame(f);return e}
+
+// ---------- kampania: Droga do Afterlife ----------
+const GCAMP=[['Szczur z Zaułka','Drobny złodziejaszek. Na rozgrzewkę.',1,60],['Dilerka Chromu','Handluje wszczepami spod lady.',1,80],['Bliźniacy Neon','Grają w parze, grają nieczysto.',2,100],
+  ['Pani Fixerka','Zna każdego i każdemu coś wisi.',2,120],['Widmo z Sieci','Netrunner, którego nikt nie widział.',2,150],['Psychol z Pustkowi','Więcej chromu niż człowieka.',3,180],
+  ['Korpo-Egzekutor','Garnitur, uśmiech i karabin.',3,220],['Król Afterlife','Ostatni stolik w klubie. Wygraj i zostań legendą.',3,500]];
+function gCampBot(i){const all=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length).sort((a,b)=>a.name.localeCompare(b.name));const weak=all.filter(d=>!/🏆/u.test(d.name)),strong=all.filter(d=>/🏆/u.test(d.name));
+  const pool=i<3?(weak.length?weak:all):(strong.length?strong:all);return pool[(i*5+3)%pool.length]}
+function gCampPlay(i,deck){const c=GCAMP[i];gStart(deck,{bot:gCampBot(i),name:'👤 '+c[0],lvl:c[2]});GT.chal=null;GT.camp=i}
+function gCamp(b){const cur=GSV.camp||0,decks=gDecks().filter(d=>!gDeckCheck(d).length);const all=gDecks();
+  b.append(el('h3',{class:'gsec',text:'Kampania — Droga do Afterlife ('+Math.min(cur,GCAMP.length)+'/'+GCAMP.length+')'}));
+  const sel=el('select',{class:'gcsel'},...decks.map(d=>{const o=el('option',{value:all.indexOf(d),text:d.name});if(all.indexOf(d)===GV.deck)o.selected=true;return o}));sel.onchange=()=>{GV.deck=+sel.value};
+  if(!decks.includes(all[GV.deck])&&decks.length)GV.deck=all.indexOf(decks[0]);
+  b.append(el('div',{class:'gcdeck'},el('small',{text:'TWOJA TALIA'}),sel));
+  const path=el('div',{class:'gcpath'});
+  GCAMP.forEach((c,i)=>{const st=i<cur?'done':i===cur?'cur':'lock',boss=i===GCAMP.length-1;
+    const n=el('div',{class:'gcn '+st+(boss?' boss':'')+(i%2?' r':'')},el('div',{class:'gcdot',text:st==='done'?'✓':st==='lock'?'🔒':boss?'👑':String(i+1)}),
+      el('div',{class:'gcinfo'},el('b',{text:c[0]}),el('small',{text:c[1]}),el('span',{text:['','Łatwy','Średni','Trudny'][c[2]]+' · '+(st==='done'?'zaliczony':'+'+c[3]+' ED')})),
+      st!=='lock'?el('button',{type:'button',class:st==='cur'?'primary':'mini',text:st==='cur'?'▶ Walcz':'Rewanż',onclick:()=>{const d=all[GV.deck];if(!d||gDeckCheck(d).length)return gToast('Wybierz gotową talię.');gCampPlay(i,d)}}):null);
+    path.append(n)});
+  b.append(path);if(cur>=GCAMP.length)b.append(el('p',{class:'gcwin',text:'👑 Jesteś Królem Afterlife! Możesz powtarzać dowolny etap.'}))}
