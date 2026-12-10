@@ -728,8 +728,8 @@ function gSndPanel(btn){document.querySelectorAll('.gsndp').forEach(x=>x.remove(
 function gRecap(L){if(!L.length)return;const on=G.p[1-GME].name;
   const plays=L.filter(l=>l.startsWith(on+' zagrywa ')).map(l=>l.slice((on+' zagrywa ').length).replace(/\.$/,'').split(':')[0]);
   const atk=L.filter(l=>l.includes(' atakuje ')).length,st=L.filter(l=>l.includes(' kradnie gig')).length;
-  const parts=[];if(plays.length){const cn={};plays.forEach(x=>cn[x]=(cn[x]||0)+1);const ks=Object.keys(cn).map(k=>k+(cn[k]>1?' ×'+cn[k]:''));parts.push('zagrał: '+ks.slice(0,4).join(', ')+(ks.length>4?' +'+(ks.length-4):''))}if(atk)parts.push(atk+(atk===1?' atak':' ataki'));if(st)parts.push('ukradł '+st+(st===1?' gig':' gigi'));
-  if(!parts.length)parts.push('spasował');
+  const parts=[];if(plays.length){const cn={};plays.forEach(x=>cn[x]=(cn[x]||0)+1);const ks=Object.keys(cn).map(k=>k+(cn[k]>1?' ×'+cn[k]:''));parts.push('zagrane: '+ks.slice(0,4).join(', ')+(ks.length>4?' +'+(ks.length-4):''))}if(atk)parts.push(atk+(atk===1?' atak':' ataki'));if(st)parts.push('skradzione gigi: '+st);
+  if(!parts.length)parts.push('bez ruchu');
   document.querySelectorAll('.grecap').forEach(x=>x.remove());const b=el('div',{class:'grecap'+(st?' bad':'')},el('small',{text:'TURA RYWALA'}),el('span',{text:parts.join(' · ')}));
   document.body.append(b);setTimeout(()=>b.classList.add('out'),4500);setTimeout(()=>b.remove(),5000)}
 
@@ -737,7 +737,7 @@ function gRecap(L){if(!L.length)return;const on=G.p[1-GME].name;
 function gMvp(){try{const dk=GT.deck;if(!dk)return null;const mine={};[...dk.legends,...dk.cards].forEach(x=>{const d=GDATA[x];if(d)mine[d.name+(d.sub?': '+d.sub:'')]=d});
   const cnt={};G.log.forEach(l=>{const i=l.indexOf(' kradnie gig');if(i>0){const n=l.slice(0,i);if(mine[n])cnt[n]=(cnt[n]||0)+1}});
   const best=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];if(!best)return null;const d=mine[best[0]];
-  return el('div',{class:'gmvp'},el('div',{class:'gmvpc'},gFace(d,true)),el('div',{},el('small',{text:'MVP PARTII'}),el('b',{text:d.name}),el('span',{text:'ukradł '+best[1]+(best[1]===1?' gig':best[1]<5?' gigi':' gigów')})))}catch(e){return null}}
+  return el('div',{class:'gmvp'},el('div',{class:'gmvpc'},gFace(d,true)),el('div',{},el('small',{text:'MVP PARTII'}),el('b',{text:d.name}),el('span',{text:'skradzione gigi: '+best[1]})))}catch(e){return null}}
 
 function gCountUp(e,n){const t0=performance.now()+700,dur=Math.min(1600,400+n*3);let last=-1;
   const f=now=>{if(!e.isConnected&&now>t0+3000)return;const k=Math.max(0,Math.min(1,(now-t0)/dur)),v=Math.round(n*(1-Math.pow(1-k,3)));
