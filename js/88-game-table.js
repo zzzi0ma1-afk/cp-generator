@@ -187,7 +187,7 @@ async function gStart(deck,chal){
   GT.hot=null;GT.arena=null;GME=0;GT.deck=deck;GT.chal=chal||null;  document.querySelectorAll('.gov').forEach(x=>x.remove());
   const all=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length),lv=GSVlvl(),tier=all.filter(d=>lv===3?/🏆/u.test(d.name):lv===1?!/🏆/u.test(d.name):true),pool=tier.length?tier:all,bot=chal?chal.bot:pool[Math.floor(Math.random()*pool.length)];
   const pname=(()=>{try{return accGet().nick}catch(e){return ''}})()||'Ty';
-  gNew({...deck,name:pname},{...bot,name:chal?chal.name:GBOTN[Math.floor(Math.random()*GBOTN.length)]},{lvl:chal?3:GSVlvl()});
+  gNew({...deck,name:pname},{...bot,name:chal?chal.name:GBOTN[Math.floor(Math.random()*GBOTN.length)]},{lvl:chal?(chal.lvl||3):GSVlvl()});
   G.p[1-GME].bot=true;GV.scr='table';G.ui={choose:gUiChoose,reaction:gUiReaction,pay:gUiPay,announce:gSafe(gAnnounce),turnStart:gSafe(gTurnBanner),roll:gSafe(gRollAnim),fight:gSafe(gFightAnim),steal:gSafe(gStealAnim),toast:gToast};G.onUpd=gRender;G.onEnd=gOnEnd;G.onLog=()=>{const lg=document.querySelector('#tab-game .gtlog');if(lg){lg.append(el('div',{text:G.log[G.log.length-1]}));lg.scrollTop=lg.scrollHeight}};gQuest('games',1);
   gRender();if(GSV.mus)gMusic(true);await gVsIntro(deck,bot);if(await gMulligan()){const p=G.p[GME];p.deck.push(...p.hand);p.hand=[];gShuf(p.deck);gDraw(GME,6,true);gLog('Mulligan: nowa ręka.');gRender();await gMulligan(true)}
   gLoop();
@@ -290,7 +290,7 @@ function gOnEnd(w){
       GT.arena&&GSV.arena?el('div',{class:'gork up'},el('span',{text:'ARENA: '+GSV.arena.w+' wygr. · '+GSV.arena.l+' por.'+(GSV.arena.done?' — koniec! Odbierz nagrodę w zakładce Arena':'')}),el('b',{text:'⚔'})):null,
       el('div',{class:'gork'+(rkUp?' up':'')},el('span',{text:'Ranga: '+gRank(GSV.rp).n+(rkUp?' — AWANS RANGI!':'')}),el('b',{text:(GSV.rp-rp0>=0?'+':'')+(GSV.rp-rp0)+' RP'}),(()=>{const r=gRank(GSV.rp),x=el('div',{class:'goxpb'}),i=el('i');i.style.width=r.pct+'%';x.append(i);return x})()),
       ach.length?el('div',{class:'goach'},...ach.map(a=>el('div',{class:'goa'},el('b',{text:'🏅 '+a.n}),el('span',{text:'+'+a.r+' ED'})))):null,
-      el('div',{class:'gobtn'},el('button',{type:'button',class:'primary',text:'⟳ Rewanż',onclick:()=>{ov.remove();gStart(GT.deck,GT.chal)}}),
+      el('div',{class:'gobtn'},GT.arena?el('button',{type:'button',class:'primary',text:GSV.arena&&!GSV.arena.done?'⚔ Następny mecz Areny':'⚔ Do Areny',onclick:()=>{ov.remove();if(GSV.arena&&!GSV.arena.done)gArPlay();else{G=null;GV.scr='arena';renderGame()}}}):el('button',{type:'button',class:'primary',text:'⟳ Rewanż',onclick:()=>{ov.remove();gStart(GT.deck,GT.chal)}}),
         el('button',{type:'button',class:'mini',text:'Menu',onclick:()=>{ov.remove();G=null;GV.scr='menu';renderGame()}}))));
     document.body.append(ov);if(won)gConfetti(ov)},900);
 }
@@ -651,6 +651,9 @@ function gArena(b){
   const list=el('div',{class:'gdelist garlist'},...Object.keys(cnt).map(x=>GDATA[x]).filter(Boolean).sort((a,b)=>(a.cost||0)-(b.cost||0)||a.name.localeCompare(b.name)).map(d=>el('div',{class:'gder c'+d.col,onmouseenter:()=>gZoom(d),onmouseleave:()=>gZoom(null)},el('span',{class:'gdc',text:d.cost??'–'}),el('span',{text:d.name}),el('b',{text:'×'+cnt[d.slug]}))));
   b.append(el('div',{class:'garlegs'},...A.legs.map(s=>{const w=el('div',{class:'gdkc'});w.append(gFace(GDATA[s]));return w})),list);
   b.append(el('div',{class:'garbox'},el('p',{text:'Talia gotowa: '+dk.name.replace('⚔ Arena — ','')}),
-    el('button',{type:'button',class:'primary gplay',text:'▶ Graj mecz Areny ('+(A.w+A.l+1)+')',onclick:()=>{gStart(dk);GT.arena=true}}),
+    el('button',{type:'button',class:'primary gplay',text:'▶ Graj mecz Areny ('+(A.w+A.l+1)+')',onclick:gArPlay}),
     el('button',{type:'button',class:'mini',text:'Zrezygnuj (odbierz nagrodę teraz)',onclick:e=>{e.stopPropagation();gBubble(e.currentTarget,[['Tak, zakończ Arenę',()=>{A.done=1;gsSave();renderGame()}],['Anuluj',()=>0]])}})));
 }
+
+function gArPlay(){const A=GSV.arena;if(!A)return;const all=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length),strong=all.filter(d=>/🏆/u.test(d.name)),pool=A.w>=2&&strong.length?strong:all;
+  gStart(gArDeck(),{bot:pool[Math.floor(Math.random()*pool.length)],name:GBOTN[Math.floor(Math.random()*GBOTN.length)],lvl:A.w>=3?3:2});GT.chal=null;GT.arena=true}
