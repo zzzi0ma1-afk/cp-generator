@@ -69,7 +69,7 @@ function gRender(){
     GT.mode?null:el('span',{class:'gtinfo'+(my&&!gHint().n?' done':''),text:G.win?'':G.act===GME?gHint().t:'Rywal wykonuje ruch…'}),
     (()=>{const x=el('button',{type:'button',class:'primary gend'+(my&&!gHint().n?' glow':''),text:G.win?'Koniec gry':G.act===GME?'Koniec tury ▶':GT.hot?'Tura rywala…':'Tura bota…',onclick:ev=>{const m=G.p[GME].field.find(u=>u.flags.must&&gCanAttack(u));if(m)return gToast(gName(m)+' musi zaatakować w tej turze.');const fin=()=>{if(gEndResolve){const r=gEndResolve;gEndResolve=null;r()}};const ra=G.p[GME].field.filter(u=>gCanAttack(u)&&gPow(u,{att:1})>0).length;if(ra&&GT.endAsk!==G.turn){GT.endAsk=G.turn;ev.stopPropagation();return gBubble(ev.currentTarget,[[ra+(ra>1?' jednostki mogą':' jednostka może')+' jeszcze atakować',()=>0,1],['Zakończ mimo to',fin],['Wracam do gry',()=>0]])}fin()}});x.disabled=!my;return x})());
   GEL.append(head,el('div',{class:'gtwrap'},log,el('div',{class:'gtmain'},board,bar,hand)));
-  const lg=GEL.querySelector('.gtlog');lg.scrollTop=lg.scrollHeight;GEL.scrollTop=sx;gFlipLast(flip);gArrow();setTimeout(gTips,400);
+  const lg=GEL.querySelector('.gtlog');lg.scrollTop=lg.scrollHeight;GEL.scrollTop=sx;gFlipLast(flip);gArrow();setTimeout(gTips,400);if(GT.tut)gTutTick();
 }
 function gMatEl(o){
   const p=G.p[o],mine=o===GME,my=mine&&G.act===GME&&!G.win&&!G.busy&&!GT.mode;
@@ -184,7 +184,7 @@ async function gAnnounce(o,c,what,tgt){
 }
 // ---------- start, mulligan, pętla ----------
 async function gStart(deck,chal){
-  GT.hot=null;GT.arena=null;GME=0;GT.deck=deck;GT.chal=chal||null;  document.querySelectorAll('.gov').forEach(x=>x.remove());
+  GT.hot=null;GT.arena=null;GT.tut=null;GME=0;GT.deck=deck;GT.chal=chal||null;  document.querySelectorAll('.gov').forEach(x=>x.remove());
   const all=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length),lv=GSVlvl(),tier=all.filter(d=>lv===3?/🏆/u.test(d.name):lv===1?!/🏆/u.test(d.name):true),pool=tier.length?tier:all,bot=chal?chal.bot:pool[Math.floor(Math.random()*pool.length)];
   const pname=(()=>{try{return accGet().nick}catch(e){return ''}})()||'Ty';
   gNew({...deck,name:pname},{...bot,name:chal?chal.name:GBOTN[Math.floor(Math.random()*GBOTN.length)]},{lvl:chal?(chal.lvl||3):GSVlvl()});
@@ -205,7 +205,7 @@ function gMulligan(after){
   });
 }
 async function gAct(f){if(G.busy||G.win)return;G.busy=true;document.querySelectorAll('.gbub').forEach(x=>x.remove());try{await f()}catch(e){console.error(e)}G.busy=false;gRender()}
-async function gPickTarget(u){GT.from=u;const t=await gUiChoose(GME,gTargets(u),'Wybierz cel ataku: '+gName(u)+' (siła '+gPow(u,{att:1})+') — podświetlone',true);if(t)gAct(()=>gAttack(u,t))}
+async function gPickTarget(u){GT.from=u;const t=await gUiChoose(GME,gTargets(u),'Wybierz cel ataku: '+gName(u)+' (siła '+gPow(u,{att:1})+') — podświetlone',true);if(t&&GT.tut)GT.tutAtk=1;if(t)gAct(()=>gAttack(u,t))}
 
 // ---------- tryb okna gry: partia na całe okno, strona schowana ----------
 function gWinOn(on){if(!GEL)return;GEL.classList.toggle('gwin',on);document.documentElement.classList.toggle('gwin-open',on)}
@@ -387,7 +387,7 @@ function gMenu(b){
   const lvb=el('div',{class:'glvl'});[[1,'Łatwy'],[2,'Średni'],[3,'Trudny']].forEach(([v,t])=>lvb.append(el('button',{type:'button',class:GSV.lvl===v?'on':'',text:t,onclick:()=>{GSV.lvl=v;gsSave();lvb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.textContent===t))}})));
   b.append(hero,el('h3',{class:'gsec',text:'Wybierz talię'}),row,
     chal,el('div',{class:'gplayrow'},el('div',{},el('span',{class:'tl',text:'Poziom bota'}),lvb),
-      el('div',{class:'gplaycol'},el('button',{type:'button',class:'primary gplay',text:'▶ GRAJ',title:'Enter',onclick:()=>gStart(decks[GV.deck])}),el('button',{type:'button',class:'mini ghotb',text:'👥 2 graczy na jednym urządzeniu',onclick:gHotPick}))),
+      el('div',{class:'gplaycol'},el('button',{type:'button',class:'primary gplay',text:'▶ GRAJ',title:'Enter',onclick:()=>gStart(decks[GV.deck])}),el('button',{type:'button',class:'mini ghotb',text:'👥 2 graczy na jednym urządzeniu',onclick:gHotPick}),el('button',{type:'button',class:'mini ghotb'+(GSV.tutDone?'':' gnew'),text:'🎓 Samouczek'+(GSV.tutDone?'':' — zacznij tutaj!'),onclick:gTutStart}))),
     (GSV.hist&&GSV.hist.length)?el('div',{class:'ghist'},el('h3',{class:'gsec',text:'Ostatnie partie'}),el('div',{class:'ghrow'},...GSV.hist.map(h=>el('div',{class:'gh '+h.r,title:h.d+' vs '+h.b+' · tura '+h.t},el('b',{text:h.r==='W'?'W':h.r==='L'?'P':'R'}),el('span',{text:h.g}),el('small',{text:h.d}))))):null,
     el('div',{class:'gmodes2'},el('div',{class:'gmode2'},el('b',{text:'Graj ze znajomym'}),el('span',{text:'wkrótce'})),el('div',{class:'gmode2'},el('b',{text:'Ranking'}),el('span',{text:'wkrótce'}))));
 }
@@ -667,3 +667,24 @@ function gEmote(t){if(!GEL)return;const host=GEL.querySelector('.gtbar')||GEL;GE
   if(!GT.hot){const L=GEMOR[t]||['…'];setTimeout(()=>gBotSay(L,true),1100)}}
 
 function gShufAnim(){if(!GEL)return;GEL.querySelectorAll('.gpile').forEach(p=>{p.classList.remove('gshuf');void p.offsetWidth;p.classList.add('gshuf');setTimeout(()=>p.classList.remove('gshuf'),1100)});gSnd('card');setTimeout(()=>gSnd('card'),180);setTimeout(()=>gSnd('card'),360)}
+
+// ---------- samouczek: prowadzona partia ----------
+const GTUT=[
+  ['Cel gry','Wygrywa ten, kto na początku swojej tury ma 7 gigów (kości na pasku między matami). Zaczynamy!',()=>true,1],
+  ['Wybierz kość','Na początku tury wybierasz kość z FIXERA (lewa kolumna). Rzut daje Ci nowy gig. Kliknij podświetloną kość.',()=>G.p[GME].gigs.length>0],
+  ['Zagraj jednostkę','Przeciągnij kartę z ręki (świeci na żółto = stać Cię) na pole FIELD. Płacisz €$ obracając Eddies albo Legendy.',()=>G.p[GME].field.length>0],
+  ['LAG','Nowa jednostka ma znaczek LAG — w tej turze nie zaatakuje. Zakończ turę przyciskiem „Koniec tury” albo Spacją.',()=>G.act!==GME],
+  ['Tura rywala','Bot gra swoją turę. Patrz, co robi — jego ruchy pokazujemy strzałkami i dużymi kartami.',()=>G.act===GME&&!G.busy],
+  ['Atak!','Jednostki ze znaczkiem ⚔ mogą atakować. Kliknij ją i wybierz „Atakuj”, a potem cel: pasek gigów rywala (kradniesz gig) albo jego jednostkę.',()=>!!GT.tutAtk],
+  ['Legendy','Za 1 €$ (raz na turę) możesz odkryć Legendę — dostajesz jej efekt, a gdy ma GO SOLO, może wejść na pole. Spróbuj „Przywołaj Legendę” na dole.',()=>G.p[GME].legends.some(l=>l.up)],
+  ['Gotowe!','Znasz podstawy. Graj dalej: zagrywaj, atakuj, kradnij gigi. Podpowiedzi „Możesz: …” na dole zawsze mówią, co da się zrobić. Powodzenia, choomba!',()=>false,1]];
+function gTutStart(){const decks=gDecks();const d=decks.find(x=>x.demo&&!gDeckCheck(x).length)||decks.find(x=>!gDeckCheck(x).length);if(!d)return gToast('Brak gotowej talii.');
+  const keep=GSV.lvl;GSV.lvl=1;gStart(d);GSV.lvl=keep;GT.tut={i:0};GT.tutAtk=0;}
+function gTutTick(){const T=GT.tut;if(!T||!G||G.win)return;let st=GTUT[T.i];
+  while(st&&!st[3]&&st[2]()){T.i++;st=GTUT[T.i];if(st)gSnd('pick')}
+  if(T.i>=GTUT.length-1)GSV.tutDone=1;
+  document.querySelectorAll('.gtut').forEach(x=>x.remove());if(!st)return;
+  const box=el('div',{class:'gtut'},el('small',{text:'SAMOUCZEK '+(T.i+1)+'/'+GTUT.length}),el('b',{text:st[0]}),el('p',{text:st[1]}),
+    st[3]?el('button',{type:'button',class:'primary',text:T.i===GTUT.length-1?'Zamknij':'Dalej ▶',onclick:()=>{if(T.i===GTUT.length-1){GT.tut=null;GSV.tutDone=1;gsSave();box.remove();return}T.i++;gTutTick()}}):null,
+    el('button',{type:'button',class:'mini gtutx',text:'Pomiń samouczek',onclick:()=>{GT.tut=null;GSV.tutDone=1;gsSave();box.remove()}}));
+  document.body.append(box)}
