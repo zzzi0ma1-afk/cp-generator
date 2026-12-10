@@ -735,3 +735,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
   #tab-game .gdegrid{max-height:none!important;overflow:visible!important}
   #tab-game .gdewrap{padding-bottom:70px}
 }
+@media(max-width:640px){#tab-game .gplay{font-size:20px!important;padding:14px 16px!important;letter-spacing:.12em}}
