@@ -457,8 +457,8 @@ function gDeckEdit(){
     Object.values(GDATA).filter(d=>gPlayable(d)&&(!F.col||d.col===F.col)&&(!F.t||d.t===F.t)&&(!qq||(d.name+' '+(d.sub||'')).toLowerCase().includes(qq)))
       .sort((a,b)=>(a.t==='L'?0:1)-(b.t==='L'?0:1)||(a.cost||0)-(b.cost||0)||a.name.localeCompare(b.name)).forEach(d=>{
       const n=d.t==='L'?(dk.legends.includes(d.slug)?1:0):dk.cards.filter(s=>s===d.slug).length;
-      const t=el('div',{class:'gdec'+(n?' in':''),title:'Klik: dodaj · prawy klik: usuń'},gFace(d),n?el('span',{class:'gdecn',text:'×'+n}):null,n?el('button',{type:'button',class:'gdecm',title:'Usuń 1 z talii','aria-label':'Usuń 1 z talii',text:'−',onclick:e=>{e.stopPropagation();rem(d)}}):null);
-      t.onclick=()=>add(d);t.oncontextmenu=e=>{e.preventDefault();rem(d)};t.onmouseenter=()=>gZoom(d);t.onmouseleave=()=>gZoom(null);grid.append(t)})};
+      const t=el('div',{class:'gdec'+(n?' in':''),title:matchMedia('(hover:none)').matches?'Stuknij: dodaj · przytrzymaj: podgląd · −: usuń':'Klik: dodaj · prawy klik: usuń'},gFace(d),n?el('span',{class:'gdecn',text:'×'+n}):null,n?el('button',{type:'button',class:'gdecm',title:'Usuń 1 z talii','aria-label':'Usuń 1 z talii',text:'−',onclick:e=>{e.stopPropagation();rem(d)}}):null);
+      t.onclick=()=>add(d);t.oncontextmenu=e=>{e.preventDefault();if(matchMedia('(hover:none)').matches)gPreview(d);else rem(d)};t.onmouseenter=()=>gZoom(d);t.onmouseleave=()=>gZoom(null);grid.append(t)})};
   const pill=el('button',{type:'button',class:'gdepill',onclick:()=>side.scrollIntoView({behavior:'smooth',block:'start'})});   // 2.40: telefon — licznik talii zawsze widoczny
   const draw=()=>{drawGrid();side.textContent='';const e=gDeckCheck(dk);pill.textContent='🃏 '+dk.cards.length+' / 40–50 · Legendy '+dk.legends.length+'/3 ▾';pill.classList.toggle('ok',!e.length);
     side.append(el('div',{class:'gdecount'+(e.length?'':' ok')},el('b',{text:dk.cards.length}),el('span',{text:' / 40–50 kart'})),
