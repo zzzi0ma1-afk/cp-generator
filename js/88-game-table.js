@@ -189,7 +189,7 @@ async function gStart(deck,chal){
   const pname=(()=>{try{return accGet().nick}catch(e){return ''}})()||'Ty';
   gNew({...deck,name:pname},{...bot,name:chal?chal.name:GBOTN[Math.floor(Math.random()*GBOTN.length)]},{lvl:chal?(chal.lvl||3):GSVlvl()});
   G.p[1-GME].bot=true;GV.scr='table';G.ui={choose:gUiChoose,reaction:gUiReaction,pay:gUiPay,announce:gSafe(gAnnounce),turnStart:gSafe(gTurnBanner),roll:gSafe(gRollAnim),fight:gSafe(gFightAnim),steal:gSafe(gStealAnim),toast:gToast};G.onUpd=gRender;G.onEnd=gOnEnd;G.onLog=()=>{const lg=document.querySelector('#tab-game .gtlog');if(lg){lg.append(el('div',{text:G.log[G.log.length-1]}));lg.scrollTop=lg.scrollHeight}};gQuest('games',1);
-  gRender();if(GSV.mus)gMusic(true);await gVsIntro(deck,bot);if(await gMulligan()){const p=G.p[GME];p.deck.push(...p.hand);p.hand=[];gShuf(p.deck);gDraw(GME,6,true);gLog('Mulligan: nowa ręka.');gRender();await gMulligan(true)}
+  gRender();if(GSV.mus)gMusic(true);await gVsIntro(deck,bot);gShufAnim();if(await gMulligan()){const p=G.p[GME];p.deck.push(...p.hand);p.hand=[];gShuf(p.deck);gDraw(GME,6,true);gLog('Mulligan: nowa ręka.');gRender();await gMulligan(true)}
   gLoop();
 }
 function gMulligan(after){
@@ -603,7 +603,7 @@ async function gStartHot(d1,d2){
   gNew({...d1,name:'Gracz 1'},{...d2,name:'Gracz 2'},{lvl:2});G.p[0].bot=G.p[1].bot=false;GV.scr='table';
   G.ui={choose:gUiChoose,reaction:gUiReaction,pay:gUiPay,announce:gSafe(gAnnounce),turnStart:gSafe(gHotTurn),roll:gSafe(gRollAnim),fight:gSafe(gFightAnim),steal:gSafe(gStealAnim),toast:gToast};
   G.onUpd=gRender;G.onEnd=gOnEnd;G.onLog=()=>{const lg=document.querySelector('#tab-game .gtlog');if(lg)gRender()};
-  gRender();if(GSV.mus)gMusic(true);await gVsIntro(d1,d2);
+  gRender();if(GSV.mus)gMusic(true);await gVsIntro(d1,d2);gShufAnim();
   for(const o of [0,1]){GME=o;gRender();if(o)await gPassScreen(o,'MULLIGAN');if(await gMulligan()){const p=G.p[o];p.deck.push(...p.hand);p.hand=[];gShuf(p.deck);gDraw(o,6,true);gLog(p.name+': mulligan.');gRender();await gMulligan(true)}}
   GME=G.act;gLoop();
 }
@@ -665,3 +665,5 @@ function gEmote(t){if(!GEL)return;const host=GEL.querySelector('.gtbar')||GEL;GE
   const b=el('div',{class:'gsay me'},el('small',{text:G.p[GME].name}),el('span',{text:t}));document.body.append(b);b.style.left=(r.left+20)+'px';b.style.top=Math.max(8,r.top-60)+'px';
   setTimeout(()=>b.classList.add('out'),2200);setTimeout(()=>b.remove(),2600);
   if(!GT.hot){const L=GEMOR[t]||['…'];setTimeout(()=>gBotSay(L,true),1100)}}
+
+function gShufAnim(){if(!GEL)return;GEL.querySelectorAll('.gpile').forEach(p=>{p.classList.remove('gshuf');void p.offsetWidth;p.classList.add('gshuf');setTimeout(()=>p.classList.remove('gshuf'),1100)});gSnd('card');setTimeout(()=>gSnd('card'),180);setTimeout(()=>gSnd('card'),360)}
