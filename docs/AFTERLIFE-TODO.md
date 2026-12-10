@@ -98,3 +98,4 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - [x] Afterlife jako pełne okno gry (GSV.fullwin, .gwinb, MutationObserver zdejmuje gwin-open). Info o koszulkach z poziomów.
 - [x] Zakładki z ikonami/kropkami, dźwięk zakładek, odliczanie zadań (gqtimer), rekord Areny (GSV.arbest). Limit 59%.
 - [x] Combo kradzieży (gCombo, GT.tst), winieta gperil/gnear, ksywka GSV.nick. Limit ~61%.
+- [x] Kopiuj wynik, neutralne formy (gRecap/MVP/sprzedaż), kalendarz serii (gstrk). Limit 61%.
