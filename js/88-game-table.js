@@ -644,7 +644,9 @@ function gArena(b){
     b.append(el('p',{class:'garq',text:A.legs.length<3?'Wybierz Legendę '+(A.legs.length+1)+'/3':'Wybierz kartę '+(A.cards.length/2+1)+'/'+GAR_PICKS+' (dostajesz 2 kopie)'}),
       el('div',{class:'garopts'},...o.map(s=>{const d=GDATA[s];return el('div',{class:'garo',onclick:()=>gArPick(s),onmouseenter:()=>gZoom(d),onmouseleave:()=>gZoom(null)},gFace(d,true),el('small',{text:d.name}))})));
     if(A.legs.length)b.append(el('div',{class:'garlegs'},...A.legs.map(s=>{const w=el('div',{class:'gdkc'});w.append(gFace(GDATA[s]));return w})));return}
-  const dk=gArDeck();
+  const dk=gArDeck();const cnt={};dk.cards.forEach(x=>cnt[x]=(cnt[x]||0)+1);
+  const list=el('div',{class:'gdelist garlist'},...Object.keys(cnt).map(x=>GDATA[x]).filter(Boolean).sort((a,b)=>(a.cost||0)-(b.cost||0)||a.name.localeCompare(b.name)).map(d=>el('div',{class:'gder c'+d.col,onmouseenter:()=>gZoom(d),onmouseleave:()=>gZoom(null)},el('span',{class:'gdc',text:d.cost??'–'}),el('span',{text:d.name}),el('b',{text:'×'+cnt[d.slug]}))));
+  b.append(el('div',{class:'garlegs'},...A.legs.map(s=>{const w=el('div',{class:'gdkc'});w.append(gFace(GDATA[s]));return w})),list);
   b.append(el('div',{class:'garbox'},el('p',{text:'Talia gotowa: '+dk.name.replace('⚔ Arena — ','')}),
     el('button',{type:'button',class:'primary gplay',text:'▶ Graj mecz Areny ('+(A.w+A.l+1)+')',onclick:()=>{gStart(dk);GT.arena=true}}),
     el('button',{type:'button',class:'mini',text:'Zrezygnuj (odbierz nagrodę teraz)',onclick:e=>{e.stopPropagation();gBubble(e.currentTarget,[['Tak, zakończ Arenę',()=>{A.done=1;gsSave();renderGame()}],['Anuluj',()=>0]])}})));

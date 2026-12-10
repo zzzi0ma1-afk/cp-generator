@@ -572,3 +572,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 @keyframes gburst{0%{box-shadow:0 0 0 0 var(--bc),0 0 0 0 var(--bc);opacity:1}100%{box-shadow:0 0 0 260px transparent,0 0 120px 180px transparent;opacity:0}}
 .gann.prog .gzc{animation:gprogin .45s cubic-bezier(.2,1.5,.4,1)}
 @keyframes gprogin{from{transform:scale(.6) rotate(-6deg);filter:brightness(2.5)}}
+.garlist{columns:2 260px;max-width:640px;margin:10px 0}.garlist .gder{break-inside:avoid}
