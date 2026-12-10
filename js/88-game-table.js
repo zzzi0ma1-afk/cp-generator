@@ -497,6 +497,7 @@ function gQuests(b){
 }
 // ---------- zasady: kroki + schemat maty ----------
 function gRules(b){
+  b.append(el('div',{class:'gchal gcampc'},el('div',{},el('small',{text:'NAJSZYBCIEJ NAUCZYSZ SIĘ GRAJĄC'}),el('b',{text:'Samouczek: prowadzona partia krok po kroku'})),el('button',{type:'button',class:'primary',text:'🎓 Zagraj samouczek',onclick:gTutStart})));
   b.append(el('h3',{class:'gsec',text:'Jak grać'}));
   const mat=el('div',{class:'grmat'},...[['FIXER','fx','Kości d20…d4. Co turę wybierasz jedną — rzut to nowy gig.'],['FIELD','fd','Twoje jednostki. Wchodzą gotowe, ale z LAG (w tej turze nie atakują).'],['LEGENDS','lg','3 Legendy zakryte. Każda daje 1 €$ (obrót o 90°). Przywołanie odkrywa losową.'],['EDDIES','ed','Sprzedane karty (1 na turę, z SELL). Każdy Eddie = 1 €$ co turę.'],['DECK / TRASH','dk','Talia i cmentarz.'],['GIGS','gg','Twoje kości-gigi. 7 gigów na początku tury = wygrana.']].map(([n,c,t])=>el('div',{class:'grz '+c},el('b',{text:n}),el('span',{text:t}))));
   const steps=[['Start','6 kart w ręce. Możesz raz zrobić mulligan (nowa ręka). Zaczynający ma 2 Legendy zużyte w 1. turze.'],
