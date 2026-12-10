@@ -211,3 +211,4 @@
   .bsheet:not(.bone) .bcell,.bsheet:not(.bone) .bslot{min-width:0}
   .bsheet:not(.bone) .bcell .cc-nm,.bsheet:not(.bone) .bslt,.bsheet:not(.bone) .bcell .cc-v{display:none!important}
 }
+@media(max-width:640px){.artov:has(.cdpos) .artbox{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))!important}}
