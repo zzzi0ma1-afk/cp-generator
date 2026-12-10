@@ -475,6 +475,10 @@ function gPackShow(list){
 }
 // ---------- zadania dnia z paskami ----------
 function gQuests(b){
+  {const st=GSV.stats||{w:0,l:0},n=st.w+st.l,dst=GSV.dst||{},fav=Object.entries(dst).sort((x,y)=>(y[1].w+y[1].l)-(x[1].w+x[1].l))[0],rk=gRank(GSV.rp);
+   const tile=(k,v)=>el('div',{class:'gprt'},el('small',{text:k}),el('b',{text:v}));
+   b.append(el('h3',{class:'gsec',text:'Profil'}),el('div',{class:'gprof'},tile('Partie',String(n)),tile('Wygrane',n?Math.round(st.w/n*100)+'%':'–'),tile('Ranga',rk.n),tile('Poziom',String(Math.floor((GSV.xp||0)/500)+1)),
+     tile('Rekord serii',String(GSV.wbest||0)),tile('Ulubiona talia',fav?fav[0].replace(/^(?:⭐|🏆|⚔)\s*/u,'').replace(/ — .*/,''):'–')))}
   b.append(el('h3',{class:'gsec',text:'Zadania dnia'}));const g=el('div',{class:'gqgrid'});
   GSV.q.forEach(q=>{const pct=Math.min(100,q.p/q.n*100),ready=q.p>=q.n&&!q.c;
     g.append(el('div',{class:'gqc'+(q.c?' done':ready?' ready':'')},el('b',{text:q.t}),el('div',{class:'goxpb'},(()=>{const i=el('i');i.style.width=pct+'%';return i})()),

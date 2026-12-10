@@ -580,3 +580,5 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gtut small{color:var(--y);letter-spacing:.2em;font-size:10px;font-weight:bold}.gtut b{font-size:16px}.gtut p{margin:0;font-size:13px;line-height:1.4}
 .gtut .gtutx{align-self:flex-start;opacity:.6;font-size:10px}
 .ghotb.gnew{border-color:var(--y);color:var(--y);animation:gpulse 1.6s ease-in-out infinite}
+.gprof{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:16px}
+.gprt{border:1px solid #333;padding:8px 10px;background:rgba(255,255,255,.03)}.gprt small{display:block;font-size:10px;letter-spacing:.12em;opacity:.65;text-transform:uppercase}.gprt b{color:var(--y);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
