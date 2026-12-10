@@ -121,3 +121,4 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - [x] Samouczek w Zasadach, wykonane zadania na ekranie końca (goach.gq).
 - [x] Bilans talii w Talie, beforeunload w trakcie partii. Limit ~81%.
 - [x] Opublikowano 48dc7b5 (83%). Karta dnia w Sklepie (gCotd).
+- [x] Kropka Sklepu (karta dnia), poziomy na mobile 2×2, Następny cel na ekranie końca. Limit ~87%.
