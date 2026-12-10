@@ -66,7 +66,7 @@ async function renderGame(){
   const tabs=[['menu','Graj'],['camp','Kampania'],['decks','Talie'],['arena','Arena'],['coll','Kolekcja'],['shop','Sklep'],['quests','Zadania'],['rules','Zasady']];if(typeof IS_OWNER!=='undefined'&&IS_OWNER)tabs.push(['reports','Zgłoszenia']);
   const nav=el('div',{class:'gnav'});const ICO={menu:'▶',camp:'🗺',decks:'🂠',arena:'⚔',coll:'📚',shop:'🛒',quests:'🏅',rules:'📖',reports:'⚑'},DOT={shop:GSV.cotd!==new Date().toISOString().slice(0,10)&&GSV.ed>=50,quests:(GSV.q||[]).some(q=>q.p>=q.n&&!q.c),arena:!!(GSV.arena&&GSV.arena.done),coll:!!GSV.seen&&Object.keys(GSV.own||{}).some(k=>GSV.own[k]>0&&!GSV.seen[k])};
   tabs.forEach(([k,t])=>nav.append(el('button',{type:'button',class:(GV.scr===k?'on':'')+(DOT[k]?' gdot':''),'data-i':ICO[k]||'',text:t,onclick:()=>{GV.scr=k;renderGame()}})));
-  nav.append(el('button',{type:'button',class:'grep',text:'⚑ Zgłoś',onclick:()=>gReport()}));GEL.append(nav);
+  nav.append(el('button',{type:'button',class:'grep',text:'⚑ Zgłoś',onclick:()=>gReport()}));GEL.append(nav);{const o=nav.querySelector('.on');if(o&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=Math.max(0,o.offsetLeft-(nav.clientWidth-o.offsetWidth)/2)}   // 2.40: aktywna zakładka widoczna na wąskim ekranie
   const body=el('div',{class:'gbody'});GEL.append(body);
   ({menu:gMenu,decks:gDecksView,coll:(typeof gColl==='function'?gColl:gMenu),arena:(typeof gArena==='function'?gArena:gMenu),camp:(typeof gCamp==='function'?gCamp:gMenu),shop:gShop,quests:gQuests,rules:gRules,reports:gReports}[GV.scr]||gMenu)(body);
   if(!GSV.welcome)gWelcome();
