@@ -84,3 +84,4 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - [x] (01:55) Emotki gracza 💬 (GEMO, gBotSay(k,force)), tasowanie gShufAnim, Samouczek (GTUT/gTutStart/gTutTick, GSV.tutDone) — przetestowane.
 - [x] Profil gracza w Zadaniach. Regresja gSimBots OK (mirror 49:51, Trudny–Łatwy 79%).
 - [x] Koszulki kart (SLEEVES, GSV.slv/slvs) w Sklepie — przetestowane.
+- [x] Panel dźwięku (gSndPanel, GSV.vol), podsumowanie tury rywala (gRecap) — pełna partia OK.

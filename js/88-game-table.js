@@ -721,7 +721,7 @@ function gSndPanel(btn){document.querySelectorAll('.gsndp').forEach(x=>x.remove(
 function gRecap(L){if(!L.length)return;const on=G.p[1-GME].name;
   const plays=L.filter(l=>l.startsWith(on+' zagrywa ')).map(l=>l.slice((on+' zagrywa ').length).replace(/\.$/,'').split(':')[0]);
   const atk=L.filter(l=>l.includes(' atakuje ')).length,st=L.filter(l=>l.includes(' kradnie gig')).length;
-  const parts=[];if(plays.length)parts.push('zagrał: '+plays.slice(0,4).join(', ')+(plays.length>4?' +'+(plays.length-4):''));if(atk)parts.push(atk+(atk===1?' atak':' ataki'));if(st)parts.push('ukradł '+st+(st===1?' gig':' gigi'));
+  const parts=[];if(plays.length){const cn={};plays.forEach(x=>cn[x]=(cn[x]||0)+1);const ks=Object.keys(cn).map(k=>k+(cn[k]>1?' ×'+cn[k]:''));parts.push('zagrał: '+ks.slice(0,4).join(', ')+(ks.length>4?' +'+(ks.length-4):''))}if(atk)parts.push(atk+(atk===1?' atak':' ataki'));if(st)parts.push('ukradł '+st+(st===1?' gig':' gigi'));
   if(!parts.length)parts.push('spasował');
   document.querySelectorAll('.grecap').forEach(x=>x.remove());const b=el('div',{class:'grecap'+(st?' bad':'')},el('small',{text:'TURA RYWALA'}),el('span',{text:parts.join(' · ')}));
   document.body.append(b);setTimeout(()=>b.classList.add('out'),4500);setTimeout(()=>b.remove(),5000)}
