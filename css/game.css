@@ -702,3 +702,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .garo:hover img,.garo:hover .gkf{box-shadow:0 0 0 3px var(--gc),0 0 26px var(--gc)}
 .gtlog .gtl-s{color:#ffcf3a;font-weight:bold}.gtlog .gtl-s::before{content:'🎲 '}
 .goach.gq .goa{border-color:#2aa8ff}
+.gcotd{display:flex;gap:16px;align-items:center;padding:12px;border:1px solid #fcee0a;background:linear-gradient(90deg,rgba(252,238,10,.08),transparent);margin-bottom:14px}.gcotdf{width:120px;flex:none;filter:drop-shadow(0 0 12px rgba(252,238,10,.45))}.gcotd>div:last-child{display:flex;flex-direction:column;gap:6px;align-items:flex-start}

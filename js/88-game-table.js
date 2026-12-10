@@ -826,3 +826,11 @@ const gWknd=()=>{const d=new Date().getDay();return d===0||d===6};
 document.addEventListener('keydown',e=>{if(!/^[1-9]$/.test(e.key)||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||''))return;if(!G||G.win||GV.scr!=='table'||!GEL)return;
   const c=GEL.querySelectorAll('.gthand .gs')[+e.key-1];if(c){e.preventDefault();c.click();c.classList.add('ghintx');setTimeout(()=>c.classList.remove('ghintx'),900)}});
 addEventListener('beforeunload',e=>{if(typeof G!=='undefined'&&G&&!G.win&&GV.scr==='table'&&G.turn>1){e.preventDefault();e.returnValue=''}});
+
+// ---------- karta dnia w sklepie ----------
+function gCotd(b){const day=new Date().toISOString().slice(0,10);let h=0;for(const ch of day)h=(h*31+ch.charCodeAt(0))>>>0;
+  const pool=Object.values(GDATA).filter(d=>gPlayable(d)).sort((a,b)=>a.slug.localeCompare(b.slug));if(!pool.length)return;const d=pool[h%pool.length];
+  const price=Math.round(gCraftCost(d)/2),n=(GSV.own||{})[d.slug]||0,done=GSV.cotd===day;
+  const btn=el('button',{type:'button',class:'primary',text:done?'✓ Kupiona — wróć jutro':n>=3?'Masz już 3 kopie':'Kup za '+price+' ED (−50%)',onclick:()=>{if(done||n>=3)return;if(GSV.ed<price)return gToast('Za mało ED.');GSV.ed-=price;GSV.own=GSV.own||{};GSV.own[d.slug]=n+1;GSV.cotd=day;gsSave();gSnd('lvl');gToast('⭐ '+d.name+' w Kolekcji!');renderGame()}});
+  if(done||n>=3)btn.disabled=true;
+  b.append(el('h3',{class:'gsec',text:'⭐ Karta dnia'}),el('div',{class:'gcotd'},el('div',{class:'gcotdf',onmouseenter:()=>gZoom(d),onmouseleave:()=>gZoom(null)},gFace(d)),el('div',{},el('b',{text:d.name}),el('small',{text:'Codziennie inna karta za pół ceny tworzenia. Masz: '+n+'/3'}),el('div',{class:'gqtimer',text:'Nowa karta o północy UTC'}),btn)))}
