@@ -680,3 +680,9 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 @keyframes gperil{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){#tab-game.gwin.gperil::after,#tab-game.gwin.gnear::after{animation:none;opacity:.6}}
 .gnickl{display:flex;gap:8px;align-items:center;margin-bottom:10px}.gnickl small{font-size:10px;letter-spacing:.15em;opacity:.7}.gnick{background:#0b0d10;color:inherit;border:1px solid #444;padding:6px 8px;max-width:220px}
+.gstrk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px;max-width:640px}
+.gstd{border:1px solid #333;padding:6px 4px;text-align:center;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:2px}
+.gstd small{font-size:9px;opacity:.6;letter-spacing:.08em}.gstd b{font-size:12px}.gstd span{font-size:14px;opacity:.6}
+.gstd.got{border-color:var(--y);background:rgba(252,238,10,.08)}.gstd.got span{color:var(--y);opacity:1}
+.gstd.now{box-shadow:0 0 14px rgba(252,238,10,.35);transform:translateY(-2px)}
+@media (max-width:480px){.gstd b{font-size:10px}.gstd small{font-size:8px}}
