@@ -39,7 +39,7 @@ function gK(u,opt){
     k.onmouseenter=()=>gZoom(d,u);k.onmouseleave=()=>gZoom(null)}
   const s=el('div',{class:'gs'+(u.spent?' spent':'')+(opt.cls?' '+opt.cls:'')},k);if(u.id&&!opt.noid)s.dataset.gid=u.id;
   if(!back&&u.lag&&!gAdrNow(u)&&!u.solo&&G&&G.p.some(p=>p.field.includes(u)))s.append(el('span',{class:'glag',title:'Lag — w turze zagrania nie atakuje',text:'LAG'}));
-  if(!back&&!GT.mode&&G&&!G.win&&G.act===0&&!G.busy&&G.p[0].field.includes(u)&&gCanAttack(u)){s.classList.add('rdy');s.append(el('span',{class:'grdy',title:'Może atakować — kliknij',text:'⚔'}))}
+  if(!back&&!GT.mode&&G&&!G.win&&G.act===0&&!G.busy&&(G.p[0].field.includes(u)||G.p[0].legends.includes(u))&&gCanAttack(u)){s.classList.add('rdy');s.append(el('span',{class:'grdy',title:'Może atakować — kliknij',text:'⚔'}))}
   if(GT.mode&&GT.mode.set&&GT.mode.set.has(u)){s.classList.add('pick');s.onclick=e=>{e.stopPropagation();gPick(u)}}
   if(GT.mode&&GT.mode.pay&&GT.mode.src.includes(u)){s.classList.add('pick');if(GT.mode.chosen.includes(u))s.classList.add('chosen');s.onclick=e=>{e.stopPropagation();gPayToggle(u)}}
   return s;
