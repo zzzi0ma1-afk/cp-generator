@@ -277,7 +277,7 @@ function gOnEnd(w){
   if(GT.hot)return gHotEnd(w);
   const won=w.o===0,draw=w.o<0,ed=won?50:10;if(!draw)GSV.stats[won?'w':'l']++;GSV.ed+=ed;if(won)gQuest('win',1);
   const st=G.p[GME].stat||{};gQuest('play',st.units||0);gQuest('steal',st.steals||0);
-  const xp0=GSV.xp||0,gain=(won?100:40)+(st.steals||0)*10+(st.units||0)*5,lv=x=>Math.floor(x/500)+1;GSV.xp=xp0+gain;const up=lv(GSV.xp)>lv(xp0);if(up)GSV.ed+=100;const today=new Date().toISOString().slice(0,10),daily=won&&GSV.dwin!==today;if(daily){GSV.dwin=today;GSV.ed+=50}const chalWon=won&&GT.chal&&GSV.chal!==today;if(chalWon){GSV.chal=today;GSV.ed+=150}GSV.wstreak=won?(GSV.wstreak||0)+1:0;if(GT.deck&&!draw){GSV.dst=GSV.dst||{};const x=GSV.dst[GT.deck.name]=GSV.dst[GT.deck.name]||{w:0,l:0};x[won?'w':'l']++}GSV.hist=[{r:won?'W':draw?'D':'L',d:(GT.deck&&GT.deck.name||'').replace(/^(?:⭐|🏆)\s*/u,'').replace(/ — .*/,''),b:G.p[1-GME].name.replace(/^Bot · /,''),t:G.turn,g:G.p[GME].gigs.length+':'+G.p[1-GME].gigs.length,at:Date.now()}].concat(GSV.hist||[]).slice(0,12);gsSave();gSnd(won?'win':'lose');
+  const xp0=GSV.xp||0,gain=(won?100:40)+(st.steals||0)*10+(st.units||0)*5,lv=x=>Math.floor(x/500)+1;GSV.xp=xp0+gain;const up=lv(GSV.xp)>lv(xp0);if(up)GSV.ed+=100;const today=new Date().toISOString().slice(0,10),daily=won&&GSV.dwin!==today;if(daily){GSV.dwin=today;GSV.ed+=50}const lvG=(G.opt&&G.opt.lvl)||2,rp0=GSV.rp||0,rk0=gRank(rp0);GSV.rp=Math.max(0,rp0+(draw?0:won?[0,10,25,35][lvG]:-[0,5,12,15][lvG]));const rkUp=gRank(GSV.rp).i>rk0.i;const chalWon=won&&GT.chal&&GSV.chal!==today;if(chalWon){GSV.chal=today;GSV.ed+=150}GSV.wstreak=won?(GSV.wstreak||0)+1:0;if(GT.deck&&!draw){GSV.dst=GSV.dst||{};const x=GSV.dst[GT.deck.name]=GSV.dst[GT.deck.name]||{w:0,l:0};x[won?'w':'l']++}GSV.hist=[{r:won?'W':draw?'D':'L',d:(GT.deck&&GT.deck.name||'').replace(/^(?:⭐|🏆)\s*/u,'').replace(/ — .*/,''),b:G.p[1-GME].name.replace(/^Bot · /,''),t:G.turn,g:G.p[GME].gigs.length+':'+G.p[1-GME].gigs.length,at:Date.now()}].concat(GSV.hist||[]).slice(0,12);gsSave();gSnd(won?'win':'lose');
   const xpEl=el('div',{class:'goxp'},el('div',{class:'goxpt'},el('b',{text:'Poziom '+lv(GSV.xp)}),el('span',{text:'+'+gain+' XP'+(up?' · AWANS! +100 ED':'')+(daily?' · Pierwsza wygrana dnia +50 ED':'')+(chalWon?' · WYZWANIE DNIA +150 ED':'')+(GSV.wstreak>1?' · Seria '+GSV.wstreak+' 🔥':'')})),(()=>{const bar=el('div',{class:'goxpb'}),f=el('i');f.style.width=(xp0%500)/5+'%';bar.append(f);setTimeout(()=>{f.style.width=(up?100:(GSV.xp%500)/5)+'%'},1300);if(up)setTimeout(()=>{gSnd('win');const L=el('div',{class:'glvup'},el('small',{text:'AWANS'}),el('b',{text:'POZIOM '+lv(GSV.xp)}),el('span',{text:'+100 ED'}));const box=bar.closest('.gobox');if(box){box.append(L);setTimeout(()=>{L.classList.add('out');f.style.transition='none';f.style.width='0%';void f.offsetWidth;f.style.transition='';f.style.width=(GSV.xp%500)/5+'%'},1900);setTimeout(()=>L.remove(),2400)}},2300);return bar})());
   const ach=gAchCheck(won,st);
   setTimeout(()=>{
@@ -286,6 +286,7 @@ function gOnEnd(w){
     ov.append(el('div',{class:'gobox'},el('small',{text:'TURA '+G.turn+' · '+w.why}),el('h1',{text:won?'ZWYCIĘSTWO':draw?'REMIS':'PORAŻKA'}),
       el('div',{class:'gostat'},row('Twoje gigi',G.p[GME].gigs.length+'/7'),row('Gigi rywala',G.p[1-GME].gigs.length+'/7'),row('☆ Street Cred',gCred(GME)??0),row('Zagrane jednostki',st.units||0),row('Kradzieże gigów',st.steals||0)),
       el('div',{class:'goed',text:'+'+ed+' ED'}),xpEl,
+      el('div',{class:'gork'+(rkUp?' up':'')},el('span',{text:'Ranga: '+gRank(GSV.rp).n+(rkUp?' — AWANS RANGI!':'')}),el('b',{text:(GSV.rp-rp0>=0?'+':'')+(GSV.rp-rp0)+' RP'}),(()=>{const r=gRank(GSV.rp),x=el('div',{class:'goxpb'}),i=el('i');i.style.width=r.pct+'%';x.append(i);return x})()),
       ach.length?el('div',{class:'goach'},...ach.map(a=>el('div',{class:'goa'},el('b',{text:'🏅 '+a.n}),el('span',{text:'+'+a.r+' ED'})))):null,
       el('div',{class:'gobtn'},el('button',{type:'button',class:'primary',text:'⟳ Rewanż',onclick:()=>{ov.remove();gStart(GT.deck,GT.chal)}}),
         el('button',{type:'button',class:'mini',text:'Menu',onclick:()=>{ov.remove();G=null;GV.scr='menu';renderGame()}}))));
@@ -370,6 +371,7 @@ function gMenu(b){
     el('div',{class:'gpl'},el('b',{text:nick||'Najemnik'}),el('span',{text:'Poziom '+lv(xp)}),
       (()=>{const x=el('div',{class:'goxpb'}),f=el('i');f.style.width=(xp%500)/5+'%';x.append(f);return x})(),
       el('small',{text:GSV.stats.w+' W · '+GSV.stats.l+' L · '+GSV.ed+' ED'}),
+      el('div',{class:'grk'},el('span',{text:'Ranga: '}),el('b',{text:gRank(GSV.rp).n}),el('small',{text:' · '+(GSV.rp||0)+' RP'+(gRank(GSV.rp).next?' / '+gRank(GSV.rp).next:'')})),
       GSV.dwin!==new Date().toISOString().slice(0,10)?el('span',{class:'gdaily',text:'★ Pierwsza wygrana dziś: +50 ED'}):null,
       (GSV.wstreak||0)>1?el('span',{class:'gdaily st',text:'Seria zwycięstw: '+GSV.wstreak+' 🔥'}):null));
   const row=el('div',{class:'gdecks'});
@@ -611,3 +613,7 @@ function gHotPick(e){const decks=gDecks().filter(d=>!gDeckCheck(d).length);const
   document.querySelectorAll('.ghelp').forEach(x=>x.remove());
   const ov=el('div',{class:'ghelp',onclick:ev=>{if(ev.target===ov)ov.remove()}},el('div',{class:'ghelpb'},el('h3',{text:'2 graczy — jedno urządzenie'}),el('p',{class:'tl',text:'Gracz 1: '+d1.name.replace(/^(?:⭐|🏆)\s*/u,'')+'. Wybierz talię Gracza 2:'}),
     el('div',{class:'ghotl'},...decks.map(d=>el('button',{type:'button',class:'mini',text:d.name.replace(/^(?:⭐|🏆)\s*/u,''),onclick:()=>{ov.remove();gStartHot(d1,d)}})))));document.body.append(ov)}
+
+// ---------- ranga (RP za partie z botem) ----------
+const GRANKS=[[0,'Ulica'],[100,'Najemnik'],[250,'Solo'],[500,'Edgerunner'],[900,'Legenda Afterlife']];
+function gRank(rp){rp=rp||0;let i=0;for(let k=0;k<GRANKS.length;k++)if(rp>=GRANKS[k][0])i=k;const lo=GRANKS[i][0],nx=GRANKS[i+1];return{i,n:GRANKS[i][1],next:nx?nx[0]:null,pct:nx?Math.round((rp-lo)/(nx[0]-lo)*100):100}}

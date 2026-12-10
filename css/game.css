@@ -547,3 +547,6 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gpass small{letter-spacing:.35em;color:#ff8a9c;font-weight:bold}.gpass h2{font-size:48px;margin:0;color:var(--y);text-shadow:0 0 22px rgba(252,238,10,.6),3px 3px 0 var(--red)}
 .gpass p{opacity:.7;max-width:340px}.gpass button{font-size:18px;padding:12px 28px}
 .ghotl{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto}.ghotl button{text-align:left}
+.grk{margin-top:6px;font-size:12px}.grk b{color:var(--y);letter-spacing:.05em}.grk small{opacity:.6}
+.gork{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;margin:8px 0;padding:8px 12px;border:1px solid #444;background:rgba(255,255,255,.03)}
+.gork .goxpb{grid-column:1/-1}.gork b{color:var(--y)}.gork.up{border-color:var(--y);box-shadow:0 0 18px rgba(252,238,10,.35);animation:gpop .5s .6s backwards}
