@@ -44,7 +44,7 @@ function mobBuild(){
     it('⚙','Ustawienia',()=>$('setbtn').click()),
     it('☁','Konto i chmura',()=>$('cloudbtn').click()),
     it('⬇','Eksport danych',()=>$('exall').click()),
-    it('⬆','Import danych',()=>$('imall').click()));
+    it('⬆','Import danych',()=>{const i=el('input',{type:'file',accept:'.json,application/json',style:'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0'});i.onchange=()=>{const f=i.files[0];i.remove();if(typeof imAllFile==='function')imAllFile(f)};document.body.append(i);i.click();setTimeout(()=>{if(!i.files||!i.files.length)i.remove()},120000)}));
   const ib=it('📲','Zainstaluj jako aplikację',mobInstall,'install');ib.classList.add('minst');ib.hidden=!mobCanInstall();MOB_IB=ib;
   sh.append(el('div',{class:'mgrab'}),ib,el('h4',{text:'Odkrywaj'}),g0,el('h4',{text:'Narzędzia twórcy'}),g1,el('h4',{text:'Konto i dane'}),g2,
     el('p',{class:'mnote',text:'Wszystko liczy się w przeglądarce na tym urządzeniu. Chmura przenosi kolekcję między telefonem a komputerem.'}));

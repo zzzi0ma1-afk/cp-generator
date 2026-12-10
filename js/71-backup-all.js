@@ -5,11 +5,15 @@ $('exall').onclick=()=>{
   const keys={};
   for(const k of BK_KEYS){try{const v=localStorage.getItem(k);if(v!=null)keys[k]=JSON.parse(v)}catch(e){}}
   const n=(keys.cp_dane_v1&&keys.cp_dane_v1.entries||[]).length;
-  download(new Blob([JSON.stringify({app:'cyberpunk-tcg-generator',v:1,exported:new Date().toISOString(),keys})],{type:'application/json'}),'cyberpunk_tcg_kopia_'+stampName()+'.json');
-  dMsg('Wyeksportowano kopię: '+n+' wpisów + ustawienia i własne obrazy.');
+  const blob=new Blob([JSON.stringify({app:'cyberpunk-tcg-generator',v:1,exported:new Date().toISOString(),keys})],{type:'application/json'}),name='cyberpunk_tcg_kopia_'+stampName()+'.json',msg='Wyeksportowano kopię: '+n+' wpisów + ustawienia i własne obrazy.';
+  // 2.40: na telefonie systemowe „Udostępnij” (zapis do Plików / Dysku) — pobieranie przez link w aplikacji na iPhonie często nic nie robi
+  const touch=matchMedia('(hover:none)').matches;
+  if(touch&&navigator.canShare&&typeof File==='function'){try{const file=new File([blob],name,{type:'application/json'});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Kopia Cyberpunk TCG'}).then(()=>{dMsg(msg);askAlert(msg)}).catch(e=>{if(e&&e.name!=='AbortError'){download(blob,name);askAlert(msg+' Plik jest w Pobranych.')}});return}}catch(e){}}
+  download(blob,name);dMsg(msg);if(touch)askAlert(msg+' Plik jest w Pobranych.');
 };
-$('imall').addEventListener('change',async e=>{
-  const f=e.target.files[0];e.target.value='';if(!f)return;
+// 2.40: obsługa pliku wydzielona, żeby arkusz „Więcej” na telefonie mógł podać plik z własnego pola (ukryte pole w schowanej zakładce nie otwiera wyboru pliku na iPhonie)
+async function imAllFile(f){
+  if(!f)return;
   try{
     const j=JSON.parse(await f.text());
     if(!j||!j.keys){   // kopia samego spisu z zakładki DANE
@@ -35,4 +39,5 @@ $('imall').addEventListener('change',async e=>{
     await askAlert('Zaimportowano kopię ('+ents.length+' wpisów w pliku). Strona zostanie odświeżona.');
     location.reload();
   }catch(err){askAlert('Import nie powiódł się: '+(err.message||err))}
-});
+}
+$('imall').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';imAllFile(f)});
