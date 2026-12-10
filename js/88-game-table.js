@@ -774,7 +774,8 @@ function gCamp(b){const cur=GSV.camp||0,all=gDecks(),decks=all.filter(d=>!gDeckC
       el('div',{class:'gcinfo'},el('b',{text:c[0]}),el('small',{text:c[1]}),el('span',{text:['','Łatwy','Średni','Trudny','Koszmar'][c[2]]+' · '+(st==='done'?'zaliczony':'+'+c[3]+' ED')})),
       st!=='lock'?el('button',{type:'button',class:st==='cur'?'primary':'mini',text:st==='cur'?'▶ Walcz':'Rewanż',onclick:()=>{const d=all[GV.deck];if(!d||gDeckCheck(d).length)return gToast('Wybierz gotową talię.');gCampPlay(i,d)}}):null);
     path.append(n)});
-  b.append(path);if(cur>=GCAMP.length)b.append(el('p',{class:'gcwin',text:'👑 Jesteś Królem Afterlife! Możesz powtarzać dowolny etap.'}))}
+  b.append(path);if(MOB_MQ.matches)setTimeout(()=>{const n=path.querySelector('.gcn.cur');if(n&&n.getBoundingClientRect().bottom>innerHeight-20)n.scrollIntoView({block:'center',behavior:'smooth'})},350);   // 2.40: telefon — bieżący etap na ekranie
+  if(cur>=GCAMP.length)b.append(el('p',{class:'gcwin',text:'👑 Jesteś Królem Afterlife! Możesz powtarzać dowolny etap.'}))}
 
 // ---------- auto-koniec tury ----------
 function gAutoEnd(){clearTimeout(GT.aeT);if(!GSV.autoend||GT.hot||GT.tut)return;const ok=()=>G&&!G.win&&G.act===GME&&!G.busy&&!GT.mode&&!GT.drag&&/^Nic/.test(gHint().t);
