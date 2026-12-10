@@ -655,3 +655,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
   #tab-game.gwin:not(.gshowopt) .ghead .gicon:not(.gmore):not([title^="Podpowiedź"]),#tab-game.gwin:not(.gshowopt) .ghead .grep{display:none}
   #tab-game.gwin.gshowopt .gmore{background:var(--y);color:#000}
 }
+.gslvl{display:block;font-size:10px;opacity:.65;margin:2px 0 4px}
