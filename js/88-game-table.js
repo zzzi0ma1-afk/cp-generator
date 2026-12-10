@@ -433,6 +433,7 @@ function gDecksView(b){
       el('div',{class:'gdkf'},...d.legends.slice(0,3).map((s,k)=>{const w=el('div',{class:'gdkc',style:'--k:'+(k-1)});if(GDATA[s])w.append(gFace(GDATA[s]));return w})),
       el('b',{text:d.name.replace(/ — .*/,'')}),el('small',{text:d.cards.length+' kart'+(d.name.includes(' — ')?' · '+d.name.split(' — ')[1]:'')}),
       el('small',{class:err.length?'neg':'pos',text:err.length?'⚠ '+err[0]:'✓ gotowa do gry'}),
+      (()=>{const x=(GSV.dst||{})[d.name];return x&&(x.w+x.l)?el('span',{class:'gdkst',text:x.w+'W '+x.l+'L · '+Math.round(x.w/(x.w+x.l)*100)+'%'}):null})(),
       el('span',{class:'gdkbtn',text:d.starter?'Kopiuj i edytuj':'Edytuj'})))});
   g.append(el('div',{class:'gdk gdknew',onclick:()=>{GSV.decks.push({name:'Nowa talia',legends:[],cards:[]});gsSave();GV.edit=GSV.decks.length-1;gDeckEdit()}},el('div',{class:'gdkplus',text:'+'}),el('b',{text:'Nowa talia'})));
   b.append(g);
