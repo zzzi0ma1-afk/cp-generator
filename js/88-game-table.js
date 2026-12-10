@@ -776,7 +776,7 @@ function gGigChart(){const h=(GT.gh||[]).concat([[G.p[GME].gigs.length,G.p[1-GME
   return el('div',{class:'gchartw'},el('small',{text:'PRZEBIEG PARTII — gigi'}),sv,el('div',{class:'gchl'},el('span',{class:'me',text:'Ty'}),el('span',{class:'op',text:'Rywal'})))}
 
 // ---------- ekran startowy (raz na sesję) ----------
-function gSplash(){if(window.__gspl||!GEL||!GEL.isConnected||GEL.offsetParent===null&&!GEL.classList.contains('gwin'))return;window.__gspl=1;
+function gSplash(){if(window.__gspl||!GEL||!/afterlife/.test(location.hash))return;window.__gspl=1;
   const ov=el('div',{class:'gsplash'},el('div',{class:'gspl1',text:'CYBERPUNK TCG'}),el('div',{class:'gspl2','data-t':'AFTERLIFE',text:'AFTERLIFE'}),el('small',{text:'kliknij, aby wejść'}));
   const close=()=>{if(!ov.isConnected)return;try{GAC=GAC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}ov.classList.add('out');setTimeout(()=>ov.remove(),400)};
   ov.onclick=()=>{gSnd('turn');close()};document.body.append(ov);setTimeout(close,1800)}
