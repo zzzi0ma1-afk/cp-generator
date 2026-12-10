@@ -679,3 +679,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 #tab-game.gwin.gnear:not(.gperil)::after{box-shadow:inset 0 0 90px rgba(252,238,10,.4)}
 @keyframes gperil{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){#tab-game.gwin.gperil::after,#tab-game.gwin.gnear::after{animation:none;opacity:.6}}
+.gnickl{display:flex;gap:8px;align-items:center;margin-bottom:10px}.gnickl small{font-size:10px;letter-spacing:.15em;opacity:.7}.gnick{background:#0b0d10;color:inherit;border:1px solid #444;padding:6px 8px;max-width:220px}

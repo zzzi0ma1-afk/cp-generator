@@ -186,7 +186,7 @@ async function gAnnounce(o,c,what,tgt){
 async function gStart(deck,chal){
   GT.hot=null;GT.arena=null;GT.tut=null;GT.camp=null;GT.gh=[];GME=0;GT.deck=deck;GT.chal=chal||null;  document.querySelectorAll('.gov').forEach(x=>x.remove());
   const all=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length),lv=GSVlvl(),tier=all.filter(d=>lv===3?/🏆/u.test(d.name):lv===1?!/🏆/u.test(d.name):true),pool=tier.length?tier:all,bot=chal?chal.bot:pool[Math.floor(Math.random()*pool.length)];
-  const pname=(()=>{try{return accGet().nick}catch(e){return ''}})()||'Ty';
+  const pname=(()=>{try{return accGet().nick}catch(e){return ''}})()||GSV.nick||'Ty';
   gNew({...deck,name:pname},{...bot,name:chal?chal.name:GBOTN[Math.floor(Math.random()*GBOTN.length)]},{lvl:chal?(chal.lvl||3):GSVlvl()});
   G.p[1-GME].bot=true;GV.scr='table';G.ui={choose:gUiChoose,reaction:gUiReaction,pay:gUiPay,announce:gSafe(gAnnounce),turnStart:gSafe(gTurnBanner),roll:gSafe(gRollAnim),fight:gSafe(gFightAnim),steal:gSafe(gStealAnim),toast:gToast};G.onUpd=gRender;G.onEnd=gOnEnd;G.onLog=()=>{const lg=document.querySelector('#tab-game .gtlog');if(lg){lg.append(el('div',{text:G.log[G.log.length-1]}));lg.scrollTop=lg.scrollHeight}};gQuest('games',1);
   gRender();if(GSV.mus)gMusic(true);await gVsIntro(deck,bot);gShufAnim();if(await gMulligan()){const p=G.p[GME];p.deck.push(...p.hand);p.hand=[];gShuf(p.deck);gDraw(GME,6,true);gLog('Mulligan: nowa ręka.');gRender();await gMulligan(true)}
@@ -372,7 +372,7 @@ document.addEventListener('touchstart',e=>{const t=e.target.closest&&e.target.cl
 // ---------- menu jak ekran startowy gry ----------
 function gMenu(b){
   const decks=gDecks();GV.deck=Math.min(GV.deck||0,decks.length-1);
-  const lv=x=>Math.floor(x/500)+1,xp=GSV.xp||0;let nick='';try{nick=accGet().nick||''}catch(e){}
+  const lv=x=>Math.floor(x/500)+1,xp=GSV.xp||0;let nick='';try{nick=accGet().nick||''}catch(e){}nick=nick||GSV.nick||'';
   const hero=el('div',{class:'ghero'},
     el('div',{class:'ghl'},el('h1',{class:'gglitch',text:'AFTERLIFE','data-t':'AFTERLIFE'}),el('p',{text:'Cyberpunk TCG — pojedynki w barze legend Night City'})),
     el('div',{class:'gpl'},el('b',{text:nick||'Najemnik'}),el('span',{text:'Poziom '+lv(xp)}),
@@ -482,7 +482,8 @@ function gPackShow(list){
 function gQuests(b){
   {const st=GSV.stats||{w:0,l:0},n=st.w+st.l,dst=GSV.dst||{},fav=Object.entries(dst).sort((x,y)=>(y[1].w+y[1].l)-(x[1].w+x[1].l))[0],rk=gRank(GSV.rp);
    const tile=(k,v)=>el('div',{class:'gprt'},el('small',{text:k}),el('b',{text:v}));
-   b.append(el('h3',{class:'gsec',text:'Profil'}),el('div',{class:'gprof'},tile('Partie',String(n)),tile('Wygrane',n?Math.round(st.w/n*100)+'%':'–'),tile('Ranga',rk.n),tile('Poziom',String(Math.floor((GSV.xp||0)/500)+1)),
+   let acc='';try{acc=accGet().nick||''}catch(e){}
+   b.append(el('h3',{class:'gsec',text:'Profil'}),acc?null:(()=>{const i=el('input',{type:'text',class:'gnick',maxlength:'20',placeholder:'Twoja ksywka (bez konta)',value:GSV.nick||''});i.onchange=()=>{GSV.nick=i.value.trim().slice(0,20);gsSave();gToast('Ksywka zapisana')};return el('label',{class:'gnickl'},el('small',{text:'KSYWKA'}),i)})(),el('div',{class:'gprof'},tile('Partie',String(n)),tile('Wygrane',n?Math.round(st.w/n*100)+'%':'–'),tile('Ranga',rk.n),tile('Poziom',String(Math.floor((GSV.xp||0)/500)+1)),
      tile('Rekord serii',String(GSV.wbest||0)),tile('Rekord Areny',(GSV.arbest||0)+'/5'),tile('Następna nagroda',(n=>n?'poz. '+n.l+': '+n.t:'wszystkie zdobyte')(gLvNext())),tile('Ulubiona talia',fav?fav[0].replace(/^(?:⭐|🏆|⚔)\s*/u,'').replace(/ — .*/,''):'–')))}
   b.append(el('h3',{class:'gsec',text:'Zadania dnia'}));const g=el('div',{class:'gqgrid'});
   GSV.q.forEach(q=>{const pct=Math.min(100,q.p/q.n*100),ready=q.p>=q.n&&!q.c;
