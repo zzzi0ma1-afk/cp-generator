@@ -548,7 +548,7 @@ function gHelp(){document.querySelectorAll('.ghelp').forEach(x=>x.remove());
 const GACH=[
   ['first','Pierwsza krew','Wygraj pierwszą partię',100,(w)=>w],
   ['w10','Weteran baru','Wygraj 10 partii',300,()=>GSV.stats.w>=10],
-  ['hard','Legenda Afterlife','Wygraj z botem Trudnym',250,(w)=>w&&G.opt&&G.opt.lvl===3],
+  ['hard','Legenda Afterlife','Wygraj z botem Trudnym',250,(w)=>w&&G.opt&&G.opt.lvl>=3],
   ['fast','Szybka robota','Wygraj przed 10. turą',200,(w)=>w&&G.turn>=4&&G.turn<10],
   ['thief','Złodziej gigów','Ukradnij 4 gigi w jednej partii',150,(w,st)=>(st.steals||0)>=4],
   ['army','Cały gang','Zagraj 8 jednostek w jednej partii',150,(w,st)=>(st.units||0)>=8],
