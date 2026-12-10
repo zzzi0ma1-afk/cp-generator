@@ -287,6 +287,7 @@ function gOnEnd(w){
     ov.append(el('div',{class:'gobox'},el('small',{text:'TURA '+G.turn+' · '+w.why}),el('h1',{text:won?'ZWYCIĘSTWO':draw?'REMIS':'PORAŻKA'}),
       el('div',{class:'gostat'},row('Twoje gigi',G.p[GME].gigs.length+'/7'),row('Gigi rywala',G.p[1-GME].gigs.length+'/7'),row('☆ Street Cred',gCred(GME)??0),row('Zagrane jednostki',st.units||0),row('Kradzieże gigów',st.steals||0)),
       el('div',{class:'goed',text:'+'+ed+' ED'}),xpEl,
+      GT.arena&&GSV.arena?el('div',{class:'gork up'},el('span',{text:'ARENA: '+GSV.arena.w+' wygr. · '+GSV.arena.l+' por.'+(GSV.arena.done?' — koniec! Odbierz nagrodę w zakładce Arena':'')}),el('b',{text:'⚔'})):null,
       el('div',{class:'gork'+(rkUp?' up':'')},el('span',{text:'Ranga: '+gRank(GSV.rp).n+(rkUp?' — AWANS RANGI!':'')}),el('b',{text:(GSV.rp-rp0>=0?'+':'')+(GSV.rp-rp0)+' RP'}),(()=>{const r=gRank(GSV.rp),x=el('div',{class:'goxpb'}),i=el('i');i.style.width=r.pct+'%';x.append(i);return x})()),
       ach.length?el('div',{class:'goach'},...ach.map(a=>el('div',{class:'goa'},el('b',{text:'🏅 '+a.n}),el('span',{text:'+'+a.r+' ED'})))):null,
       el('div',{class:'gobtn'},el('button',{type:'button',class:'primary',text:'⟳ Rewanż',onclick:()=>{ov.remove();gStart(GT.deck,GT.chal)}}),
