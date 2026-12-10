@@ -697,3 +697,6 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .gwknd{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 14px;margin:10px 0;border:1px solid #ff00d4;background:linear-gradient(90deg,rgba(255,0,212,.15),transparent);animation:gpop .4s}.gwknd b{color:#ff7be8;letter-spacing:.1em}
 .ged.up{animation:gedup .8s}.ged.down{animation:geddn .8s}@keyframes gedup{30%{color:#1aff7a;transform:scale(1.15)}}@keyframes geddn{30%{color:#ff003c;transform:scale(.92)}}.ged{display:inline-block}
 .gcombo.boss b{color:#ff003c;text-shadow:3px 3px 0 #000,0 0 30px rgba(255,0,60,.7)}
+.garo{--gc:#fcee0a}.garo.cR{--gc:#ff2a4a}.garo.cB{--gc:#2aa8ff}.garo.cG{--gc:#3ddc6a}
+.garo .gkf,.garo img{box-shadow:0 6px 18px rgba(0,0,0,.6),0 0 0 2px color-mix(in srgb,var(--gc) 45%,transparent)}
+.garo:hover img,.garo:hover .gkf{box-shadow:0 0 0 3px var(--gc),0 0 26px var(--gc)}
