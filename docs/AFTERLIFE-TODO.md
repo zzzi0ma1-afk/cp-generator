@@ -123,3 +123,6 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 - [x] Opublikowano 48dc7b5 (83%). Karta dnia w Sklepie (gCotd).
 - [x] Kropka Sklepu (karta dnia), poziomy na mobile 2×2, Następny cel na ekranie końca. Limit ~87%.
 - [x] Ulubiona karta (GSV.fcard). FINAŁ: regresja OK, opublikowano, zaplanowano wyłączenie.
+## Stan 10.12 wieczór — mobile (2.40 opublikowane ff350c7)
+- Zrobione 16–20 (gra dotykiem, arkusz Więcej/history, totop, przyciski, Binder rozkładówka).
+- TERAZ: szukanie błędów telefon vs komputer do 85% limitu 5h, potem changelog 2.40 (dopisać), make_index, push. Test: preview cpgen, resize_window mobile, prawdziwe kliknięcia (computer), animacje w podglądzie są wolne — czekać ~3 s.
