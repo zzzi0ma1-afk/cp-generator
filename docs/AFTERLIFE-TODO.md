@@ -67,6 +67,6 @@ Do zrobienia (kolejność wg wpływu):
 ## Test silnika (szybki, odporny na ukrytą kartę)
 Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 partii bot-vs-bot w <1 s. Zwykłe setTimeout w ukrytej karcie są dławione → fałszywe „zawieszenia”.
 - [x] (po 1:40) Talie bota wg poziomu (Łatwy: startowe/szybkie, Trudny i wyzwanie: 🏆), seria zwycięstw → GSV.wstreak (GSV.streak = seria wejść z 87!), gSimBots (dev), GBOT parametry (tuning nic nie dał, ~54%).
-- [ ] Hot-seat: dokończyć test pełnej partii (gHotEnd, bez nagród: GSV.ed bez zmian) — test w toku o ~01:25.
-- [ ] Changelog: dopisać Kolekcję (jest), hot-seat, talie bota wg poziomu, wstreak.
+- [x] Hot-seat przetestowany: 14 tur auto-gry bez błędów, ekran końca bez nagród, powrót GME=0.
+- [x] Changelog uzupełniony (hot-seat, Kolekcja, talie bota).
 - Publikacja przy 95%: make_index, commit, git push origin main (pull --rebase gdy odrzuci), shutdown /s /t 300. Limit 18% o 01:00 UTC.
