@@ -588,7 +588,8 @@ function gChal(){const pool=gDecks().filter(d=>d.starter&&!gDeckCheck(d).length&
 // ---------- kolekcja ----------
 function gColl(b){
   const F=GT.cf=GT.cf||{col:'',own:''};const all=Object.values(GDATA).filter(gPlayable).sort((a,b)=>(a.t==='L'?0:1)-(b.t==='L'?0:1)||(a.col||'').localeCompare(b.col||'')||(a.cost||0)-(b.cost||0)||a.name.localeCompare(b.name));
-  const own=d=>(GSV.own&&GSV.own[d.slug])||0,got=all.filter(d=>own(d)>0).length;
+  const own=d=>(GSV.own&&GSV.own[d.slug])||0,got=all.filter(d=>own(d)>0).length,seen=GSV.seen||null;
+  GSV.seen={};Object.keys(GSV.own||{}).forEach(k=>{if(GSV.own[k]>0)GSV.seen[k]=1});gsSave();
   const cols=[...new Set(all.map(d=>d.col).filter(Boolean))];
   const fb=(k,v,t)=>el('button',{type:'button',class:'gdefb'+(F[k]===v?' on':'')+(k==='col'&&v?' c'+v:''),text:t,onclick:()=>{F[k]=F[k]===v?'':v;renderGame()}});
   const pct=Math.round(got/Math.max(1,all.length)*100);
@@ -597,7 +598,7 @@ function gColl(b){
     el('div',{class:'gdefil'},...cols.map(c=>fb('col',c,c)),fb('own','y','Posiadane'),fb('own','n','Brakujące')));
   const g=el('div',{class:'gcollg'});
   all.filter(d=>(!F.col||d.col===F.col)&&(!F.own||(F.own==='y')===(own(d)>0))).forEach(d=>{const n=own(d);
-    const c=el('div',{class:'gcc'+(n?'':' miss')+(d.t==='L'?' leg':''),onclick:()=>gZoom(d)},gFace(d),n?el('b',{class:'gccn',text:'×'+n}):el('b',{class:'gccn miss',text:'brak'}),n<3?el('button',{type:'button',class:'gccraft'+(n?'':' miss'),title:'Stwórz kopię za '+gCraftCost(d)+' ED',text:(n?'+1 · ':'Stwórz · ')+gCraftCost(d)+' ED',onclick:ev=>{ev.stopPropagation();const k=gCraftCost(d);gBubble(ev.currentTarget,[['Stwórz „'+d.name+'” za '+k+' ED',()=>{if(GSV.ed<k)return gToast('Za mało ED.');GSV.ed-=k;GSV.own[d.slug]=(GSV.own[d.slug]||0)+1;gsSave();gSnd('win');gToast('Stworzono: '+d.name);renderGame()},GSV.ed<k],['Anuluj',()=>0]])}}):null);g.append(c)});
+    const c=el('div',{class:'gcc'+(n?'':' miss')+(d.t==='L'?' leg':''),onclick:()=>gZoom(d)},gFace(d),n&&seen&&!seen[d.slug]?el('span',{class:'gpknew',text:'NOWA'}):null,n?el('b',{class:'gccn',text:'×'+n}):el('b',{class:'gccn miss',text:'brak'}),n<3?el('button',{type:'button',class:'gccraft'+(n?'':' miss'),title:'Stwórz kopię za '+gCraftCost(d)+' ED',text:(n?'+1 · ':'Stwórz · ')+gCraftCost(d)+' ED',onclick:ev=>{ev.stopPropagation();const k=gCraftCost(d);gBubble(ev.currentTarget,[['Stwórz „'+d.name+'” za '+k+' ED',()=>{if(GSV.ed<k)return gToast('Za mało ED.');GSV.ed-=k;GSV.own[d.slug]=(GSV.own[d.slug]||0)+1;gsSave();gSnd('win');gToast('Stworzono: '+d.name);renderGame()},GSV.ed<k],['Anuluj',()=>0]])}}):null);g.append(c)});
   b.append(g,el('p',{class:'tl',text:'Brakujące karty zdobędziesz w paczkach (zakładka Sklep) albo stworzysz za ED (do 3 kopii). Kliknij kartę, by ją powiększyć.'}));
 }
 // ---------- narzędzie deweloperskie: szybka symulacja bot-vs-bot (konsola: await gSimBots(400,3,2)) ----------
