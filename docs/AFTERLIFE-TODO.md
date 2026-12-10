@@ -126,3 +126,5 @@ Podmień setTimeout(…,0) na queueMicrotask i pompuj Promise.resolve() — 200 
 ## Stan 10.12 wieczór — mobile (2.40 opublikowane ff350c7)
 - Zrobione 16–20 (gra dotykiem, arkusz Więcej/history, totop, przyciski, Binder rozkładówka).
 - TERAZ: szukanie błędów telefon vs komputer do 85% limitu 5h, potem changelog 2.40 (dopisać), make_index, push. Test: preview cpgen, resize_window mobile, prawdziwe kliknięcia (computer), animacje w podglądzie są wolne — czekać ~3 s.
+- [x] (5h 38%) podtytuł nagłówka home/game, .cdpos padding, edytor talii: .gdepill + szersza nazwa. Sprawdzone OK: Start, Dodaj (autocomplete stuknięciem), Statystyki, Rynek, okno karty.
+- DALEJ do 85% (5h): Publiczne, Wiedza, Profil konta, Wideo/Skaner na telefonie; Afterlife: Arena/Kampania/Sklep/Zadania/Kolekcja na 375 px; desktop regresja.
