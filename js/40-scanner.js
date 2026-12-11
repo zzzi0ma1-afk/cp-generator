@@ -89,6 +89,8 @@ function renderScan(){
   bar.append(el('button',{class:'primary',type:'button',text:'➕ Dodaj '+n+' kart do nowej paczki (PACZKA #'+nextNo+(lb?' · '+boxName(lb,Object.keys(bxs()).indexOf(lb)):'')+')',onclick:()=>addScanned(null)}),
     ids.length?el('button',{class:'primary',type:'button',text:'➕ Dodaj do wybranej paczki:',onclick:()=>addScanned(+sel.value)}):null,ids.length?sel:null,
     el('button',{class:'mini',type:'button',text:'Wyczyść listę',onclick:()=>{SCN.items=[];renderScan()}}));
+  {const ok=SCN.items.filter(x=>x.card),ps=ok.map(x=>typeof colMinPrice==='function'?colMinPrice(x.card):null),sum=ps.reduce((a,b)=>a+(b||0),0),nop=ps.filter(p=>p==null).length;   // 2.49: łączna wartość rozpoznanych kart
+   if(ok.length)bar.append(el('span',{class:'skpr sksum',text:'Razem ≈ '+money(sum)+' ≈ '+(sum*rate()).toFixed(2).replace('.',',')+' zł'+(nop?' (bez ceny: '+nop+')':'')}))}
 }
 // box, do którego trafi nowa paczka ze skanera: ostatni box (jeśli są boxy)
 function scanTargetBox(){const k=Object.keys(bxs());return k.length?k[k.length-1]:null}

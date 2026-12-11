@@ -500,3 +500,5 @@ html:not(.owner) .own-only{display:none!important}
 /* 2.48: logo w nagłówku */
 .wrap>h1 .hlogo{width:1.25em;height:1.25em;vertical-align:-.22em;margin-right:.4em;filter:drop-shadow(0 0 6px rgba(252,238,10,.35))}
 @media(max-width:640px){.wrap>h1{display:flex;align-items:center}.wrap>h1::after{margin-left:6px;white-space:pre}.wrap>h1 .hlogo{width:26px;height:26px;margin-right:8px;flex:none;order:-1}}
+.pdta{width:100%;min-height:220px;font:15px/1.4 ui-monospace,Consolas,monospace;margin:8px 0}
+.sksum{align-self:center;margin-left:auto;font-size:17px}.kwallq{width:100%;margin-top:10px}.kwallc[hidden]{display:none}

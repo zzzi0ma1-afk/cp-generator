@@ -28,6 +28,7 @@ function kwShow(id,keep){
 function kwAll(){   // lista wszystkich artykułów w oknie
   const ov=el('div',{class:'artov'}),close=()=>{document.removeEventListener('keydown',k);ov.remove()},k=e=>{if(e.key==='Escape')close()};
   const box=el('div',{class:'artbox kwallbox',role:'dialog','aria-modal':'true','aria-label':'Wszystkie artykuły'},el('div',{class:'kwallh'},el('h3',{text:'Wszystkie artykuły ('+KW.length+')'}),el('button',{type:'button',class:'cl-x',title:'Zamknij','aria-label':'Zamknij',text:'✕',onclick:close})),
+    (()=>{const q=el('input',{type:'search',class:'kwallq',placeholder:'Szukaj w artykułach…','aria-label':'Szukaj w artykułach'});q.oninput=()=>{const n=normS(q.value);box.querySelectorAll('.kwallc').forEach((b,i)=>{const a=KW[i],d=document.createElement('div');d.innerHTML=a.html||'';b.hidden=!!n&&!normS(a.title+' '+d.textContent).includes(n)})};setTimeout(()=>q.focus(),50);return q})(),
     el('div',{class:'kwallg'},...KW.map((a,i)=>el('button',{type:'button',class:'kwallc'+(a.id===KWCUR?' cur':''),onclick:()=>{close();kwShow(a.id)}},el('small',{text:String(i+1).padStart(2,'0')}),el('b',{text:a.title}),el('span',{text:kwLead(a)})))));
   ov.append(box);ov.onmousedown=e=>{if(e.target===ov)close()};document.addEventListener('keydown',k);document.body.append(ov);
 }

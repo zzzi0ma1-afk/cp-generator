@@ -25,7 +25,7 @@ function renderDecks(){
   R.append(el('div',{class:'pdhead'},el('div',{},el('h3',{class:'sth',text:'Talie z Twoich kart'}),
       el('p',{class:'tl',text:'Złóż talię z prawdziwych kart: przy każdej karcie widać, ile ich masz w kolekcji, a czego brakuje i za ile. Talię przeniesiesz do Afterlife i z powrotem.'})),
     el('div',{class:'pdbtns'},el('button',{type:'button',class:'primary',text:'+ Nowa talia',onclick:()=>{L.push({name:'Nowa talia',legends:[],cards:[]});pdSave();PD.edit=L.length-1;renderDecks()}}),
-      el('button',{type:'button',text:'⬇ Importuj z Afterlife',onclick:pdImport}))));
+      el('button',{type:'button',text:'⬇ Importuj z Afterlife',onclick:pdImport}),el('button',{type:'button',text:'📋 Wklej listę',onclick:pdPaste}))));
   if(!L.length){R.append(el('div',{class:'empty',text:'Nie masz jeszcze talii. Zacznij od nowej albo zaimportuj gotową z Afterlife.'}));return}
   const g=el('div',{class:'pdgrid'});
   L.forEach((dk,i)=>{const S=pdSum(dk,own),err=pdCheck(dk);
@@ -62,7 +62,8 @@ function pdEditor(R){
       el('div',{class:'pdmiss '+(S.n?'neg':'pos')},S.n?'Brakuje '+S.n+' kart'+(S.cost?' - ok. '+money(S.cost)+' ≈ '+(S.cost*rate()).toFixed(0)+' zł':'')+(S.unk?' (część bez ceny)':''):'✓ Masz wszystkie karty tej talii'),
       S.n?stCopyBtn('📋 Kopiuj listę brakujących',()=>'Szukam do talii „'+dk.name+'” (Cyberpunk TCG):\n'+S.miss.map(x=>'• '+x.c.name+' ×'+x.miss).join('\n')):null,
       el('h4',{text:'Legendy'}),...dk.legends.map(line),el('h4',{text:'Karty'}),...[...new Set(dk.cards)].sort((a,b)=>(bySlug[a].cost||0)-(bySlug[b].cost||0)||bySlug[a].name.localeCompare(bySlug[b].name)).map(line))};
-  R.append(el('div',{class:'pdetop'},el('button',{type:'button',class:'mini',text:'‹ Wszystkie talie',onclick:()=>{PD.edit=-1;renderDecks()}}),nm,el('button',{type:'button',class:'mini',text:'▶ Do Afterlife',onclick:()=>pdToGame(dk)})),
+  R.append(el('div',{class:'pdetop'},el('button',{type:'button',class:'mini',text:'‹ Wszystkie talie',onclick:()=>{PD.edit=-1;renderDecks()}}),nm,el('button',{type:'button',class:'mini',text:'▶ Do Afterlife',onclick:()=>pdToGame(dk)}),
+      stCopyBtn('📋 Lista tekstowa',()=>pdText(dk)),stCopyBtn('🔗 Link do talii',()=>pdLink(dk))),
     el('div',{class:'pdwrap'},el('div',{class:'pdleft'},q,tf,res),side));
   draw();
 }
@@ -82,3 +83,35 @@ async function pdToGame(dk){
   const copy=x=>{if(full())return;GSV.decks.push({name:x.name,legends:x.legends.slice(),cards:x.cards.slice()});gsSave();gToast('Talia „'+x.name+'” jest w Afterlife (zakładka Talie).')};
   const m=gMissing(d);if(m.n)gMissShow(d,m,copy,full);else copy(d);
 }
+// 2.49: talia jako tekst (do wklejenia na forum / Discorda) i z powrotem, link do talii dla znajomych (?talia=…)
+function pdText(dk){const g=a=>{const n={};a.forEach(x=>n[x]=(n[x]||0)+1);return Object.keys(n).map(x=>n[x]+' '+(bySlug[x]?bySlug[x].name:x))};
+  return (dk.name||'Talia')+'\n\nLegendy:\n'+g(dk.legends).join('\n')+'\n\nKarty ('+dk.cards.length+'):\n'+g(dk.cards).join('\n')}
+function pdParse(t){
+  const dk={name:'',legends:[],cards:[]},bad=[];let first=true;
+  String(t||'').split(/\r?\n/).forEach(l=>{l=l.trim();if(!l)return;
+    if(/^(legend[a-z]*|karty|cards|deck|talia|main)\b.*:?$/i.test(l)&&!/^\d/.test(l)){first=false;return}
+    let m=l.match(/^(\d+)\s*x?\s+(.+)$/i)||null,n=1,nm=l;if(m){n=+m[1];nm=m[2]}else if((m=l.match(/^(.+?)\s+x?(\d+)$/i))){n=+m[2];nm=m[1]}
+    nm=nm.replace(/\s*\(.*?\)\s*$/,'');const c=findCardByText(nm);
+    if(!c||!c.slug){if(first&&!m&&!dk.name){dk.name=l.slice(0,60)}else bad.push(l);first=false;return}first=false;
+    if(c.type==='legends'){if(!dk.legends.includes(c.slug)&&dk.legends.length<3)dk.legends.push(c.slug)}else for(let i=0;i<Math.min(n,3);i++)dk.cards.push(c.slug)});
+  return{dk,bad};
+}
+function pdPaste(){
+  const ov=el('div',{class:'artov'}),close=()=>ov.remove(),ta=el('textarea',{class:'pdta',rows:12,placeholder:'Np.\nLegendy:\n1 V - Streetkid\n…\nKarty:\n3 Mantis Blades\n2 Floor It','aria-label':'Lista kart'}),out=el('p',{class:'tl'});
+  const go=()=>{const{dk,bad}=pdParse(ta.value);if(!dk.legends.length&&!dk.cards.length){out.textContent='Nie rozpoznano żadnej karty.';return}
+    dk.name=dk.name||'Wklejona talia';const L=pdList();L.push(dk);pdSave();PD.edit=L.length-1;close();renderDecks();gToast('Wczytano '+(dk.legends.length+dk.cards.length)+' kart'+(bad.length?' - pominięto '+bad.length+' linii: '+bad.slice(0,3).join(', '):'')+'.')};
+  ov.append(el('div',{class:'artbox kwallbox',role:'dialog','aria-modal':'true','aria-label':'Wklej listę kart'},el('div',{class:'kwallh'},el('h3',{text:'Wklej listę kart'}),el('button',{type:'button',class:'cl-x',text:'✕','aria-label':'Zamknij',onclick:close})),
+    el('p',{class:'tl',text:'Jedna karta w linii, z liczbą kopii na początku albo na końcu (np. „3 Mantis Blades” albo „Mantis Blades x3”). Legendy rozpoznamy same.'}),ta,out,el('button',{type:'button',class:'primary',text:'Wczytaj talię',onclick:go})));
+  ov.onmousedown=e=>{if(e.target===ov)close()};document.body.append(ov);setTimeout(()=>ta.focus(),50);
+}
+const pdB64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const pdUnB64=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
+function pdLink(dk){const n={};dk.cards.forEach(x=>n[x]=(n[x]||0)+1);return location.origin+location.pathname+'?talia='+pdB64(JSON.stringify([dk.name||'Talia',dk.legends,Object.entries(n)]))}
+async function pdFromUrl(){
+  const q=new URLSearchParams(location.search).get('talia');if(!q)return;
+  try{const[nm,lg,cs]=JSON.parse(pdUnB64(q));const dk={name:String(nm).slice(0,60),legends:lg.filter(s=>bySlug[s]).slice(0,3),cards:[]};cs.forEach(([s,n])=>{if(bySlug[s])for(let i=0;i<Math.min(3,n);i++)dk.cards.push(s)});
+    const u=new URL(location.href);u.searchParams.delete('talia');history.replaceState(history.state,'',u.pathname+u.search+u.hash);
+    if(!(await askConfirm('Ktoś udostępnił Ci talię „'+dk.name+'” ('+dk.legends.length+' Legendy, '+dk.cards.length+' kart). Zapisać ją w Twoich taliach?','Zapisz talię','Nie teraz')))return;
+    const L=pdList();L.push(dk);pdSave();PD.edit=L.length-1;const t=document.querySelector('.tab[data-tab="data"]');if(t)t.click();ktShow('deck');window.scrollTo(0,0)}catch(e){gToast('Link do talii jest uszkodzony.')}
+}
+(function pdBoot(){if(window.__ready)return setTimeout(pdFromUrl,600);setTimeout(pdBoot,200)})();
