@@ -1,6 +1,7 @@
 /* „Eksport wszystkiego” i „Import wszystkiego” (JSON ze wszystkimi danymi i ustawieniami). */
 /* ======================= EKSPORT / IMPORT WSZYSTKIEGO ======================= */
-const BK_KEYS=['cp_price_hist_cm_v1','cp_dane_v1','cp_settings_v1','cp_cards_extra','cp_art_custom_v1','cp_art_v1','cp_game_v1'];   // 2.61: + postępy Afterlife
+const BK_SMALL=['cp_hl_best','cp_hl_day','cp_boxcalc','cp_recent'];   // 3.04: rekordy minigier, seria „Dzienne 10”, kalkulator boxa, ostatnio oglądane
+const BK_KEYS=['cp_price_hist_cm_v1','cp_dane_v1','cp_settings_v1','cp_cards_extra','cp_art_custom_v1','cp_art_v1','cp_game_v1',...BK_SMALL];   // 2.61: + postępy Afterlife
 $('exall').onclick=()=>{
   const keys={};
   for(const k of BK_KEYS){try{const v=localStorage.getItem(k);if(v!=null)keys[k]=JSON.parse(v)}catch(e){}}
@@ -26,6 +27,8 @@ async function imAllFile(f){
     if(replace){
       for(const k of BK_KEYS)if(K[k]!==undefined)localStorage.setItem(k,JSON.stringify(K[k]));
     }else{
+      for(const k of BK_SMALL)if(K[k]!==undefined&&localStorage.getItem(k)==null)localStorage.setItem(k,JSON.stringify(K[k]));   // 3.04: przy dołączaniu tylko brakujące
+      {const fb=+(K.cp_hl_best||0);if(fb>+(localStorage.getItem('cp_hl_best')||0))localStorage.setItem('cp_hl_best',String(fb))}
       const seen=new Set(D.entries.map(x=>[x.pack,normS(x.name),x.price,x.ts].join('|')));
       for(const x of ents){const k=[x.pack,normS(x.name),x.price,x.ts].join('|');if(!seen.has(k)){D.entries.push(Object.assign({},x,{id:uid()}));seen.add(k)}}
       localStorage.setItem(LS,JSON.stringify(D));

@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **3.04** - Eksport/import danych obejmuje też rekord „Która droższa?”, serię „Dzienne 10”, kalkulator boxa i ostatnio oglądane (`BK_SMALL`); przy dołączaniu wczytuje tylko brakujące, a rekord bierze wyższy.
 - **3.03** - „Dzienne 10”: seria dni z rzędu 🔥 (i rekord) - na ekranie wyniku, w kopiowanym wyniku i na przycisku na Starcie (`cp_hl_day` pola `s`/`b`).
 - **3.02** - „Która droższa?” i „Dzienne 10”: wybór karty strzałkami ← → (podpowiedź tylko przy myszce); skrót dopisany do listy „?”.
 - **3.01** - Ctrl+K jako paleta (`qsNav`): nad kartami pasujące zakładki, poradniki z Wiedzy i minigry (np. „talie”, „rzadk”, „gra”) - Enter przechodzi.
