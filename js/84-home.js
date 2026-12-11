@@ -26,7 +26,7 @@ function renderHome(){
     ['🎲','Afterlife','Graj z botem, zbieraj ED, otwieraj cyfrowe paczki. Zagraj ze znajomym przez link.',()=>goTab('game')],
     ['📖','Wiedza','Zasady, słowniczek i poradniki po polsku.',()=>goTab('wiedza')]];
   const steps=[['1','Załóż konto','Kolekcja zapisuje się w chmurze i działa na telefonie i komputerze.'],['2','Dodaj karty','Wpisz albo zeskanuj karty z paczek - ceny policzą się same.'],['3','Graj i chwal się','Zagraj w Afterlife, zdobywaj odznaki i pokaż binder znajomym.']];
-  R.append(hero,...[homeMine(),homeCotd(),(()=>{let st={};try{st=JSON.parse(localStorage.getItem('cp_hl_day')||'{}')}catch(e){}const done=st.d===new Date().toISOString().slice(0,10)&&st.g,ok=done?(st.g.match(/🟩/g)||[]).length:0;   // 3.00: stan „Dzienne 10”
+  R.append(hero,...[homeMine(),homeCotd(),(()=>{let st=hlDayState();const done=st.d===new Date().toISOString().slice(0,10)&&st.g,ok=done?(st.g.match(/🟩/g)||[]).length:0;   // 3.00: stan „Dzienne 10”
     return el('div',{class:'hhlw'},el('button',{type:'button',class:'hwish hhl',text:'🎲 Która droższa? Sprawdź, jak znasz ceny kart'+(+(localStorage.getItem('cp_hl_best')||0)?' (rekord: '+localStorage.getItem('cp_hl_best')+')':''),onclick:hlOpen}),el('button',{type:'button',class:'hwish hhl hhld'+(done?' on':''),text:done?'📅 Dzienne 10: '+ok+'/10 ✓'+((st.s||1)>1?' · 🔥'+st.s:''):'📅 Dzienne 10 - nowe pary dziś',onclick:hlDaily}))})()].filter(Boolean),homeNews(),
     el('h3',{class:'hh3',text:'Co tu znajdziesz'}),
     el('div',{class:'hfeat'},...feats.map(([i,t,d,f])=>el('button',{type:'button',class:'hf',onclick:f},el('span',{class:'hfi',text:i}),el('b',{text:t}),el('span',{text:d})))),
@@ -182,17 +182,19 @@ function hlOpen(){
   box.append(el('div',{class:'hlhead'},el('b',{text:'🎲 Która droższa?'}),sc,el('button',{type:'button',class:'mini',text:'📅 Dzienne 10',title:'Te same 10 par dla wszystkich dzisiaj',onclick:()=>{close();hlDaily()}}),el('button',{type:'button',class:'mini',text:'✕','aria-label':'Zamknij',onclick:close})),msg,arena,el('p',{class:'tl',text:'Najniższa cena wydania na Cardmarket. Klawisz Esc zamyka.'}));
   ov.append(box);ov.onmousedown=e=>{if(e.target===ov)close()};document.addEventListener('keydown',k);document.body.append(ov);round()}
 // 2.94: „Która droższa? - Dzienne 10”: te same 10 par dla wszystkich danego dnia (ziarno = data), wynik X/10 i siatka 🟩🟥 do skopiowania; raz dziennie (cp_hl_day)
+// 3.05: stan „Dzienne 10” - lokalny albo z chmury (SETT.hld), wygrywa nowszy dzień
+function hlDayState(){let st={};try{st=JSON.parse(localStorage.getItem('cp_hl_day')||'{}')}catch(e){}const c=typeof SETT!=='undefined'&&SETT.hld;if(c&&c.d&&(!st.d||c.d>st.d))st={d:c.d,g:c.d===st.d?st.g:'',s:c.s,b:Math.max(c.b||0,st.b||0)};return st}
 function hlDaily(){
   const pool=DB.filter(c=>c.slug&&c.img&&colMinPrice(c)!=null).sort((a,b)=>a.slug.localeCompare(b.slug));if(pool.length<4)return gToast('Ceny jeszcze się wczytują - spróbuj za chwilę.');
   const d=new Date(),day=d.toISOString().slice(0,10),R=hRand(d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()+777),pairs=[];
   while(pairs.length<10){const a=pool[Math.floor(R()*pool.length)],b=pool[Math.floor(R()*pool.length)];if(a!==b&&Math.abs(colMinPrice(a)-colMinPrice(b))>=.01)pairs.push([a,b])}
-  let st={};try{st=JSON.parse(localStorage.getItem('cp_hl_day')||'{}')}catch(e){}
+  let st=hlDayState();
   const ov=el('div',{class:'artov hlov'}),box=el('div',{class:'artbox hlbox'}),close=()=>{document.removeEventListener('keydown',k);ov.remove()},k=e=>{if(e.key==='Escape')close();else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/INPUT|TEXTAREA/.test(e.target.tagName||'')){const c=ov.querySelectorAll('.hlc');if(c.length===2){e.preventDefault();c[e.key==='ArrowLeft'?0:1].click()}}};
   const sc=el('div',{class:'hlsc'}),arena=el('div',{class:'hlar'}),msg=el('div',{class:'hlmsg'});let i=0,grid='';
   const share=()=>{const ok=(grid.match(/🟩/g)||[]).length,t='🎲 Która droższa? '+day+' - '+ok+'/10'+((st.s||1)>1?' 🔥'+st.s:'')+'\n'+grid+'\n'+location.origin+location.pathname;
     return el('button',{type:'button',class:'primary hlagain',text:'📋 Kopiuj wynik',onclick:e=>{const b=e.currentTarget;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='✓ Skopiowano'},()=>prompt('Skopiuj:',t))}})};
   const end=()=>{const ok=(grid.match(/🟩/g)||[]).length;let stk=st.s||1;   // 3.03: seria dni z rzędu (s) i najlepsza seria (b)
-    if(st.d!==day){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);stk=st.d===y?(st.s||1)+1:1;st={d:day,g:grid,s:stk,b:Math.max(stk,st.b||0)};try{localStorage.setItem('cp_hl_day',JSON.stringify(st))}catch(e){}}document.querySelectorAll('.hhld').forEach(b=>{b.textContent='📅 Dzienne 10: '+ok+'/10 ✓'+(stk>1?' · 🔥'+stk:'');b.classList.add('on')});
+    if(st.d!==day){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);stk=st.d===y?(st.s||1)+1:1;st={d:day,g:grid,s:stk,b:Math.max(stk,st.b||0)};try{localStorage.setItem('cp_hl_day',JSON.stringify(st))}catch(e){}try{SETT.hld={d:st.d,s:st.s,b:st.b};persistSettings()}catch(e){}}document.querySelectorAll('.hhld').forEach(b=>{b.textContent='📅 Dzienne 10: '+ok+'/10 ✓'+(stk>1?' · 🔥'+stk:'');b.classList.add('on')});
     msg.textContent='Wynik dnia: '+ok+'/10'+(ok===10?' - perfekcyjnie! 🔥':ok>=7?' - świetnie!':'');msg.className='hlmsg '+(ok>=5?'pos':'neg');arena.textContent='';arena.append(el('div',{class:'hlgrid',text:grid}),el('div',{class:'hlstk',text:'🔥 Seria: '+stk+' '+(stk===1?'dzień':'dni')+' z rzędu'+(st.b>stk?' · rekord: '+st.b:'')}),share(),el('div',{class:'tl',text:'Nowe pary jutro. Te same dla wszystkich - porównaj wynik ze znajomymi.'}))};
   const round=()=>{if(i>=10)return end();sc.textContent='Para '+(i+1)+' / 10';msg.textContent='Która karta jest droższa?'+(matchMedia('(hover:hover)').matches?' (← →)':'');msg.className='hlmsg';arena.textContent='';const[a,b]=pairs[i];let lock=false;
     const side=(c,o)=>{const p=el('span',{class:'hlp',text:'?'}),w=el('button',{type:'button',class:'hlc','aria-label':c.name},thumb(c,{fetch:true}),el('b',{text:c.name}),p);w._p=p;
