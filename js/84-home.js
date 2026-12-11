@@ -122,7 +122,7 @@ function homeReplay(w,R){
   const tick=()=>{if(!w.isConnected){clearInterval(homeDemo);homeDemo=null;return}
     if(!w.offsetParent||document.hidden)return;   // 2.62: nie liczymy, gdy pokazu nie widać (inna zakładka, karta w tle)
     const G1=R[gi];if(fi<G1.fr.length-1){fi++;draw()}else{if(!w._hold){w._hold=4;return}if(--w._hold>0)return;w._hold=0;gi=(gi+1)%R.length;fi=0;draw()}};
-  if(homeDemo)clearInterval(homeDemo);draw();homeDemo=setInterval(tick,900);
+  if(homeDemo)clearInterval(homeDemo);draw();homeDemo=setInterval(tick,matchMedia('(prefers-reduced-motion: reduce)').matches?1800:900);   // 2.64: wolniej przy ograniczonych animacjach
 }
 const gShufH=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // 2.46: „Twoja kolekcja dziś” - wartość, zmiana w 7 dni i karty, których cena najbardziej się ruszyła (tylko gdy w spisie są karty)

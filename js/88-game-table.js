@@ -864,7 +864,8 @@ function gGigChart(){const h=(GT.gh||[]).concat([[G.p[GME].gigs.length,G.p[1-GME
 function gSplash(){if(window.__gspl||!GEL||!((typeof active!=='undefined'&&active==='game')||/afterlife/.test(location.hash)))return;window.__gspl=1;
   const ov=el('div',{class:'gsplash'},el('div',{class:'gspl1',text:'CYBERPUNK TCG'}),el('div',{class:'gspl2','data-t':'AFTERLIFE',text:'AFTERLIFE'}),el('small',{text:'kliknij, aby wejść'}));
   const close=()=>{if(!ov.isConnected)return;try{GAC=GAC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}ov.classList.add('out');setTimeout(()=>ov.remove(),400)};
-  ov.onclick=()=>{gSnd('turn');close()};document.body.append(ov);setTimeout(close,1800)}
+  ov.onclick=()=>{gSnd('turn');close()};document.body.append(ov);setTimeout(close,1800);
+  const t=setInterval(()=>{if(!ov.isConnected)return clearInterval(t);if(typeof active!=='undefined'&&active!=='game'){clearInterval(t);ov.remove()}},150)}   // 2.64: znika od razu po przejściu do innej zakładki
 
 // ---------- podpowiedź ruchu (heurystyka bota) ----------
 function gSuggest(){if(!G||G.win||G.act!==GME||G.busy||GT.mode)return gToast('Podpowiedź działa w Twojej turze.');const o=GME,p=G.p[o];
