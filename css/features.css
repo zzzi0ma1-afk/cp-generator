@@ -523,3 +523,4 @@ html:not(.owner) .own-only{display:none!important}
 .qsov{align-items:flex-start!important;padding-top:12vh}.qsbox{width:min(560px,94vw);padding:12px}.qsin{width:100%;font-size:18px;padding:10px;box-sizing:border-box}.qsl{margin-top:8px;max-height:60vh;overflow:auto}.qsr{display:flex;align-items:center;gap:10px;padding:6px 8px;cursor:pointer;border-left:3px solid transparent}.qsr .th{width:34px;height:47px;flex:none}.qsr span{flex:1;min-width:0}.qsr b{color:var(--y);white-space:nowrap}.qsr.on,.qsr:hover{background:rgba(252,238,10,.08);border-left-color:var(--y)}.qsh{margin-top:6px;font-size:12px}
 .qsbox,.qsr span{text-align:left}
 @media (hover:none){.qsh{display:none}}
+.pubtop{margin-top:14px}

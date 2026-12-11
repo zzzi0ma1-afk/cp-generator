@@ -155,7 +155,8 @@ async function renderPublic(){
     else if(k!=='t')arr.sort((x,y)=>((y[1].st||{})[k]??-1e9)-((x[1].st||{})[k]??-1e9));
     const want=new URLSearchParams(location.search).get('u');
     if(want&&want!==uid&&!arr.some(x=>x[0]===want)){try{const d=await CL.db.collection('pub').doc(want).get();if(d.exists)arr.unshift([want,d.data()])}catch(e){}}
-    arr.forEach(([id,d])=>{list.append(pubCard(d,false,id));n++});try{window.PUB_F&&window.PUB_F()}catch(e){}
+    arr.forEach(([id,d])=>{list.append(pubCard(d,false,id));n++});
+    {const own=a.pub&&a.dk?[[uid,{dk:pubDecks()}]]:[];const pt=pubTopCards(own.concat(arr));if(pt)list.after(pt)}   // 2.93try{window.PUB_F&&window.PUB_F()}catch(e){}
     if(want){const w=list.querySelector('[data-u="'+CSS.escape(want)+'"]');if(w){w.classList.add('pubhi');setTimeout(()=>smoothEl?smoothEl(w,80):w.scrollIntoView(),100)}}
     note.textContent=n||list.children.length?'':'Nikt jeszcze nie udostępnił profilu. Włącz „Konto publiczne” w Konto → Ustawienia konta.';
   }catch(e){note.textContent='Nie udało się wczytać profili innych osób ('+(e.code||e.message)+').'}
@@ -165,3 +166,11 @@ document.addEventListener('DOMContentLoaded',()=>{try{accTabBtn()}catch(e){}});
 function pubMyCnt(){const m={};D.entries.forEach(e=>{if(e.slug)m[e.slug]=(m[e.slug]||0)+1});return m}
 // 2.54: talie do profilu publicznego (maks. 6, w zwartej postaci: [nazwa, legendy, [[karta, kopie]…]])
 function pubDecks(){if(typeof pdList!=='function')return null;return pdList().slice(0,6).map(d=>{const n={};d.cards.forEach(s=>n[s]=(n[s]||0)+1);return JSON.stringify([String(d.name||'Talia').slice(0,60),d.legends.slice(0,3),Object.entries(n)])})}
+// 2.93: „Najczęściej w taliach społeczności” - karty z opublikowanych talii (pole dk w profilach publicznych)
+function pubTopCards(arr){try{const cnt={},leg={};let nd=0;
+  arr.forEach(([,d])=>(d.dk||[]).forEach(js=>{try{const[,L,C]=JSON.parse(js);nd++;const seen=new Set();(L||[]).forEach(s=>{if(bySlug[s]&&!seen.has(s)){seen.add(s);leg[s]=(leg[s]||0)+1}});(C||[]).forEach(([s])=>{if(bySlug[s]&&!seen.has(s)){seen.add(s);cnt[s]=(cnt[s]||0)+1}})}catch(e){}}));
+  if(nd<2)return null;const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const row=([s,n])=>{const c=bySlug[s];return el('button',{type:'button',class:'hmv',onclick:()=>colOpen(c)},thumb(c,{fetch:true}),el('span',{text:c.name}),el('span',{class:'tl',text:n+' z '+nd+' talii'}))};
+  const tl=top(leg),tc=top(cnt);if(!tl.length&&!tc.length)return null;
+  return el('div',{class:'stcard pubtop'},el('div',{class:'stct',text:'Najczęściej w taliach społeczności'}),el('div',{class:'tl',text:'Z '+nd+' talii opublikowanych w profilach. Kliknij kartę, by zobaczyć cenę.'}),
+    tl.length?el('div',{class:'stsub',text:'Legendy'}):null,...tl.map(row),tc.length?el('div',{class:'stsub',text:'Karty'}):null,...tc.map(row))}catch(e){console.error(e);return null}}
