@@ -1,11 +1,11 @@
 /* „Eksport wszystkiego” i „Import wszystkiego” (JSON ze wszystkimi danymi i ustawieniami). */
 /* ======================= EKSPORT / IMPORT WSZYSTKIEGO ======================= */
-const BK_KEYS=['cp_price_hist_cm_v1','cp_dane_v1','cp_settings_v1','cp_cards_extra','cp_art_custom_v1','cp_art_v1'];
+const BK_KEYS=['cp_price_hist_cm_v1','cp_dane_v1','cp_settings_v1','cp_cards_extra','cp_art_custom_v1','cp_art_v1','cp_game_v1'];   // 2.61: + postępy Afterlife
 $('exall').onclick=()=>{
   const keys={};
   for(const k of BK_KEYS){try{const v=localStorage.getItem(k);if(v!=null)keys[k]=JSON.parse(v)}catch(e){}}
   const n=(keys.cp_dane_v1&&keys.cp_dane_v1.entries||[]).length;
-  const blob=new Blob([JSON.stringify({app:'cyberpunk-tcg-generator',v:1,exported:new Date().toISOString(),keys})],{type:'application/json'}),name='cyberpunk_tcg_kopia_'+stampName()+'.json',msg='Wyeksportowano kopię: '+n+' wpisów + ustawienia i własne obrazy.';
+  const blob=new Blob([JSON.stringify({app:'cyberpunk-tcg-generator',v:1,exported:new Date().toISOString(),keys})],{type:'application/json'}),name='cyberpunk_tcg_kopia_'+stampName()+'.json',msg='Wyeksportowano kopię: '+n+' wpisów + ustawienia, talie, postępy Afterlife i własne obrazy.';
   // 2.40: na telefonie systemowe „Udostępnij” (zapis do Plików / Dysku) - pobieranie przez link w aplikacji na iPhonie często nic nie robi
   const touch=matchMedia('(hover:none)').matches;
   if(touch&&navigator.canShare&&typeof File==='function'){try{const file=new File([blob],name,{type:'application/json'});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Kopia Cyberpunk TCG'}).then(()=>{dMsg(msg);askAlert(msg)}).catch(e=>{if(e&&e.name!=='AbortError'){download(blob,name);askAlert(msg+' Plik jest w Pobranych.')}});return}}catch(e){}}
@@ -35,6 +35,7 @@ async function imAllFile(f){
       localStorage.setItem('cp_cards_extra',JSON.stringify(cur));
       localStorage.setItem(ACUS_KEY,JSON.stringify(Object.assign({},K.cp_art_custom_v1||{},artCustom)));
       localStorage.setItem(ART_KEY,JSON.stringify(Object.assign({},K.cp_art_v1||{},artCache)));
+      try{if(K.cp_game_v1&&typeof gsScore==='function'&&gsScore(K.cp_game_v1)>gsScore(GSV))localStorage.setItem('cp_game_v1',JSON.stringify(K.cp_game_v1))}catch(e3){}   // 2.61: zostaje bardziej zaawansowany zapis gry
     }
     await askAlert('Zaimportowano kopię ('+ents.length+' wpisów w pliku). Strona zostanie odświeżona.');
     location.reload();

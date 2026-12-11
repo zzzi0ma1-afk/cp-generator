@@ -146,7 +146,7 @@ cancel:3, sleep:5, setMsg:6, setProg:7, busy:8, download:9, scaled:10, endT:11, 
 _CHMURA Firebase: logowanie (Google/e-mail), synchronizacja kart/paczek/ustawień/okładek (cloudApply/cloudPush), okno ☁ Chmura._
 CK:3, FB_DEFAULT:4, fbErr:5, loadScript:6, fbLoad:7, parseCfg:8, ser:13, eDoc:14, cmsg:15, cloudBtnLbl:17, cloudDirty:18, localSave:19, cloudStop:20, cloudStart:21, cloudListen:26, cloudApply:32, cloudPush:62, cloudBoot:80, CLI:83, clIco:92, openCloud:94
 
-## js/71-backup-all.js  (44 linii)
+## js/71-backup-all.js  (45 linii)
 _„Eksport wszystkiego” i „Import wszystkiego” (JSON ze wszystkimi danymi i ustawieniami)._
 BK_KEYS:3, imAllFile:15
 

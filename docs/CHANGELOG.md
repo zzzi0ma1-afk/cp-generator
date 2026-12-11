@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **2.61** - Eksport/import wszystkich danych obejmuje też postępy Afterlife (`cp_game_v1` w `BK_KEYS`); przy dołączaniu zostaje bardziej zaawansowany zapis gry.
 - **2.60** - Start: „🃏 Brakuje Ci N kart do talii …” dla talii najbliższej skompletowania (`homeDeckTip`). Talie: pasek kompletności przy każdej talii.
 - **2.59** - Podgląd linku do strony (Open Graph: tytuł, opis, logo) - ładnie wygląda po wklejeniu na Discordzie, Messengerze i Facebooku.
 - **2.58** - Afterlife → Talie: przycisk „📦 Do talii z kart” przy każdej talii - zapisuje ją w Konto → Talie, gdzie widać braki w prawdziwej kolekcji.
