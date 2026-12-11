@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **2.97** - Klawisz „?” otwiera listę skrótów klawiszowych (`kbHelp` w 99-main.js; nie działa w polach tekstowych); wzmianka w poradniku „Skróty i drobiazgi”.
 - **2.96** - Miniatury kart: szkielet ładowania (`.th.ldg`, przesuwający się połysk) zamiast pustej ramki, dopóki obrazek się nie wczyta; bez animacji przy prefers-reduced-motion.
 - **2.95** - Afterlife: rozbłysk przy maksymalnym rzucie gigu - pierścień, poświata (czerwona u rywala), podpis „MAX! … wyrzuca 8 na d8” i dźwięk.
 - **2.94** - „Która droższa?”: tryb „📅 Dzienne 10” (`hlDaily`) - te same 10 par dla wszystkich danego dnia, wynik X/10 i siatka 🟩🟥 do skopiowania; raz dziennie (`cp_hl_day`).

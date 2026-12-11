@@ -66,3 +66,11 @@ function qsOpen(){if(document.querySelector('.qsov'))return;if(typeof DB==='unde
   inp.onkeydown=e=>{if(e.key==='Escape'){close()}else if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(res.length-1,sel+1);draw()}else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);draw()}else if(e.key==='Enter'&&res[sel]){e.preventDefault();go(res[sel])}};
   ov.onmousedown=e=>{if(e.target===ov)close()};ov.append(el('div',{class:'artbox qsbox'},inp,list,el('div',{class:'tl qsh',text:'↑↓ wybór · Enter otwiera · Esc zamyka'})));document.body.append(ov);setTimeout(()=>inp.focus(),0)}
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='k'||e.key==='K')){e.preventDefault();qsOpen()}});
+// 2.97: „?” pokazuje listę skrótów klawiszowych
+function kbHelp(){if(document.querySelector('.kbov'))return;const ov=el('div',{class:'artov kbov'}),close=()=>{document.removeEventListener('keydown',k);ov.remove()},k=e=>{if(e.key==='Escape'||e.key==='?'){e.preventDefault();close()}};
+  const R=[['Ctrl + K','Szybkie szukanie karty (z każdego miejsca)'],['/','Pole wyszukiwania na zakładce (albo szybkie szukanie)'],['Esc','Zamknij okno'],['← →','W oknie karty: poprzednia / następna wersja'],['?','Ta lista'],
+    ['Afterlife',''],['Spacja','Koniec tury'],['Esc','Anuluj wybór / pomiń']];
+  const tb=el('div',{class:'kbl'});R.forEach(([a,b])=>tb.append(b?el('div',{class:'kbr'},el('span',{class:'kbk'},...a.split(' + ').flatMap((x,i)=>i?[' + ',el('kbd',{text:x})]:[el('kbd',{text:x})])),el('span',{text:b})):el('div',{class:'stsub',text:a})));
+  ov.append(el('div',{class:'artbox kbbox'},el('div',{class:'hlhead'},el('b',{text:'⌨ Skróty klawiszowe'}),el('button',{type:'button',class:'mini',text:'✕','aria-label':'Zamknij',onclick:close})),tb));
+  ov.onmousedown=e=>{if(e.target===ov)close()};document.addEventListener('keydown',k);document.body.append(ov)}
+document.addEventListener('keydown',e=>{if(e.key!=='?'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;if(document.querySelector('.artov'))return;e.preventDefault();kbHelp()});
