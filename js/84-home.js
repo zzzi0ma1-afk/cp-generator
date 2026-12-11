@@ -120,6 +120,7 @@ function homeReplay(w,R){
     else msg.append(el('small',{class:'hrt',text:'Tura '+Math.ceil(f.t/2)+' · '}),String(f.m||'').replace(/—/g,'-'));
   };
   const tick=()=>{if(!w.isConnected){clearInterval(homeDemo);homeDemo=null;return}
+    if(!w.offsetParent||document.hidden)return;   // 2.62: nie liczymy, gdy pokazu nie widać (inna zakładka, karta w tle)
     const G1=R[gi];if(fi<G1.fr.length-1){fi++;draw()}else{if(!w._hold){w._hold=4;return}if(--w._hold>0)return;w._hold=0;gi=(gi+1)%R.length;fi=0;draw()}};
   if(homeDemo)clearInterval(homeDemo);draw();homeDemo=setInterval(tick,900);
 }

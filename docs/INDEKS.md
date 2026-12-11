@@ -178,9 +178,9 @@ BF_KEY:2, MK:3, BF:4, mkSave:5, BEST_MAX:6, bestAll:7, bestShort:12, bestOwn:14,
 _WIEDZA: poradniki o TCG. Lewy spis jest przyklejony (sticky) i podświetla czytany poradnik._
 KW:5, KWCUR:15, kwGet:16, kwLead:17, kwShow:18, kwAll:29, renderWiedza:36
 
-## js/84-home.js  (153 linii)
+## js/84-home.js  (154 linii)
 _STRONA GŁÓWNA („Start”): hero z zachętą do konta, pokazowa partia Afterlife (animacja), funkcje strony, 3 kroki, najdroższe karty._
-goTab:2, homeDemo:3, renderHome:4, homeTop:37, homeDemoOld:44, HOME_GAMES:75, HREC:76, hRand:77, homeRecord:78, homeRecAll:94, homeDemoEl:96, homeReplay:102, gShufH:126, homeMine:128, HOME_NEWS:144, homeNews:148, homeDeckTip:150
+goTab:2, homeDemo:3, renderHome:4, homeTop:37, homeDemoOld:44, HOME_GAMES:75, HREC:76, hRand:77, homeRecord:78, homeRecAll:94, homeDemoEl:96, homeReplay:102, gShufH:127, homeMine:129, HOME_NEWS:145, homeNews:149, homeDeckTip:151
 
 ## js/85-game-core.js  (302 linii)
 _AFTERLIFE — silnik gry Cyberpunk TCG (zasady wg gosolo.pl/pelne-zasady). Stan gry G, akcje graczy, walka, kradzież gigów, bot._
