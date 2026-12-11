@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **3.07** - Ctrl+K: przy kartach znaczek „✓ ×N” (masz w kolekcji) albo „♥” (na liście życzeń).
 - **3.06** - Nowa odznaka „📅 Codzienny gracz” (7 dni z rzędu w „Dzienne 10”; 32 odznaki). „Znawca cen” ma teraz ikonę 💹 - 🎲 miała już „Pierwsza wygrana”, a przypięte odznaki są szukane po ikonie.
 - **3.05** - „Dzienne 10”: seria dni zapisuje się też w Chmurze (`SETT.hld`, `hlDayState` bierze nowszy dzień) - po zalogowaniu działa między urządzeniami.
 - **3.04** - Eksport/import danych obejmuje też rekord „Która droższa?”, serię „Dzienne 10”, kalkulator boxa i ostatnio oglądane (`BK_SMALL`); przy dołączaniu wczytuje tylko brakujące, a rekord bierze wyższy.

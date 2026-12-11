@@ -537,3 +537,4 @@ html:not(.owner) .own-only{display:none!important}
 .hhlw{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.hhlw .hhl{flex:1 1 260px;margin:0}.hhld.on{opacity:.75}
 .qsnav .qsi{width:34px;text-align:center;font-size:20px;flex:none}.qsnav b{font-size:12px}
 .hlstk{flex-basis:100%;text-align:center;color:var(--y);font-weight:700;margin-bottom:4px}
+.qsown{color:#39ff6a;font-style:normal;font-size:13px}.qswl{color:#ff5a7e;font-style:normal}
