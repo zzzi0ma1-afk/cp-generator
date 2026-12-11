@@ -178,5 +178,24 @@ function hlOpen(){
         else{const got=streak;msg.textContent='✗ Pudło - seria: '+streak;msg.className='hlmsg neg';streak=0;arena.append(el('button',{type:'button',class:'primary hlagain',text:'Jeszcze raz',onclick:round}),
           got?el('button',{type:'button',class:'mini hlagain',text:'📋 Kopiuj wynik',onclick:e=>{const b=e.currentTarget,t='🎲 Która droższa? - moja seria: '+got+' (rekord: '+best+'). Pobijesz? '+location.origin+location.pathname;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='✓ Skopiowano'},()=>prompt('Skopiuj:',t))}}):null)}upd()};return w};   // 2.86: kopiuj wynik
     arena.append(side(a,b),el('span',{class:'hlvs',text:'VS'}),side(b,a));upd()};
-  box.append(el('div',{class:'hlhead'},el('b',{text:'🎲 Która droższa?'}),sc,el('button',{type:'button',class:'mini',text:'✕','aria-label':'Zamknij',onclick:close})),msg,arena,el('p',{class:'tl',text:'Najniższa cena wydania na Cardmarket. Klawisz Esc zamyka.'}));
+  box.append(el('div',{class:'hlhead'},el('b',{text:'🎲 Która droższa?'}),sc,el('button',{type:'button',class:'mini',text:'📅 Dzienne 10',title:'Te same 10 par dla wszystkich dzisiaj',onclick:()=>{close();hlDaily()}}),el('button',{type:'button',class:'mini',text:'✕','aria-label':'Zamknij',onclick:close})),msg,arena,el('p',{class:'tl',text:'Najniższa cena wydania na Cardmarket. Klawisz Esc zamyka.'}));
   ov.append(box);ov.onmousedown=e=>{if(e.target===ov)close()};document.addEventListener('keydown',k);document.body.append(ov);round()}
+// 2.94: „Która droższa? - Dzienne 10”: te same 10 par dla wszystkich danego dnia (ziarno = data), wynik X/10 i siatka 🟩🟥 do skopiowania; raz dziennie (cp_hl_day)
+function hlDaily(){
+  const pool=DB.filter(c=>c.slug&&c.img&&colMinPrice(c)!=null).sort((a,b)=>a.slug.localeCompare(b.slug));if(pool.length<4)return gToast('Ceny jeszcze się wczytują - spróbuj za chwilę.');
+  const d=new Date(),day=d.toISOString().slice(0,10),R=hRand(d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()+777),pairs=[];
+  while(pairs.length<10){const a=pool[Math.floor(R()*pool.length)],b=pool[Math.floor(R()*pool.length)];if(a!==b&&Math.abs(colMinPrice(a)-colMinPrice(b))>=.01)pairs.push([a,b])}
+  let st={};try{st=JSON.parse(localStorage.getItem('cp_hl_day')||'{}')}catch(e){}
+  const ov=el('div',{class:'artov hlov'}),box=el('div',{class:'artbox hlbox'}),close=()=>{document.removeEventListener('keydown',k);ov.remove()},k=e=>{if(e.key==='Escape')close()};
+  const sc=el('div',{class:'hlsc'}),arena=el('div',{class:'hlar'}),msg=el('div',{class:'hlmsg'});let i=0,grid='';
+  const share=()=>{const ok=(grid.match(/🟩/g)||[]).length,t='🎲 Która droższa? '+day+' - '+ok+'/10\n'+grid+'\n'+location.origin+location.pathname;
+    return el('button',{type:'button',class:'primary hlagain',text:'📋 Kopiuj wynik',onclick:e=>{const b=e.currentTarget;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='✓ Skopiowano'},()=>prompt('Skopiuj:',t))}})};
+  const end=()=>{const ok=(grid.match(/🟩/g)||[]).length;try{localStorage.setItem('cp_hl_day',JSON.stringify({d:day,g:grid}))}catch(e){}
+    msg.textContent='Wynik dnia: '+ok+'/10'+(ok===10?' - perfekcyjnie! 🔥':ok>=7?' - świetnie!':'');msg.className='hlmsg '+(ok>=5?'pos':'neg');arena.textContent='';arena.append(el('div',{class:'hlgrid',text:grid}),share(),el('div',{class:'tl',text:'Nowe pary jutro. Te same dla wszystkich - porównaj wynik ze znajomymi.'}))};
+  const round=()=>{if(i>=10)return end();sc.textContent='Para '+(i+1)+' / 10';msg.textContent='Która karta jest droższa?';msg.className='hlmsg';arena.textContent='';const[a,b]=pairs[i];let lock=false;
+    const side=(c,o)=>{const p=el('span',{class:'hlp',text:'?'}),w=el('button',{type:'button',class:'hlc','aria-label':c.name},thumb(c,{fetch:true}),el('b',{text:c.name}),p);w._p=p;
+      w.onclick=()=>{if(lock)return;lock=true;const pa=colMinPrice(c),po=colMinPrice(o),ok=pa>=po;[...arena.children].forEach(x=>{if(x._p)x._p.textContent=money(x===w?pa:po)});w.classList.add(ok?'ok':'bad');grid+=ok?'🟩':'🟥';msg.textContent=ok?'✓ Dobrze!':'✗ Pudło';msg.className='hlmsg '+(ok?'pos':'neg');i++;setTimeout(round,1200)};return w};
+    arena.append(side(a,b),el('span',{class:'hlvs',text:'VS'}),side(b,a))};
+  box.append(el('div',{class:'hlhead'},el('b',{text:'📅 Dzienne 10'}),sc,el('button',{type:'button',class:'mini',text:'✕','aria-label':'Zamknij',onclick:close})),msg,arena);
+  ov.append(box);ov.onmousedown=e=>{if(e.target===ov)close()};document.addEventListener('keydown',k);document.body.append(ov);
+  if(st.d===day&&st.g){grid=st.g;sc.textContent='Zagrane dzisiaj';end()}else round()}

@@ -524,3 +524,4 @@ html:not(.owner) .own-only{display:none!important}
 .qsbox,.qsr span{text-align:left}
 @media (hover:none){.qsh{display:none}}
 .pubtop{margin-top:14px}
+.hlgrid{flex-basis:100%;text-align:center;font-size:28px;letter-spacing:4px;margin:6px 0}

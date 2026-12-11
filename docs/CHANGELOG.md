@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **2.94** - „Która droższa?”: tryb „📅 Dzienne 10” (`hlDaily`) - te same 10 par dla wszystkich danego dnia, wynik X/10 i siatka 🟩🟥 do skopiowania; raz dziennie (`cp_hl_day`).
 - **2.93** - Publiczne: „Najczęściej w taliach społeczności” (`pubTopCards`) - top legendy i karty z talii opublikowanych w profilach (pokazuje się od 2 talii); klik otwiera kartę z ceną.
 - **2.92** - Tytuł karty przeglądarki zależny od zakładki (`routeTitle` w 99-main.js), np. „Talie - AfterNet.pl”, „Rzadkości i wartość kart - AfterNet.pl” - czytelniejsza historia, zakładki i udostępnione linki.
 - **2.91** - „Która droższa?”: rosnąca trudność - od 3 trafień ceny w parze różnią się najwyżej 6×, od 8 trafień najwyżej 3×.
