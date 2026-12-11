@@ -145,7 +145,7 @@ function homeMine(){
 const HOME_NEWS=[['🃏','Talie z prawdziwych kart','Złóż talię z kart, które masz - zobaczysz, czego brakuje i za ile. Wklej listę z Discorda albo wyślij link znajomym.',()=>goTab('data','deck')],
   ['📷','Ceny prosto ze skanera','Skaner nagrań pokazuje cenę przy każdej rozpoznanej karcie i sumę całej paczki.',()=>goTab('scan')],
   ['🎴','16 koszulek w Afterlife','Nowe rewersy kart za ED - oryginalny wzór w 8 kolorach i neonowe wzory Afterlife.',()=>{goTab('game');try{GV.scr='shop';renderGame()}catch(e){}}],
-  ['☁','Postępy gry na każdym urządzeniu','Poziom, ED i karty z Afterlife zapisują się na koncie - na telefonie masz to samo co na komputerze.',()=>goTab('game')]];
+  ['📊','Ceny wg rzadkości','W The Best: ile średnio kosztuje karta Common, a ile Iconic Rare - i która jest najdroższa.',()=>goTab('best')]];
 function homeNews(){return el('div',{class:'hnews'},el('h3',{class:'hh3',text:'Co nowego'}),el('div',{class:'hnewsg'},...HOME_NEWS.map(([i,t,d,f])=>el('button',{type:'button',class:'hn',onclick:f},el('span',{class:'hni',text:i}),el('b',{text:t}),el('span',{text:d})))))}
 // 2.60: talia najbliższa skompletowania („Brakuje Ci 3 kart do …”)
 function homeDeckTip(){try{if(typeof pdList!=='function'||!pdList().length)return null;const o=pdOwned();let best=null;
