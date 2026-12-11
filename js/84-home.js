@@ -26,7 +26,7 @@ function renderHome(){
     ['🎲','Afterlife','Graj z botem, zbieraj ED, otwieraj cyfrowe paczki. Zagraj ze znajomym przez link.',()=>goTab('game')],
     ['📖','Wiedza','Zasady, słowniczek i poradniki po polsku.',()=>goTab('wiedza')]];
   const steps=[['1','Załóż konto','Kolekcja zapisuje się w chmurze i działa na telefonie i komputerze.'],['2','Dodaj karty','Wpisz albo zeskanuj karty z paczek - ceny policzą się same.'],['3','Graj i chwal się','Zagraj w Afterlife, zdobywaj odznaki i pokaż binder znajomym.']];
-  R.append(hero,...[homeMine()].filter(Boolean),homeNews(),
+  R.append(hero,...[homeMine(),homeCotd()].filter(Boolean),homeNews(),
     el('h3',{class:'hh3',text:'Co tu znajdziesz'}),
     el('div',{class:'hfeat'},...feats.map(([i,t,d,f])=>el('button',{type:'button',class:'hf',onclick:f},el('span',{class:'hfi',text:i}),el('b',{text:t}),el('span',{text:d})))),
     el('h3',{class:'hh3',text:'Zacznij w 3 krokach'}),
@@ -151,3 +151,15 @@ function homeNews(){return el('div',{class:'hnews'},el('h3',{class:'hh3',text:'C
 function homeDeckTip(){try{if(typeof pdList!=='function'||!pdList().length)return null;const o=pdOwned();let best=null;
   pdList().forEach((d,i)=>{const S=pdSum(d,o);if(!S.m.length)return;if(!best||S.n<best.S.n)best={d,i,S}});if(!best)return null;
   const{d,i,S}=best;return el('button',{type:'button',class:'hwish hdeck',text:S.n?'🃏 Brakuje Ci '+S.n+' kart do talii „'+d.name+'”'+(S.cost?' (ok. '+money(S.cost)+')':''):'🃏 Talia „'+d.name+'” jest kompletna!',onclick:()=>{PD.edit=i;goTab('data','deck')}})}catch(e){return null}}
+// 2.67: „Karta dnia” - ta sama dla wszystkich w danym dniu (z kart, które mają cenę), z ceną i informacją, czy jest w kolekcji
+function homeCotd(){try{
+  if(typeof DB==='undefined'||!DB.length)return null;const pool=DB.filter(c=>c.slug&&colMinPrice(c)!=null);if(!pool.length)return null;
+  const d=new Date(),key=d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate(),c=pool[Math.floor(hRand(key)()*pool.length)];
+  const M=colModel(),o=M.own[colKey(c)],have=o?Object.values(o).reduce((s,x)=>s+(+x||0),0):0,w=colWished(c);
+  const im=thumb(c,{fetch:true});
+  return el('div',{class:'hcotd',role:'button',tabindex:'0',onclick:()=>colOpen(c),onkeydown:e=>{if(e.key==='Enter')colOpen(c)}},
+    im,el('div',{class:'hcotdt'},el('span',{class:'hkick',text:'KARTA DNIA · '+d.toLocaleDateString('pl-PL')}),el('b',{text:c.name}),
+      el('span',{class:'tl',text:[TYPE_PL[c.type]||'',c.pl&&c.pl!==c.name?c.pl:''].filter(Boolean).join(' · ')}),
+      el('span',{class:'hcotdp',text:'od '+money(colMinPrice(c))}),
+      el('span',{class:have?'pos':'tl',text:have?'✓ Masz ją w kolekcji'+(have>1?' ('+have+')':''):(w?'♥ Na Twojej liście życzeń':'Nie masz jej jeszcze')})))
+}catch(e){console.error(e);return null}}
