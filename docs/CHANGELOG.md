@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **2.66** - Talie: przycisk „📋 Kopiuj brakujące” - lista brakujących kart z ilościami do wklejenia na Cardmarket (Wants) albo na Discord.
 - **2.65** - The Best: nowa karta „Ceny wg rzadkości” (`bestRarity`) - mediana ceny w każdej rzadkości, pasek porównania i najdroższa karta (klik otwiera szczegóły).
 - **2.64** - Ekran powitalny Afterlife znika od razu po przejściu do innej zakładki. Pokaz partii na Starcie zwalnia przy systemowym ograniczeniu animacji (`prefers-reduced-motion`).
 - **2.63** - Kolekcja: filtr „🃏 Tylko z moich talii” (`COLS.donly`, pokazuje też brakujące karty talii). Poprawka „Wklej listę”: krótka pierwsza linia (nazwa talii) nie jest już zgadywana jako karta.
