@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **3.09** - „Dzienne 10”: na ekranie wyniku przycisk „🎲 Graj dalej bez limitu” (przejście do zwykłej „Która droższa?”).
 - **3.08** - „Co nowego”: kafelek „🔎 Szybkie szukanie” (otwiera Ctrl+K) zamiast „Ceny wg rzadkości”; w menu „Więcej” na telefonie pozycja „Szukaj”.
 - **3.07** - Ctrl+K: przy kartach znaczek „✓ ×N” (masz w kolekcji) albo „♥” (na liście życzeń).
 - **3.06** - Nowa odznaka „📅 Codzienny gracz” (7 dni z rzędu w „Dzienne 10”; 32 odznaki). „Znawca cen” ma teraz ikonę 💹 - 🎲 miała już „Pierwsza wygrana”, a przypięte odznaki są szukane po ikonie.
