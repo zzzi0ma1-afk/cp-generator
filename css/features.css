@@ -532,3 +532,4 @@ html:not(.owner) .own-only{display:none!important}
 .kbbox{width:min(460px,94vw);text-align:left}.kbr{display:flex;align-items:center;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)}.kbk{min-width:120px;flex:none}kbd{display:inline-block;padding:2px 7px;border:1px solid var(--y);border-bottom-width:3px;color:var(--y);font:600 13px Rajdhani,sans-serif;background:#000}
 .kbl .stsub{margin-top:12px}
 .kbbox .hlhead{display:flex;justify-content:space-between;align-items:center}
+.qsrh{font-size:12px;margin:2px 0 4px;text-align:left}

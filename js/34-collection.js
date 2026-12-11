@@ -299,6 +299,7 @@ function colCloudNag(){
 let COL_LAST=[];   // 1.52: karty widoczne w Kolekcji (kolejność jak na ekranie) - do przewijania szczegółów palcem
 function colOpen(c,opt){   // opt.ed = wydanie (numer|zestaw) otwarte od razu
    // opt.art = przyciski zmiany okładki pod obrazkiem (z „Dodaj karty”), opt.eid = wpis w spisie (okładka tylko dla niego)
+  try{if(c&&c.slug){const r=JSON.parse(localStorage.getItem('cp_recent')||'[]').filter(x=>x!==c.slug);r.unshift(c.slug);localStorage.setItem('cp_recent',JSON.stringify(r.slice(0,8)))}}catch(e){}   // 2.98: ostatnio oglądane (Ctrl+K)
   opt=opt||{};const M=colModel();let cur=c,ed=opt.ed||null,art=null,artMsg=null;   // ed = klucz wydania (numer|zestaw) albo null = widok całej karty
   const ov=el('div',{class:'artov cdv'}),box=el('div',{class:'artbox cdbox',tabindex:'-1'});
   const vars=()=>M.vg[colKey(cur)]||[];

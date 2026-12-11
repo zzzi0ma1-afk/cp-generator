@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **2.98** - Szybkie szukanie (Ctrl+K): przy pustym polu lista „Ostatnio oglądane” - 8 ostatnio otwartych kart (`cp_recent`, zapisywane w `colOpen`).
 - **2.97** - Klawisz „?” otwiera listę skrótów klawiszowych (`kbHelp` w 99-main.js; nie działa w polach tekstowych); wzmianka w poradniku „Skróty i drobiazgi”.
 - **2.96** - Miniatury kart: szkielet ładowania (`.th.ldg`, przesuwający się połysk) zamiast pustej ramki, dopóki obrazek się nie wczyta; bez animacji przy prefers-reduced-motion.
 - **2.95** - Afterlife: rozbłysk przy maksymalnym rzucie gigu - pierścień, poświata (czerwona u rywala), podpis „MAX! … wyrzuca 8 na d8” i dźwięk.

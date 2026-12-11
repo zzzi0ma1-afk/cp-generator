@@ -61,10 +61,12 @@ function qsOpen(){if(document.querySelector('.qsov'))return;if(typeof DB==='unde
   const ov=el('div',{class:'artov qsov'}),inp=el('input',{type:'text',class:'qsin',placeholder:'Szukaj karty (nazwa po angielsku lub polsku)…','aria-label':'Szukaj karty',autocomplete:'off',spellcheck:'false'}),list=el('div',{class:'qsl',role:'listbox'});
   let res=[],sel=0;const close=()=>{ov.remove()},go=c=>{close();try{colOpen(c)}catch(e){}};
   const draw=()=>{list.textContent='';res.forEach((c,i)=>{const p=colMinPrice(c);const r=el('div',{class:'qsr'+(i===sel?' on':''),role:'option'},thumb(c,{fetch:true}),el('span',{text:c.name+(c.pl&&c.pl!==c.name?' · '+c.pl:'')}),el('b',{text:p!=null?money(p):''}));r.onmousedown=e=>{e.preventDefault();go(c)};list.append(r)});
+    if(res.length&&!inp.value.trim())list.prepend(el('div',{class:'tl qsrh',text:'Ostatnio oglądane'}));
     if(!res.length&&inp.value.trim())list.append(el('div',{class:'tl qsr',text:'Brak kart pasujących do „'+inp.value.trim()+'”.'}))};
-  inp.oninput=()=>{const q=normS(inp.value);sel=0;if(!q){res=[];return draw()}const a=DB.filter(c=>(c.s||normS(c.name+' '+(c.pl||''))).includes(q));a.sort((x,y)=>(normS(x.name).startsWith(q)?0:1)-(normS(y.name).startsWith(q)?0:1)||x.name.localeCompare(y.name));res=a.slice(0,8);draw()};
+  const recent=()=>{let r=[];try{r=JSON.parse(localStorage.getItem('cp_recent')||'[]')}catch(e){}return r.map(x=>bySlug[x]).filter(Boolean)};
+  inp.oninput=()=>{const q=normS(inp.value);sel=0;if(!q){res=recent();return draw()}const a=DB.filter(c=>(c.s||normS(c.name+' '+(c.pl||''))).includes(q));a.sort((x,y)=>(normS(x.name).startsWith(q)?0:1)-(normS(y.name).startsWith(q)?0:1)||x.name.localeCompare(y.name));res=a.slice(0,8);draw()};
   inp.onkeydown=e=>{if(e.key==='Escape'){close()}else if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(res.length-1,sel+1);draw()}else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);draw()}else if(e.key==='Enter'&&res[sel]){e.preventDefault();go(res[sel])}};
-  ov.onmousedown=e=>{if(e.target===ov)close()};ov.append(el('div',{class:'artbox qsbox'},inp,list,el('div',{class:'tl qsh',text:'↑↓ wybór · Enter otwiera · Esc zamyka'})));document.body.append(ov);setTimeout(()=>inp.focus(),0)}
+  ov.onmousedown=e=>{if(e.target===ov)close()};inp.oninput();ov.append(el('div',{class:'artbox qsbox'},inp,list,el('div',{class:'tl qsh',text:'↑↓ wybór · Enter otwiera · Esc zamyka'})));document.body.append(ov);setTimeout(()=>inp.focus(),0)}
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='k'||e.key==='K')){e.preventDefault();qsOpen()}});
 // 2.97: „?” pokazuje listę skrótów klawiszowych
 function kbHelp(){if(document.querySelector('.kbov'))return;const ov=el('div',{class:'artov kbov'}),close=()=>{document.removeEventListener('keydown',k);ov.remove()},k=e=>{if(e.key==='Escape'||e.key==='?'){e.preventDefault();close()}};
