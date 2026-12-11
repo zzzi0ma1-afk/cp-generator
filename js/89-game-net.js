@@ -97,7 +97,7 @@ function gNetMsg(m){
 }
 function gNetEmo(t){const h=GEL&&(GEL.querySelector('.gophand')||GEL);if(!h)return;const r=h.getBoundingClientRect(),b=el('div',{class:'gsay'},el('small',{text:G.p[1-GME].name}),el('span',{text:String(t).slice(0,60)}));document.body.append(b);b.style.left=Math.max(8,r.left-60)+'px';b.style.top=(r.bottom+6)+'px';setTimeout(()=>b.remove(),3000)}
 function gNetConn(c,onOpen){NET.c=c;c.on('open',()=>onOpen&&onOpen());c.on('data',m=>{try{gNetMsg(m)}catch(e){console.error('net',e)}});
-  const lost=()=>{if(NET.c!==c)return;if(!GT.net){NET.c=null;NET.odeck=null;const s=document.getElementById('netinfo');if(s)s.textContent='Połączenie przerwane — spróbuj ponownie.';return}
+  const lost=()=>{if(NET.c!==c)return;if(!GT.net){NET.c=null;NET.odeck=null;const s=document.getElementById('netinfo');if(s)s.textContent='Połączenie przerwane - spróbuj ponownie.';return}
     const fin=G&&G.win;gToast(fin?'Rywal wyszedł z pokoju.':'Rywal się rozłączył — koniec partii.');if(fin){const e=document.getElementById('netst');if(e)e.textContent='Rywal wyszedł.';return}gNetMenu()};c.on('close',lost);c.on('error',lost)}
 // ---------- okno pokoju ----------
 function gFriends(code){
@@ -110,7 +110,7 @@ function gFriends(code){
   const lock=v=>{inp.disabled=v;dl.querySelectorAll('button').forEach(x=>x.disabled=v)};
   const ready=()=>{NET.my=inp.value.trim()||'Gracz';if(!nick){GSV.nick=NET.my;gsSave()}lock(true);body.textContent=''};
   const perr=e=>{if(GT.net)return;const p=NET.peer;NET.peer=NET.c=null;try{p&&p.destroy()}catch(x){}
-    info.textContent=({'peer-unavailable':'Nie ma takiego pokoju — sprawdź kod.','network':'Brak połączenia z serwerem pokojów.','unavailable-id':'Ten kod jest zajęty — spróbuj ponownie.','browser-incompatible':'Ta przeglądarka nie obsługuje gry online.','lib':'Nie udało się wczytać modułu gry online.'}[e.type]||'Błąd połączenia: '+(e.type||e.message));form()};
+    info.textContent=({'peer-unavailable':'Nie ma takiego pokoju - sprawdź kod.','network':'Brak połączenia z serwerem pokojów.','unavailable-id':'Ten kod jest zajęty - spróbuj ponownie.','browser-incompatible':'Ta przeglądarka nie obsługuje gry online.','lib':'Nie udało się wczytać modułu gry online.'}[e.type]||'Błąd połączenia: '+(e.type||e.message));form()};
   const host=async()=>{ready();info.textContent='Tworzę pokój…';try{await gNetLib()}catch(e){return perr({type:'lib'})}
     const kod=Array.from({length:5},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*31)]).join('');NET.role='host';NET.odeck=null;const p=NET.peer=new Peer(NET_PRE+kod);
     p.on('error',perr);p.on('open',()=>{if(NET.peer!==p)return;const url=location.origin+location.pathname+'?room='+kod+'#/afterlife';body.textContent='';
@@ -118,7 +118,7 @@ function gFriends(code){
       info.textContent='Czekamy na znajomego… Zostaw to okno otwarte.'});
     p.on('connection',c=>{if(NET.c&&NET.c.open){c.on('open',()=>{c.send({t:'bad',x:'Pokój jest już zajęty.'});setTimeout(()=>c.close(),500)});return}gNetConn(c)})};
   const join=async kod=>{kod=String(kod||'').trim().toUpperCase();if(!/^[A-Z0-9]{5}$/.test(kod)){info.textContent='Kod ma 5 znaków.';return}ready();info.textContent='Łączę z pokojem '+kod+'…';try{await gNetLib()}catch(e){return perr({type:'lib'})}
-    NET.role='guest';const p=NET.peer=new Peer();p.on('error',perr);p.on('open',()=>{const c=p.connect(NET_PRE+kod,{reliable:true});gNetConn(c,()=>{info.textContent='Połączono — zaczynamy!';const d=NET.deck;gNetSend({t:'hello',nick:NET.my,deck:{id:d.demo?d.id:'',name:d.name,legends:d.legends,cards:d.cards}})});
+    NET.role='guest';const p=NET.peer=new Peer();p.on('error',perr);p.on('open',()=>{const c=p.connect(NET_PRE+kod,{reliable:true});gNetConn(c,()=>{info.textContent='Połączono - zaczynamy!';const d=NET.deck;gNetSend({t:'hello',nick:NET.my,deck:{id:d.demo?d.id:'',name:d.name,legends:d.legends,cards:d.cards}})});
       setTimeout(()=>{if(!c.open&&NET.c===c&&!GT.net)perr({message:'sprawdź kod albo spróbujcie przez inną sieć'})},15000)})};
   const form=()=>{lock(false);const ci=el('input',{type:'text',class:'gfrc',maxlength:'5',placeholder:'KOD',value:code||''});body.textContent='';
     body.append(el('div',{class:'gfrj'},ci,el('button',{type:'button',class:code?'primary':'mini',text:'Dołącz',onclick:()=>join(ci.value)})),el('button',{type:'button',class:code?'mini':'primary',text:'+ Stwórz pokój',onclick:host}))};

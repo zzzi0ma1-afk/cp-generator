@@ -12,10 +12,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="CP TCG">
-<title>CP Generator — Cyberpunk TCG: kolekcja, ceny, TikTok</title>
+<title>CP Generator - Cyberpunk TCG: kolekcja, ceny, TikTok</title>
 <script>
-/* WERSJA aplikacji — jedyne miejsce do zmiany przy wydaniu (ma wpływ na napis w rogu i na adresy plików, żeby przeglądarka pobrała świeże wersje) */
-window.APP_VER='2.41';
+/* WERSJA aplikacji - jedyne miejsce do zmiany przy wydaniu (ma wpływ na napis w rogu i na adresy plików, żeby przeglądarka pobrała świeże wersje) */
+window.APP_VER='2.42';
 try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('owner')}catch(e){}
 (function(){var v='?v='+APP_VER;['fonts','base','features','mobile','game'].forEach(function(n){document.write('<link rel="stylesheet" href="css/'+n+'.css'+v+'">')})})();
 </script>
@@ -68,7 +68,7 @@ try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('ow
         <label>Napis na monecie<input id="v2cur" type="text" value="€$"></label>
         <label>Napis na żółtej zakładce<input id="v2tag" type="text" value="BALANCE // SALDO"></label>
         <label>Napis przy pasku<input id="v2bl" type="text" value="DEBT LEVEL"></label>
-        <label>Tło poza banerem<select id="v2bg"><option value="green" selected>Zielone — do usunięcia w edytorze (chroma key)</option><option value="black">Czarne</option><option value="transparent">Przezroczyste (PNG, GIF, APNG, WEBM, MOV; w MP4 będzie czarne)</option></select></label>
+        <label>Tło poza banerem<select id="v2bg"><option value="green" selected>Zielone - do usunięcia w edytorze (chroma key)</option><option value="black">Czarne</option><option value="transparent">Przezroczyste (PNG, GIF, APNG, WEBM, MOV; w MP4 będzie czarne)</option></select></label>
         <label>Wysokość panelu ceny<select id="v2eh"><option value="90">Niski (90 px)</option><option value="120" selected>Średni (120 px)</option><option value="150">Wysoki (150 px)</option></select></label>
         <label>Szerokość panelu ceny<select id="v2pw"><option value="700">Wąski</option><option value="900" selected>Średni</option><option value="1150">Szeroki</option></select></label>
         <label class="chk" style="align-self:end"><input id="v2sep" type="checkbox"> Spacja co 3 cyfry (1 234 567.00)</label>
@@ -81,7 +81,7 @@ try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('ow
   <!-- ================= LICZNIK V1 ================= -->
   <section class="panel" id="tab-counter">
     <div style="margin:0 0 10px"><button class="mini" id="gov2" type="button">⇄ Wróć do Licznika v2</button></div>
-    <p class="sub">Wpisz kwoty i czasy — podgląd aktualizuje się na żywo. Potem pobierz animację jako MP4, GIF lub zdjęcie PNG.</p>
+    <p class="sub">Wpisz kwoty i czasy - podgląd aktualizuje się na żywo. Potem pobierz animację jako MP4, GIF lub zdjęcie PNG.</p>
     <div class="stage"><canvas id="cv" class="c-wide"></canvas></div>
     <div class="bar" id="bar-c"></div>
     <div class="grid">
@@ -147,9 +147,8 @@ try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('ow
 
   <!-- ================= THE BEST ================= -->
   <section class="panel" id="tab-best">
-    <p class="sub">The Best: najdroższe karty (wydania) wg cen z <span id="bssrc">ripperdeck.gg</span> (źródło zmienisz w ⚙ Ustawieniach). Domyślnie wszystkie rarity i zestawy; odznacz, czego nie chcesz. Pokazuje po 5 kart, „Pokaż więcej” rozwija do top 25.</p>
-    <div class="export bsown-row" style="flex-wrap:wrap;margin-bottom:8px"><button class="primary" id="bsref" type="button">↻ Odśwież ceny kart</button><button class="mini" id="bsall" type="button">Pobierz ceny wszystkich kart</button><span class="tl" id="bsmsg"></span></div>
-    <div class="export" style="flex-wrap:wrap;margin-bottom:8px"><div class="bsqw"><input id="bsq" type="text" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Wykres ceny dowolnej karty — wpisz nazwę…" autocomplete="off" aria-label="Wykres ceny dowolnej karty"><div class="aclist" id="bsqac"></div></div><span class="tl" id="bshist"></span></div>
+    <p class="sub">The Best: najdroższe karty (wydania) wg cen Cardmarket. Domyślnie wszystkie rarity i zestawy; odznacz, czego nie chcesz. Pokazuje po 5 kart, „Pokaż więcej” rozwija do top 25.</p>
+    <div class="export" style="flex-wrap:wrap;margin-bottom:8px"><div class="bsqw"><input id="bsq" type="text" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Wykres ceny dowolnej karty - wpisz nazwę…" autocomplete="off" aria-label="Wykres ceny dowolnej karty"><div class="aclist" id="bsqac"></div></div><span class="tl" id="bshist"></span></div>
     <div id="bsf" class="bsbar"></div>
     <div id="bslist"></div><div class="export" style="justify-content:center;margin-top:10px"><button class="primary" id="bsmore" type="button">Pokaż więcej</button></div>
   </section>
@@ -175,7 +174,7 @@ try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('ow
 
   <!-- ================= IKONY ================= -->
   <section class="panel" id="tab-icons">
-    <p class="sub">Animowane ikony w stylu Cyberpunk 2077 — domyślnie na przezroczystym tle (GIF i PNG), do nałożenia na film w TikToku.</p>
+    <p class="sub">Animowane ikony w stylu Cyberpunk 2077 - domyślnie na przezroczystym tle (GIF i PNG), do nałożenia na film w TikToku.</p>
     <div class="stage portrait" id="stage4"><canvas id="cv4" class="c-ico"></canvas></div>
     <div class="bar" id="bar-k"></div>
     <div class="grid">
@@ -207,7 +206,7 @@ try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('ow
       <label>Siła pikselizacji: <span id="sval" style="color:#fff"></span><input id="sstr" class="sl" type="range" min="1" max="100" value="35"></label>
       <label class="chk" style="align-self:end"><input id="sinv" type="checkbox"> Odwróć (rozpikseluj wszystko poza zaznaczeniem)</label>
     </div>
-    <p class="hint">Bez zaznaczenia pikseluje cały obraz. Zaznacz przeciągnięciem (prostokąt, elipsa) albo klikaj rogi wielokąta i zamknij kształt — dobre do skośnej karty. Możesz dodać kilka obszarów.</p>
+    <p class="hint">Bez zaznaczenia pikseluje cały obraz. Zaznacz przeciągnięciem (prostokąt, elipsa) albo klikaj rogi wielokąta i zamknij kształt - dobre do skośnej karty. Możesz dodać kilka obszarów.</p>
     <div class="export">
       <button class="primary" id="spng" type="button">⬇ Pobierz PNG</button>
       <button class="primary" id="sjpg" type="button">⬇ Pobierz JPG</button>
@@ -255,9 +254,9 @@ try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('ow
         <div class="msg" id="dmsg"></div>
       </div>
     </div>
-    <div class="grid" style="margin-bottom:10px"><label>Cena paczki (zł)<input id="dpackcost" type="text" inputmode="decimal" value="22"></label><label>Kurs € → zł<input id="drate" type="text" inputmode="decimal" value="4.25"></label><label>&nbsp;<button type="button" id="drfetch" class="mini">↻ kurs z NBP</button></label><label class="own-moved">&nbsp;<button type="button" id="drefr" class="mini">↻ Odśwież ceny kart</button></label></div>
+    <div class="grid" style="margin-bottom:10px"><label>Cena paczki (zł)<input id="dpackcost" type="text" inputmode="decimal" value="22"></label><span class="tl" id="drateinfo" style="align-self:end;padding-bottom:12px"></span></div>
     <div class="stats" id="dstats"></div>
-    <div class="chartbox"><div class="chopts"><label><input id="chA" type="checkbox" checked> ceny z chwili dodania</label><label><input id="chR" type="checkbox"> ceny po odświeżeniu</label><button type="button" id="chreset" class="mini" style="display:none">↺ Reset powiększenia</button><span class="tl chhint">kółko myszy / szczypanie: przybliżanie · przeciągnięcie: przesuwanie · kliknięcie: szczegóły punktu</span></div><canvas id="dchart" height="240"></canvas></div>
+    <div class="chartbox"><div class="chopts"><label><input id="chA" type="checkbox" checked> ceny z chwili dodania</label><label><input id="chR" type="checkbox"> ceny po odświeżeniu</label><button type="button" id="chreset" class="mini" style="display:none">↺ Reset powiększenia</button><span class="tl chhint">* CTRL + kółko myszy: przybliżanie · przeciągnięcie: przesuwanie · kliknięcie: szczegóły punktu</span></div><canvas id="dchart" height="240"></canvas></div>
     <div class="seg">
       <button type="button" class="on" data-dv="boxes">Wg boxów</button>
       <button type="button" data-dv="packs">Wg paczek</button>
@@ -284,7 +283,7 @@ try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('ow
       </div>
       <p class="hint" id="dbinfo"></p>
       <p class="hint">Import kart: plik JSON (lista obiektów z polami typu <code>en</code>/<code>name</code>, <code>pl</code>, opcjonalnie <code>img</code>) albo CSV/TXT z kolumnami „nazwa angielska; nazwa polska; adres obrazka”. Karty pasujące do bazy dostają polską nazwę (podpowiedzi działają też po polsku), pozostałe są dodawane jako nowe.</p>
-      <p class="hint">Dane są zapisane w pamięci przeglądarki na tym urządzeniu. Po zmianie przeglądarki lub wyczyszczeniu danych strony zniknęłyby — dlatego od czasu do czasu pobierz kopię JSON.</p>
+      <p class="hint">Dane są zapisane w pamięci przeglądarki na tym urządzeniu. Po zmianie przeglądarki lub wyczyszczeniu danych strony zniknęłyby - dlatego od czasu do czasu pobierz kopię JSON.</p>
     </details>
     </div>
     <div class="ktp" id="kt-col" hidden></div>
@@ -295,15 +294,15 @@ try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('ow
   <footer class="foot">
   <div class="ftop"><b class="flogo">CP GENERATOR</b><span>Kolekcja, ceny i gra online Cyberpunk TCG</span></div>
   <nav class="fnav" aria-label="Stopka"></nav>
-  <p class="fleg">Nieoficjalny projekt fanowski, niepowiązany z CD PROJEKT RED ani WeirdCo. Nazwy i grafiki kart należą do ich właścicieli. Ceny: Cardmarket i ripperdeck.gg.</p>
+  <p class="fleg">Nieoficjalny projekt fanowski, niepowiązany z CD PROJEKT RED ani WeirdCo. Nazwy i grafiki kart należą do ich właścicieli. Ceny: Cardmarket<span id="fcmd"></span>.</p>
   <div hidden><button type="button" id="resetset"></button><button type="button" id="exall"></button><input id="imall" type="file" accept=".json,application/json"></div>
   </footer>
 </div>
 <div class="appver" id="appver"></div>
 <script>
-/* Ładowanie skryptów po kolei (zwykłe skrypty, bez modułów — działa też po otwarciu pliku z dysku). Dodając nowy plik, dopisz go w tej liście we właściwym miejscu. */
-(function(){var v='?v='+APP_VER,F=['vendor/mp4-muxer.js','00-core.js','02-owner.js','05-bars.js','10-scene-counter.js','11-scene-intro.js','12-scene-v2.js','13-scene-icons.js','14-scene-secret.js','20-cards-data.js','21-cards-db.js','22-art.js','23-autocomplete.js','24-prices.js','25-dialogs.js','26-price-history.js','27-drag.js','28-rarity.js','29-boxes-undo.js','30-data-list.js','31-counter-generator.js','32-data-backup.js','33-chart.js','34-collection-art.js','34-collection.js','35-stats.js','36-account.js','37-mobile.js','40-scanner.js','41-scanner-video.js','50-scene-pack-video.js','51-pack-art.js','51-pack-open.js','60-export.js','70-cloud.js','71-backup-all.js','72-settings.js','73-cm-data.js','74-pricesrc.js','75-history-srv.js','76-totop.js','80-best.js','82-wiedza.js','84-home.js','85-game-core.js','86-game-cards.js','87-game-ui.js','88-game-table.js','89-game-net.js','99-main.js'];
-F.forEach(function(f){document.write('<script src="js/'+f+v+'"><\/script>')});
+/* Ładowanie skryptów po kolei (zwykłe skrypty, bez modułów - działa też po otwarciu pliku z dysku). Dodając nowy plik, dopisz go w tej liście we właściwym miejscu. */
+(function(){var v='?v='+APP_VER,F=['vendor/mp4-muxer.js','00-core.js','02-owner.js','05-bars.js','10-scene-counter.js','11-scene-intro.js','12-scene-v2.js','13-scene-icons.js','14-scene-secret.js','20-cards-data.js','21-cards-db.js','22-art.js','23-autocomplete.js','24-prices.js','25-dialogs.js','26-price-history.js','27-drag.js','28-rarity.js','29-boxes-undo.js','30-data-list.js','31-counter-generator.js','32-data-backup.js','33-chart.js','34-collection-art.js','34-collection.js','35-stats.js','36-account.js','37-mobile.js','40-scanner.js','41-scanner-video.js','50-scene-pack-video.js','51-pack-art.js','51-pack-open.js','60-export.js','70-cloud.js','71-backup-all.js','72-settings.js','73-cm-data.js','74-pricesrc.js','75-history-srv.js','76-totop.js','80-best.js','82-wiedza.js','84-home.js','85-game-core.js','86-game-cards.js','87-game-ui.js','88-game-table.js','89-game-net.js','90-game-hand.js','99-main.js'];
+document.write(F.map(function(f){return '<script src="js/'+f+v+'"><\/script>'}).join(''));   // jednym ciągiem: przeglądarka pobiera wszystkie pliki równolegle
 var a=document.getElementById('appver');if(a)a.textContent='v'+APP_VER;
 })();
 </script>

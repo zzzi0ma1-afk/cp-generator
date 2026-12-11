@@ -2,9 +2,9 @@
 
 Wygenerowano przez `tools/make_index.py`. Pokazuje deklaracje na najwyższym poziomie plików JS (plik:linia).
 
-## js/00-core.js  (31 linii)
+## js/00-core.js  (34 linii)
 _RDZEŃ: skróty ($, el), stałe, pomocnicze funkcje (clamp, money, normS, uid). Ładowany pierwszy._
-YEL:2, $:3, clamp:4, rng:5, num:6, GL:7, normS:9, TYPE_PL:10, TYPE_L:11, money:12, el:13, uid:15, stampName:17, _scrA:20, smoothTo:21, smoothEl:30
+YEL:2, $:3, clamp:4, rng:5, num:6, GL:7, normS:9, TYPE_PL:10, TYPE_L:11, money:12, DASHX:14, el:16, uid:18, stampName:20, _scrA:23, smoothTo:24, smoothEl:33
 
 ## js/02-owner.js  (47 linii)
 _WŁAŚCICIEL STRONY i NICKI (2.12)._
@@ -27,7 +27,7 @@ _SCENA „Licznik v2” (główny licznik kwoty): readV2, renderV2, tło miasta 
 BH:3, VEXT:4, cv3:5, snap3:6, bgv:7, buildBgv:8, ease3:18, fmtP:19, V:20, readV2:21, shapePath:44, renderV2:50
 
 ## js/13-scene-icons.js  (100 linii)
-_SCENA „Ikony”: ikony (ostrzeżenie, strzałka, gwiazda, HIT, serce, monety) — readIcon, drawIconShape, renderIcon._
+_SCENA „Ikony”: ikony (ostrzeżenie, strzałka, gwiazda, HIT, serce, monety) - readIcon, drawIconShape, renderIcon._
 IC:3, cv4:4, lay:5, lsn:6, K:7, ICOL:8, readIcon:9, poly:10, chamf:11, starPts:12, octPts:13, drawCoin:14, drawIconShape:24, renderIcon:64
 
 ## js/14-scene-secret.js  (80 linii)
@@ -46,21 +46,21 @@ DB:2, buildDB:3
 _OKŁADKI (własna → ARTS → pobrana z ripperdeck.gg), thumb(), okno „Zmień okładkę”, getPage; ORAZ STAN DANYCH: D, loadD, saveD, dMsg, parsePrice, cardOf, Wv (stan wideo)._
 ART_KEY:3, artCache:4, artCustom:5, saveArt:6, saveArtCustom:7, ckey:8, prevCard:9, pageCache:10, getPage:11, parseArtFile:19, artPending:30, artPump:31, resolveArt:32, artUrl:55, PA_KEY:58, paFile:59, paLoad:60, imgToDataUrl:66, THQ:76, thLazy:77, thumb:78, openArtDialog:103, cardOf:161, D:163, LS:164, pmeta:165, pcost:166, plabel:167, dNote:168, dMsg:169, loadD:170, CL:171, Wv:172, saveD:173, parsePrice:174, parseSigned:175
 
-## js/23-autocomplete.js  (56 linii)
+## js/23-autocomplete.js  (55 linii)
 _Pole „Karta” w formularzu dodawania: podpowiedzi (acSearch/acRender/acPick) i podgląd (showPrev)._
-dcard:3, acNumWant:5, numNorm:6, numEq:7, acNumSearch:8, acSearch:19, showPrev:26, acRender:33, acPick:44
+dcard:3, acNumWant:5, numNorm:6, numEq:7, acNumSearch:8, acSearch:19, showPrev:26, acRender:32, acPick:43
 
-## js/24-prices.js  (97 linii)
-_CENY z ripperdeck.gg: fetchHtml (+proxy), parsowanie wydań, getPrices, suggestPrice, addEntry (dodanie wpisu)._
-PRC_KEY:3, prcCache:4, savePrc:5, PRC_PROXIES:7, fetchHtml:8, parsePrintingsText:22, parsePrintings:35, pickDefaultPrinting:42, getPrices:43, psug:53, psugClear:54, chipLabel:56, suggestPrice:57, addEntry:85
+## js/24-prices.js  (64 linii)
+_CENY (Cardmarket): fetchHtml (+proxy), getPrices, suggestPrice, addEntry (dodanie wpisu)._
+PRC_PROXIES:3, fetchHtml:4, pickDefaultPrinting:18, getPrices:19, psug:20, psugClear:21, chipLabel:23, suggestPrice:24, addEntry:52
 
 ## js/25-dialogs.js  (21 linii)
 _Własne okienka potwierdzeń askConfirm/askAlert (zamiast confirm/alert przeglądarki)._
 askConfirm:3, askAlert:11, askThree:13
 
-## js/26-price-history.js  (56 linii)
-_HISTORIA CEN: zapis pobrań (recSnap), plakietka stara→obecna (deltaBadge), wykres zmiany ceny, odświeżanie cen._
-HK:3, savePH:4, pkey:5, basePrice:7, histOf:9, recSnap:12, deltaBadge:18, refreshCard:27, openPriceChart:36
+## js/26-price-history.js  (42 linii)
+_HISTORIA CEN: plakietka stara→obecna (deltaBadge), wykres zmiany ceny, odświeżanie cen._
+HKC:3, savePH:4, pkey:5, basePrice:7, histOf:9, deltaBadge:12, refreshCard:21, openPriceChart:22
 
 ## js/27-drag.js  (32 linii)
 _Przeciąganie wpisów uchwytem ⠿ (zmiana kolejności w obrębie paczki), mysz i dotyk._
@@ -74,9 +74,9 @@ RARS:3, RPATH:5, RVB:13, rarKey:15, RAR:16, setRar:17, rarIcon:18, rtTimer:21, r
 _BOXY (nazwa setu, ikonka, numeracja topper/paczki w boxie), widok „wg boxów” (renderBoxes) i COFANIE (pushUndo/undo)._
 UNDO:3, pushUndo:4, updUndo:5, undo:6, bxs:9, allPackIds:10, boxOf:11, boxOrder:12, packsOfBox:13, newPackId:14, packOrd:15, boxName:16, updPackHint:17, iconFromBlob:19, ensureBoxes:20, addPackTo:21, typBtn:22, packBlock2:23, boxBlock:36, renderBoxes:48
 
-## js/30-data-list.js  (106 linii)
-_Zakładka DANE – lista: przenoszenie ± (movePack), wiersz karty (entryRow), wykres bilansu (drawChart), renderD/renderD0 i przełączniki widoków._
-dview:3, movePack:4, entryRow:13, packCost:23, dnObs:30, dnLock:32, dnMob:33, dnSet:34, dnBtnUpd:35, buildDNav:48, renderD:68, renderD0:69
+## js/30-data-list.js  (115 linii)
+_Zakładka DANE - lista: przenoszenie ± (movePack), wiersz karty (entryRow), wykres bilansu (drawChart), renderD/renderD0 i przełączniki widoków._
+dview:3, movePack:4, entryRow:13, packCost:23, NBP_KEY:25, rate:26, nbpShow:27, nbpLoad:28, dnObs:39, dnLock:41, dnMob:42, dnSet:43, dnBtnUpd:44, buildDNav:57, renderD:77, renderD0:78
 
 ## js/31-counter-generator.js  (64 linii)
 _GENEROWANIE LICZNIKÓW dla paczki: genPack, genPanel, ZIP (zipFiles), nazwy plików._
@@ -86,16 +86,16 @@ GEN:3, safeName:4, zipFiles:5, genPack:18, genPanel:44
 _Eksport/import samego spisu kart (JSON/CSV), import listy kart, czyszczenie._
 csvCell:3, importEntriesJson:7, parseCardList:19
 
-## js/33-chart.js  (107 linii)
-_WYKRES BILANSU (zakładka Dane): rysowanie, przybliżanie (kółko myszy / szczypanie), przesuwanie, wybór punktu i panel szczegółów._
-CHT:3, chZoomed:4, chBuild:5, chPrice:13, drawChart:14, chSetView:54, chZoom:55, chReset:56, chPick:58, chClosePanel:64, chShowPanel:65
+## js/33-chart.js  (132 linii)
+_WYKRES BILANSU (zakładka Dane): rysowanie, przybliżanie (CTRL + kółko myszy / szczypanie), przesuwanie, wybór punktu i panel szczegółów._
+CHT:3, chZoomed:4, chBuild:5, chPrice:13, drawChart:14, chSetView:56, chZoom:57, chReset:58, chPick:60, chStep:67, chTip:75, chClosePanel:84, chShowPanel:85
 
 ## js/34-collection-art.js  (3 linii)
 _DANE: rewers karty jako SVG (COL_BACK_SVG: yellow = zwykła karta, dark = odwrócony rewers Legend). Od 1.49 przerysowany czysto: bryły z krawędziami w pionie/poziomie/45°, proste linie, napis z wektorowych konturów liter (Rajdhani). Jedna bardzo długa linia — NIE otwieraj tego pliku w całości. Źródłowe pliki: assets/images/rewers-*.svg. Używa ich 34-collection.js (colBackFace) i 51-pack-open.js (backImg)._
 COL_BACK_SVG:2
 
 ## js/34-collection.js  (499 linii)
-_KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB — nic tu nie zmienia kolekcji._
+_KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB - nic tu nie zmienia kolekcji._
 COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colWished:15, colWishToggle:16, colWishT:18, colWishHit:19, colMinPrice:20, colBase:21, colVarName:22, colRarLabel:23, COL_NOSET:25, colSetsOf:26, colRarsOf:35, RORD:42, colEntRar:43, colVariants:49, colVarSets:56, colMinPriceR:63, colOwnOf:64, colSet:65, colNumC:68, colNum:69, colMkt:73, COLC_KEY:80, COLC:81, colcSave:82, colcSrvD:83, colcLoad:84, colParseColors:91, colCI:98, colcBusy:99, colFetchColors:100, colModel:113, colList:125, colTilt:151, colTile:160, colRow:170, BIND_MQ:182, colBinder:184, BIND_PRE:204, bindPre:205, bindAnim:214, bindSnap:215, bindFlip:221, bindRO:271, bindNameH:272, COL_BACK:284, colBackFace:286, colCloudNag:290, COL_LAST:297, colOpen:298, colFB:398, colFilt:399, colUI:433, colBuild:434, colWelcome:449, renderCol:457, colVisible:476, colRefresh:477, ktShow:480, ktVis:488, colTrend:494
 
 ## js/35-stats.js  (168 linii)
@@ -107,7 +107,7 @@ _KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publicz
 ACC_DEF:4, accGet:5, accSummary:11, accOwned:17, accAv:18, accStats:19, accProg:29, accBanner:32, accTabBtn:42, accImg:49, accRender:51, accPublish:83, pubLink:96, pubShare:97, pubCard:100, pubTry:122, renderPublic:123, pubMyCnt:154
 
 ## js/37-mobile.js  (184 linii)
-_1.50: wersja na telefon — dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy._
+_1.50: wersja na telefon - dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy._
 MOB_MQ:4, MOB_IC:5, MOB_TABS:12, MOB_TOOLS:13, mobTab:14, mobCur:15, mobSync:16, mobWishHits:29, mobSheet:30, mobBuild:31, MOB_KT:58, mobSwipe:59, mobFilt:69, mobDense:81, mobFilters:87, mobInit:91, WN_VER:107, whatsNew:115, MOB_BIP:147, mobStandalone:148, mobIOS:149, mobCanInstall:150, mobInstall:153, qxAdd:163, QX_SEL:167, qxScan:168
 
 ## js/40-scanner.js  (117 linii)
@@ -115,7 +115,7 @@ _SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru
 NK:5, saveNum:6, numIdxAdd:7, numFromFiles:8, lev:9, simil:10, scoreName:11, analyzeOCR:12, tessP:26, loadTess:27, tw:29, ocrCanvas:30, convexHull:31, readNumber:36, SCN:58, skmsg:59, scanSource:60, findCardByText:72, renderScan:73, scanTargetBox:94, addScanned:95, guard:108
 
 ## js/41-scanner-video.js  (114 linii)
-_SKANER – nagrania: tryb ręczny (podgląd po pauzie, zoom, suwak klatek, ręczne dodawanie) i tryb auto (pula silników OCR, buildItems)._
+_SKANER - nagrania: tryb ręczny (podgląd po pauzie, zoom, suwak klatek, ręczne dodawanie) i tryb auto (pula silników OCR, buildItems)._
 PV:3, pvDims:4, pvRect:5, pvDraw:6, pvOpen:15, pvClose:16, pvSeek:17, pvStep:22, addManualCard:41, POOL:58, poolInit:59, poolPump:60, ocrPool:61, analyzeFrame:62, buildItems:73
 
 ## js/50-scene-pack-video.js  (159 linii)
@@ -150,21 +150,21 @@ SET_KEY:3, SET_SKIP:4, setOK:5, SETT:6, persistSettings:7, restoreSettings:8, on
 _DANE CARDMARKET (wygenerowane: tools/make_cm_data.py). Wiersz: [nazwa, idZestawu, idProduktu, trend, najniższa, trend foil, najniższa foil]._
 CMS:2
 
-## js/74-pricesrc.js  (171 linii)
-_ŹRÓDŁO CEN: ripperdeck.gg albo Cardmarket (oficjalny plik cen), ikona ⚙ „Ustawienia”, aktualizacja cen dodanych kart po zmianie źródła._
-CM_BASE:3, CM_EXP:5, CM_NOVA:6, MK_KEYS:7, CMD:8, psrc:9, psrcName:10, cmEur:11, cmIsLow:12, cmLabel:13, cmIndex:14, _rdm:16, rdMk:17, cmRarFor:18, cmList:24, cmLoadCache:36, cmLiveStart:37, setId:51, pickFor:56, pickForHist:62, repriceAll:63, readJ:77, loadStores:78, setSrc:79, phPut:86, cmRecord:87, cmSnapAll:95, cmFillMK:101, cmEnsureMK:110, cmAfterData:111, openSettings:112
+## js/74-pricesrc.js  (146 linii)
+_CENY CARDMARKET (oficjalny plik cen) - jedyne źródło cen od 2.42; numery i rzadkości wydań z data/printings.json; ikona ⚙ „Ustawienia”._
+CM_BASE:3, CM_EXP:5, CM_NOVA:6, MK_KEY:7, CMD:9, cmEur:10, cmIsLow:11, cmLabel:12, cmIndex:13, PRN_KEY:15, prnOf:16, prnLoad:17, appReady:24, prnApply:25, cmList:34, cmLoadCache:46, cmLiveStart:47, setId:61, pickFor:66, pickForHist:73, repriceAll:74, readJ:80, phPut:82, cmRecord:83, cmSnapAll:91, cmFillMK:96, cmEnsureMK:104, cmAfterData:105, openSettings:106, prnReady:143, fcmd:145
 
 ## js/75-history-srv.js  (83 linii)
 _HISTORIA CEN Z SERWERA (od 1.40): plik data/price-history.json dopisywany codziennie przez GitHub Actions (.github/workflows/prices.yml, tools/update_history.py)._
 SH_KEY:4, SH:5, shCache:7, shLoad:8, shStatus:21, shPid:28, shSeries:38, shHist:45, shCardChart:54
 
-## js/76-totop.js  (15 linii)
+## js/76-totop.js  (17 linii)
 _Przycisk „na górę” (prawy dolny róg): pokazuje się po przewinięciu strony, strzałka z ikony Uncommon._
 (brak deklaracji na najwyższym poziomie)
 
-## js/80-best.js  (140 linii)
-_THE BEST: ranking najdroższych wydań kart (ceny z wybranego źródła — ripperdeck.gg lub Cardmarket — zapisane w MK); filtry rarity i zestawów; „Pokaż więcej” do top 25; wykres zmiany ceny._
-BF_KEY:2, MK:3, BF:4, mkSave:5, mkSet:6, BEST_MAX:7, bestAll:8, bestShort:13, bestItems:14, sparkline:15, bestRow:24, bsOpen:34, bestFilters:35, renderBest:81, bestFetch:92, mkSrvD:108, mkSrvLoad:109, bestMovers:131
+## js/80-best.js  (110 linii)
+_THE BEST: ranking najdroższych wydań kart (ceny Cardmarket zapisane w MK); filtry rarity i zestawów; „Pokaż więcej” do top 25; wykres zmiany ceny._
+BF_KEY:2, MK:3, BF:4, mkSave:5, BEST_MAX:6, bestAll:7, bestShort:12, bestOwn:14, bestItems:21, sparkline:22, bestRow:31, bsOpen:41, bestFilters:42, renderBest:88, bestMovers:101
 
 ## js/82-wiedza.js  (36 linii)
 _WIEDZA: poradniki o TCG. Lewy spis jest przyklejony (sticky) i podświetla czytany poradnik._
@@ -174,25 +174,29 @@ KW:5, kwObs:13, renderWiedza:14
 _STRONA GŁÓWNA („Start”): hero z zachętą do konta, pokazowa partia Afterlife (animacja), funkcje strony, 3 kroki, najdroższe karty._
 goTab:2, homeDemo:3, renderHome:4, homeTop:37, homeDemoEl:44, gShufH:73
 
-## js/85-game-core.js  (286 linii)
+## js/85-game-core.js  (302 linii)
 _AFTERLIFE — silnik gry Cyberpunk TCG (zasady wg gosolo.pl/pelne-zasady). Stan gry G, akcje graczy, walka, kradzież gigów, bot._
-GDATA:3, GKW:4, gLoad:5, gPlayable:12, G:13, gInst:14, DICE:15, gShuf:16, roll:17, gNew:18, me:27, gLog:28, gName:29, gCred:31, credCmp:32, gPow:33, gEff:39, gHas:40, gAllCards:41, gUnits:42, gGigsN:43, gMoney:45, gPay:46, gCost:55, gDraw:58, gChoose:60, uScore:65, gChooseRivalUnit:66, gChooseOwnUnit:67, gLeave:69, gDefeat:76, gBottom:86, gGigUp:88, gGigDown:93, gGigAdj:95, gMin:99, gPairs:100, g8:101, gSteal:102, gStartTurn:116, gEndTurn:138, gOverCheck:150, gEnd:151, gCanPlay:153, gPlay:158, gCanSell:178, gSell:179, gFreeCall:180, gCanCall:181, gCall:182, gCanSolo:190, gSoloCost:191, gSolo:192, gCanAttack:196, gAdrNow:203, gStealOk:204, gSpentHook:205, gTargets:206, gAttack:211, gFight:234, gWait:250, gBotReact:251, GBOT:257, gBotTurn:258
+GDATA:3, GKW:4, gLoad:5, gPlayable:12, G:13, gInst:14, DICE:15, gShuf:16, roll:17, gNew:18, me:27, gLog:28, gName:29, gCred:31, credCmp:32, gPow:33, gEff:39, gHas:40, gAllCards:41, gReady:42, gSpend1:43, gUnits:44, gGigsN:45, gMoney:47, gPay:48, gCost:59, gDraw:62, gChoose:64, uScore:69, gChooseRivalUnit:70, gChooseOwnUnit:71, gLeave:73, gDefeat:80, gBottom:92, gAmt:94, gGigUp:95, gGigDown:101, gGigAdj:105, gMin:109, gPairs:110, g8:111, gSteal:112, gStartTurn:126, gEndTurn:148, gOverCheck:160, gEnd:161, gCanPlay:163, gPlay:168, gCanSell:188, gSell:189, gFreeCall:190, gCanCall:191, gCall:192, gCanSolo:200, gSoloCost:201, gSolo:202, gCanAttack:206, gAdrNow:213, gStealOk:214, gSpentHook:215, gTargets:217, gAttack:223, gFight:248, gWait:266, gBotReact:267, GBOT:273, gBotTurn:274
 
-## js/86-game-cards.js  (182 linii)
+## js/86-game-cards.js  (194 linii)
 _AFTERLIFE — efekty kart (GC[slug]). Haki: play, attack, defeated, call, spend{cost,quick,fn,ok}, aura, selfPow, cost, costMod,_
-buff:4, discardR:5, discardMe:6, trashTop:7, toHandFrom:8, searchTop:9, defR:10, spendR:11, cmpCred:12, hasCls:13, oneOf:14, giveSpend:15, once:16, hostOf:17, yes:18, readyEddies:19, gigTouched:20, GC:21, gSpendables:174, gUseSpend:181
+buff:4, discardR:5, discardMe:6, trashTop:7, toHandFrom:8, searchTop:9, defR:10, spendR:11, cmpCred:12, hasCls:13, oneOf:14, giveSpend:15, once:16, hostOf:17, yes:18, gearsOf:20, killGear:21, gigSwap:23, readyEddies:26, gigTouched:27, plac:28, GC:29, gSpendables:186, gUseSpend:193
 
 ## js/87-game-ui.js  (243 linii)
 _AFTERLIFE — interfejs: lobby (graj z botem / ze znajomym / ranking), talie, sklep (ED), nagrody dzienne i zadania, stół do gry, tłumaczenie kart._
 GS_KEY:2, GSV:3, gsSave:5, today:6, GPL:7, gLoadPL:8, COLN:10, gText:11, gFmt:12, gTextEl:13, gStarter:15, gDeckCheck:25, GDECK_MAX:36, gOwn:37, gMissing:38, gGrantStart:39, gMyDecks:40, gDecks:41, QUESTS:43, gDaily:44, gQuest:49, PACKS:51, gOpenPack:52, gSellVal:58, GV:60, renderGame:61, gMenu:81, gQuests:91, gShop:97, gPackShow:111, gRules:116, gDecksView:127, gDeckEdit:135, gArt:154, gCardEl:155, gPowSafe:163, gEndResolve:165, GSVlvl:166, gLoop:167, gOnEnd:176, gUiReaction:182, gWelcome:197, gReport:207, gReports:232
 
-## js/88-game-table.js  (873 linii)
+## js/88-game-table.js  (880 linii)
 _AFTERLIFE 2.38 — stół jak prawdziwa mata (fixer z lewej, pole, Legendy + Eddies pod polem, talia/trash z prawej, paski gigów przy krawędzi),_
-GME:1, GT:5, MATS:6, gMat:11, GIMG:13, gImgUrl:14, gFace:20, gTrOver:27, gK:31, gZoom:50, gRender:57, gMatEl:76, gMidEl:103, gFan:113, gBubble:123, gHandMenu:130, gUnitMenu:134, gPreview:141, gPileShow:148, gToast:149, gOnBoard:151, gUiChoose:152, gUiBlock:161, gPeek:163, gPick:166, gBanner:167, gAutoPay:175, gUiPay:176, gPayToggle:180, gPayDone:181, gAnnounce:183, gStart:192, gMulligan:201, gAct:213, gPickTarget:214, gDo:216, gExec:217, gWinOn:224, gSleep:227, gFlipFirst:228, gFlipLast:229, gTurnBanner:244, gRollAnim:251, gFightAnim:257, gStealAnim:263, gSafe:270, gHint:273, GAC:281, gSnd:282, gOnEnd:291, gDragStart:325, gFloatAt:348, GMX:353, gArrow:355, gTip:372, gTips:377, gSeeable:388, gById:389, GLP:391, gMenu:395, gConfetti:422, gLoop:424, gVsIntro:435, gDecksView:444, gMissShow:466, gDeckEdit:470, gPackShow:505, gQuests:517, gRules:530, gAtkShow:546, GBOTN:557, GKWH:559, gKwHelp:560, GMUS:563, gMusic:564, gHelp:575, GACH:583, gAchCheck:598, gAchView:599, GACHP:601, GSAY:604, gBotSay:606, gShake:614, gAutoFill:616, gChal:623, gColl:626, gSimBots:642, gPassScreen:649, gHotTurn:652, gStartHot:653, gHotEnd:662, gHotPick:669, GRANKS:675, gRank:676, GAR_COST:679, gArRand:680, gArOpts:681, gArPick:686, gArDeck:687, gArena:688, gArPlay:710, GEMO:714, GEMOR:715, gEmote:716, gShufAnim:722, GTUT:725, gTutStart:734, gTutTick:736, SLEEVES:746, gSlv:751, gSleevesShop:752, gVol:757, gSndPanel:758, gRecap:769, gMvp:778, gCountUp:783, GCAMP:788, gCampBot:791, GCAMPT:793, gCampPlay:794, GCAMPD:796, gCampDeck:797, gCamp:798, gAutoEnd:811, gCraftCost:814, gGigChart:817, gSplash:824, gSuggest:830, GLVR:846, gLvReward:847, gLvNext:848, gCombo:855, gWknd:858, gCotd:864, gApp:870
+GME:1, GT:5, MATS:6, gMat:11, GIMG:13, gImgUrl:14, gFace:20, gTrOver:27, gFore:31, gK:37, gZoom:56, gRender:63, gMatEl:82, gMidEl:109, gFan:119, gBubble:129, gHandMenu:136, gUnitMenu:140, gPreview:147, gPileShow:154, gToast:155, gOnBoard:157, gUiChoose:158, gUiBlock:167, gPeek:169, gPick:172, gBanner:173, gAutoPay:181, gUiPay:182, gPayToggle:186, gPayDone:187, gAnnounce:189, gStart:198, gMulligan:207, gAct:219, gPickTarget:220, gDo:222, gExec:223, gWinOn:230, gSleep:233, gFlipFirst:234, gFlipLast:235, gTurnBanner:250, gRollAnim:257, gFightAnim:263, gStealAnim:269, gSafe:276, gHint:279, GAC:287, gSnd:288, gOnEnd:297, gDragStart:331, gFloatAt:354, GMX:359, gArrow:361, gTip:378, gTips:383, gSeeable:394, gById:395, GLP:397, gMenu:401, gConfetti:429, gLoop:431, gVsIntro:442, gDecksView:451, gMissShow:473, gDeckEdit:477, gPackShow:512, gQuests:524, gRules:537, gAtkShow:553, GBOTN:564, GKWH:566, gKwHelp:567, GMUS:570, gMusic:571, gHelp:582, GACH:590, gAchCheck:605, gAchView:606, GACHP:608, GSAY:611, gBotSay:613, gShake:621, gAutoFill:623, gChal:630, gColl:633, gSimBots:649, gPassScreen:656, gHotTurn:659, gStartHot:660, gHotEnd:669, gHotPick:676, GRANKS:682, gRank:683, GAR_COST:686, gArRand:687, gArOpts:688, gArPick:693, gArDeck:694, gArena:695, gArPlay:717, GEMO:721, GEMOR:722, gEmote:723, gShufAnim:729, GTUT:732, gTutStart:741, gTutTick:743, SLEEVES:753, gSlv:758, gSleevesShop:759, gVol:764, gSndPanel:765, gRecap:776, gMvp:785, gCountUp:790, GCAMP:795, gCampBot:798, GCAMPT:800, gCampPlay:801, GCAMPD:803, gCampDeck:804, gCamp:805, gAutoEnd:818, gCraftCost:821, gGigChart:824, gSplash:831, gSuggest:837, GLVR:853, gLvReward:854, gLvNext:855, gCombo:862, gWknd:865, gCotd:871, gApp:877
 
 ## js/89-game-net.js  (129 linii)
 _AFTERLIFE — gra ze znajomymi online (2.41). Połączenie bezpośrednie (WebRTC przez PeerJS z CDN, bez konta)._
 NET:4, NET_PRE:5, gNetLib:6, gNetSend:7, gSer:9, gNetSnap:10, NHID:16, gMat1:17, gMatObj:19, gNetApply:20, gNetPush:25, gNetResync:27, gRef:29, gDeref:30, gNetAsk:31, gNetChoose:32, gNetPay:35, gNetBlock:37, gNetPeek:38, gFx:39, NFX:40, gNetStart:42, gNetReset:52, gNetLeave:53, gNetMenu:54, gNetEnd:55, gNetAgain:60, gNetDo:62, gNetExec:63, gNetAnswer:68, gNetFlushQ:75, gNetMsg:77, gNetEmo:98, gNetConn:99, gFriends:103
+
+## js/90-game-hand.js  (31 linii)
+_AFTERLIFE — najeżdżanie na karty w ręce i w ręce startowej (2.42)._
+HOV:4, gHovPick:5, gHovSet:14, gHovRun:17
 
 ## js/99-main.js  (47 linii)
 _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli, cloudBoot(), window.__ready. Ładowany ostatni._
@@ -210,7 +214,7 @@ ROUTE_TAB:4, ROUTE_KT:5, routeBusy:6, routeParse:7, routeOf:15, routeSync:21
 
 **tab-scan:** tab-scan, skcam, skshot, skimg, skvid, skvidm, skstop, skint, skidx, skcamv, skvv, skmanual, skadd, skaddb, skprev, skpc, skpm, skfine, skpp, skft, skpscan, skpreset, skpclose, skmsg, sklist, skbar, sknames
 
-**tab-best:** tab-best, bssrc, bsref, bsall, bsmsg, bsq, bsqac, bshist, bsf, bslist, bsmore
+**tab-best:** tab-best, bsq, bsqac, bshist, bsf, bslist, bsmore
 
 **tab-pack:** tab-pack, stage5, cv5, bar-w, wpack, wfmt, wdur, wrev, wopen, whit, wbg, wbgfn, wbgf, wmsg, exp-w
 
@@ -226,4 +230,4 @@ ROUTE_TAB:4, ROUTE_KT:5, routeBusy:6, routeParse:7, routeOf:15, routeSync:21
 
 **tab-public:** tab-public, pubroot
 
-**tab-data:** tab-data, kt-add, dprev, dpack, dpackhint, dcard, dac, dprice, dpsug, dadd, dnote, dmsg, dpackcost, drate, drfetch, drefr, dstats, chA, chR, chreset, dchart, dundo, dfilter, dwrap, dnav, dlist, dexj, dexc, dimj, dclr, dimc, dclrc, dbinfo, kt-col, kt-stat, kt-acc
+**tab-data:** tab-data, kt-add, dprev, dpack, dpackhint, dcard, dac, dprice, dpsug, dadd, dnote, dmsg, dpackcost, drateinfo, dstats, chA, chR, chreset, dchart, dundo, dfilter, dwrap, dnav, dlist, dexj, dexc, dimj, dclr, dimc, dclrc, dbinfo, kt-col, kt-stat, kt-acc

@@ -1,4 +1,4 @@
-/* SCENA „Ikony”: ikony (ostrzeżenie, strzałka, gwiazda, HIT, serce, monety) — readIcon, drawIconShape, renderIcon. */
+/* SCENA „Ikony”: ikony (ostrzeżenie, strzałka, gwiazda, HIT, serce, monety) - readIcon, drawIconShape, renderIcon. */
 /* ======================= SCENA: IKONY ======================= */
 const IC=512;
 const cv4=$('cv4'),ctx4=cv4.getContext('2d');cv4.width=IC;cv4.height=IC;
@@ -78,7 +78,7 @@ function renderIcon(t,clean){
   if(glitch){const sh=8+r()*10;
     lc.save();lc.translate(-sh,0);drawIconShape(lc,K.type,s1,s1,ta,false);lc.restore();
     lc.save();lc.translate(sh,0);drawIconShape(lc,K.type,s2,s2,ta,false);lc.restore()}
-  // 2.25: przy przezroczystym tle żółta poświata zalewała przerwy (np. między trójkątem a obrysem) na jasnym filmie — zamiast niej lekki ciemny cień
+  // 2.25: przy przezroczystym tle żółta poświata zalewała przerwy (np. między trójkątem a obrysem) na jasnym filmie - zamiast niej lekki ciemny cień
   const clear=K.bgm==='transparent';
   if(clear){lc.shadowColor='rgba(0,0,0,.55)';lc.shadowBlur=7}else{lc.shadowColor=mc+'b3';lc.shadowBlur=22+10*Math.sin(ta*2*Math.PI/1.2)}
   drawIconShape(lc,K.type,mc,'#0a0204',ta,true);lc.shadowBlur=0;

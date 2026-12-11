@@ -73,7 +73,7 @@ async function secSave(type){
     const c=mkc(S.nw,S.nh);secRender(c.getContext('2d'),S.nw,S.nh,false);
     const blob=await new Promise(r=>c.toBlob(r,type,.93));
     if(!blob)throw new Error('Nie udało się utworzyć pliku (zbyt duże zdjęcie?).');
-    download(blob,'secret_pikselizacja.'+(type==='image/png'?'png':'jpg'));setSMsg('Gotowe — plik pobrany.');
+    download(blob,'secret_pikselizacja.'+(type==='image/png'?'png':'jpg'));setSMsg('Gotowe - plik pobrany.');
   }catch(e){setSMsg(e.message||String(e),true)}
 }
 $('spng').onclick=()=>secSave('image/png');$('sjpg').onclick=()=>secSave('image/jpeg');

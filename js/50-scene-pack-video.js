@@ -41,8 +41,8 @@ function readPack(){
   let t=Wv.open&&cards.length?OPEN_T:.9;cards.forEach(q=>{q.s=t;q.L=q.spin?Math.max(2.4,dur*1.9):dur;t+=q.L});
   Wv.cards=cards;Wv.sumS=t;Wv.total=t+3.6;
   const tok=++Wv.tok;let ok=0;const need=cards.filter(q=>!q.img);
-  if(need.length)$('wmsg').textContent='Ładuję okładki… 0/'+need.length;else $('wmsg').textContent=cards.length?cards.length+' kart, '+Wv.total.toFixed(1)+' s':'Brak kart w tej paczce — dodaj je w zakładce Dane.';
-  need.forEach(q=>packImg(q.c,q.name).then(im=>{if(tok!==Wv.tok)return;q.img=im;$('wmsg').textContent=++ok<need.length?'Ładuję okładki… '+ok+'/'+need.length:cards.length+' kart, '+Wv.total.toFixed(1)+' s'+(cards.some(x=>!x.img)?' (część bez okładki — kliknij obraz karty w Dane, aby dodać własny)':'')}));
+  if(need.length)$('wmsg').textContent='Ładuję okładki… 0/'+need.length;else $('wmsg').textContent=cards.length?cards.length+' kart, '+Wv.total.toFixed(1)+' s':'Brak kart w tej paczce - dodaj je w zakładce Dane.';
+  need.forEach(q=>packImg(q.c,q.name).then(im=>{if(tok!==Wv.tok)return;q.img=im;$('wmsg').textContent=++ok<need.length?'Ładuję okładki… '+ok+'/'+need.length:cards.length+' kart, '+Wv.total.toFixed(1)+' s'+(cards.some(x=>!x.img)?' (część bez okładki - kliknij obraz karty w Dane, aby dodać własny)':'')}));
 }
 function wrapText(c,t,maxW){const L=[];let l='';for(const w of t.split(' ')){const n=l?l+' '+w:w;if(c.measureText(n).width>maxW&&l){L.push(l);l=w}else l=n}if(l)L.push(l);return L}
 function drawFace(c,q,cw,ch){
@@ -69,7 +69,7 @@ function renderPack(t,clean){
   if(k>=0&&t<Wv.sumS+.2){
     glow(money(run)+'  ≈ '+(run*RT).toFixed(2)+' zł',w/2,h*.158,52*u,'#f3ecd0');
     const q=cards[k],p=t-q.s,pq=k>0?cards[k-1]:null;
-    // 1.43: stos — za bieżącą kartą widać rewersy kolejnych; poprzednia karta idzie do góry i chowa się na koniec stosu (bez przesuwania na boki)
+    // 1.43: stos - za bieżącą kartą widać rewersy kolejnych; poprzednia karta idzie do góry i chowa się na koniec stosu (bez przesuwania na boki)
     const left=Math.min(3,cards.length-1-k),PT=.55,a=pq?clamp(p/PT):1;
     for(let j=left;j>=1;j--){c.save();c.translate(cx+j*cw*.018,cy-j*ch*.014);drawBack(c,cw,ch,cards[k+j]);c.restore()}
     const back=()=>{c.save();const up=Math.sin(Math.PI*a),sc=1-.1*a;c.globalAlpha=a<.5?1:1-eo((a-.5)/.5);c.translate(cx,cy-up*ch*.62-a*ch*.03);c.scale(sc,sc);drawFace(c,pq,cw,ch);c.restore()};

@@ -27,6 +27,12 @@ function gFace(d,big){
 function gTrOver(w,d){   // tłumaczenie „na karcie”: polski tekst w miejscu ramki z opisem
   if(!GSV.tr||!GPL||!GPL[d.slug])return;const o=el('div',{class:'gkpl'+(d.t==='L'?' leg':'')});gTextEl(d).childNodes.forEach(n=>o.append(n.cloneNode(true)));w.append(o);
 }
+// 2.42: przewidywany wynik walki (bez reakcji rywala) - plakietka na celu ataku
+function gFore(a,b){
+  const pa=Math.max(0,gPow(a,{att:1,fight:1,vs:b})),pb=Math.max(0,gPow(b,{fight:1,vs:a})),ha=GC[a.d.slug],hb=GC[b.d.slug];
+  let r=pa>pb?1:pa<pb?-1:0;if(ha&&ha.winsVs&&ha.winsVs(a,b))r=1;if(hb&&hb.winsVs&&hb.winsVs(b,a))r=-1;
+  return r>0?['w','WYGRASZ '+pa+':'+pb]:r<0?['l','PRZEGRASZ '+pa+':'+pb]:['d',(pa?'REMIS - giną obie ':'REMIS ')+pa+':'+pb];
+}
 // ---------- karta na stole ----------
 function gK(u,opt){
   opt=opt||{};const d=u.d,back=opt.back;
@@ -43,7 +49,7 @@ function gK(u,opt){
   if(!back&&!GT.mode&&G&&!G.win&&G.act===GME&&!G.busy&&(G.p[GME].field.includes(u)||G.p[GME].legends.includes(u))&&gCanAttack(u)){s.classList.add('rdy');s.append(el('span',{class:'grdy',title:'Może atakować — kliknij',text:'⚔'}))}
   if(!back&&u.gear&&u.gear.length)s.append(el('div',{class:'ggears'},...u.gear.map(g=>el('div',{class:'ggear1',title:'Podgląd: '+gName(g),onclick:e=>{e.stopPropagation();gPreview(g.d,g)},onmouseenter:()=>gZoom(g.d,g),onmouseleave:()=>gZoom(null)},gFace(g.d)))));   // 2.41: broń widoczna przy karcie
   if(back&&u.d.t==='L'&&u.flags&&u.flags.seen&&u.o===GME){s.append(el('span',{class:'gseen',title:'Podejrzana Legenda: '+gName(u),text:'👁'}));k.onmouseenter=()=>gZoom(d,u);k.onmouseleave=()=>gZoom(null)}
-  if(GT.mode&&GT.mode.set&&GT.mode.set.has(u)){s.classList.add('pick');s.onclick=e=>{e.stopPropagation();gPick(u)}}
+  if(GT.mode&&GT.mode.set&&GT.mode.set.has(u)){s.classList.add('pick');s.onclick=e=>{e.stopPropagation();gPick(u)};const f=GT.from;if(f&&f.d&&u.o!==f.o&&G.p[u.o].field.includes(u)){const r=gFore(f,u);s.append(el('span',{class:'gfore '+r[0],text:r[1]}))}}
   if(GT.mode&&GT.mode.pay&&GT.mode.src.includes(u)){s.classList.add('pick');if(GT.mode.chosen.includes(u))s.classList.add('chosen');s.onclick=e=>{e.stopPropagation();gPayToggle(u)}}
   return s;
 }
@@ -161,7 +167,7 @@ function gUiChoose(o,opts,q,optional){
 function gUiBlock(o,blk,q){return new Promise(res=>{gZoom(null);gSnd('hit');   // 2.41: wyraźne pytanie o blok
   GT.mode={q:'🛡 '+(GT.hot&&o!==GME?G.p[o].name+' — ':'')+q,optional:1,skip:'Nie blokuj',block:1,res,set:new Set(blk),opts:blk.map(u=>({label:'Zablokuj: '+gName(u)+' (siła '+gPow(u)+')',v:u}))};gRender()})}
 function gPeek(o,list){return new Promise(res=>{const ov=el('div',{class:'gmull gpeek'});   // podgląd zakrytych Legend (Kiroshi, T-Bug)
-  ov.append(el('h2',{text:list.length>1?'Twoje zakryte Legendy':'Twoja zakryta Legenda'}),el('div',{class:'gmfan'},...list.map(l=>el('div',{class:'gmc',style:'--a:0deg;--y:0px'},gFace(l.d,true)))),el('p',{class:'gmnote',text:list.map(gName).join(' · ')+'. Rywal jej nie widzi. Znaczek 👁 przypomni Ci, która to.'}),
+  ov.append(el('h2',{text:list.length>1?'Twoje zakryte Legendy':'Twoja zakryta Legenda'}),el('div',{class:'gmfan'},...list.map(l=>el('div',{class:'gmc',style:'--a:0deg;--y:0px'},el('div',{class:'gmci'},gFace(l.d,true))))),el('p',{class:'gmnote',text:list.map(gName).join(' · ')+'. Rywal jej nie widzi. Znaczek 👁 przypomni Ci, która to.'}),
     el('div',{class:'gmbtns'},el('button',{type:'button',class:'primary',text:'Zapamiętane ▶',onclick:()=>{ov.remove();res()}})));document.body.append(ov)})}
 function gPick(x){const m=GT.mode;if(!m)return;gSnd('pick');GT.from=null;gArrow();GT.mode=null;gRender();m.res(x&&x.label!=null&&x.v!=null?x.v:x)}
 function gBanner(){
@@ -201,7 +207,7 @@ async function gStart(deck,chal){
 function gMulligan(after){
   return new Promise(res=>{
     const hand=G.p[GME].hand,ov=el('div',{class:'gmull'}),fan=el('div',{class:'gmfan'});
-    hand.forEach((c,i)=>{const a=(i-(hand.length-1)/2)*8,y=Math.abs(i-(hand.length-1)/2)**2*4;const w=el('div',{class:'gmc',style:'--a:'+a+'deg;--y:'+y+'px;z-index:'+(10+i)},gFace(c.d,true));fan.append(w)});
+    hand.forEach((c,i)=>{const a=(i-(hand.length-1)/2)*8,y=Math.abs(i-(hand.length-1)/2)**2*4;const w=el('div',{class:'gmc',style:'--a:'+a+'deg;--y:'+y+'px;z-index:'+(10+i)},el('div',{class:'gmci'},gFace(c.d,true)));fan.append(w)});
     const done=v=>{ov.classList.add('out');setTimeout(()=>ov.remove(),250);res(v)};
     gApp(ov,el('h2',{text:(GT.hot?G.p[GME].name+' — ':'')+(after?'Twoja nowa ręka':'Twoja ręka startowa')}),fan,
       el('div',{class:'gmbtns'},after?el('button',{type:'button',class:'primary',text:'Gramy! ▶',onclick:()=>done(0)}):el('button',{type:'button',class:'primary',text:'Zostaw rękę ▶',onclick:()=>done(0)}),after?null:el('button',{type:'button',class:'',text:'Mulligan*',onclick:()=>done(1)})),
@@ -211,7 +217,7 @@ function gMulligan(after){
   });
 }
 async function gAct(f){if(G.busy||G.win)return;G.busy=true;document.querySelectorAll('.gbub').forEach(x=>x.remove());try{await f()}catch(e){console.error(e)}G.busy=false;gRender()}
-async function gPickTarget(u){GT.from=u;const t=await gUiChoose(GME,gTargets(u),'Wybierz cel ataku: '+gName(u)+' (siła '+gPow(u,{att:1})+') — podświetlone',true);if(t&&GT.tut)GT.tutAtk=1;if(t)gDo('attack',u,t)}
+async function gPickTarget(u){GT.from=u;const t=await gUiChoose(GME,gTargets(u),'Wybierz cel ataku: '+gName(u)+' (siła '+gPow(u,{att:1})+')'+(n=>gTargets(u).includes('gigs')?' - w strefie gigów kradnie '+(n>0?Math.floor(n/10)+1:0):'')(gPow(u,{att:1})),true);if(t&&GT.tut)GT.tutAtk=1;if(t)gDo('attack',u,t)}
 // 2.41: wszystkie akcje gracza idą tędy; w grze online gość wysyła je do gospodarza (89-game-net.js)
 function gDo(k,c,t){if(typeof gNetDo==='function'&&gNetDo(k,c,t))return;return gExec(GME,k,c,t)}
 function gExec(o,k,c,t){
@@ -316,7 +322,7 @@ function gOnEnd(w){
       ach.length?el('div',{class:'goach'},...ach.map(a=>el('div',{class:'goa'},el('b',{text:'🏅 '+a.n}),el('span',{text:'+'+a.r+' ED'})))):null,
       el('div',{class:'gobtn'},GT.camp!=null?el('button',{type:'button',class:'primary',text:won&&GT.camp+1<GCAMP.length?'▶ Etap '+(GT.camp+2)+': '+GCAMP[GT.camp+1][0]:won?'🗺 Mapa kampanii':'⟳ Spróbuj ponownie',onclick:()=>{ov.remove();const n=won?GT.camp+1:GT.camp;if(n<GCAMP.length)gCampPlay(n,gCampDeck(n));else{G=null;GV.scr='camp';renderGame()}}}):GT.arena?el('button',{type:'button',class:'primary',text:GSV.arena&&!GSV.arena.done?'⚔ Następny mecz Areny':'⚔ Do Areny',onclick:()=>{ov.remove();if(GSV.arena&&!GSV.arena.done)gArPlay();else{G=null;GV.scr='arena';renderGame()}}}):el('button',{type:'button',class:'primary',text:'⟳ Rewanż',onclick:()=>{ov.remove();gStart(GT.deck,GT.chal)}}),
         el('button',{type:'button',class:'mini',text:'👁 Talia rywala',onclick:()=>{const q=G.p[1-GME];gPileShow([...q.legends,...q.field,...q.hand,...q.deck,...q.trash].filter(c=>c&&c.d).sort((a,b)=>(a.d.cost||0)-(b.d.cost||0)),'Talia rywala — '+q.name)}}),
-        el('button',{type:'button',class:'mini',text:'📋 Kopiuj wynik',onclick:ev=>{const t=(won?'🏆 Wygrana':draw?'🤝 Remis':'💀 Porażka')+' w Cyberpunk TCG: Afterlife — tura '+G.turn+', gigi '+G.p[GME].gigs.length+':'+G.p[1-GME].gigs.length+', ranga '+gRank(GSV.rp).n+'. Zagraj: '+location.origin+location.pathname+'#/afterlife';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>gToast('Skopiowano wynik — wklej znajomym!'),()=>{prompt('Skopiuj wynik:',t)})}}),
+        el('button',{type:'button',class:'mini',text:'📋 Kopiuj wynik',onclick:ev=>{const t=(won?'🏆 Wygrana':draw?'🤝 Remis':'💀 Porażka')+' w Cyberpunk TCG: Afterlife - tura '+G.turn+', gigi '+G.p[GME].gigs.length+':'+G.p[1-GME].gigs.length+', ranga '+gRank(GSV.rp).n+'. Zagraj: '+location.origin+location.pathname+'#/afterlife';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>gToast('Skopiowano wynik — wklej znajomym!'),()=>{prompt('Skopiuj wynik:',t)})}}),
         el('button',{type:'button',class:'mini',text:'Menu',onclick:()=>{ov.remove();G=null;GV.scr='menu';renderGame()}}))));
     document.body.append(ov);if(won)gConfetti(ov)},900);
 }
@@ -419,7 +425,8 @@ function gMenu(b){
     el('div',{class:'gmodes2'},el('div',{class:'gmode2'},el('b',{text:'Ranking'}),el('span',{text:'wkrótce'}))));
 }
 
-function gConfetti(box){for(let i=0;i<60;i++){const c=el('i',{class:'gconf'});c.style.left=Math.random()*100+'vw';c.style.background=['#fcee0a','#ff003c','#00e5ff','#fff'][i%4];c.style.animationDelay=(Math.random()*.8)+'s';c.style.animationDuration=(1.8+Math.random()*1.6)+'s';c.style.setProperty('--dx',(Math.random()*200-100)+'px');box.append(c)}}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.gobtn button'))document.querySelectorAll('.gov').forEach(x=>x.remove())},true);   // okno „Talia rywala” nie zostaje po wyjściu z podsumowania
+function gConfetti(box){for(let i=0;i<60;i++){const c=el('i',{class:'gconf'});c.addEventListener('animationend',()=>c.remove());c.style.left=Math.random()*100+'vw';c.style.background=['#fcee0a','#ff003c','#00e5ff','#fff'][i%4];c.style.animationDelay=(Math.random()*.8)+'s';c.style.animationDuration=(1.8+Math.random()*1.6)+'s';c.style.setProperty('--dx',(Math.random()*200-100)+'px');box.append(c)}}
 // ---------- pętla tury: w czasie początku/końca tury i tury bota gracz nie może działać ----------
 async function gLoop(){
   while(G&&!G.win){
@@ -486,7 +493,7 @@ function gDeckEdit(){
       const t=el('div',{class:'gdec'+(n?' in':'')+(gOwn(d.slug)?'':' gdno'),title:matchMedia('(hover:none)').matches?'Stuknij: dodaj · przytrzymaj: podgląd · −: usuń':'Klik: dodaj · prawy klik: usuń'},gFace(d),el('span',{class:'gdown',text:gOwn(d.slug)?'masz '+gOwn(d.slug):'brak'}),n?el('span',{class:'gdecn',text:'×'+n}):null,n?el('button',{type:'button',class:'gdecm',title:'Usuń 1 z talii','aria-label':'Usuń 1 z talii',text:'−',onclick:e=>{e.stopPropagation();rem(d)}}):null);
       t.onclick=()=>add(d);t.oncontextmenu=e=>{e.preventDefault();if(matchMedia('(hover:none)').matches)gPreview(d);else rem(d)};t.onmouseenter=()=>gZoom(d);t.onmouseleave=()=>gZoom(null);grid.append(t)})};
   const pill=el('button',{type:'button',class:'gdepill',onclick:()=>side.scrollIntoView({behavior:'smooth',block:'start'})});   // 2.40: telefon — licznik talii zawsze widoczny
-  const draw=()=>{drawGrid();side.textContent='';const e=gDeckCheck(dk);pill.textContent='🃏 '+dk.cards.length+' / 40–50 · Legendy '+dk.legends.length+'/3 ▾';pill.classList.toggle('ok',!e.length);
+  const draw=()=>{drawGrid();side.textContent='';const e=gDeckCheck(dk);pill.textContent='🃏 '+dk.cards.length+' / 40-50 · Legendy '+dk.legends.length+'/3 ▾';pill.classList.toggle('ok',!e.length);
     side.append(el('div',{class:'gdecount'+(e.length?'':' ok')},el('b',{text:dk.cards.length}),el('span',{text:' / 40–50 kart'})),
       el('small',{class:e.length?'neg':'pos',text:e.length?'⚠ '+e[0]:'✓ talia gotowa do gry'}),el('h4',{text:'Legendy '+dk.legends.length+'/3'}));
     const lg=el('div',{class:'gdelegs'});for(let i=0;i<3;i++){const s=dk.legends[i];const w=el('div',{class:'gdeleg'+(s?'':' empty')});if(s&&GDATA[s]){w.append(gFace(GDATA[s]));w.onclick=()=>rem(GDATA[s]);w.title='Kliknij, by usunąć'}lg.append(w)}side.append(lg);

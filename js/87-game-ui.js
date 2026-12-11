@@ -135,7 +135,7 @@ function gDecksView(b){
 function gDeckEdit(){
   const dk=GSV.decks[GV.edit];if(!dk)return renderGame();GEL.textContent='';
   const nm=el('input',{type:'text',value:dk.name});nm.oninput=()=>{dk.name=nm.value;gsSave()};
-  const info=el('div',{class:'tl'});const upd=()=>{const e=gDeckCheck(dk);info.textContent=dk.cards.length+' kart, legendy '+dk.legends.length+'/3 — '+(e.length?'⚠ '+e.join('; '):'✓ talia poprawna');gsSave()};
+  const info=el('div',{class:'tl'});const upd=()=>{const e=gDeckCheck(dk);info.textContent=dk.cards.length+' kart, legendy '+dk.legends.length+'/3 - '+(e.length?'⚠ '+e.join('; '):'✓ talia poprawna');gsSave()};
   const flt=el('select');[['','Wszystkie kolory'],['R','Czerwone'],['Y','Żółte'],['G','Zielone'],['B','Niebieskie']].forEach(([v,t])=>flt.append(el('option',{value:v,text:t})));
   const list=el('div',{class:'gdl'});
   const draw=()=>{list.textContent='';Object.values(GDATA).filter(d=>gPlayable(d)&&(!flt.value||d.col===flt.value)).sort((a,b)=>(a.t==='L'?0:1)-(b.t==='L'?0:1)||(a.cost||0)-(b.cost||0)).forEach(d=>{
@@ -190,7 +190,7 @@ async function gUiReaction(o,att){
     if(!c)return;
     if(c==='call')await gCall(o);
     else if(c.sp)await gUseSpend(o,c.sp,att);
-    else{await gPay(o,gCost(o,c));me(o).hand.splice(me(o).hand.indexOf(c),1);gLog('Reakcja: '+gName(c)+'.');await GC[c.d.slug].react(o,c,att,false);me(o).trash.push(c)}
+    else{if(!(await gPay(o,gCost(o,c))))continue;me(o).hand.splice(me(o).hand.indexOf(c),1);gLog('Reakcja: '+gName(c)+'.');await GC[c.d.slug].react(o,c,att,false);me(o).trash.push(c)}
   }
 }
 // ---------- pierwsze wejście: polecane talie startowe ----------

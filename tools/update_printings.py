@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Zapisuje ceny wydań wszystkich kart z ripperdeck.gg do data/market-rd.json (zakładka „The Best” w trybie ripperdeck.gg).
+"""Zapisuje wydania kart (zestaw, numer, rzadkość - BEZ cen) z ripperdeck.gg do data/printings.json. Ceny są tylko z Cardmarket.
    Użycie (robi to automat w .github/workflows/prices.yml, raz dziennie):
-       python3 tools/update_market.py js/20-cards-data.js data/market-rd.json data/printing-art.json
-   Format pliku:  {"v":1,"d":"RRRR-MM-DD","m":{"<slug>":[[zestaw,numer,rarity,€],…]}}
+       python3 tools/update_printings.py js/20-cards-data.js data/printings.json data/printing-art.json
+   Format pliku:  {"v":1,"d":"RRRR-MM-DD","m":{"<slug>":[[zestaw,numer,rarity],…]}}
    Obrazki wydań (od 1.46, trzeci argument): {"v":1,"d":"…","a":{"<slug>":{"<numer>|<zestaw>":"<plik w card-art>",…}}}
    - tylko wydania z własnym obrazkiem (przyciski „printing-official-…” na stronie karty); wydanie domyślne strony = zwykła okładka karty
    - parsowanie jak parsePrintings/parsePrintingsText w js/24-prices.js (tekst strony bez skryptów, części łączone znakiem \\u0001),
-   - karta, której strona nie odpowie, zostaje ze starymi cenami (nic nie znika z rankingu),
+   - karta, której strona nie odpowie, zostaje ze starymi danymi,
    - gdy odpowie mniej niż połowa stron, plik się nie zmienia (awaria strony)."""
 import json,re,sys,datetime,time,urllib.request
 from html.parser import HTMLParser
@@ -34,14 +34,10 @@ def parse(html):
     p=Txt(); p.feed(html); txt='\u0001'.join(p.parts); outl=[]
     for m in RE.finditer(txt):
         st=re.sub(r'[\s·]+$','',re.sub(r'^.*Printings\s*·\s*\d+\s*','',m.group(1))).strip()
-        if not m.group(5): continue
-        eur=float(m.group(5).replace(',',''))
+        if not m.group(5): continue   # wydanie bez oferty na Cardmarket - nie ma go też w pliku cen, więc popsułoby parowanie po kolejności
         if re.search(r'FR$|French|Historical',st,re.I): continue
-        outl.append([st,m.group(2),m.group(3).strip(),eur])
-    if not outl:
-        t=re.search(r'€([\d,.]+)[\s\u0001]*trend',txt)
-        if t: outl.append(['cena główna','','',float(t.group(1).replace(',',''))])
-    return outl
+        outl.append([st,m.group(2),m.group(3).strip()])
+    return sorted(outl,key=lambda q:q[1])
 import html as _h
 def arts(html):   # {"numer|zestaw": "plik.webp"} dla wydań z własnym obrazkiem
     r={}
@@ -70,7 +66,7 @@ for s,l in res.items():
     if l: H['m'][s]=l
 H['v']=1; H['d']=datetime.date.today().isoformat(); H['m']=dict(sorted(H['m'].items()))
 open(out,'w',encoding='utf-8').write(json.dumps(H,ensure_ascii=False,separators=(',',':')))
-print('OK: kart z cenami:',len(H['m']),'/',len(slugs),'| pobrano dziś:',ok)
+print('OK: kart z wydaniami:',len(H['m']),'/',len(slugs),'| pobrano dziś:',ok)
 if aout:
     try: AH=json.load(open(aout,encoding='utf-8'))
     except Exception: AH={'v':1,'d':'','a':{}}

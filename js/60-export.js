@@ -13,7 +13,7 @@ async function exportPNG(sc){
   const S=scaled(sc,+$(sc.p+'psc').value);
   sc.render(sc.total(),true);S.x.clearRect(0,0,S.w,S.h);S.x.drawImage(sc.cv,0,0,S.w,S.h);
   const blob=await new Promise(r=>S.c.toBlob(r,'image/png'));
-  download(blob,sc.name()+'.png');setMsg(sc.p,'Gotowe — PNG pobrany.');
+  download(blob,sc.name()+'.png');setMsg(sc.p,'Gotowe - PNG pobrany.');
 }
 async function exportMP4(sc){
   if(!('VideoEncoder' in window))throw new Error('Ta przeglądarka nie obsługuje kodowania MP4 (WebCodecs). Użyj Chrome/Edge albo pobierz GIF.');
@@ -42,7 +42,7 @@ async function exportMP4(sc){
   await enc.flush();if(encErr)throw encErr;
   muxer.finalize();
   download(new Blob([target.buffer],{type:'video/mp4'}),sc.name()+'.mp4');
-  setMsg(p,'Gotowe — MP4 pobrany'+(mc==='vp9'?' (kodek VP9; jeśli edytor go nie czyta, użyj Chrome/Edge z H.264 lub GIF).':'.'));
+  setMsg(p,'Gotowe - MP4 pobrany'+(mc==='vp9'?' (kodek VP9; jeśli edytor go nie czyta, użyj Chrome/Edge z H.264 lub GIF).':'.'));
 }
 function frameData(sc,S,fps,i){sc.render(Math.min(i/fps,endT(sc)),false);S.x.clearRect(0,0,S.w,S.h);S.x.drawImage(sc.cv,0,0,S.w,S.h);return S.x.getImageData(0,0,S.w,S.h).data}
 const emptyA=d=>{for(let k=3;k<d.length;k+=4)if(d[k]>8)return false;return true};
@@ -78,7 +78,7 @@ async function exportAPNG(sc){
   });
   parts.push(pngChunk('IEND',new Uint8Array(0)));
   download(new Blob(parts,{type:'image/png'}),sc.name()+'_apng.png');
-  setMsg(p,'Gotowe — APNG pobrany (płynna półprzezroczystość; otwórz w przeglądarce lub edytorze z obsługą APNG).');
+  setMsg(p,'Gotowe - APNG pobrany (płynna półprzezroczystość; otwórz w przeglądarce lub edytorze z obsługą APNG).');
 }
 async function exportGIF(sc){
   const p=sc.p,fps=+$(p+'gfps').value,S=scaled(sc,+$(p+'gsc').value),n=Math.max(1,Math.round(sc.total()*fps)),gif=Lib.GIFEncoder();
@@ -97,13 +97,13 @@ async function exportGIF(sc){
   }
   flush();gif.finish();
   download(new Blob([gif.bytes()],{type:'image/gif'}),sc.name()+'.gif');
-  setMsg(p,'Gotowe — GIF pobrany.');
+  setMsg(p,'Gotowe - GIF pobrany.');
 }
-/* ---------- dźwięk (assets/audio/money.mp3) — najgłośniejsze miejsce wyrównane do sc.sndAt() ---------- */
+/* ---------- dźwięk (assets/audio/money.mp3) - najgłośniejsze miejsce wyrównane do sc.sndAt() ---------- */
 let SND=null;
 async function sndLoad(){
   if(SND)return SND;
-  let ab;try{const r=await fetch('assets/audio/money.mp3');if(!r.ok)throw 0;ab=await r.arrayBuffer()}catch(e){throw new Error('Nie udało się wczytać dźwięku (assets/audio/money.mp3). Przy otwarciu strony z dysku (file://) dźwięk nie działa — odznacz „Dźwięk” albo użyj strony online.')}
+  let ab;try{const r=await fetch('assets/audio/money.mp3');if(!r.ok)throw 0;ab=await r.arrayBuffer()}catch(e){throw new Error('Nie udało się wczytać dźwięku (assets/audio/money.mp3). Przy otwarciu strony z dysku (file://) dźwięk nie działa - odznacz „Dźwięk” albo użyj strony online.')}
   const ac=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,48000,48000);
   const buf=await ac.decodeAudioData(ab);
   // najgłośniejsze miejsce: energia w oknie 100 ms przesuwanym co 10 ms (pojedynczy krótki trzask nie wygrywa z właściwym „brzdękiem”)
@@ -120,7 +120,7 @@ async function sndTrack(sc,T){
   return ac.startRendering();
 }
 const sndOn=sc=>!!(sc.sndAt&&$(sc.p+'snd')&&$(sc.p+'snd').checked);
-// MediaRecorder nie zapisuje długości — dopisujemy Duration do Segment→Info, żeby edytory widziały czas i dało się przewijać
+// MediaRecorder nie zapisuje długości - dopisujemy Duration do Segment→Info, żeby edytory widziały czas i dało się przewijać
 function webmDur(u,ms){
   const vint=p=>{const b=u[p];let l=1,m=0x80;while(l<=8&&!(b&m)){l++;m>>=1}let v=b&(m-1),all=v===m-1;for(let i=1;i<l;i++){v=v*256+u[p+i];if(u[p+i]!==255)all=false}return{l,v,all}};
   let p=-1;for(let i=0;i<Math.min(u.length-4,8192);i++)if(u[i]===0x15&&u[i+1]===0x49&&u[i+2]===0xA9&&u[i+3]===0x66){p=i;break}
@@ -132,7 +132,7 @@ function webmDur(u,ms){
   const n=s.v+11,sz=new Uint8Array(8);sz[0]=1;for(let i=7,v=n;i>0;i--){sz[i]=v&255;v=Math.floor(v/256)}
   return new Blob([u.subarray(0,p+4),sz,u.subarray(a,b),d,u.subarray(b)],{type:'video/webm'});
 }
-// 2.23: WEBM klatka po klatce (WebCodecs VP9/VP8 + Opus, własny zapis pliku) — płynny jak MP4, bez gubienia klatek.
+// 2.23: WEBM klatka po klatce (WebCodecs VP9/VP8 + Opus, własny zapis pliku) - płynny jak MP4, bez gubienia klatek.
 // Stare nagrywanie w czasie rzeczywistym (exportWEBMrt) zostaje tylko jako zapas dla przeglądarek bez WebCodecs.
 const EB={
   id:a=>new Uint8Array(a),
@@ -164,7 +164,7 @@ function webmBuild(o){
     else cur.b.push(EB.bin([0xA3],EB.blk(e.tr,rel,e.key?0x80:0,e.data)));
   }
   const cl=clusters.map(c=>({t:c.t,bytes:EB.el([0x1F,0x43,0xB6,0x75],EB.u([0xE7],c.t),...c.b)}));
-  // spis klastrów (Cues) przed klastrami — pozycje liczone od początku danych segmentu, stała długość 8 bajtów
+  // spis klastrów (Cues) przed klastrami - pozycje liczone od początku danych segmentu, stała długość 8 bajtów
   const mkCues=base=>{let pos=base;return EB.el([0x1C,0x53,0xBB,0x6B],...cl.map(c=>{const cp=EB.el([0xBB],EB.u([0xB3],c.t),EB.el([0xB7],EB.u([0xF7],1),EB.u([0xF1],pos,8)));pos+=c.bytes.length;return cp}))};
   const pre=info.length+tracks.length,cuesLen=mkCues(0).length,cues=mkCues(pre+cuesLen);
   const head=EB.el([0x1A,0x45,0xDF,0xA3],EB.u([0x42,0x86],1),EB.u([0x42,0xF7],1),EB.u([0x42,0xF2],4),EB.u([0x42,0xF3],8),EB.s([0x42,0x82],'webm'),EB.u([0x42,0x87],4),EB.u([0x42,0x85],2));
@@ -194,7 +194,7 @@ async function exportWEBM(sc){
   let cfg=null,cid=null;
   for(const[codec,id]of[['vp09.00.10.08','V_VP9'],['vp8','V_VP8']]){const c={codec,width:S.w,height:S.h,bitrate:br,framerate:fps,alpha:alpha?'keep':'discard'};
     try{if((await VideoEncoder.isConfigSupported(c)).supported){cfg=c;cid=id;break}}catch(e){}}
-  if(!cfg)return exportWEBMrt(sc);   // np. przezroczystość nieobsługiwana przez koder — stare nagrywanie
+  if(!cfg)return exportWEBMrt(sc);   // np. przezroczystość nieobsługiwana przez koder - stare nagrywanie
   let ab=null;if(sndOn(sc)){setMsg(p,'Przygotowanie dźwięku…');ab=await sndTrack(sc,T)}
   const video=[];let encErr=null;
   const enc=new VideoEncoder({output:(c,m)=>{const d=new Uint8Array(c.byteLength);c.copyTo(d);const a=m&&m.alphaSideData?new Uint8Array(m.alphaSideData):null;video.push({t:Math.round(c.timestamp/1000),key:c.type==='key',data:d,alpha:a})},error:e=>{encErr=e}});
@@ -213,7 +213,7 @@ async function exportWEBM(sc){
   await enc.flush();enc.close();if(encErr)throw encErr;
   let au=null;if(ab){setMsg(p,'Kodowanie dźwięku…');try{au=await webmOpus(ab)}catch(e){au=null}}
   download(webmBuild({w:S.w,h:S.h,codec:cid,alpha,durMs:T*1000,video,audio:au}),sc.name()+'.webm');
-  setMsg(p,'Gotowe — WEBM pobrany ('+(cid==='V_VP9'?'VP9':'VP8')+', klatka po klatce'+(alpha?', z przezroczystością':'')+(au?', z dźwiękiem':ab?', bez dźwięku — przeglądarka nie koduje Opus':'')+').');
+  setMsg(p,'Gotowe - WEBM pobrany ('+(cid==='V_VP9'?'VP9':'VP8')+', klatka po klatce'+(alpha?', z przezroczystością':'')+(au?', z dźwiękiem':ab?', bez dźwięku - przeglądarka nie koduje Opus':'')+').');
 }
 async function exportWEBMrt(sc){
   if(!window.MediaRecorder)throw new Error('Ta przeglądarka nie nagrywa WEBM (MediaRecorder). Użyj Chrome/Edge/Firefox.');
@@ -244,7 +244,7 @@ async function exportWEBMrt(sc){
   }finally{rec.state!=='inactive'&&rec.stop();await stopped;st.getTracks().forEach(t=>t.stop());if(ac)ac.close()}
   const u=new Uint8Array(await new Blob(parts).arrayBuffer());
   download(webmDur(u,T*1000),sc.name()+'.webm');
-  setMsg(p,'Gotowe — WEBM pobrany'+(alpha?' (z przezroczystością)':'')+(ab?' z dźwiękiem.':'.'));
+  setMsg(p,'Gotowe - WEBM pobrany'+(alpha?' (z przezroczystością)':'')+(ab?' z dźwiękiem.':'.'));
 }
 /* MOV (QuickTime): klatki PNG z kanałem alfa + dźwięk PCM 16 bit (sowt). Własny prosty zapis atomów. */
 function qtB(t,...k){const n=k.reduce((s,x)=>s+x.length,8),o=new Uint8Array(n);new DataView(o.buffer).setUint32(0,n);for(let i=0;i<4;i++)o[4+i]=t.charCodeAt(i);let q=8;for(const x of k){o.set(x,q);q+=x.length}return o}
@@ -283,7 +283,7 @@ async function exportMOV(sc){
     const sr=ab.sampleRate,L=ab.length,c0=ab.getChannelData(0),c1=ab.getChannelData(Math.min(1,ab.numberOfChannels-1));
     const pcm=new Int16Array(L*2);for(let i=0;i<L;i++){pcm[2*i]=Math.max(-1,Math.min(1,c0[i]))*32767;pcm[2*i+1]=Math.max(-1,Math.min(1,c1[i]))*32767}
     const per=sr,offs=[];for(let i=0;i<L;i+=per){offs.push(pos);const e=Math.min(L,i+per);parts.push(new Blob([pcm.subarray(i*2,e*2)]));pos+=(e-i)*4}
-    // pcm jest little-endian na x86/ARM — 'sowt' = 16-bit LE ze znakiem
+    // pcm jest little-endian na x86/ARM - 'sowt' = 16-bit LE ze znakiem
     const stscA=[];const full=Math.floor(L/per),rest=L%per;stscA.push(1,per,1);if(rest&&full>0)stscA.push(full+1,rest,1);else if(rest)stscA[1]=rest;
     const aEnt=qtW().u32(36).s('sowt').u32(0).u16(0,1).u16(0,0).u32(0).u16(2,16,0,0).u32(sr*65536>>>0).done();
     traks.push(qtTrak(2,durMs,0,0,true,qtB('mdhd',qtW().u32(0,0,0,sr,L).u16(0,0).done()),qtB('stsd',qtW().u32(0,1).done(),aEnt),
@@ -293,7 +293,7 @@ async function exportMOV(sc){
   const mvhd=qtB('mvhd',qtW().u32(0,0,0,1000,durMs,0x10000).u16(0x100).z(10).u32(...QT_M).u32(0,0,0,0,0,0,traks.length+1).done());
   const mdatLen=pos-ftyp.length,mh=new Uint8Array(8);new DataView(mh.buffer).setUint32(0,mdatLen);mh.set([0x6d,0x64,0x61,0x74],4);
   download(new Blob([ftyp,mh,...parts,qtB('moov',mvhd,...traks)],{type:'video/quicktime'}),sc.name()+'.mov');
-  setMsg(p,'Gotowe — MOV pobrany (PNG'+(alpha?' z przezroczystością':'')+(ab?', dźwięk PCM':'')+'). Otwórz w Premiere / DaVinci / Final Cut / After Effects.');
+  setMsg(p,'Gotowe - MOV pobrany (PNG'+(alpha?' z przezroczystością':'')+(ab?', dźwięk PCM':'')+'). Otwórz w Premiere / DaVinci / Final Cut / After Effects.');
 }
 async function run(sc,fn){
   if(exporting)return;cancel=false;setMsg(sc.p,'');busy(sc,true);

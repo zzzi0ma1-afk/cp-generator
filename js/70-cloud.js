@@ -1,20 +1,20 @@
 /* CHMURA Firebase: logowanie (Google/e-mail), synchronizacja kart/paczek/ustawień/okładek (cloudApply/cloudPush), okno ☁ Chmura. */
-/* ======================= CHMURA (Firebase) — wspólne dane na telefonie i komputerze ======================= */
+/* ======================= CHMURA (Firebase) - wspólne dane na telefonie i komputerze ======================= */
 const CK='cp_cloud_cfg',FB_VER='10.12.2';
 const FB_DEFAULT={apiKey:"AIzaSyCewgiX1HGzKWb3hGlgseW7TOpWCQ5NYfE",authDomain:"zzzi0ma1-cp-generator.firebaseapp.com",projectId:"zzzi0ma1-cp-generator",storageBucket:"zzzi0ma1-cp-generator.firebasestorage.app",messagingSenderId:"441312253809",appId:"1:441312253809:web:84b0febb7601dfcb1008d0"};
-const fbErr=e=>({'auth/invalid-credential':'Zły e-mail lub hasło.','auth/wrong-password':'Zły e-mail lub hasło.','auth/user-not-found':'Nie ma takiego konta.','auth/email-already-in-use':'Takie konto już istnieje — zaloguj się.','auth/weak-password':'Hasło za krótkie (min. 6 znaków).','auth/invalid-email':'Niepoprawny adres e-mail.','auth/missing-password':'Wpisz hasło.','auth/operation-not-allowed':'Logowanie e-mailem nie jest włączone w Firebase.','auth/popup-closed-by-user':'Zamknięto okno logowania.','auth/network-request-failed':'Brak połączenia z internetem.'}[e&&e.code]||(e&&e.message)||String(e));
+const fbErr=e=>({'auth/invalid-credential':'Zły e-mail lub hasło.','auth/wrong-password':'Zły e-mail lub hasło.','auth/user-not-found':'Nie ma takiego konta.','auth/email-already-in-use':'Takie konto już istnieje - zaloguj się.','auth/weak-password':'Hasło za krótkie (min. 6 znaków).','auth/invalid-email':'Niepoprawny adres e-mail.','auth/missing-password':'Wpisz hasło.','auth/operation-not-allowed':'Logowanie e-mailem nie jest włączone w Firebase.','auth/popup-closed-by-user':'Zamknięto okno logowania.','auth/network-request-failed':'Brak połączenia z internetem.'}[e&&e.code]||(e&&e.message)||String(e));
 function loadScript(u){return new Promise((res,rej)=>{const t=document.createElement('script');t.src=u;t.onload=res;t.onerror=()=>rej(new Error('Nie udało się pobrać '+u));document.head.append(t)})}
 async function fbLoad(){if(window.firebase&&firebase.firestore)return;for(const m of['app','auth','firestore'])await loadScript('https://www.gstatic.com/firebasejs/'+FB_VER+'/firebase-'+m+'-compat.js')}
 function parseCfg(t){
-  const m=t.match(/\{[\s\S]*\}/);if(!m)throw new Error('Nie znaleziono konfiguracji — powinna zaczynać się od {.');
+  const m=t.match(/\{[\s\S]*\}/);if(!m)throw new Error('Nie znaleziono konfiguracji - powinna zaczynać się od {.');
   const j=m[0].replace(/'/g,'"').replace(/([{,]\s*)([A-Za-z_]\w*)\s*:/g,'$1"$2":').replace(/,\s*\}/g,'}'),o=JSON.parse(j);
   if(!o.apiKey||!o.projectId)throw new Error('W konfiguracji brakuje apiKey lub projectId.');return o;
 }
 const ser=(e,o)=>JSON.stringify([e.id,e.pack,e.name,e.slug||null,e.ps||null,e.price,e.ts,o,e.rar||null,e.p0==null?null:e.p0]);
 const eDoc=(e,o)=>({id:e.id,pack:e.pack,name:e.name,slug:e.slug||null,ps:e.ps||null,price:e.price,ts:e.ts,o,rar:e.rar||null,...(e.p0!=null?{p0:e.p0}:{})});
 function cmsg(t,err){CL.msg=t;CL.err=!!err;const e=$('cloudstat');if(e){e.textContent=t;e.style.color=err?'#ff5a7e':''}cloudBtnLbl()}
-// 2.12: przycisk w nagłówku — „Zaloguj / Zarejestruj” dla niezalogowanych, „☁ Konto ✓” po zalogowaniu
-function cloudBtnLbl(){const b=$('cloudbtn');if(!b)return;const inn=!!CL.user;b.dataset.st=inn?'in':'out';b.textContent=inn?'☁ Konto'+(CL.err?' ⚠':' ✓'):'Zaloguj / Zarejestruj';b.title=inn?'Chmura — konto i synchronizacja':'Zaloguj się lub załóż konto (synchronizacja kolekcji, profil publiczny)'}
+// 2.12: przycisk w nagłówku - „Zaloguj / Zarejestruj” dla niezalogowanych, „☁ Konto ✓” po zalogowaniu
+function cloudBtnLbl(){const b=$('cloudbtn');if(!b)return;const inn=!!CL.user;b.dataset.st=inn?'in':'out';b.textContent=inn?'☁ Konto'+(CL.err?' ⚠':' ✓'):'Zaloguj / Zarejestruj';b.title=inn?'Chmura - konto i synchronizacja':'Zaloguj się lub załóż konto (synchronizacja kolekcji, profil publiczny)'}
 function cloudDirty(){if(!CL.on||CL.applying)return;CL.dirty=true;clearTimeout(CL.t);CL.t=setTimeout(cloudPush,900)}
 function localSave(){try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){}}
 function cloudStop(){CL.on=false;(CL.unsub||[]).forEach(f=>f());CL.unsub=[]}
@@ -31,7 +31,7 @@ function cloudListen(){
 }
 function cloudApply(){
   if(CL.dirty||CL.pushing||!CL.on)return;const S=CL.snap;if(!S.e||!S.a||!S.m)return;
-  const ae=document.activeElement;   // ktoś właśnie pisze w zakładce Dane — odłóż zastosowanie zmian z chmury, żeby nie zniknęła wpisywana liczba
+  const ae=document.activeElement;   // ktoś właśnie pisze w zakładce Dane - odłóż zastosowanie zmian z chmury, żeby nie zniknęła wpisywana liczba
   if(CL.synced&&ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.closest&&ae.closest('#tab-data')&&(CL.defer=(CL.defer||0)+1)<=20){clearTimeout(CL.dt);CL.dt=setTimeout(cloudApply,700);return}
   CL.defer=0;CL.applying=true;let needPush=false,changed=!CL.synced;
   try{
@@ -117,7 +117,7 @@ function openCloud(){
       const b=$('cl-submit');
       if(mode==='in')run(()=>CL.auth.signInWithEmailAndPassword(em.value.trim(),pw.value),b);
       else run(async()=>{const n=nickNorm(nk.value),bad=nickBad(n);if(bad)throw new Error(bad);   // 2.12: nick musi być wolny już przy zakładaniu konta
-        if(n&&!(await nickFree(n)))throw new Error('Nick „'+n+'” jest już zajęty — wybierz inny.');
+        if(n&&!(await nickFree(n)))throw new Error('Nick „'+n+'” jest już zajęty - wybierz inny.');
         const c=await CL.auth.createUserWithEmailAndPassword(em.value.trim(),pw.value);
         if(n){await c.user.updateProfile({displayName:n});try{await nickClaim(n)}catch(e){}SETT.acc=Object.assign({},SETT.acc||{},{nick:n});persistSettings()}},b);
     };

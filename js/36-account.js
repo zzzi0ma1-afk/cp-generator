@@ -38,7 +38,7 @@ function accBanner(opt){
   }
   return b;
 }
-// przycisk zakładki „Konto”: nick + mały avatar (max 50% szerokości menu — CSS .acctab)
+// przycisk zakładki „Konto”: nick + mały avatar (max 50% szerokości menu - CSS .acctab)
 function accTabBtn(){
   const b=document.querySelector('.tab[data-tab="data"]');if(!b)return;const a=accGet();
   b.textContent='';
@@ -66,8 +66,8 @@ function accRender(){
     // 2.12: nick bez rozróżniania wielkości liter musi być wolny (nicks/{klucz} w Firestore), zarezerwowane tylko dla właściciela
     const nn=nickNorm(nick.value),bad=nickBad(nn),fail=t=>{msg.textContent=t;msg.className='msg accmsg err'};
     if(bad)return fail(bad);
-    if(nn&&!(await nickFree(nn)))return fail('Nick „'+nn+'” jest już zajęty — wybierz inny.');
-    if(nn&&CL.db&&CL.user){try{await nickClaim(nn,(SETT.acc||{}).nick)}catch(e){return fail('Nick „'+nn+'” jest już zajęty — wybierz inny.')}}
+    if(nn&&!(await nickFree(nn)))return fail('Nick „'+nn+'” jest już zajęty - wybierz inny.');
+    if(nn&&CL.db&&CL.user){try{await nickClaim(nn,(SETT.acc||{}).nick)}catch(e){return fail('Nick „'+nn+'” jest już zajęty - wybierz inny.')}}
     nick.value=nn;d.nick=nn;SETT.acc=Object.assign({},SETT.acc||{},{nick:d.nick,av:d.av,pub:!!d.pub,st:!!d.st,bd:!!d.bd});persistSettings();
     dirty=false;save.classList.remove('dirty');accTabBtn();msg.className='msg accmsg';msg.textContent='Zapisano ✓';
     const r=await accPublish();if(r)msg.textContent='Zapisano ✓ · '+r.t,msg.className='msg accmsg'+(r.err?' err':'');
@@ -82,7 +82,7 @@ function accRender(){
 // wysyłka profilu do Firestore (pub/{uid}); zwraca {t, err} z opisem
 async function accPublish(){
   const a=accGet();
-  if(!CL.db||!CL.user)return a.pub?{t:'profil widać tylko u Ciebie — zaloguj się w „☁ Chmura”, aby zobaczyli go inni'}:null;
+  if(!CL.db||!CL.user)return a.pub?{t:'profil widać tylko u Ciebie - zaloguj się w „☁ Chmura”, aby zobaczyli go inni'}:null;
   const ref=CL.db.collection('pub').doc(CL.user.uid);
   try{
     if(a.pub&&(a.nick||a.av)){await ref.set({nick:nickNorm(a.nick),av:a.av||'',pin:bdgPinInfo(),st:a.st?accSummary():null,bd:a.bd?accOwned().map(x=>x.join('*')):null,t:Date.now()});return{t:'profil publiczny zaktualizowany'}}
@@ -92,10 +92,10 @@ async function accPublish(){
 }
 
 // ---------- zakładka „Publiczne” ----------
-// 1.54: link do profilu (?u=uid) — udostępnianie (menu systemowe na telefonie, inaczej kopiowanie)
+// 1.54: link do profilu (?u=uid) - udostępnianie (menu systemowe na telefonie, inaczej kopiowanie)
 function pubLink(id){return location.origin+location.pathname+'?u='+encodeURIComponent(id)}
 function pubShare(id,nick,b){const u=pubLink(id),done=t=>{b.textContent=t;setTimeout(()=>b.textContent='🔗 Udostępnij',1800)};
-  if(navigator.share){navigator.share({title:(nick||'Profil')+' — Cyberpunk TCG',url:u}).catch(()=>{});return}
+  if(navigator.share){navigator.share({title:(nick||'Profil')+' - Cyberpunk TCG',url:u}).catch(()=>{});return}
   (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>done('Skopiowano link ✓'),()=>{prompt('Link do profilu:',u)})}
 function pubCard(p,mine,id){
   const s=p.st||null,bd=(p.bd||[]).map(x=>{const[k,n]=String(x).split('*');return[k,+n||1]}).filter(x=>bySlug[x[0]]);
@@ -112,8 +112,8 @@ function pubCard(p,mine,id){
       tb.title='Ma karty, których Tobie brakuje ('+need.length+') · Twoje duplikaty, których nie ma ('+give.length+')';
       const grid=(arr)=>el('div',{class:'pubgrid'},arr.map(k=>{const c=bySlug[k],t=el('div',{class:'pubt',title:c.name},thumb(c,{fetch:true}));t.onclick=()=>colOpen(c);return t}));
       tb.onclick=()=>{if(tp){tp.remove();tp=null;return}tp=el('div',{class:'pubtrp'},
-        el('div',{class:'stsub',text:'Ma, a Tobie brakuje ('+need.length+')'}),need.length?grid(need):el('p',{class:'tl',text:'—'}),
-        el('div',{class:'stsub',text:'Twoje duplikaty, których nie ma ('+give.length+')'}),give.length?grid(give):el('p',{class:'tl',text:'—'}),
+        el('div',{class:'stsub',text:'Ma, a Tobie brakuje ('+need.length+')'}),need.length?grid(need):el('p',{class:'tl',text:'-'}),
+        el('div',{class:'stsub',text:'Twoje duplikaty, których nie ma ('+give.length+')'}),give.length?grid(give):el('p',{class:'tl',text:'-'}),
         el('p',{class:'tl',text:'Duplikat = masz co najmniej 2 sztuki. Dogadajcie się np. na grupie lub Discordzie.'}));card.after(tp)};
       card.querySelector('.accbi').append(tb)}}
   if(id){const sb=el('button',{type:'button',class:'mini pubsh',text:'🔗 Udostępnij'});sb.onclick=()=>pubShare(id,p.nick,sb);card.querySelector('.accbi').append(sb);wrap.dataset.u=id}
@@ -136,7 +136,7 @@ async function renderPublic(){
   if(!a.pub)list.append(el('div',{class:'pubcta'},el('span',{text:'Twojego profilu tu jeszcze nie ma. Pokaż kolekcję innym i znajdź osoby do wymiany.'}),el('button',{type:'button',class:'mini',text:'Włącz profil publiczny →',onclick:()=>{const tb=document.querySelector('.tab[data-tab="data"]');if(tb)tb.click();ktShow('acc');window.scrollTo(0,0)}})));   // 1.98
   if(a.pub&&(a.nick||a.av))list.append(pubCard({nick:a.nick,av:a.av,pin:bdgPinInfo(),st:a.st?accSummary():null,bd:a.bd?accOwned().map(x=>x.join('*')):null},true,uid));
   const note=el('p',{class:'note'});root.append(note);
-  if(!CL.db){if(pubTry++<6){note.textContent='Łączenie z chmurą…';setTimeout(()=>{if($('tab-public').classList.contains('on'))renderPublic()},1500)}else note.textContent='Brak połączenia z chmurą — widać tylko Twój profil.';return}
+  if(!CL.db){if(pubTry++<6){note.textContent='Łączenie z chmurą…';setTimeout(()=>{if($('tab-public').classList.contains('on'))renderPublic()},1500)}else note.textContent='Brak połączenia z chmurą - widać tylko Twój profil.';return}
   pubTry=0;note.textContent='Wczytywanie profili…';
   try{
     const q=await CL.db.collection('pub').orderBy('t','desc').limit(60).get();let n=0;

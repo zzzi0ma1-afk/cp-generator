@@ -10,13 +10,16 @@ const normS=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u0
 const TYPE_PL={legends:'Legenda',units:'Jednostka',gears:'Sprzęt',programs:'Program'};
 const TYPE_L={legends:'L',units:'U',gears:'G',programs:'P'};
 const money=v=>'€'+(Math.round(v*100)/100).toFixed(2);
-function el(t,a,...k){const e=document.createElement(t);if(a)for(const[n,v]of Object.entries(a)){if(n==='class')e.className=v;else if(n==='text')e.textContent=v;else if(n.startsWith('on'))e[n]=v;else e.setAttribute(n,v)}for(const c of k.flat())if(c!=null)e.append(c&&c.nodeType?c:document.createTextNode(c));return e}
+// 2.42: na całej stronie zwykłe myślniki „-” (nazwy zestawów i talii z danych mają w środku długie, więc czyścimy je przy wyświetlaniu)
+const DASHX=/[\u2012-\u2015]/g,undash=s=>typeof s==='string'?s.replace(DASHX,'-'):s;
+{const P=CanvasRenderingContext2D.prototype,f=P.fillText,m=P.measureText;P.fillText=function(t,...r){return f.call(this,undash(t),...r)};P.measureText=function(t){return m.call(this,undash(t))}}
+function el(t,a,...k){const e=document.createElement(t);if(a)for(const[n,v]of Object.entries(a)){if(n==='class')e.className=v;else if(n==='text')e.textContent=undash(v);else if(n.startsWith('on'))e[n]=v;else e.setAttribute(n,n==='title'||n==='placeholder'||n==='aria-label'?undash(v):v)}for(const c of k.flat())if(c!=null)e.append(c&&c.nodeType?c:document.createTextNode(undash(String(c))));return e}
 // unikalny numer (czas*1000 + losowa), używany jako id wpisów i boxów; musi być w core, bo wołany podczas ładowania
 function uid(){let t=Date.now()*1000+Math.floor(Math.random()*1000);if(t<=lastUidV)t=lastUidV+1;lastUidV=t;return t}
 // znacznik czasu do nazw plików, np. 5-12-2026-20-01 (dzień-miesiąc-rok-godzina-minuta)
 function stampName(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getDate()+'-'+(d.getMonth()+1)+'-'+d.getFullYear()+'-'+p(d.getHours())+'-'+p(d.getMinutes())}
 
-/* 1.47: płynne przewijanie do miejsca (kotwice, „na górę”, spisy treści) — własna animacja, bo przeglądarka przy wyłączonych animacjach systemu skacze */
+/* 1.47: płynne przewijanie do miejsca (kotwice, „na górę”, spisy treści) - własna animacja, bo przeglądarka przy wyłączonych animacjach systemu skacze */
 let _scrA=0;
 function smoothTo(y){
   const d=document.documentElement,max=Math.max(0,d.scrollHeight-innerHeight);y=Math.max(0,Math.min(max,y));

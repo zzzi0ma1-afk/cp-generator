@@ -18,7 +18,7 @@ async function zipFiles(items){
 async function genPack(p){
   const mt=pmeta(p),start=mt.gstart==null?null:parseSigned(mt.gstart);
   if(start==null){dMsg('Wpisz cenę początkową (zł) dla tej paczki.',true);return}
-  if(exporting||genBusy){dMsg('Trwa inny eksport — poczekaj chwilę.',true);return}
+  if(exporting||genBusy){dMsg('Trwa inny eksport - poczekaj chwilę.',true);return}
   const v1=mt.gscene==='v1',sc=v1?scenes.counter:scenes.v2,fmtId=mt.gfmt||'mp4';
   const fn={mp4:exportMP4,webm:exportWEBM,mov:exportMOV,gif:exportGIF,png:exportPNG,apng:exportAPNG}[fmtId],ext={mp4:'mp4',webm:'webm',mov:'mov',gif:'gif'}[fmtId]||'png';   // 2.12: + WebM i MOV
   const cards=D.entries.filter(e=>e.pack===p),RT=rate();

@@ -31,7 +31,7 @@ function packBlock2(p,rows){
     el('div',{class:'ph2'},el('span',{class:'tl',text:rows.length+' kart'}),sel,el('span',{class:'sp'}),el('span',{class:'psum'},money(s),el('span',{class:bal>=0?'pos':'neg',text:' ('+(bal>=0?'+':'')+bal.toFixed(2)+' zł)'})),
       el('button',{class:'mini',type:'button',text:'+ dodaj do tej paczki',onclick:()=>{$('dpack').value=p;updPackHint();dcard.focus();smoothTo(0)}}),
       IS_OWNER?el('button',{class:'mini',type:'button',text:genOpen[p]?'▲ Licznik':'⚙ Wygeneruj licznik',onclick:()=>{genOpen[p]=!genOpen[p];renderD()}}):null),
-    genPanel(p),rows.length?rows.map(entryRow):el('div',{class:'empty',text:'Pusta — dodaj tu karty (przycisk „+ dodaj do tej paczki”).'}));
+    genPanel(p),rows.length?rows.map(entryRow):el('div',{class:'empty',text:'Pusta - dodaj tu karty (przycisk „+ dodaj do tej paczki”).'}));
 }
 function boxBlock(b,byPack,idx){
   const bx=bxs()[b],packs=packsOfBox(b);

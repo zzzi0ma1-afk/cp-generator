@@ -282,16 +282,16 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 @media(prefers-reduced-motion:reduce){.cdflip{transition:none}}
 .colviews{align-items:center;flex-wrap:wrap}.colcbtn{margin-left:auto}.colmsg{min-width:0}.cdcol{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:2px}
 
-/* 1.42: Kolekcja — 4 rozwijane panele w jednym rzędzie: Rarity, Typ, Zestaw / box, Sortuj (skrajnie po prawej) */
+/* 1.42: Kolekcja - 4 rozwijane panele w jednym rzędzie: Rarity, Typ, Zestaw / box, Sortuj (skrajnie po prawej) */
 .colfl{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.colfl .bshead{padding:10px 12px;gap:8px;font-size:15px}.colfl .bshead>span:first-child{white-space:nowrap}.colfl .bsbadge.bssort{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}.colfl .bspanel.o{left:auto;right:0;width:max(100%,300px)}.colfl .bsdd.dd-s{position:static}.colfl .bspanel.s{left:0;right:0;width:auto;min-width:0}.bschip.so{justify-content:flex-start}
 @media(max-width:900px){.colfl{grid-template-columns:1fr 1fr}.colfl .bspanel.r,.colfl .bspanel.t{left:0;right:auto}}
 @media(max-width:640px){.colfl{grid-template-columns:1fr}.colfl .bspanel.o,.colfl .bspanel.s{left:0;right:0;width:auto}}
-/* 1.43: szczegóły karty z „Dodaj karty” — przyciski zmiany okładki pod obrazkiem; The Best — miniatura otwiera szczegóły */
+/* 1.43: szczegóły karty z „Dodaj karty” - przyciski zmiany okładki pod obrazkiem; The Best - miniatura otwiera szczegóły */
 .cdimgc{display:flex;flex-direction:column;gap:12px;min-width:0}.cdart .btns.artbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.cdart .artbtns button{padding:8px 10px;font-size:14px}
 .cdart .msg{margin-top:8px;font-size:14px}.cdart .hint{margin:8px 0 0;font-size:13px}.cdimg.drag{outline:2px dashed var(--y);outline-offset:4px}
 .bsth{cursor:pointer}.bsth:hover{outline:2px solid var(--y)}
 @media(max-width:640px){.cdimgc{max-width:280px;margin:0 auto;width:100%}}
-/* 1.45: The Best — pole „Wykres ceny dowolnej karty” z podpowiedziami (jak pole „Karta”) */
+/* 1.45: The Best - pole „Wykres ceny dowolnej karty” z podpowiedziami (jak pole „Karta”) */
 .bsqw{position:relative;flex:1 1 320px;min-width:240px;max-width:560px}.bsqw input{font-size:17px}
 /* 1.45: Konto → Statystyki */
 #kt-stat .sth{margin:18px 0 10px;font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:var(--y)}#kt-stat .sth:first-child{margin-top:4px}
@@ -315,7 +315,7 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .accsub{display:flex;flex-direction:column;gap:10px;max-height:0;opacity:0;overflow:hidden;margin-left:32px;padding-left:14px;border-left:2px solid var(--y);transition:max-height .35s ease,opacity .3s,margin .35s}
 .accsub.on{max-height:200px;opacity:1;margin-top:14px}
 .acct{font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
-/* 1.48: artykuły Wiedzy — schematy, kafelki, tabela, ranking, przypis */
+/* 1.48: artykuły Wiedzy - schematy, kafelki, tabela, ranking, przypis */
 .kwlead{font-size:19px;color:#f3ecd0}
 .kwfig{margin:14px 0 18px;padding:12px;border:1px solid var(--line);background:rgba(20,6,10,.6)}.kwfig svg{width:100%;height:auto;display:block}.kwfig figcaption{margin-top:8px;font-size:14px;opacity:.7}
 .kwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:8px 0 6px}
@@ -325,7 +325,7 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 .kwtop li::before{content:counter(kt);grid-row:1/3;display:grid;place-items:center;background:var(--y);color:#0a0204;font-size:28px;font-weight:700;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}.kwtop b{color:var(--y);font-size:19px;text-transform:uppercase;letter-spacing:.04em}.kwtop span{font-size:16px;line-height:1.4}
 .kwfoot{margin-top:22px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;opacity:.65;line-height:1.4}
 @media(max-width:640px){.kwtab{font-size:14px}.kwtab th,.kwtab td{padding:5px 6px}.kwlead{font-size:17px}}
-/* 1.49: konto — avatar, nick, baner profilu, zakładka Publiczne */
+/* 1.49: konto - avatar, nick, baner profilu, zakładka Publiczne */
 .accav{flex:none;width:64px;height:64px;display:grid;place-items:center;overflow:hidden;background:var(--y);color:#0a0204;font-weight:700;font-size:30px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
 .accav img{width:100%;height:100%;object-fit:cover;display:block}.accav.lg{width:88px;height:88px;font-size:40px}
 .accav.sm{width:26px;height:26px;font-size:15px;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px))}
@@ -361,7 +361,7 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 @media(max-width:640px){.cdpos{display:block;position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;background:rgba(10,2,4,.85);border:1px solid var(--line);padding:4px 12px;font-size:13px;letter-spacing:.08em;color:#cfc7a8;pointer-events:none}
 .cdbox.cdinl{animation:cdinl .22s ease-out}.cdbox.cdinr{animation:cdinr .22s ease-out}}
 @keyframes cdinl{from{transform:translateX(40px);opacity:.3}}@keyframes cdinr{from{transform:translateX(-40px);opacity:.3}}
-/* 1.54: Publiczne — sortowanie, udostępnianie, wyróżniony profil z linku */
+/* 1.54: Publiczne - sortowanie, udostępnianie, wyróżniony profil z linku */
 .pubsort{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;max-width:340px;margin:6px 0 0;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:#9d946f}.pubsort select{flex:1;width:auto;min-width:0}
 .pubsh{margin:8px 0 0 8px}.pubw.pubhi .accban{box-shadow:0 0 0 2px var(--y),0 0 22px rgba(252,238,10,.35)}
 @media(max-width:640px){.pubsh{margin:8px 0 0}}
@@ -412,13 +412,13 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 @media(min-width:641px){.stcard .stcopy{align-self:flex-start;width:auto}}
 .bswish{margin-top:4px;font-size:13px;padding:2px 8px;min-height:0;border-color:rgba(255,122,154,.5);color:#ff7a9a}.bswish.on{background:rgba(255,122,154,.15)}
 .bsmov{margin-top:14px}
-/* 2.12: właściciel — narzędzia twórcy tylko dla html.owner; przyciski cen przeniesione do Ustawień */
+/* 2.12: właściciel - narzędzia twórcy tylko dla html.owner; przyciski cen przeniesione do Ustawień */
 html:not(.owner) .own-only{display:none!important}
 .own-moved,#bsref,#bsall{display:none!important}
 .setown{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(255,230,0,.35)}.setown .export{gap:8px;flex-wrap:wrap}
 .accuid{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px;opacity:.8}.accuid code{font-size:12px;word-break:break-all}
 @media(max-width:640px){.bsown{gap:10px!important}.bsown button{font-size:13px!important;padding:7px 4px!important;min-height:38px}}
-/* 2.13: odznaki — okienko opisu, przypinanie, przypięte pod avatarem */
+/* 2.13: odznaki - okienko opisu, przypinanie, przypięte pod avatarem */
 .stbg{cursor:pointer}.stbg.pin{box-shadow:0 0 0 2px var(--y),0 0 14px rgba(252,238,10,.3)}
 .bdgtip{white-space:normal;min-width:240px;max-width:340px}.bdgtip .ln{white-space:normal;align-items:flex-start}.bdgtip .bdgi{font-size:20px;line-height:1}.bdgtip .bdgt{color:var(--y)}.bdgtip .bdgd{color:#cfc7a8;font-family:Rajdhani,system-ui,sans-serif;font-size:15px}
 .bdgtip .bdgpin{font-size:13px;padding:6px 10px;min-height:0}.bdgnote{font-size:12px;color:#ff9db0;padding:4px 10px 0;font-family:Rajdhani,system-ui,sans-serif}
@@ -428,7 +428,7 @@ html:not(.owner) .own-only{display:none!important}
 .ph2>select{width:auto!important;flex:none;max-width:200px}
 
 
-/* 2.29/2.31: przewracanie strony w Binderze — kartka z pasków */
+/* 2.29/2.31: przewracanie strony w Binderze - kartka z pasków */
 .bsheet{position:relative;perspective:3200px}
 .bflip,.bflip-under{position:absolute;z-index:5;pointer-events:none}
 .bflip{transform-style:preserve-3d}
@@ -442,3 +442,11 @@ html:not(.owner) .own-only{display:none!important}
 .ftop{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 14px}.ftop span{opacity:.75}.flogo{color:var(--y);letter-spacing:.16em;font-size:19px}
 .fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}.fnav button{background:none;border:0;clip-path:none;box-shadow:none;padding:4px 0;color:var(--y);text-transform:uppercase;letter-spacing:.08em;font-size:15px}.fnav button:hover{text-decoration:underline;background:none;color:var(--y)}
 .fleg{margin:0;font-size:13px;opacity:.6;max-width:720px;line-height:1.45}
+/* 2.42: wykres bilansu - dymek i strzałki w panelu */
+.chartbox{position:relative}
+.chtip{position:absolute;z-index:6;pointer-events:none;background:rgba(10,2,4,.94);border:1px solid var(--y);padding:5px 9px;font-size:13px;display:flex;flex-direction:column;gap:1px;max-width:240px;line-height:1.25}.chtip small{opacity:.7}
+.chpanel .chnav{flex:0 0 38px;align-self:stretch;padding:0;font-size:30px;line-height:1;clip-path:none;background:none;border:1px solid rgba(252,238,10,.35);color:var(--y)}.chpanel .chnav:hover:not(:disabled){background:var(--y);color:#000}.chpanel .chnav:disabled{opacity:.25}
+.chpin{display:flex;gap:14px;flex:1;min-width:0;align-items:flex-start}.chpin.inr{animation:chin .28s ease-out}.chpin.inl{animation:chin2 .28s ease-out}
+@keyframes chin{from{transform:translateX(40px);opacity:0}}@keyframes chin2{from{transform:translateX(-40px);opacity:0}}
+.kwfine{font-size:12.5px;opacity:.55;margin-top:-4px}
+.chpanel.stp{animation:none}

@@ -4,8 +4,8 @@ function renderStats(){
   const root=$('kt-stat');if(!root)return;root.textContent='';
   {const bn=typeof accBanner==='function'&&accBanner();if(bn)root.append(bn)}   // 1.49: profil (avatar, nick, najważniejsze liczby) na samej górze
   const E=D.entries,RT=rate();
-  if(!E.length){root.append(el('div',{class:'empty',text:'Brak kart — dodaj karty w zakładce „Dodaj karty”, a pojawią się tu statystyki.'}));return}
-  const zl=v=>(v>=0?'':'−')+Math.abs(v).toFixed(2)+' zł',pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+  if(!E.length){root.append(el('div',{class:'empty',text:'Brak kart - dodaj karty w zakładce „Dodaj karty”, a pojawią się tu statystyki.'}));return}
+  const zl=v=>(v>=0?'':'−')+Math.abs(v).toFixed(2)+' zł',pct=(a,b)=>b?Math.round(a/b*100)+'%':'-';
   const sum=E.reduce((s,e)=>s+e.price,0),sum0=E.reduce((s,e)=>s+basePrice(e),0);
   const packs=[...new Set(E.map(e=>e.pack))],cost=packs.reduce((t,p)=>t+pcost(p),0),bal=sum*RT-cost;
   const nTop=packs.filter(p=>ptype(p)==='topper').length,boxes=new Set(packs.map(p=>boxOf(p)).filter(Boolean)).size;
@@ -17,7 +17,7 @@ function renderStats(){
     tile(String(packs.length),'paczek'+(nTop?' (w tym '+nTop+' Box Topper)':'')+(boxes?' · boxów: '+boxes:'')),
     tile(cost.toFixed(0)+' zł','wydane na paczki'),tile(money(sum),'wartość kolekcji ≈ '+(sum*RT).toFixed(0)+' zł'),
     tile((bal>=0?'+':'')+bal.toFixed(2)+' zł','bilans (wartość − wydatki)',bal>=0?'pos':'neg'),
-    tile(cost?Math.round((sum*RT)/cost*100)+'%':'—','zwrot z paczek (wartość / koszt)'),
+    tile(cost?Math.round((sum*RT)/cost*100)+'%':'-','zwrot z paczek (wartość / koszt)'),
     tile(money(sum/E.length),'średnia cena karty'),
     tile((sum-sum0>=0?'+':'')+money(sum-sum0).replace('-','−'),'zmiana wartości od dodania kart',sum-sum0>=0?'pos':'neg'));
   root.append(el('h3',{class:'sth',text:'Podsumowanie'}),tiles);
@@ -28,7 +28,7 @@ function renderStats(){
   const pv=packs.map(p=>{const v=E.filter(e=>e.pack===p).reduce((s,e)=>s+e.price,0);return{p,v,b:v*RT-pcost(p),n:E.filter(e=>e.pack===p).length}}).sort((a,b)=>b.b-a.b);
   const prow=x=>el('div',{class:'strow'},el('span',{text:plabel(x.p)+((D.meta[x.p]||{}).name?' · '+D.meta[x.p].name:'')}),el('span',{class:'tl',text:x.n+' kart · '+money(x.v)}),el('b',{class:x.b>=0?'pos':'neg',text:(x.b>=0?'+':'')+x.b.toFixed(2)+' zł'}));
   const plus=pv.filter(x=>x.b>=0).length;
-  const pk=el('div',{class:'stcard'},el('div',{class:'stct',text:'Paczki — bilans każdej'}),el('div',{class:'tl',text:'Na plusie: '+plus+' z '+pv.length+' ('+pct(plus,pv.length)+') · średnio '+zl(pv.reduce((s,x)=>s+x.b,0)/pv.length)+' na paczkę'}),
+  const pk=el('div',{class:'stcard'},el('div',{class:'stct',text:'Paczki - bilans każdej'}),el('div',{class:'tl',text:'Na plusie: '+plus+' z '+pv.length+' ('+pct(plus,pv.length)+') · średnio '+zl(pv.reduce((s,x)=>s+x.b,0)/pv.length)+' na paczkę'}),
     ...pv.slice(0,3).map(prow),pv.length>5?el('div',{class:'tl stdots',text:'…'}):null,...(pv.length>3?pv.slice(Math.max(3,pv.length-2)).map(prow):[]));
   // --- najdroższe karty
   const top=[...E].sort((a,b)=>b.price-a.price).slice(0,5);
@@ -46,7 +46,7 @@ function renderStats(){
   const tRows=[...Object.keys(TYPE_PL),'other'].filter(k=>ty[k]).map(k=>[k==='other'?'inne':TYPE_PL[k],ty[k],null,' · '+pct(ty[k],E.length)]);
   const co=cnt(e=>{const c=cardOf(e),i=c?colCI(c):null;return i==null?'?':COLORS[i][0]});
   const cRows=[...COLORS.map(x=>x[0]),'?'].filter(k=>co[k]).map(k=>{const x=COLORS.find(y=>y[0]===k);return[x?x[1]:'nieznany',co[k],x?x[2]:null,' · '+pct(co[k],E.length)]});
-  const se=cnt(e=>colSet(e.ps));const sRows=Object.entries(se).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,v])=>[k==='—'?'bez wydania':k,v,null,' · '+pct(v,E.length)]);
+  const se=cnt(e=>colSet(e.ps));const sRows=Object.entries(se).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,v])=>[k==='-'?'bez wydania':k,v,null,' · '+pct(v,E.length)]);
   // wartość wg rarity
   const rv={};E.forEach(e=>{const k=e.rar||(e.slug&&RAR[e.slug])||'inne';rv[k]=(rv[k]||0)+e.price});
   const rvRows=[...RARS.map(r=>r[0]),'inne'].filter(k=>rv[k]).map(k=>[[k==='inne'?null:rarIcon(k,true),' '+(k==='inne'?'nieznana':RARS.find(r=>r[0]===k)[1])],rv[k],null,' · '+pct(rv[k],sum)]);
@@ -62,7 +62,7 @@ function renderStats(){
   root.append(el('h3',{class:'sth',text:'Kompletność kolekcji'}),el('div',{class:'stgrid'},bars('Wg typu',cT,0,pctF),bars('Wg koloru',cC,0,pctF),dc));
 }
 
-// 1.56: odznaki — cele kolekcji liczone z D.entries (zdobyte świecą, reszta szara z postępem)
+// 1.56: odznaki - cele kolekcji liczone z D.entries (zdobyte świecą, reszta szara z postępem)
 function stBadgeData(){
   const E=D.entries,RT=rate(),M=colModel(),ownU=Object.keys(M.own).filter(k=>M.own[k].c.slug).length,tot=DB.filter(c=>c.slug).length,packs=[...new Set(E.map(e=>e.pack))];
   const rk=e=>e.rar||(e.slug&&RAR[e.slug])||'',has=f=>E.some(f),cnt=f=>E.filter(f).length;
@@ -88,29 +88,29 @@ function stBadgeData(){
 function stBadges(){
   const B=stBadgeData(),done=B.filter(b=>b[3]>=b[4]).length;
   const g=el('div',{class:'stbadges'},...B.map(([i,t,d,v,n])=>{const ok=v>=n,p=Math.min(100,v/n*100);
-    const pin=bdgPins().includes(i),x=el('div',{class:'stbg'+(ok?' ok':'')+(pin?' pin':''),role:'button',tabindex:'0',title:d+(ok?' — zdobyte':' — '+Math.min(v,n)+' / '+n)},el('span',{class:'stbi',text:i}),el('b',{text:t}),el('small',{text:ok?(pin?'📌 przypięta':'zdobyte'):Math.min(v,n)+' / '+n}),ok?'':el('span',{class:'stbp'},el('i',{style:'width:'+p.toFixed(0)+'%'})));
+    const pin=bdgPins().includes(i),x=el('div',{class:'stbg'+(ok?' ok':'')+(pin?' pin':''),role:'button',tabindex:'0',title:d+(ok?' - zdobyte':' - '+Math.min(v,n)+' / '+n)},el('span',{class:'stbi',text:i}),el('b',{text:t}),el('small',{text:ok?(pin?'📌 przypięta':'zdobyte'):Math.min(v,n)+' / '+n}),ok?'':el('span',{class:'stbp'},el('i',{style:'width:'+p.toFixed(0)+'%'})));
     x.onclick=ev=>{ev.stopPropagation();bdgPop(x,{i,t,d,v,n,ok},true)};x.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();x.click()}};return x}));
   return el('div',{class:'stbw'},el('h3',{class:'sth',text:'Odznaki · '+done+' / '+B.length}),g);
 }
 
-// 1.80: „Do kompletu” — ile kart brakuje, ile kosztują razem (najtańsza oferta z rynku), najtańsze i najdroższe brakujące; klik = szczegóły karty
+// 1.80: „Do kompletu” - ile kart brakuje, ile kosztują razem (najtańsza oferta z rynku), najtańsze i najdroższe brakujące; klik = szczegóły karty
 function stMissing(M,RT){
   const miss=DB.filter(c=>c.slug&&!M.own[colKey(c)]).map(c=>({c,p:colMinPrice(c)}));
-  if(!miss.length)return el('div',{class:'stcard'},el('div',{class:'stct',text:'Do kompletu'}),el('div',{class:'tl',text:'Masz wszystkie karty z bazy — gratulacje! 🎉'}));
+  if(!miss.length)return el('div',{class:'stcard'},el('div',{class:'stct',text:'Do kompletu'}),el('div',{class:'tl',text:'Masz wszystkie karty z bazy - gratulacje! 🎉'}));
   const kn=miss.filter(x=>x.p!=null).sort((a,b)=>a.p-b.p),unk=miss.length-kn.length,sum=kn.reduce((s,x)=>s+x.p,0);
   const cheap=kn.filter(x=>x.p<1),cs=cheap.reduce((s,x)=>s+x.p,0);
   const row=x=>{const r=el('div',{class:'strow stmrow',role:'button',tabindex:'0'},el('span',{text:x.c.name}),el('span',{class:'tl',text:(typeof RAR!=='undefined'&&RAR[x.c.slug])||''}),el('b',{text:money(x.p)}));
     r.onclick=()=>colOpen(x.c);r.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();colOpen(x.c)}};return r};
   const n=miss.length;
-  return el('div',{class:'stcard stmiss'},el('div',{class:'stct',text:'Do kompletu — brakuje '+n+' '+(n===1?'karty':'kart')}),
-    el('div',{class:'tl',text:'Kupując każdą po najniższej ofercie: razem ok. '+money(sum)+' ≈ '+(sum*RT).toFixed(0)+' zł'+(unk?' (+'+unk+' bez ceny — kliknij „Odśwież ceny”)':'')+'.'}),
-    cheap.length?el('div',{class:'tl',text:'Tanie (poniżej €1): '+cheap.length+' — razem tylko '+money(cs)+'. Dobry start!'}):null,
+  return el('div',{class:'stcard stmiss'},el('div',{class:'stct',text:'Do kompletu - brakuje '+n+' '+(n===1?'karty':'kart')}),
+    el('div',{class:'tl',text:'Kupując każdą po najniższej ofercie: razem ok. '+money(sum)+' ≈ '+(sum*RT).toFixed(0)+' zł'+(unk?' (+'+unk+' bez ceny - kliknij „Odśwież ceny”)':'')+'.'}),
+    cheap.length?el('div',{class:'tl',text:'Tanie (poniżej €1): '+cheap.length+' - razem tylko '+money(cs)+'. Dobry start!'}):null,
     stCopyBtn('📋 Kopiuj listę brakujących',()=>'Szukam (Cyberpunk TCG):'+NL+miss.slice().sort((a,b)=>a.c.name.localeCompare(b.c.name)).map(x=>'• '+x.c.name).join(NL)),
     el('div',{class:'stsub',text:'Najtańsze brakujące'}),...kn.slice(0,5).map(row),
     kn.length>5?el('div',{class:'stsub',text:'Najdroższe brakujące'}):null,...(kn.length>5?kn.slice(-3).reverse().map(row):[]));
 }
 
-// 1.82: kopiowanie list do schowka (brakujące / duplikaty na wymianę) — do wklejenia na grupę, Discord itp.
+// 1.82: kopiowanie list do schowka (brakujące / duplikaty na wymianę) - do wklejenia na grupę, Discord itp.
 function stCopyBtn(t,fn){const b=el('button',{type:'button',class:'mini stcopy',text:t});
   b.onclick=()=>{const txt=fn(),ok=()=>{b.textContent='Skopiowano ✓';setTimeout(()=>b.textContent=t,1800)};
     (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(ok,()=>{prompt('Skopiuj listę:',txt)})};return b}
@@ -121,7 +121,7 @@ function stDupes(){const m={};D.entries.forEach(e=>{if(e.slug&&bySlug[e.slug])m[
 
 var NL=String.fromCharCode(10);
 
-// 1.100 (2.00): wykres wartości kolekcji z ostatnich 30 dni — dla każdego dnia suma cen kart, które już wtedy były w spisie (cena z historii karty z tamtego dnia)
+// 1.100 (2.00): wykres wartości kolekcji z ostatnich 30 dni - dla każdego dnia suma cen kart, które już wtedy były w spisie (cena z historii karty z tamtego dnia)
 function stValueHist(){
   const E=D.entries;if(E.length<2)return null;const DAY=864e5,now=Date.now(),t0=now-29*DAY,days=[];
   const H=E.map(e=>{let h=null;try{h=histOf(e)}catch(x){}return h&&h.length?h:null});
@@ -132,12 +132,12 @@ function stValueHist(){
   const path=pts.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(x.v).toFixed(1)).join(' ');
   const first=pts[0].v,last=pts[pts.length-1].v,dd=last-first,up=dd>=0;
   const svg='<svg viewBox="0 0 '+W+' '+Hh+'" preserveAspectRatio="none" class="stvh-svg" role="img" aria-label="Wartość kolekcji w ostatnich 30 dniach"><path d="'+path+' L'+X(pts.length-1).toFixed(1)+' '+Hh+' L'+X(0).toFixed(1)+' '+Hh+' Z" fill="'+(up?'rgba(62,224,122,.12)':'rgba(255,84,112,.12)')+'"/><path d="'+path+'" fill="none" stroke="'+(up?'#3ee07a':'#ff5470')+'" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>';
-  const box=el('div',{class:'stcard stvh'},el('div',{class:'stct',text:'Wartość kolekcji — 30 dni'}),
+  const box=el('div',{class:'stcard stvh'},el('div',{class:'stct',text:'Wartość kolekcji - 30 dni'}),
     el('div',{class:'tl',text:'Teraz '+money(last)+' · '+(up?'▲ +':'▼ −')+money(Math.abs(dd))+' od '+new Date(pts[0].d).toLocaleDateString('pl-PL')+' (nowe karty też podnoszą wartość)'}));
   const g=el('div',{class:'stvh-g'});g.innerHTML=svg;box.append(g,el('div',{class:'stvh-ax'},el('span',{text:money(mn)}),el('span',{text:money(mx)})));
   return box}
 
-// 2.13: odznaki — okienko „jak zdobyć” (w stylu ściągawki rarity) i przypinanie do profilu publicznego (maks. 3, SETT.acc.pin = [emoji])
+// 2.13: odznaki - okienko „jak zdobyć” (w stylu ściągawki rarity) i przypinanie do profilu publicznego (maks. 3, SETT.acc.pin = [emoji])
 const BDG_MAX=3;
 function bdgPins(){const a=SETT.acc||{};return Array.isArray(a.pin)?a.pin.slice(0,BDG_MAX):[]}
 // do profilu publicznego: tylko zdobyte, z nazwą i opisem (inni nie liczą Twoich odznak)
@@ -156,7 +156,7 @@ function bdgPop(anchor,b,mine){
     if(b.ok){const btn=el('button',{type:'button',class:'mini bdgpin',text:pinned?'Odepnij od profilu':'📌 Przypnij do profilu publicznego'});btn.disabled=full;
       btn.onclick=ev=>{ev.stopPropagation();bdgSetPin(b.i,!pinned);rarHide();try{if(typeof renderStats==='function')renderStats()}catch(e){}};
       tip.append(ln(el('span',{text:'└──'}),btn));
-      if(full)tip.append(el('div',{class:'bdgnote',text:'Masz już 3 przypięte odznaki — odepnij jedną, żeby przypiąć tę.'}))}
+      if(full)tip.append(el('div',{class:'bdgnote',text:'Masz już 3 przypięte odznaki - odepnij jedną, żeby przypiąć tę.'}))}
   }
   tip.onclick=ev=>ev.stopPropagation();
   document.body.append(tip);rtTip=tip;

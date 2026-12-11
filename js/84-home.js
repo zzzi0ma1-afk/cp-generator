@@ -9,7 +9,7 @@ function renderHome(){
     el('div',{class:'hcopy'},
       el('span',{class:'hkick',text:'CYBERPUNK TCG · PO POLSKU · ZA DARMO'}),
       el('h2',{class:'htitle'},'Kolekcja, ceny i gra',el('br'),el('em',{text:'w jednym miejscu.'})),
-      el('p',{class:'hsub',text:'Spisuj karty z paczek, sprawdzaj ich wartość z Cardmarketu, pokaż binder znajomym — i zagraj partię w Afterlife prosto w przeglądarce.'}),
+      el('p',{class:'hsub',text:'Spisuj karty z paczek, sprawdzaj ich wartość z Cardmarketu, pokaż binder znajomym - i zagraj partię w Afterlife prosto w przeglądarce.'}),
       el('div',{class:'hcta'},
         logged?el('button',{type:'button',class:'primary',text:'▶ Zagraj w Afterlife',onclick:()=>goTab('game')}):el('button',{type:'button',class:'primary',text:'Załóż darmowe konto',onclick:()=>{const b=$('cloudbtn');if(b)b.click()}}),
         el('button',{type:'button',class:logged?'':'',text:logged?'Moja kolekcja':'▶ Zagraj w Afterlife',onclick:()=>logged?goTab('data','col'):goTab('game')}),
@@ -21,18 +21,18 @@ function renderHome(){
     homeDemoEl());
   const feats=[['🗂','Kolekcja i Binder','Każda karta i rzadkość osobno, filtry zestawów, binder z przewracanymi stronami.',()=>goTab('data','col')],
     ['€','Ceny z Cardmarketu','Wartość kolekcji, bilans paczek i boxów, historia cen.',()=>goTab('best')],
-    ['📷','Skaner kart','Nagraj otwieranie paczek — strona sama rozpozna karty.',()=>goTab('scan')],
+    ['📷','Skaner kart','Nagraj otwieranie paczek - strona sama rozpozna karty.',()=>goTab('scan')],
     ['👥','Profil publiczny','Pokaż kolekcję, przypnij odznaki, znajdź osoby do wymiany.',()=>goTab('public')],
     ['🎲','Afterlife','Graj z botem, zbieraj ED, otwieraj cyfrowe paczki. Gra ze znajomym już wkrótce.',()=>goTab('game')],
     ['📖','Wiedza','Zasady, słowniczek i poradniki po polsku.',()=>goTab('wiedza')]];
-  const steps=[['1','Załóż konto','Kolekcja zapisuje się w chmurze i działa na telefonie i komputerze.'],['2','Dodaj karty','Wpisz albo zeskanuj karty z paczek — ceny policzą się same.'],['3','Graj i chwal się','Zagraj w Afterlife, zdobywaj odznaki i pokaż binder znajomym.']];
+  const steps=[['1','Załóż konto','Kolekcja zapisuje się w chmurze i działa na telefonie i komputerze.'],['2','Dodaj karty','Wpisz albo zeskanuj karty z paczek - ceny policzą się same.'],['3','Graj i chwal się','Zagraj w Afterlife, zdobywaj odznaki i pokaż binder znajomym.']];
   R.append(hero,
     el('h3',{class:'hh3',text:'Co tu znajdziesz'}),
     el('div',{class:'hfeat'},...feats.map(([i,t,d,f])=>el('button',{type:'button',class:'hf',onclick:f},el('span',{class:'hfi',text:i}),el('b',{text:t}),el('span',{text:d})))),
     el('h3',{class:'hh3',text:'Zacznij w 3 krokach'}),
     el('div',{class:'hsteps'},...steps.map(([n,t,d])=>el('div',{class:'hs'},el('span',{class:'hsn',text:n}),el('b',{text:t}),el('span',{text:d})))),
     homeTop(),
-    logged?null:el('div',{class:'hfinal'},el('b',{text:'Dołącz za darmo — zajmuje to 20 sekund.'}),el('button',{type:'button',class:'primary',text:'Załóż konto',onclick:()=>{const b=$('cloudbtn');if(b)b.click()}})));
+    logged?null:el('div',{class:'hfinal'},el('b',{text:'Dołącz za darmo - zajmuje to 20 sekund.'}),el('button',{type:'button',class:'primary',text:'Załóż konto',onclick:()=>{const b=$('cloudbtn');if(b)b.click()}})));
 }
 function homeTop(){
   if(typeof MK==='undefined'||typeof DB==='undefined')return null;
@@ -57,7 +57,7 @@ function homeDemoEl(){
   const tick=()=>{
     if(!w.isConnected){clearInterval(homeDemo);homeDemo=null;return}
     const s=step++%14;
-    if(s===0){ga=0;gb=0;A.concat(B).forEach(c=>c.className='hdc');msg.textContent='Tura 1 — rzut kością d8';}
+    if(s===0){ga=0;gb=0;A.concat(B).forEach(c=>c.className='hdc');msg.textContent='Tura 1 - rzut kością d8';}
     if(s>=1&&s<=3){A[s-1].classList.add('in');B[s-1].classList.add('in');ga++;gb+=s%2;msg.textContent=['Zagrywasz jednostkę','Przywołanie Legendy!','GO SOLO!'][s-1]}
     if(s===5){A[1].classList.add('att');msg.textContent='Atak na strefę gigów…'}
     if(s===6){A[1].classList.remove('att');ga+=1;gb=Math.max(0,gb-1);msg.textContent='Kradniesz gig!'}

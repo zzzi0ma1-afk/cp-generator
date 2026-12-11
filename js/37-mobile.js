@@ -1,4 +1,4 @@
-// 1.50: wersja na telefon — dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy.
+// 1.50: wersja na telefon - dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy.
 // Wszystko działa przez kliknięcie istniejących przycisków (.tab[data-tab], #setbtn, #cloudbtn, #exall…), więc logika zakładek jest jedna.
 // Na komputerze elementy są ukryte w css/mobile.css.
 const MOB_MQ=matchMedia('(max-width:640px)');
@@ -35,7 +35,7 @@ function mobBuild(){
   const mb=el('button',{type:'button'});mb.dataset.m='more';mb.innerHTML='<span class="mic">'+MOB_IC.more+'</span><span>Więcej</span>';mb.setAttribute('aria-haspopup','dialog');mb.onclick=()=>mobSheet(!document.body.classList.contains('msopen'));nav.append(mb);
   const sh=el('div',{class:'msheet',role:'dialog','aria-label':'Więcej'}),shade=el('div',{class:'mshade'});shade.onclick=()=>mobSheet(false);
   const it=(ic,t,fn,m)=>{const b=el('button',{type:'button'});if(m)b.dataset.m=m;b.innerHTML='<span class="mi">'+ic+'</span><span>'+t+'</span>';b.onclick=()=>{mobSheet(false);fn()};return b};
-  const g0=el('div',{class:'mgrid'});g0.append(it('🏠','Strona główna',()=>mobTab('home'),'home'),it('🎲','Afterlife — gra',()=>mobTab('game'),'game'));
+  const g0=el('div',{class:'mgrid'});g0.append(it('🏠','Strona główna',()=>mobTab('home'),'home'),it('🎲','Afterlife - gra',()=>mobTab('game'),'game'));
   const g1=el('div',{class:'mgrid'});g1.append(
     (()=>{const b=it('🎬','Licznik TikTok',()=>mobTab('tiktok'),'tiktok');b.classList.add('own-only');return b})(),
     it('📦','Wideo z paczki',()=>mobTab('pack'),'pack'),
@@ -103,19 +103,19 @@ function mobInit(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mobInit);else mobInit();
 // PWA: rejestracja service workera (tylko http/https, nie z dysku) + krótka wibracja po dodaniu karty na telefonie
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-// 1.69: „Co nowego” — raz po aktualizacji, tylko dla osób, które już wcześniej korzystały ze strony (mają zapisany spis kart)
+// 1.69: „Co nowego” - raz po aktualizacji, tylko dla osób, które już wcześniej korzystały ze strony (mają zapisany spis kart)
 const WN_VER='2.00',WN=[
-  ['📈','Wykres wartości kolekcji','Statystyki → „Wartość kolekcji — 30 dni” (pojawi się, gdy masz karty dodane w różnych dniach)'],
-  ['🔄','Pomocnik wymiany','w Publicznych przy cudzym profilu: co ta osoba ma, a Tobie brakuje — i Twoje duplikaty, których ona nie ma'],
+  ['📈','Wykres wartości kolekcji','Statystyki → „Wartość kolekcji - 30 dni” (pojawi się, gdy masz karty dodane w różnych dniach)'],
+  ['🔄','Pomocnik wymiany','w Publicznych przy cudzym profilu: co ta osoba ma, a Tobie brakuje - i Twoje duplikaty, których ona nie ma'],
   ['🧩','Do kompletu','Statystyki: ile kosztują brakujące karty; przy brakujących kartach w Kolekcji cena „od €X”'],
-  ['🔗','Link do karty','w szczegółach karty „Udostępnij kartę” — wyślij znajomemu konkretną kartę'],
+  ['🔗','Link do karty','w szczegółach karty „Udostępnij kartę” - wyślij znajomemu konkretną kartę'],
   ['💚','Lista życzeń','zielona kropka na „Kolekcja”, gdy karta z listy potanieje do Twojej ceny'],
-  ['🏪','Rynek: Mam / Nie mam','w filtrach — ranking tylko Twoich kart albo tylko brakujących'],
+  ['🏪','Rynek: Mam / Nie mam','w filtrach - ranking tylko Twoich kart albo tylko brakujących'],
   ['📲','Zainstaluj jako aplikację','Więcej → „Zainstaluj jako aplikację”; „Wstecz” zamyka okna']];
 function whatsNew(){
   let seen=null;try{seen=localStorage.getItem('cp_wn')}catch(e){}
   if(seen===WN_VER)return;try{localStorage.setItem('cp_wn',WN_VER)}catch(e){}
-  if(!(D&&D.entries&&D.entries.length))return;   // nowa osoba — ma powitanie w Kolekcji
+  if(!(D&&D.entries&&D.entries.length))return;   // nowa osoba - ma powitanie w Kolekcji
   const ov=el('div',{class:'artov wnov'}),box=el('div',{class:'artbox wnbox',tabindex:'-1',role:'dialog','aria-label':'Co nowego'});
   const close=()=>ov.remove();ov.onmousedown=e=>{if(e.target===ov)close()};
   box.append(el('h3',{text:'Co nowego'}),el('div',{class:'wnl'},...WN.map(([i,t,d])=>el('div',{class:'wni'},el('span',{class:'wnic',text:i}),el('div',{},el('b',{text:t}),el('p',{text:d}))))),
@@ -128,7 +128,7 @@ window.addEventListener('load',()=>setTimeout(()=>{try{whatsNew()}catch(e){}},90
 (function(){
   let skip=0,depth=0;const isOv=n=>n.nodeType===1&&n.classList.contains('artov');
   const push=()=>{depth++;try{history.pushState({cpov:depth},'')}catch(e){}};
-  // 2.40: zapamiętaj adres sprzed cofnięcia — gdy w międzyczasie zmieniła się zakładka (np. „Strona główna” z arkusza), history.back() przywracał stary adres i router wracał do poprzedniej zakładki
+  // 2.40: zapamiętaj adres sprzed cofnięcia - gdy w międzyczasie zmieniła się zakładka (np. „Strona główna” z arkusza), history.back() przywracał stary adres i router wracał do poprzedniej zakładki
   let keep=null;const pop=()=>{if(depth<=0)return;depth--;skip++;keep=location.hash;try{history.back()}catch(e){skip--;keep=null}};
   new MutationObserver(ms=>{if(!MOB_MQ.matches)return;let net=0;
     ms.forEach(m=>{if(m.type==='childList'){m.addedNodes.forEach(n=>{if(isOv(n))net++});m.removedNodes.forEach(n=>{if(isOv(n)&&!n._cpPop)net--})}
@@ -143,7 +143,7 @@ window.addEventListener('load',()=>setTimeout(()=>{try{whatsNew()}catch(e){}},90
   });
 })();
 
-// 1.77: „Zainstaluj jako aplikację” w arkuszu Więcej — Android/Chrome: systemowe okno instalacji; iPhone: instrukcja „Udostępnij → Do ekranu początkowego”
+// 1.77: „Zainstaluj jako aplikację” w arkuszu Więcej - Android/Chrome: systemowe okno instalacji; iPhone: instrukcja „Udostępnij → Do ekranu początkowego”
 var MOB_BIP=MOB_BIP||null,MOB_IB=MOB_IB||null;
 function mobStandalone(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
 function mobIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
@@ -154,12 +154,12 @@ function mobInstall(){
   if(MOB_BIP){const p=MOB_BIP;MOB_BIP=null;p.prompt();(p.userChoice||Promise.resolve()).then(()=>{if(MOB_IB)MOB_IB.hidden=!mobCanInstall()});return}
   const ov=el('div',{class:'artov'}),box=el('div',{class:'artbox wnbox',tabindex:'-1',role:'dialog','aria-label':'Zainstaluj'});const close=()=>ov.remove();ov.onmousedown=e=>{if(e.target===ov)close()};
   box.append(el('h3',{text:'Dodaj do ekranu początkowego'}),el('div',{class:'wnl'},
-    ...[['1','Stuknij ikonę „Udostępnij” (kwadrat ze strzałką) na pasku Safari.'],['2','Przewiń i wybierz „Do ekranu początkowego”.'],['3','Stuknij „Dodaj” — CP Generator otworzy się jak aplikacja, na pełnym ekranie.']]
+    ...[['1','Stuknij ikonę „Udostępnij” (kwadrat ze strzałką) na pasku Safari.'],['2','Przewiń i wybierz „Do ekranu początkowego”.'],['3','Stuknij „Dodaj” - CP Generator otworzy się jak aplikacja, na pełnym ekranie.']]
       .map(([i,t])=>el('div',{class:'wni'},el('span',{class:'wnic',text:i}),el('div',{},el('p',{text:t}))))),
     el('button',{type:'button',class:'primary',text:'OK',onclick:close}));
   ov.append(box);document.body.append(ov);box.focus();
 }
-// 1.78: ✕ czyszczący pola wyszukiwania (Kolekcja, Rynek, spis kart) — widoczny tylko, gdy coś wpisano
+// 1.78: ✕ czyszczący pola wyszukiwania (Kolekcja, Rynek, spis kart) - widoczny tylko, gdy coś wpisano
 function qxAdd(inp){if(!inp||inp.dataset.qx)return;inp.dataset.qx='1';
   const w=el('span',{class:'qxw'});inp.parentNode.insertBefore(w,inp);w.append(inp);
   const b=el('button',{type:'button',class:'qx','aria-label':'Wyczyść',text:'✕'});
@@ -168,16 +168,16 @@ const QX_SEL='#bsq, .colq input, #dfilter, .pubq input';
 function qxScan(){document.querySelectorAll(QX_SEL).forEach(qxAdd)}
 document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches(QX_SEL))qxAdd(e.target)});
 window.addEventListener('load',()=>setTimeout(qxScan,300));
-// 1.79: Rynek — dotknięcie całego wiersza (nazwa, cena) otwiera szczegóły karty, nie tylko miniatura; wykres dalej się powiększa
+// 1.79: Rynek - dotknięcie całego wiersza (nazwa, cena) otwiera szczegóły karty, nie tylko miniatura; wykres dalej się powiększa
 document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.bsrow');if(!r||e.target.closest('.bsg,a,button,input,select,.bsth'))return;const th=r.querySelector('.bsth');if(th)th.click()});
-// 1.86: pasek „Brak internetu” — strona działa dalej (dane są w przeglądarce), ale ceny i Chmura nie odświeżą się
+// 1.86: pasek „Brak internetu” - strona działa dalej (dane są w przeglądarce), ale ceny i Chmura nie odświeżą się
 (function(){let bar=null;const upd=()=>{const off=navigator.onLine===false;
-  if(off&&!bar){bar=el('div',{class:'offbar',role:'status',text:'📡 Brak internetu — kolekcja działa, ale ceny i Chmura odświeżą się po powrocie sieci.'});document.body.append(bar)}
+  if(off&&!bar){bar=el('div',{class:'offbar',role:'status',text:'📡 Brak internetu - kolekcja działa, ale ceny i Chmura odświeżą się po powrocie sieci.'});document.body.append(bar)}
   else if(!off&&bar){bar.remove();bar=null}};
   window.addEventListener('online',upd);window.addEventListener('offline',upd);window.addEventListener('load',upd)})();
 // 1.104 (2.04): „Szukaj” na klawiaturze telefonu chowa klawiaturę (wyniki są już przefiltrowane w trakcie pisania)
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!MOB_MQ.matches)return;const t=e.target;if(t&&t.matches&&t.matches('.colq input, .pubq input, #dfilter'))t.blur()});
 // 2.40: krótsze podpowiedzi w polach na wąskim ekranie (długie były ucięte w połowie)
-(()=>{const S={bsq:'Wykres ceny karty — wpisz nazwę',skadd:'Dodaj kartę ręcznie (nazwa + Enter)'},L={};
+(()=>{const S={bsq:'Wykres ceny karty - wpisz nazwę',skadd:'Dodaj kartę ręcznie (nazwa + Enter)'},L={};
   const upd=()=>{for(const id in S){const i=$(id);if(!i)continue;if(!(id in L))L[id]=i.placeholder;i.placeholder=MOB_MQ.matches?S[id]:L[id]}};
   upd();MOB_MQ.addEventListener?MOB_MQ.addEventListener('change',upd):MOB_MQ.addListener(upd)})();

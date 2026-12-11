@@ -7,7 +7,7 @@ try{const c=JSON.parse(localStorage.getItem(SH_KEY)||'null');if(c&&c.p)SH=c}catc
 const shCache=new Map(),shMs=n=>n*864e5+12*36e5;
 async function shLoad(){
   let ok=false;
-  if(location.protocol==='file:'){shStatus();return false}   // otwarcie z dysku: fetch plików jest zablokowany — zostaje kopia z localStorage
+  if(location.protocol==='file:'){shStatus();return false}   // otwarcie z dysku: fetch plików jest zablokowany - zostaje kopia z localStorage
   try{
     const r=await fetch('data/price-history.json?v='+APP_VER+'&h='+Math.floor(Date.now()/36e5),{cache:'no-cache'});
     if(!r.ok)throw new Error('HTTP '+r.status);
@@ -20,7 +20,7 @@ async function shLoad(){
 }
 function shStatus(){
   const s=$('bshist');if(!s)return;
-  if(!SH||!SH.p){s.textContent='Historia z serwera: brak pliku data/price-history.json (uruchom automat Actions — patrz README).';return}
+  if(!SH||!SH.p){s.textContent='Historia z serwera: brak pliku data/price-history.json (uruchom automat Actions - patrz README).';return}
   let d0=1e9;Object.values(SH.p).forEach(a=>{if(a.length&&a[0][0]<d0)d0=a[0][0]});
   s.textContent='Historia z serwera: '+Object.keys(SH.p).length+' produktów, zbierana od '+new Date(shMs(d0)).toLocaleDateString('pl-PL')+', ostatnie sprawdzenie '+new Date(SH.d+'T12:00:00Z').toLocaleDateString('pl-PL')+'.';
 }
@@ -50,7 +50,7 @@ function shHist(slug,set,num,eur,local){
   const t0=s[0][0],t1=s[s.length-1][0];
   return local.filter(p=>p[0]<t0-12*36e5).concat(s,local.filter(p=>p[0]>t1+12*36e5));
 }
-// blok „Historia ceny” w szczegółach karty (Kolekcja) — wykres dla KAŻDEJ karty; kliknięcie = duży wykres
+// blok „Historia ceny” w szczegółach karty (Kolekcja) - wykres dla KAŻDEJ karty; kliknięcie = duży wykres
 function shCardChart(c,edx){
   if(!c||!c.slug)return null;
   let rows=MK[c.slug]&&MK[c.slug].l||[];
@@ -59,7 +59,7 @@ function shCardChart(c,edx){
   const set=String(row[0]),num=row[1]||'',eur=row[3],hist=shHist(c.slug,set,num,eur,PH[c.slug+'|'+num+'|'+set])||[],first=hist[0];
   const open=()=>openPriceChart({name:c.name+' ('+bestShort(set)+(num?' #'+num:'')+')',slug:c.slug,ps:num+'|'+set,price:first?first[1]:eur,_eur:eur,ts:first?first[0]:Date.now()});
   const cv=el('canvas',{class:'bsspark'});
-  const box=el('div',{class:'cdlist'},el('div',{class:'tl',text:'Historia ceny: '+bestShort(set)+(num?' #'+num:'')+' — kliknij, aby powiększyć'}),el('div',{class:'bsg',title:'Kliknij, aby powiększyć wykres',onclick:open},cv));
+  const box=el('div',{class:'cdlist'},el('div',{class:'tl',text:'Historia ceny: '+bestShort(set)+(num?' #'+num:'')+' - kliknij, aby powiększyć'}),el('div',{class:'bsg',title:'Kliknij, aby powiększyć wykres',onclick:open},cv));
   requestAnimationFrame(()=>sparkline(cv,hist));return box;
 }
 // wyszukiwarka w The Best: wykres ceny dowolnej karty

@@ -1,7 +1,7 @@
 /* SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki. */
 /* ---------- SKANER KART ---------- */
 // TODO (do poprawy później): przy nagraniach H.264 z drugiego telefonu skaner łapie wszystkie karty, ale czasem liczy powtórki
-// albo zalicza rozmazaną klatkę — na razie usuwane ręcznie. Pomysł: porównywać z poprzednią kartą i odrzucać klatki o niskiej ostrości.
+// albo zalicza rozmazaną klatkę - na razie usuwane ręcznie. Pomysł: porównywać z poprzednią kartą i odrzucać klatki o niskiej ostrości.
 const NK='cp_numidx_v1';let NUM={};try{NUM=JSON.parse(localStorage.getItem(NK)||'{}')||{}}catch(e){}
 const saveNum=()=>{try{localStorage.setItem(NK,JSON.stringify(NUM))}catch(e){}};
 function numIdxAdd(slug,l){let ch=false;for(const x of l||[]){if(!/Welcome to Night City/.test(x.set||''))continue;const k=String(x.num||'').replace(/^[^\d]*/,'').replace(/[a-z]+$/i,'');if(/^\d{3}$/.test(k)&&!NUM[k]){NUM[k]=slug;ch=true}}if(ch)saveNum()}
@@ -32,7 +32,7 @@ function convexHull(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o
   for(const p of P){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
   for(const p of P.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
   return lo.slice(0,-1).concat(up.slice(0,-1))}
-// numer karty: żółta etykieta w lewym dolnym rogu, cyfry są obrócone o ok. 45° — wycinamy, prostujemy i czytamy same cyfry
+// numer karty: żółta etykieta w lewym dolnym rogu, cyfry są obrócone o ok. 45° - wycinamy, prostujemy i czytamy same cyfry
 async function readNumber(cc){
   const W=cc.width,H=cc.height,x0=Math.round(W*.062),y0=Math.round(H*.855),w=Math.round(W*.088),h=Math.round(H*.1);
   if(w<18||h<18)return null;
@@ -76,7 +76,7 @@ function renderScan(){
   SCN.items.forEach((it,i)=>{
     const inp=el('input',{type:'text',list:'sknames',placeholder:'wpisz lub wybierz kartę',value:it.card?it.card.name:'',style:'width:100%'});
     inp.onchange=()=>{const c=findCardByText(inp.value);if(c){it.card=c;it.how='poprawione ręcznie';renderScan()}else inp.classList.add('err')};
-    const info=it.card?el('div',{},'Wykryto: ',el('b',{text:it.card.name}),el('span',{class:'tl',text:' ('+it.how+(it.conf?', '+Math.round(it.conf*100)+'%':'')+')'})):el('div',{class:'neg'},it.alts.length?'Niepewne — wybierz właściwą kartę z propozycji poniżej':'Nie rozpoznano.',it.raw?el('span',{class:'tl',text:' Odczytano: „'+it.raw.slice(0,60)+'”'}):null);
+    const info=it.card?el('div',{},'Wykryto: ',el('b',{text:it.card.name}),el('span',{class:'tl',text:' ('+it.how+(it.conf?', '+Math.round(it.conf*100)+'%':'')+')'})):el('div',{class:'neg'},it.alts.length?'Niepewne - wybierz właściwą kartę z propozycji poniżej':'Nie rozpoznano.',it.raw?el('span',{class:'tl',text:' Odczytano: „'+it.raw.slice(0,60)+'”'}):null);
     const alts=el('div',{class:'alts'});it.alts.filter(c=>c!==it.card).forEach(c=>alts.append(el('button',{class:'mini',type:'button',text:c.name,onclick:()=>{it.card=c;it.how='wybrane z propozycji';renderScan()}})));
     L.append(el('div',{class:'srow'+(it.card?'':' unk')},el('span',{class:'sn',text:(i+1)+'.'}),el('img',{src:it.thumb,alt:''}),el('div',{class:'sinfo'},info,inp,alts),it.card?thumb(it.card,{fetch:false}):el('span'),
       el('button',{class:'mini',type:'button',title:'Usuń z listy',text:'✕',onclick:()=>{SCN.items.splice(i,1);renderScan()}})));
@@ -94,7 +94,7 @@ function renderScan(){
 function scanTargetBox(){const k=Object.keys(bxs());return k.length?k[k.length-1]:null}
 async function addScanned(pack){
   const items=SCN.items.filter(x=>x.card),skipped=SCN.items.length-items.length;
-  if(!items.length){skmsg('Brak rozpoznanych kart — wybierz karty na liście.',true);return}
+  if(!items.length){skmsg('Brak rozpoznanych kart - wybierz karty na liście.',true);return}
   if(skipped&&!(await askConfirm(skipped+' pozycji bez wybranej karty zostanie pominiętych. Dodać '+items.length+' kart?','Dodaj','Anuluj')))return;
   if(pack==null){pack=newPackId();const b=scanTargetBox();if(b){const m=pmeta(pack);m.box=b;m.type='pack'}}
   skmsg('Pobieram ceny…');let i=0;const res=[];
@@ -103,7 +103,7 @@ async function addScanned(pack){
   items.forEach((it,k)=>D.entries.push({id:uid(),pack,name:it.card.name,slug:it.card.slug||null,ps:res[k].ps,rar:res[k].rar,price:res[k].price,ts:Date.now()}));
   D.lastPack=pack;saveD();renderD();const miss=res.filter(r=>!r.price).length;
   SCN.items=[];renderScan();skmsg('');document.querySelector('.tab[data-tab="data"]').click();try{ktShow('add')}catch(e){}
-  dMsg('Dodano '+items.length+' kart do: '+plabel(pack)+(miss?' ('+miss+' bez ceny — uzupełnij ręcznie)':'')+'.',!!miss);
+  dMsg('Dodano '+items.length+' kart do: '+plabel(pack)+(miss?' ('+miss+' bez ceny - uzupełnij ręcznie)':'')+'.',!!miss);
 }
 async function guard(fn){if(SCN.busy)return;SCN.busy=true;SCN.stop=false;$('skstop').style.display='';try{await fn()}catch(e){skmsg(e.message||String(e),true)}SCN.busy=false;$('skstop').style.display='none';renderScan()}
 $('skstop').onclick=()=>{SCN.stop=true};
@@ -113,4 +113,4 @@ $('skcam').onclick=async()=>{
   try{v.removeAttribute('src');v.controls=false;SCN.cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920}}});v.srcObject=SCN.cam;v.style.display='block';await v.play();$('skshot').disabled=false;$('skcam').textContent='⏹ Wyłącz kamerę';skmsg('Ułóż kartę w kadrze (nazwa i numer w rogu widoczne) i kliknij „Skanuj kartę”.')}
   catch(e){skmsg('Brak dostępu do kamery ('+(e.message||e)+'). Możesz wczytać zdjęcia.',true)}
 };
-$('skshot').onclick=()=>guard(async()=>{skmsg('Odczytuję kartę…');SCN.items.push(await scanSource($('skcamv'),'kamera'));skmsg('Gotowe — sprawdź wynik niżej.')});
+$('skshot').onclick=()=>guard(async()=>{skmsg('Odczytuję kartę…');SCN.items.push(await scanSource($('skcamv'),'kamera'));skmsg('Gotowe - sprawdź wynik niżej.')});

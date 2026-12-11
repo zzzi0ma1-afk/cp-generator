@@ -11,4 +11,6 @@
     b.classList.toggle('show',y>300&&can&&!ov)};
   window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
   new MutationObserver(upd).observe(document.body,{childList:true,attributes:true,attributeFilter:['class']});upd();
+  // 2.42: po zmianie zakładki zaczynamy od góry (wcześniej zostawało przewinięcie z poprzedniej)
+  document.addEventListener('click',e=>{const t=e.isTrusted&&e.target.closest&&e.target.closest('.tabs .tab,.fnav button');if(t&&!t.classList.contains('stab'))setTimeout(()=>scrollTo({top:0,behavior:'instant'}),0)});
 })();

@@ -24,11 +24,11 @@ assets/images/             rewers-ciemny.svg, rewers-zolty.svg (grafiki referenc
 assets/audio/money.mp3     dźwięk do eksportu WEBM/MOV Licznika v2 (ładowany przez fetch, `sndLoad` w 60-export.js)
 css/                       fonts.css (base64, nie edytować), base.css, features.css, mobile.css (telefon ≤640 px, ładowany ostatni)
 data/price-history.json    historia cen (zapisuje automat; nie edytować ręcznie)
-data/printing-art.json     obrazki wydań {d, a:{slug:{"numer|zestaw":plik}}} (zapisuje automat razem z market-rd.json)
-data/market-rd.json        ceny wydań z ripperdeck.gg {d, m:{slug:[[zestaw,numer,rarity,€],…]}} dla The Best (zapisuje automat; nie edytować ręcznie)
+data/printing-art.json     obrazki wydań {d, a:{slug:{"numer|zestaw":plik}}} (zapisuje automat razem z printings.json)
+data/printings.json       wydania kart {d, m:{slug:[[zestaw,numer,rarity],…]}} BEZ cen (zapisuje automat; kolejność numerów = kolejność idProduktu Cardmarket, tak parujemy)
 data/card-colors.json      kolory kart {d, c:{slug:[kolory]}} (uzupełnia automat; nie edytować ręcznie)
 docs/                      INDEKS.md (generowany), CHANGELOG.md
-tools/                     make_cm_data.py, update_history.py, update_colors.py, update_market.py, make_index.py, smoke-test.js, test-boxes-undo-chart.js
+tools/                     make_cm_data.py, update_history.py, update_colors.py, update_printings.py, make_index.py, smoke-test.js, test-boxes-undo-chart.js
 js/                        kod aplikacji (tabela niżej)
 js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 ```
@@ -44,7 +44,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `21-cards-db.js` | `DB`, `buildDB()`, `bySlug`, `byNorm` |
 | `22-art.js` | okładki (`thumb`, `resolveArt`, `getPage`, okno zmiany okładki) **oraz stan danych**: `D`, `loadD`, `saveD`, `dMsg`, `parsePrice`, `cardOf`, `Wv` |
 | `23-autocomplete.js` | pole „Karta” w formularzu dodawania |
-| `24-prices.js` | ceny z ripperdeck.gg: `fetchHtml` (+proxy), `parsePrintings`, `getPrices(c,src)`, `suggestPrice`, `addEntry` |
+| `24-prices.js` | ceny Cardmarket: `fetchHtml` (+proxy), `getPrices(c)`, `suggestPrice`, `addEntry` |
 | `25-dialogs.js` | `askConfirm`, `askAlert`, `askThree` (własne okienka zamiast natywnych) |
 | `26-price-history.js` | lokalna historia cen `PH`, `recSnap`, `histOf` (łączy z serwerem), `deltaBadge`, `openPriceChart`, odświeżanie cen |
 | `27-drag.js` | przeciąganie wpisów (kolejność w paczce) |
@@ -68,7 +68,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `71-backup-all.js` | eksport/import wszystkiego; `imAllFile(f)` (wspólne dla #imall i arkusza Więcej), eksport na telefonie przez `navigator.share` z plikiem |
 | `72-settings.js` | zapamiętywanie pól formularzy (`SETT`, `SET_SKIP`), „Przywróć domyślne” |
 | `73-cm-data.js` | **dane**: `CMS` (stan cen Cardmarket, 1 długa linia) — generowany automatem, nie edytować ręcznie |
-| `74-pricesrc.js` | źródło cen `psrc()` (`rd`/`cm`), ⚙ Ustawienia, `cmList`, `cmLiveStart`, `repriceAll`, `setSrc`, `CM_EXP` |
+| `74-pricesrc.js` | ceny Cardmarket, ⚙ Ustawienia, `cmList`, `cmLiveStart`, `repriceAll`, `prnLoad`, `CM_EXP` |
 | `75-history-srv.js` | historia cen z serwera: `shLoad`, `shHist`, `shPid`, `shCardChart`, wyszukiwarka `#bsq` |
 | `76-totop.js` | przycisk „na górę” |
 | `80-best.js` | zakładka „The Best”: `renderBest`, `bestAll`, `bestRow`, `sparkline`, filtry `bestFilters`, `MK`; filtr posiadania Wszystkie/Mam/Nie mam (`BF.o`, `.bsown`); „Ruchy cen — 7 dni” `bestMovers`; ♡ lista życzeń w wierszu `.bswish` |
@@ -78,6 +78,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `86-game-cards.js` | AFTERLIFE — efekty kart `GC[slug]` (haki: play, attack, call, spend, defeated, aura, cost…); karta bez wpisu gra samą siłą i słowami kluczowymi |
 | `87-game-ui.js` | AFTERLIFE — lobby (bot/znajomy/ranking), talie startowe i edytor, sklep ED, nagrody dzienne i zadania (`localStorage cp_game_v1`), stół, wybory gracza, tłumaczenie PL (`data/game-pl.json`, generuje `tools/game_pl.py`), talie oficjalne/turniejowe (`data/game-decks.json`, generuje `tools/game_decks.py`), powitanie z polecanymi starterami (`gWelcome`), zgłoszenia `gReport` → Firestore `reports` i lista dla właściciela `gReports` |
 | `89-game-net.js` | AFTERLIFE — gra ze znajomymi online: `gFriends` okno pokoju, `gNetStart` gospodarz, `gNetMsg` wiadomości, `gNetSnap/gNetApply` stan dla gościa, `gNetDo/gNetExec` akcje (przez `gDo/gExec` w 88) |
+| `90-game-hand.js` | AFTERLIFE - najeżdżanie na karty w ręce i w mulliganie: karta liczona z położenia kursora (`gHovPick`), klasa `.hov`, bez `:hover` |
 | `88-game-table.js` | AFTERLIFE — stół (nadpisuje UI partii): `gRender` (mata: fixer/pole/Legendy/Eddies/talia/trash, paski gigów), `gK` karta, `gFace` skan + nakładka PL (`gTrOver`), `gZoom` podgląd, wachlarz `gFan` + przeciąganie, dymki `gBubble`, wybór na planszy `gUiChoose`/`gPick`/`gBanner`, płacenie `gUiPay`, `gAnnounce`, `gMulligan`, `gStart`, maty `MATS`; 2.39: okno gry `gWinOn`, animacje `gTurnBanner`/`gRollAnim`/`gFightAnim`/`gStealAnim`/FLIP `gFlipFirst`/`gFlipLast`, przeciąganie `gDragStart`, `gHint`, `gSnd`, `gTips`, `gArrow`, `gOnEnd` (XP), `gVsIntro`, `gLoop`, menu `gMenu`, `gDecksView`, kreator `gDeckEdit`; 2.39 dodatki: `gAtkShow` strzałka ataku, `gBotSay` dymki bota (`GSAY`), `gShake`, `gMusic` muzyka, `gHelp` sterowanie, `GACH`/`gAchCheck`/`gAchView` osiągnięcia, `gAutoFill` uzupełnianie talii, `gKwHelp` objaśnienia słów kluczowych, historia partii `GSV.hist`, bilans talii `GSV.dst`, bonus dnia `GSV.dwin`, rozmiar kart `GSV.csz`; `GME` = czyj widok (hot-seat: `gStartHot`/`gHotTurn`/`gPassScreen`/`gHotEnd`/`gHotPick`), Arena `gArena`/`gArOpts`/`gArPick`/`gArDeck` (`GSV.arena`), okno gry `GSV.fullwin` (domyślnie wł.), podpowiedź `gSuggest`, auto-koniec `gAutoEnd` (`GSV.autoend`), Kampania `gCamp`/`GCAMP`/`gCampPlay`/`gCampBot` (`GSV.camp`), Kolekcja `gColl`, koszulki `SLEEVES`/`gSlv`/`gSleevesShop` (`GSV.slv`), samouczek `GTUT`/`gTutStart`, emotki `GEMO`/`gEmote`, ranga `gRank`/`GRANKS` (`GSV.rp`), Wyzwanie dnia `gChal` (`GSV.chal`), seria `GSV.wstreak`/`GSV.wbest` (uwaga: `GSV.streak` = seria wejść z 87), dev `gSimBots(N,lvlA,lvlB)`; poziom ☠ Koszmar (lvl 4), `gWknd` (weekend ×2 ED), `GACHP` (postęp osiągnięć), `GSV.seen` (znaczek NOWA w Kolekcji), klawisze 1–9, 🎲 losowa talia, `gCotd` (karta dnia w Sklepie, `GSV.cotd`), `GSV.fcard` (ulubiona karta w Profilu), „Następny cel” na ekranie końca, ostrzeżenie `beforeunload` w trakcie partii |
 | `99-main.js` | START: `loadD`, `buildDB`, `restoreSettings`, pętla, `cloudBoot`, `window.__ready`; `?c=slug` otwiera szczegóły karty (1.91) |
 
@@ -86,8 +87,8 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 |---|---|
 | dodawanie karty do spisu | `addEntry` (`24-prices.js`) |
 | szukanie karty po numerze (#040) | `acNumSearch`, `acNumWant` (`23-autocomplete.js`, `suggestPrice` w `24-prices.js`) |
-| pobieranie/parsowanie cen ripperdeck | `fetchHtml`, `parsePrintings`, `getPrices` (`24-prices.js`) |
-| ceny Cardmarket, przełącznik źródła | `74-pricesrc.js` (`cmList`, `psrc`, `setSrc`) |
+| ceny i wydania karty | `cmList`, `prnLoad` (`74-pricesrc.js`), `getPrices` (`24-prices.js`) |
+| ceny Cardmarket | `74-pricesrc.js` (`cmList`) |
 | okładki kart | `22-art.js` (leniwe ładowanie `thLazy`; okładki wydań: `PA`, `paFile`, `paLoad`, `thumb(c,{ps})`; `openArtDialog`; od 1.43 kliknięcie miniatury w spisie otwiera `colOpen(c,{eid,art:true})` — szczegóły karty z przyciskami okładki pod obrazkiem) |
 | wiersz karty w spisie | `entryRow` (`30-data-list.js`) |
 | widok „wg boxów” | `renderBoxes`, `boxBlock`, `packBlock2` (`29-boxes-undo.js`) |
@@ -127,7 +128,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 - Zapis danych zawsze przez `saveD()` (zapis lokalny + odświeżenie sceny + `cloudDirty()`).
 
 ## 7. Kluczowe mechanizmy
-- **Źródło cen** (`psrc()`): `rd` = ripperdeck.gg (cena trend Cardmarket odczytana ze strony karty), `cm` = oficjalny plik Cardmarket. Każde źródło ma osobne magazyny: `PH` (`cp_price_hist_v1` / `…_cm_v1`) i `MK` (`cp_market_v1` / `cp_market_cm_v1`); podmienia je `setSrc`/`loadStores`. W trybie `cm` The Best liczy się lokalnie z `CMD` (`cmFillMK`), ceny bez trendu (`_lo`) są pomijane.
+- **Ceny: tylko Cardmarket** (od 2.42, ripperdeck usunięty; zostały z niego obrazki oraz numery i rzadkości wydań w `data/printings.json`). Magazyny: `PH` (`cp_price_hist_cm_v1`), `MK` (`cp_market_cm_v1`). The Best liczy się lokalnie z `CMD` (`cmFillMK`), ceny bez trendu (`_lo`) są pomijane. `cmEur`: trend foil, a gdy brak - trend. Kurs € z NBP: `nbpLoad` raz dziennie (`30-data-list.js`).
 - **Cena wpisu**: `e.price` = aktualna, `e.p0` = cena przy dodaniu (ustawia `repriceAll`, czyta `basePrice(e)`).
 - **Historia z serwera** (`75-history-srv.js`): `data/price-history.json` = `{d, p:{idProduktu:[[dzień od 1970, €],…]}}`, tylko zmiany ceny. `shPid(slug,zestaw,numer,cena)` zamienia wydanie na `idProduktu` przez `cmList` (zestaw przez `setId`, numer wariantu, najbliższa cena). `shSeries` przedłuża linię do daty ostatniego sprawdzenia `d`. `shHist` = lokalna sprzed serwera + serwer + lokalna nowsza. Kopia pliku w `cp_srv_hist_v1`. `shLoad()` jest wołane na końcu pliku (async; po wczytaniu odświeża The Best i listę).
 - **Wykres bilansu** (`33-chart.js`): punkty wyłącznie z `D.entries` i `pcost`; przyczyny zmian nie są wymyślane.
@@ -142,7 +143,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 |---|---|
 | lista kart, typy, koszty | wbudowane `CARDS_RAW` (`20-cards-data.js`) + karty własne (`cp_cards_extra`) |
 | okładki | własna wpisu → okładka wydania (`data/printing-art.json`) → własna karty → `ARTS` (Supabase storage, adres `ART` w `20-cards-data.js`) → strona karty na ripperdeck.gg |
-| ceny, wydania, rarity (tryb `rd`) | The Best: `data/market-rd.json` (automat, `mkSrvLoad`), ręcznie i przy dodawaniu karty: strony `ripperdeck.gg/cards/<slug>`; `fetchHtml` próbuje bezpośrednio, potem proxy `api.allorigins.win`, `corsproxy.io` |
+| numery i rarity wydań | `data/printings.json` (automat `tools/update_printings.py`), `prnLoad` w `74-pricesrc.js` |
 | ceny (tryb `cm`) | `downloads.s3.cardmarket.com/productCatalog/` (`price_guide_23.json`, `products_singles_23.json`); wbudowany stan `73-cm-data.js` + próba świeżego pobrania (`cmLiveStart`) |
 | historia cen | `data/price-history.json` (automat) + lokalnie `PH` |
 | kolory kart | `data/card-colors.json` (automat, `tools/update_colors.py` z `cyberpunktcg.com/cards/<slug>`) wczytywany przez `colcLoad` (`34-collection.js`) → `cp_colors_v1`; brakujące ręcznie: ⚙ Ustawienia → „Pobierz brakujące kolory kart” (`colFetchColors`) |
@@ -150,13 +151,13 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | OCR | Tesseract.js 5.1.1 z `cdn.jsdelivr.net` (`40-scanner.js`) |
 | konta/chmura | Firebase (SDK z `gstatic.com`; projekt `zzzi0ma1-cp-generator`; konfiguracja `FB_DEFAULT` w `70-cloud.js`) |
 
-**Automat** `.github/workflows/prices.yml` (codziennie 05:30 UTC, ręcznie: Actions → „Ceny kart” → Run workflow): pobiera 2 pliki Cardmarket → `tools/make_cm_data.py` zapisuje `js/73-cm-data.js` → `tools/update_history.py` dopisuje `data/price-history.json` → `tools/update_market.py` zapisuje `data/market-rd.json` (ceny The Best z ripperdeck.gg) i `data/printing-art.json` (obrazki wydań) → `tools/update_colors.py` uzupełnia `data/card-colors.json` (tylko brakujące karty) → commit. Wymaga: Settings → Actions → General → Workflow permissions = **Read and write**.
+**Automat** `.github/workflows/prices.yml` (codziennie 05:30 UTC, ręcznie: Actions → „Ceny kart” → Run workflow): pobiera 2 pliki Cardmarket → `tools/make_cm_data.py` zapisuje `js/73-cm-data.js` → `tools/update_history.py` dopisuje `data/price-history.json` → `tools/update_printings.py` zapisuje `data/printings.json` (wydania bez cen) i `data/printing-art.json` (obrazki wydań) → `tools/update_colors.py` uzupełnia `data/card-colors.json` (tylko brakujące karty) → commit. Wymaga: Settings → Actions → General → Workflow permissions = **Read and write**.
 
 ## 9. Model danych (localStorage)
 | Klucz | Zawartość |
 |---|---|
 | `cp_dane_v1` | `D = {v, entries[], next, lastPack, meta{}}` |
-| `cp_settings_v1` | `SETT = {f:{id:wartość}, tab, psrc}` |
+| `cp_settings_v1` | `SETT = {f:{id:wartość}, tab}` |
 | `cp_cards_extra` | karty własne / tłumaczenia |
 | `cp_art_custom_v1`, `cp_art_v1` | własne okładki (data URL) / cache nazw okładek |
 | `cp_price_cache_v1` | cache wydań/cen (6 h) |
@@ -194,7 +195,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 ## 12. Znane ograniczenia i problemy
 - Historia cen z serwera zaczyna się w dniu pierwszego uruchomienia automatu (Cardmarket nie podaje przeszłości); wykres jednej karty wymaga ≥ 2 dni danych. Serwerowa historia jest zawsze z Cardmarket (trend, a gdy brak — trend foil; „najniższa oferta” pomijana).
 - Przy `file://` historia z serwera się nie wczytuje (zostaje kopia z `localStorage`).
-- Ceny/okładki z ripperdeck.gg zależą od dostępności strony i CORS (fallback przez publiczne proxy).
+- Okładki z ripperdeck.gg zależą od dostępności strony i CORS (fallback przez publiczne proxy).
 - Starsze wpisy, którym `repriceAll` nadpisał cenę przed 1.34, mają puste `p0` (pierwotna cena przepadła).
 - Import „Dołącz” (`71-backup-all.js`) nie scala nazw/kosztów paczek i boxów (tylko „Zastąp”).
 - Skaner nagrań: automatyczny odczyt słaby przy pochylonych kartach/małym tekście. Skanowanie na żywo z aparatu (ramka, auto-łapanie) — niezrobione.

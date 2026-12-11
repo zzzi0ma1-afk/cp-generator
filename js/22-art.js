@@ -53,7 +53,7 @@ function resolveArt(c){
   });
 }
 const artUrl=f=>/^(https?:|data:)/.test(f)?f:ART+f;
-// 1.46: obrazki poszczególnych wydań (np. Beta, Pre-Release, Edgerunner Open) — data/printing-art.json (automat, tools/update_market.py):
+// 1.46: obrazki poszczególnych wydań (np. Beta, Pre-Release, Edgerunner Open) - data/printing-art.json (automat, tools/update_market.py):
 // PA[slug]["numer|zestaw"] = plik w card-art; wydanie bez wpisu = zwykła okładka karty. Kopia w localStorage (cp_part_v1).
 const PA_KEY='cp_part_v1';let PA={};try{PA=(JSON.parse(localStorage.getItem(PA_KEY)||'null')||{}).a||{}}catch(e){}
 const paFile=(slug,ps)=>slug&&ps&&PA[slug]&&PA[slug][ps]||null;
@@ -72,7 +72,7 @@ async function imgToDataUrl(blob){
   if(!u.startsWith('data:image/webp')){x.globalCompositeOperation='destination-over';x.fillStyle='#14060a';x.fillRect(0,0,cv.width,cv.height);u=cv.toDataURL('image/jpeg',.88)}
   return u;
 }
-// 1.48: okładki ładują się dopiero, gdy miniatura zbliża się do ekranu (Katalog/Binder/spis mają po kilkadziesiąt–150 obrazków)
+// 1.48: okładki ładują się dopiero, gdy miniatura zbliża się do ekranu (Katalog/Binder/spis mają po kilkadziesiąt-150 obrazków)
 const THQ=new Map(),THIO='IntersectionObserver' in window?new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){THIO.unobserve(x.target);const f=THQ.get(x.target);THQ.delete(x.target);if(f)f()}})},{rootMargin:'500px 0px'}):null;
 function thLazy(w,f){if(!THIO){f();return}THQ.set(w,f);THIO.observe(w)}
 function thumb(c,o){   // o.eid = id wpisu w spisie → własna okładka tylko dla tego wpisu (klucz 'e:ID'), inaczej dla karty
@@ -96,7 +96,7 @@ function thumb(c,o){   // o.eid = id wpisu w spisie → własna okładka tylko d
       if('IntersectionObserver' in window){const io=new IntersectionObserver(en=>{if(en.some(x=>x.isIntersecting)){io.disconnect();go()}});io.observe(w)}else go();
     }
   }
-  if(o.edit){w.classList.add('edit');const det=(c.slug||c.n)&&typeof colOpen==='function';   // 1.43: najpierw szczegóły karty, zmiana okładki — przyciskami pod obrazkiem
+  if(o.edit){w.classList.add('edit');const det=(c.slug||c.n)&&typeof colOpen==='function';   // 1.43: najpierw szczegóły karty, zmiana okładki - przyciskami pod obrazkiem
     w.title=det?'Kliknij, aby zobaczyć szczegóły karty (tam też zmiana okładki)':'Kliknij, aby zmienić okładkę';w.onclick=ev=>{ev.stopPropagation();det?colOpen(c,{eid:o.eid,art:true}):openArtDialog(c,o.eid)}}
   return w;
 }
@@ -108,7 +108,7 @@ function openArtDialog(c,eid,host){   // host={mount,onChange}: same przyciski w
   const refreshAll=()=>{paint();renderD();if(prevCard&&ckey(prevCard)===cardKey)showPrev(prevCard,true);delBtn.style.display=(artCustom[key]&&artCustom[key]!=='rd')?'':'none'};
   const say=(t,err)=>{msg.className='msg'+(err?' err':'');msg.textContent=t};
   function close(){document.removeEventListener('keydown',onKey);document.removeEventListener('paste',onPaste);ov.remove()}
-  const hint=()=>'Możesz też przeciągnąć obraz '+(host?'na obrazek':'na to okno')+' albo wcisnąć Ctrl+V. '+(eid?'Zmiana dotyczy tylko tej jednej karty w spisie — inne sztuki i wydania tej karty zostają bez zmian.':'Własny obraz zapisuje się przy karcie na stałe.');
+  const hint=()=>'Możesz też przeciągnąć obraz '+(host?'na obrazek':'na to okno')+' albo wcisnąć Ctrl+V. '+(eid?'Zmiana dotyczy tylko tej jednej karty w spisie - inne sztuki i wydania tej karty zostają bez zmian.':'Własny obraz zapisuje się przy karcie na stałe.');
   const onKey=e=>{if(e.key==='Escape')close()};
   const onPaste=e=>{const it=[...((e.clipboardData&&e.clipboardData.items)||[])].find(x=>x.kind==='file'&&x.type.startsWith('image/'));if(it){e.preventDefault();useBlob(it.getAsFile())}};
   async function useBlob(b){
@@ -116,7 +116,7 @@ function openArtDialog(c,eid,host){   // host={mount,onChange}: same przyciski w
       say('Przetwarzam obraz…');
       let url;try{url=await imgToDataUrl(b)}catch(e){throw new Error('Nie udało się odczytać tego obrazu.')}
       artCustom[key]=url;
-      if(!saveArtCustom()){delete artCustom[key];throw new Error('Brak miejsca w przeglądarce na zapis obrazu — usuń inne własne obrazy albo użyj mniejszego pliku.')}
+      if(!saveArtCustom()){delete artCustom[key];throw new Error('Brak miejsca w przeglądarce na zapis obrazu - usuń inne własne obrazy albo użyj mniejszego pliku.')}
       say('Zapisano własną okładkę ✓');refreshAll();
     }catch(err){say(err.message||String(err),true)}
   }
@@ -128,7 +128,7 @@ function openArtDialog(c,eid,host){   // host={mount,onChange}: same przyciski w
       const items=await navigator.clipboard.read();
       for(const it of items){const t=it.types.find(x=>x.startsWith('image/'));if(t){await useBlob(await it.getType(t));return}}
       say('W schowku nie ma obrazu.',true);
-    }catch(e){say('Brak dostępu do schowka — kliknij w to okno i naciśnij Ctrl+V.',true)}
+    }catch(e){say('Brak dostępu do schowka - kliknij w to okno i naciśnij Ctrl+V.',true)}
   }});
   const bNet=el('button',{type:'button',text:'↻ Z ripperdeck.gg',onclick:async()=>{
     if(!c.slug){say('Ta karta nie ma strony na ripperdeck.gg.',true);return}
@@ -137,7 +137,7 @@ function openArtDialog(c,eid,host){   // host={mount,onChange}: same przyciski w
     if(!ARTS[c.slug])c.img=null;
     say('Pobieram okładkę z ripperdeck.gg…');
     const f=await resolveArt(c);
-    f?say('Pobrano okładkę z ripperdeck.gg ✓'):say('Nie udało się pobrać okładki — użyj pliku lub schowka.',true);
+    f?say('Pobrano okładkę z ripperdeck.gg ✓'):say('Nie udało się pobrać okładki - użyj pliku lub schowka.',true);
     refreshAll();
   }});
   const delBtn=el('button',{type:'button',text:'🗑 Usuń własną',onclick:()=>{delete artCustom[key];saveArtCustom();say('Usunięto własną okładkę.');refreshAll()}});
@@ -170,7 +170,7 @@ function dMsg(t,err){const e=$('dmsg');e.textContent=t||'';e.className='msg'+(er
 function loadD(){try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j&&Array.isArray(j.entries))D=Object.assign(D,j)}catch(e){}}
 let CL={on:false},lastUidV=0;
 let Wv={w:1080,h:1920,cards:[],total:6,sumS:3,tok:0,bgc:null,bgk:'',bgimg:null,dirty:true,pack:0,dur:1.3,hit:3};
-function saveD(){Wv.dirty=true;cloudDirty();try{localStorage.setItem(LS,JSON.stringify(D));dNote('Zapisano na tym urządzeniu ✓')}catch(e){dNote('Nie udało się zapisać w przeglądarce — pobierz kopię JSON.',true)}}
+function saveD(){Wv.dirty=true;cloudDirty();try{localStorage.setItem(LS,JSON.stringify(D));dNote('Zapisano na tym urządzeniu ✓')}catch(e){dNote('Nie udało się zapisać w przeglądarce - pobierz kopię JSON.',true)}}
 const parsePrice=s=>{const v=parseFloat(String(s).replace(/[€\s]/g,'').replace(',','.'));return isFinite(v)&&v>=0?v:null};
 const parseSigned=s=>{const v=parseFloat(String(s).replace(/[\s\u00a0€zł]/g,'').replace(/[\u2212\u2013\u2014]/g,'-').replace(',','.'));return isFinite(v)?v:null};
 paLoad();

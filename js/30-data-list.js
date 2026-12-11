@@ -1,4 +1,4 @@
-/* Zakładka DANE – lista: przenoszenie ± (movePack), wiersz karty (entryRow), wykres bilansu (drawChart), renderD/renderD0 i przełączniki widoków. */
+/* Zakładka DANE - lista: przenoszenie ± (movePack), wiersz karty (entryRow), wykres bilansu (drawChart), renderD/renderD0 i przełączniki widoków. */
 // --- lista
 let dview='boxes';
 function movePack(e,dir){
@@ -20,12 +20,21 @@ function entryRow(e){
   const ctl=el('div',{class:'packctl'},el('button',{class:'mini',type:'button',title:'Przenieś do poprzedniej paczki',text:'−',onclick:()=>movePack(e,-1)}),el('span',{class:'tl',text:(ptype(e.pack)==='topper'?'TOPPER ':'PACZKA ')+packOrd(e.pack)}),el('button',{class:'mini',type:'button',title:'Przenieś do następnej paczki (na końcu: nowa paczka)',text:'+',onclick:()=>movePack(e,1)}));
   return el('div',{class:'row erow','data-id':e.id},dragHandle()||el('span'),el('span',{class:'idx',text:idx+'.'}),thumb(c||{name:e.name},{edit:true,fetch:true,eid:e.id}),el('div',{class:'nm'},rarEl(e),e.name,c&&c.pl?el('small',{text:c.pl}):null),ctl,el('label',{class:'pricebox'},'€',pr),deltaBadge(e)||el('span'),dup,del);
 }
-const packCost=()=>{const v=parsePrice($('dpackcost').value);return v==null?22:v},rate=()=>{const v=parsePrice($('drate').value);return v&&v>0?v:4.25};
+const packCost=()=>{const v=parsePrice($('dpackcost').value);return v==null?22:v};
+// kurs € z NBP: raz dziennie (2.42), zapamiętany w przeglądarce
+const NBP_KEY='cp_nbp_v1';let NBP={};try{NBP=JSON.parse(localStorage.getItem(NBP_KEY)||'{}')||{}}catch(e){}
+const rate=()=>NBP.r>0?NBP.r:4.25,nbpDay=()=>new Date().toLocaleDateString('sv-SE');
+const nbpShow=()=>{const s=$('drateinfo');if(s)s.textContent='Kurs NBP: 1 € = '+rate().toFixed(4)+' zł'};
+async function nbpLoad(force){
+  if(!force&&NBP.t===nbpDay())return true;
+  try{const j=await(await fetch('https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json')).json(),r=j.rates[0];if(!(r.mid>0))return false;
+    NBP={r:r.mid,d:r.effectiveDate,t:nbpDay()};try{localStorage.setItem(NBP_KEY,JSON.stringify(NBP))}catch(e){}nbpShow();try{renderD()}catch(e){}return true}catch(e){return false}
+}
 // drawChart (wykres bilansu, zoom, wybór punktu) → js/33-chart.js
 $('chA').addEventListener('change',()=>drawChart());$('chR').addEventListener('change',()=>drawChart());
 window.addEventListener('resize',()=>{try{drawChart()}catch(e){}});
-$('dpackcost').addEventListener('input',()=>renderD());$('drate').addEventListener('input',()=>renderD());
-$('drfetch').onclick=async()=>{try{const r=await fetch('https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json');const j=await r.json();const m=j.rates[0].mid;$('drate').value=m.toFixed(4);$('drate').dispatchEvent(new Event('input',{bubbles:true}));dMsg('Kurs EUR z NBP: '+m.toFixed(4)+' zł ('+j.rates[0].effectiveDate+').')}catch(e){dMsg('Nie udało się pobrać kursu z NBP — wpisz go ręcznie.',true)}};
+$('dpackcost').addEventListener('input',()=>renderD());
+nbpShow();window.addEventListener('load',()=>nbpLoad());
 // spis treści po lewej (jak w Wiedzy): skok do boxu / paczki; widoczny w widokach „wg boxów” i „wg paczek”
 let dnObs=null;
 // szuflada spisu na telefonie: przycisk „☰ Spis” (lewy dolny róg) wysuwa spis z lewej; na komputerze spis wisi poza głównym obrysem strony
@@ -71,11 +80,11 @@ function renderD0(){
   const packs=new Set(ents.map(e=>e.pack)).size,top=ents.reduce((m,e)=>(!m||e.price>m.price)?e:m,null);
   const st=$('dstats');st.textContent='';
   const stat=(b,s)=>st.append(el('div',{class:'stat'},el('b',{text:b}),el('span',{text:s})));
-  const RT=rate(),totC=[...new Set(ents.map(e=>e.pack))].reduce((t,p)=>t+pcost(p),0),bal=sum*RT-totC;stat(String(n),'kart w spisie');stat(money(sum),'wartość razem');stat(String(packs),'paczek (koszt '+totC.toFixed(0)+' zł)');st.append(el('div',{class:'stat'},el('b',{class:bal>=0?'pos':'neg',text:(bal>=0?'+':'')+bal.toFixed(2)+' zł'}),el('span',{text:'bilans po kosztach paczek'})));stat(n?money(sum/n):'—','średnia cena');stat(top?money(top.price):'—',top?'najdroższa: '+top.name:'najdroższa');
+  const RT=rate(),totC=[...new Set(ents.map(e=>e.pack))].reduce((t,p)=>t+pcost(p),0),bal=sum*RT-totC;stat(String(n),'kart w spisie');stat(money(sum),'wartość razem');stat(String(packs),'paczek (koszt '+totC.toFixed(0)+' zł)');st.append(el('div',{class:'stat'},el('b',{class:bal>=0?'pos':'neg',text:(bal>=0?'+':'')+bal.toFixed(2)+' zł'}),el('span',{text:'bilans po kosztach paczek'})));stat(n?money(sum/n):'-','średnia cena');stat(top?money(top.price):'-',top?'najdroższa: '+top.name:'najdroższa');
   const q=normS($('dfilter').value);
   let list=ents.filter(e=>{if(!q)return true;const c=cardOf(e);return normS(e.name+' '+(c?c.pl:'')).includes(q)});
   const out=$('dlist');out.textContent='';
-  if(!list.length){out.append(el('div',{class:'empty',text:n?'Brak wyników dla tego filtra.':'Spis jest pusty — dodaj pierwszą kartę powyżej.'}));return}
+  if(!list.length){out.append(el('div',{class:'empty',text:n?'Brak wyników dla tego filtra.':'Spis jest pusty - dodaj pierwszą kartę powyżej.'}));return}
   if(dview==='boxes'){renderBoxes(out,list);return}
   if(dview==='packs'){
     const g={};list.forEach(e=>(g[e.pack]=g[e.pack]||[]).push(e));

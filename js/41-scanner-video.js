@@ -1,4 +1,4 @@
-/* SKANER – nagrania: tryb ręczny (podgląd po pauzie, zoom, suwak klatek, ręczne dodawanie) i tryb auto (pula silników OCR, buildItems). */
+/* SKANER - nagrania: tryb ręczny (podgląd po pauzie, zoom, suwak klatek, ręczne dodawanie) i tryb auto (pula silników OCR, buildItems). */
 // --- tryb ręczny z filmu: powiększony podgląd po zatrzymaniu, zoom kółkiem, suwak klatek, ręczne dodawanie kart
 const PV={on:false,z:1,cx:.5,cy:.5,base:0,fps:30,drag:null,raf:0};
 function pvDims(){const v=$('skcamv');return{vw:v.videoWidth||1,vh:v.videoHeight||1}}
@@ -36,10 +36,10 @@ window.addEventListener('resize',()=>{if(PV.on)pvDraw()});
 $('skpscan').onclick=()=>guard(async()=>{
   const v=$('skcamv'),{sx,sy,sw,sh}=pvRect(),k=Math.min(3,Math.max(1,1100/Math.max(sw,sh))),cc=document.createElement('canvas');
   cc.width=Math.round(sw*k);cc.height=Math.round(sh*k);cc.getContext('2d').drawImage(v,sx,sy,sw,sh,0,0,cc.width,cc.height);
-  skmsg('Odczytuję widoczny obszar…');SCN.items.push(await scanSource(cc,'podgląd '+v.currentTime.toFixed(1)+' s'));skmsg('Gotowe — sprawdź wynik na liście niżej.');
+  skmsg('Odczytuję widoczny obszar…');SCN.items.push(await scanSource(cc,'podgląd '+v.currentTime.toFixed(1)+' s'));skmsg('Gotowe - sprawdź wynik na liście niżej.');
 });
 function addManualCard(){
-  const inp=$('skadd'),c=findCardByText(inp.value);if(!c){inp.classList.add('err');skmsg('Nie znam takiej karty — wybierz nazwę z podpowiedzi.',true);return}
+  const inp=$('skadd'),c=findCardByText(inp.value);if(!c){inp.classList.add('err');skmsg('Nie znam takiej karty - wybierz nazwę z podpowiedzi.',true);return}
   inp.classList.remove('err');const v=$('skcamv');let thumb='';
   try{if(v.videoWidth){const t=document.createElement('canvas');t.width=200;t.height=Math.max(1,Math.round(200*v.videoHeight/v.videoWidth));t.getContext('2d').drawImage(v,0,0,t.width,t.height);thumb=t.toDataURL('image/jpeg',.7)}}catch(e){}
   SCN.items.push({id:++SCN.id,thumb,label:'ręcznie',card:c,conf:1,how:'dodane ręcznie',alts:[c],raw:''});inp.value='';renderScan();skmsg('Dodano: '+c.name);
@@ -54,7 +54,7 @@ $('skvidm').onchange=e=>{
   v.onerror=()=>skmsg('Przeglądarka nie odtwarza tego nagrania (często to format HEVC/H.265). Zamień je na H.264 (MP4).',true);
   skmsg('Odtwórz nagranie i zatrzymaj na karcie (suwak lub spacja), potem kliknij „📸 Skanuj kartę”. Każda zeskanowana klatka trafia na listę poniżej, gdzie możesz poprawić nazwę.');
 };
-$('skimg').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;guard(async()=>{let n=0;for(const f of fs){if(SCN.stop)break;skmsg('Odczytuję zdjęcie '+(++n)+'/'+fs.length+'…');const im=new Image();const url=URL.createObjectURL(f);await new Promise((r,j)=>{im.onload=r;im.onerror=()=>j(new Error('Nie mogę odczytać pliku '+f.name));im.src=url});SCN.items.push(await scanSource(im,f.name));URL.revokeObjectURL(url);renderScan()}skmsg('Gotowe — '+n+' zdjęć. Sprawdź wyniki niżej.')})};
+$('skimg').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;guard(async()=>{let n=0;for(const f of fs){if(SCN.stop)break;skmsg('Odczytuję zdjęcie '+(++n)+'/'+fs.length+'…');const im=new Image();const url=URL.createObjectURL(f);await new Promise((r,j)=>{im.onload=r;im.onerror=()=>j(new Error('Nie mogę odczytać pliku '+f.name));im.src=url});SCN.items.push(await scanSource(im,f.name));URL.revokeObjectURL(url);renderScan()}skmsg('Gotowe - '+n+' zdjęć. Sprawdź wyniki niżej.')})};
 const POOL=[],poolFree=[],poolQ=[];
 async function poolInit(n){const T=await loadTess();while(POOL.length<n){const w=await T.createWorker('eng');await w.setParameters({tessedit_pageseg_mode:'11',preserve_interword_spaces:'1'});POOL.push(w);poolFree.push(w)}}
 function poolPump(){while(poolFree.length&&poolQ.length){const w=poolFree.pop(),j=poolQ.shift();w.recognize(j.cv).then(r=>j.res(r.data),()=>j.res({words:[],text:''})).then(()=>{poolFree.push(w);poolPump()})}}
@@ -97,13 +97,13 @@ $('skvid').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return
   for(let i=0;i<total&&!SCN.stop;i++){
     const t=Math.min(i*step,dur-.05);v.currentTime=t;await new Promise(r=>{let ok=false;const h=()=>{if(!ok){ok=true;r()}};v.onseeked=h;setTimeout(h,3000)});
     const cc=document.createElement('canvas');cc.width=Math.round(v.videoWidth*k);cc.height=Math.round(v.videoHeight*k);cc.getContext('2d').drawImage(v,0,0,cc.width,cc.height);
-    if(i===2||i===Math.floor(total/2)){const px=cc.getContext('2d').getImageData(0,0,cc.width,cc.height).data;let sum=0,n=0;for(let q=0;q<px.length;q+=4*997){sum+=px[q]+px[q+1]+px[q+2];n+=3}if(sum/n<6)throw new Error('Klatki z nagrania są czarne — przeglądarka nie dekoduje tego formatu (HEVC/H.265?). Zamień nagranie na H.264 (MP4).')}
+    if(i===2||i===Math.floor(total/2)){const px=cc.getContext('2d').getImageData(0,0,cc.width,cc.height).data;let sum=0,n=0;for(let q=0;q<px.length;q+=4*997){sum+=px[q]+px[q+1]+px[q+2];n+=3}if(sum/n<6)throw new Error('Klatki z nagrania są czarne - przeglądarka nie dekoduje tego formatu (HEVC/H.265?). Zamień nagranie na H.264 (MP4).')}
     jobs.push(analyzeFrame(cc,t).then(r=>{res.push(r);done++;upd()}));
     while(jobs.length-done>=np*2)await new Promise(r=>setTimeout(r,40));
   }
   await Promise.all(jobs);res.sort((a,b)=>a.t-b.t);
   const items=buildItems(res,step);SCN.items.push(...items);renderScan();URL.revokeObjectURL(v.src);
-  const ok=items.filter(x=>x.card).length;skmsg('Gotowe — znaleziono '+items.length+' kart: '+ok+' rozpoznanych pewnie, '+(items.length-ok)+' do sprawdzenia (wybierz właściwą z propozycji lub wpisz nazwę). Przejrzyj listę, bo mogło coś umknąć.');
+  const ok=items.filter(x=>x.card).length;skmsg('Gotowe - znaleziono '+items.length+' kart: '+ok+' rozpoznanych pewnie, '+(items.length-ok)+' do sprawdzenia (wybierz właściwą z propozycji lub wpisz nazwę). Przejrzyj listę, bo mogło coś umknąć.');
 })};
 $('skidx').onclick=()=>guard(async()=>{
   const cs=DB.filter(c=>c.slug);let i=0,done=0;skmsg('Buduję indeks numerów… 0/'+cs.length);

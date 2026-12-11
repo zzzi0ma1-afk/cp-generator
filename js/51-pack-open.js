@@ -2,7 +2,7 @@
    Wołane z renderPack (50-scene-pack-video.js) przez drawOpening(); włączane polem #wopen (Wv.open). Czas trwania: OPEN_T (po nim startuje zwykła sekwencja kart). Same rysunki na canvasie, bez obrazków. */
 const OPEN_T=3.6;
 // wygląd paczki: Set Booster „Welcome to Night City” (grafika wbudowana jako data-URL, żeby canvas nie był „skażony” przy eksporcie wideo)
-// PACK_ART — duże dane wbudowane przeniesione do 51-pack-art.js (ładowany tuż przed tym plikiem)
+// PACK_ART - duże dane wbudowane przeniesione do 51-pack-art.js (ładowany tuż przed tym plikiem)
 const packOK=()=>PACK_IMG.complete&&PACK_IMG.naturalWidth>0,packAsp=()=>packOK()?PACK_IMG.naturalWidth/PACK_IMG.naturalHeight:.63;
 // rewersy kart: ciemny = Legenda, żółty = pozostałe (SVG z 34-collection.js wczytane jako obrazy)
 const BACK_IMG={};

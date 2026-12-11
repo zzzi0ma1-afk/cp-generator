@@ -1,7 +1,7 @@
 /* Pole „Karta” w formularzu dodawania: podpowiedzi (acSearch/acRender/acPick) i podgląd (showPrev). */
 // --- podpowiedzi
 const dcard=$('dcard'),dac=$('dac');let acItems=[],acIdx=-1,selCard=null;
-// 1.46: wpisanie numeru karty (#040, #β149 / #b149, 149) szuka po numerach wydań — z cen ripperdeck (rdMk), obrazków wydań (PA) i indeksu NUM
+// 1.46: wpisanie numeru karty (#040, #β149 / #b149, 149) szuka po numerach wydań - z listy wydań (PRN), obrazków wydań (PA) i indeksu NUM
 let acNumWant=null,acHint={};
 const numNorm=s=>String(s||'').trim().toLowerCase().replace(/^#/,'').replace(/^b(?=\d)/,'β');
 const numEq=(a,b)=>numNorm(a)===numNorm(b);
@@ -9,7 +9,7 @@ function acNumSearch(q){
   const n=numNorm(q);if(!n)return[];const hits=[],seen={};
   const add=(slug,num,set,exact)=>{const c=bySlug[slug];if(!c)return;const pr=/^Welcome to Night City — Retail$/.test(set)?0:/^Welcome to Night City/.test(set)?1:2,sc=exact*3-pr,k=slug;if(seen[k]&&seen[k].sc>=sc)return;seen[k]={sc,h:(set?String(set).replace(/^Welcome to Night City — /,''):'')+' #'+num};hits.push([sc,c])};   // wynik: dokładny numer > końcówka, Retail > Beta > inne zestawy
   const chk=(slug,num,set)=>{const m=numNorm(num);if(m===n)add(slug,num,set,2);else if(m.replace(/^[^\d]*/,'')===n.replace(/^[^\d]*/,'')&&/\d/.test(n))add(slug,num,set,1)};
-  try{const R=rdMk();for(const[slug,v]of Object.entries(R))(v.l||[]).forEach(x=>chk(slug,x[1],x[0]))}catch(e){}
+  for(const[slug,v]of Object.entries(PRN))v.forEach(x=>chk(slug,x[1],x[0]));
   for(const[slug,m]of Object.entries(PA))for(const k of Object.keys(m)){const i=k.indexOf('|');chk(slug,k.slice(0,i),k.slice(i+1))}
   for(const[k,slug]of Object.entries(NUM))chk(slug,k,'Welcome to Night City — Retail');
   const best={};hits.forEach(([ex,c])=>{if(!best[c.slug]||best[c.slug]<ex)best[c.slug]=ex});
@@ -27,8 +27,7 @@ function showPrev(c,doFetch,ps){   // ps = wybrane wydanie (numer|zestaw) → ok
   const p=$('dprev');p.textContent='';prevCard=c||null;p.classList.toggle('pvempty',!c);
   if(!c){p.append(el('div',{class:'th'},el('span',{class:'ph',text:'?'})),el('div',{class:'tl',text:'podgląd karty'}));return}
   p.append(thumb(c,{edit:true,fetch:!!doFetch,ps}),el('div',{class:'tl',text:'kliknij obraz, aby zmienić okładkę'}),el('div',{text:c.name}),c.pl?el('div',{class:'tl',text:c.pl}):'',
-    el('div',{class:'tl',text:(c.type?TYPE_PL[c.type]:'własna karta')+(c.cost!=null?' · '+c.cost+' €$':'')}),
-    c.slug?el('a',{href:'https://ripperdeck.gg/cards/'+c.slug,target:'_blank',rel:'noopener',text:'ripperdeck.gg ↗'}):null);
+    el('div',{class:'tl',text:(c.type?TYPE_PL[c.type]:'własna karta')+(c.cost!=null?' · '+c.cost+' €$':'')}));
 }
 function acRender(){
   dac.textContent='';

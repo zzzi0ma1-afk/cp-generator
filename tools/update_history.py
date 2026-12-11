@@ -3,7 +3,7 @@
    Użycie (robi to automat w .github/workflows/prices.yml, po tools/make_cm_data.py):
        python3 tools/update_history.py js/73-cm-data.js data/price-history.json
    Format pliku:  {"v":1,"d":"RRRR-MM-DD","p":{"<idProduktu Cardmarket>":[[dzień,cena€],…]}}
-   - dzień = liczba dni od 1970-01-01 (krótki zapis); cena = trend (a gdy brak: trend foil),
+   - dzień = liczba dni od 1970-01-01 (krótki zapis); cena = trend foil, a gdy brak: trend (karty z oboma są w praktyce tylko foil),
    - zapisujemy TYLKO zmiany ceny (kolejny punkt powstaje, gdy cena się zmieni),
    - "d" = data ostatniego sprawdzenia (aplikacja przedłuża linię wykresu do tej daty)."""
 import json,sys,datetime
@@ -19,7 +19,7 @@ if H.get('d','')>=date:
 day=(datetime.date.fromisoformat(date)-datetime.date(1970,1,1)).days
 add=0
 for name,_exp,pid,trend,low,tfoil,lfoil in rows:
-    v=trend if trend>0 else (tfoil if tfoil>0 else None)   # sama „najniższa oferta” jest niewiarygodna - pomijamy
+    v=tfoil if tfoil>0 else (trend if trend>0 else None)   # sama „najniższa oferta” jest niewiarygodna - pomijamy
     if v is None: continue
     a=H['p'].setdefault(str(pid),[])
     if not a or a[-1][1]!=v: a.append([day,v]); add+=1
