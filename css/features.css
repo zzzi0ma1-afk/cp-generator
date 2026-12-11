@@ -515,3 +515,4 @@ html:not(.owner) .own-only{display:none!important}
 .hcotd{display:flex;gap:14px;align-items:center;margin:14px 0;padding:12px;border:1px solid var(--y);background:linear-gradient(90deg,rgba(252,238,10,.07),transparent);cursor:pointer;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}.hcotd:hover{background:linear-gradient(90deg,rgba(252,238,10,.14),transparent)}.hcotd img,.hcotd canvas,.hcotd .thumb{width:72px;flex:none}.hcotdt{display:flex;flex-direction:column;gap:3px;min-width:0}.hcotdt b{font-size:18px}.hcotdp{color:var(--y);font-weight:700}
 .hcotd>*:first-child{width:72px!important;height:auto!important;max-height:100px;flex:none}.hcotd .hkick{border:0;padding:0}
 #bsextra>.stcard{margin-top:14px}
+.stimg{margin-top:8px}

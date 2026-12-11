@@ -129,28 +129,32 @@ async function pdFromUrl(){
 function pdCurve(dk){const k=[0,0,0,0,0,0,0];dk.cards.forEach(s=>{const c=bySlug[s];k[Math.min(6,Math.max(0,(c&&c.cost)||0))]++});const mx=Math.max(1,...k);
   return el('div',{class:'pdcurve','aria-label':'Krzywa kosztów'},...k.map((n,i)=>el('div',{class:'pdcb',title:n+' kart za '+(i===6?'6+':i)},el('i',{style:'height:'+Math.round(n/mx*100)+'%'}),el('b',{text:String(n)}),el('small',{text:i===6?'6+':String(i)}))))}
 // 2.73: „🖼 Obrazek talii” - PNG z kartami (legendy pierwsze, liczba kopii), nazwą i wartością; obrazki z card-art (CORS ok)
-async function pdImage(dk,btn){
+function pdImage(dk,btn){
+  const cnt={};dk.cards.forEach(s=>cnt[s]=(cnt[s]||0)+1);const S=pdSum(dk,pdOwned());
+  return cardsImage({title:dk.name||'Talia',sub:dk.legends.length+' legendy · '+dk.cards.length+' kart'+(S.tot?' · wartość ≈ '+money(S.tot):''),foot:'Talia złożona na afternet.pl - kolekcja, ceny i gra Afterlife',file:'talia-'+(normS(dk.name||'talia').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'talia'),
+    items:dk.legends.map(s=>[s,1,1]).concat(Object.keys(cnt).sort((a,b)=>((bySlug[a]||{}).cost||0)-((bySlug[b]||{}).cost||0)).map(s=>[s,cnt[s],0]))},btn)}
+// 2.75: wspólne rysowanie obrazka z kartami (talia, kolekcja); items = [[slug, ile, wyróżnij, podpis?]]
+async function cardsImage(o,btn){
   const t0=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent='⏳ Rysuję…'}
   try{
-    const cnt={};dk.cards.forEach(s=>cnt[s]=(cnt[s]||0)+1);
-    const items=dk.legends.map(s=>[s,1,1]).concat(Object.keys(cnt).sort((a,b)=>((bySlug[a]||{}).cost||0)-((bySlug[b]||{}).cost||0)).map(s=>[s,cnt[s],0])).filter(x=>bySlug[x[0]]);
+    const items=o.items.filter(x=>bySlug[x[0]]);
     const COLS=Math.min(8,Math.max(4,Math.ceil(Math.sqrt(items.length*1.6)))),CW=150,CH=209,G=12,P=28,HEAD=118,rows=Math.ceil(items.length/COLS);
     const W=P*2+COLS*CW+(COLS-1)*G,H=HEAD+P+rows*(CH+G)-G+P+26,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
     x.fillStyle='#0a0204';x.fillRect(0,0,W,H);x.strokeStyle='#FCEE0A';x.lineWidth=3;x.strokeRect(8,8,W-16,H-16);
     const load=src=>new Promise(r=>{const im=new Image();im.crossOrigin='anonymous';im.referrerPolicy='no-referrer';im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
     const ims=await Promise.all(items.map(([s])=>{const c=bySlug[s];return c.img?load(artUrl(c.img)):Promise.resolve(null)}));
-    const S=pdSum(dk,pdOwned());
-    x.fillStyle='#FCEE0A';x.font='700 44px Rajdhani';x.textBaseline='top';x.fillText((dk.name||'Talia').toUpperCase().slice(0,40),P,P);
-    x.fillStyle='#e8e8e8';x.font='600 22px Rajdhani';x.fillText(dk.legends.length+' legendy · '+dk.cards.length+' kart'+(S.tot?' · wartość ≈ '+money(S.tot):''),P,P+52);
+    x.fillStyle='#FCEE0A';x.font='700 44px Rajdhani';x.textBaseline='top';x.fillText(o.title.toUpperCase().slice(0,40),P,P);
+    x.fillStyle='#e8e8e8';x.font='600 22px Rajdhani';x.fillText(o.sub||'',P,P+52);
     x.fillStyle='#00f0ff';x.font='600 18px Rajdhani';x.textAlign='right';x.fillText('AFTERNET.PL',W-P,P+8);x.textAlign='left';
-    items.forEach(([s,n,leg],i)=>{const cx=P+(i%COLS)*(CW+G),cy=HEAD+P+Math.floor(i/COLS)*(CH+G),im=ims[i],c=bySlug[s];
+    items.forEach(([s,n,leg,cap],i)=>{const cx=P+(i%COLS)*(CW+G),cy=HEAD+P+Math.floor(i/COLS)*(CH+G),im=ims[i],c=bySlug[s];
       if(im)x.drawImage(im,cx,cy,CW,CH);else{x.fillStyle='#1a1416';x.fillRect(cx,cy,CW,CH);x.fillStyle='#ccc';x.font='600 16px Rajdhani';x.fillText(c.name.slice(0,18),cx+8,cy+8)}
       x.strokeStyle=leg?'#FCEE0A':'#333';x.lineWidth=leg?3:1;x.strokeRect(cx,cy,CW,CH);
-      if(n>1){x.fillStyle='#FCEE0A';x.fillRect(cx+CW-40,cy+CH-34,34,28);x.fillStyle='#0a0204';x.font='700 22px Rajdhani';x.textAlign='center';x.fillText('×'+n,cx+CW-23,cy+CH-31);x.textAlign='left'}});
-    x.fillStyle='#777';x.font='500 15px Rajdhani';x.fillText('Talia złożona na afternet.pl - kolekcja, ceny i gra Afterlife',P,H-P-12);
+      if(n>1){x.fillStyle='#FCEE0A';x.fillRect(cx+CW-40,cy+CH-34,34,28);x.fillStyle='#0a0204';x.font='700 22px Rajdhani';x.textAlign='center';x.fillText('×'+n,cx+CW-23,cy+CH-31);x.textAlign='left'}
+      if(cap){x.fillStyle='rgba(10,2,4,.85)';x.fillRect(cx,cy,CW,30);x.fillStyle='#FCEE0A';x.font='700 20px Rajdhani';x.fillText(cap,cx+8,cy+5)}});
+    x.fillStyle='#777';x.font='500 15px Rajdhani';x.fillText(o.foot||'afternet.pl - kolekcja, ceny i gra Afterlife',P,H-P-12);
     const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
-    download(blob,'talia-'+(normS(dk.name||'talia').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'talia')+'.png');
+    download(blob,(o.file||'afternet')+'.png');
     if(btn)btn.textContent='✓ Pobrano';
-  }catch(e){console.error(e);gToast&&gToast('Nie udało się narysować obrazka talii.');if(btn)btn.textContent=t0}
+  }catch(e){console.error(e);gToast('Nie udało się narysować obrazka.');if(btn)btn.textContent=t0}
   finally{if(btn){btn.disabled=false;setTimeout(()=>{if(btn.textContent==='✓ Pobrano')btn.textContent=t0},2500)}}
 }

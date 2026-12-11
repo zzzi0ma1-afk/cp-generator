@@ -102,9 +102,9 @@ COL_BACK_SVG:2
 _KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB - nic tu nie zmienia kolekcji._
 COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colWished:15, colWishToggle:16, colWishT:18, colWishHit:19, colMinPrice:20, colBase:21, colVarName:22, colRarLabel:23, COL_NOSET:25, colSetsOf:26, colRarsOf:35, RORD:42, colEntRar:43, colVariants:49, colVarSets:56, colMinPriceR:63, colOwnOf:64, colSet:65, colNumC:68, colNum:69, colMkt:73, COLC_KEY:80, COLC:81, colcSave:82, colcSrvD:83, colcLoad:84, colParseColors:91, colCI:98, colcBusy:99, colFetchColors:100, colModel:113, colList:125, colTilt:153, colTile:162, colRow:172, BIND_MQ:184, colBinder:186, BIND_PRE:206, bindPre:207, bindAnim:216, bindSnap:217, bindFlip:223, bindRO:273, bindNameH:274, COL_BACK:286, colBackFace:288, colCloudNag:292, COL_LAST:299, colOpen:300, colFB:402, colFilt:403, colUI:437, colBuild:438, colWelcome:454, renderCol:462, colVisible:482, colRefresh:483, ktShow:486, ktVis:494, colTrend:500
 
-## js/35-stats.js  (204 linii)
+## js/35-stats.js  (207 linii)
 _KONTO → „Statystyki” (od 1.45): podsumowanie kolekcji liczone z D.entries / D.meta (tylko odczyt): wydatki i bilans, paczki (najlepsza / najgorsza),_
-renderStats:3, stBadgeData:67, stBdgAll:111, stBadges:112, stMissing:123, stCopyBtn:140, stDupes:143, NL:148, stValueHist:151, BDG_MAX:167, bdgPins:168, bdgPinInfo:170, bdgSetPin:171, bdgPop:174, bdgRow:194, stWorth:196
+renderStats:3, stBadgeData:70, stBdgAll:114, stBadges:115, stMissing:126, stCopyBtn:143, stDupes:146, NL:151, stValueHist:154, BDG_MAX:170, bdgPins:171, bdgPinInfo:173, bdgSetPin:174, bdgPop:177, bdgRow:197, stWorth:199
 
 ## js/36-account.js  (164 linii)
 _KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publiczny, przycisk Zapisz), baner profilu (Statystyki, Kolekcja),_
@@ -114,9 +114,9 @@ ACC_DEF:4, accGet:5, accSummary:11, accOwned:17, accAv:18, accStats:19, accProg:
 _1.50: wersja na telefon - dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy._
 MOB_MQ:4, MOB_IC:5, MOB_TABS:15, MOB_TOOLS:16, mobTab:17, mobCur:18, mobSync:19, mobWishHits:32, mobSheet:33, mobBuild:34, MOB_KT:60, mobSwipe:61, mobFilt:71, mobDense:83, mobFilters:89, mobInit:93, WN_VER:109, whatsNew:117, MOB_BIP:149, mobStandalone:150, mobIOS:151, mobCanInstall:152, mobInstall:155, qxAdd:165, QX_SEL:169, qxScan:170
 
-## js/38-decks.js  (157 linii)
+## js/38-decks.js  (161 linii)
 _2.47: TALIE Z PRAWDZIWYCH KART (Konto → Talie). Talie zapisane w SETT.pdecks (idą do chmury razem z ustawieniami)._
-PD:4, pdList:5, pdSave:6, pdIsLeg:7, pdOwned:8, pdMissing:10, pdCheck:14, pdSum:20, renderDecks:21, pdEditor:44, pdImport:78, pdToGame:87, pdText:95, pdParse:97, pdPaste:109, pdB64:117, pdUnB64:118, pdLink:119, pdFromUrl:120, pdCurve:129, pdImage:132
+PD:4, pdList:5, pdSave:6, pdIsLeg:7, pdOwned:8, pdMissing:10, pdCheck:14, pdSum:20, renderDecks:21, pdEditor:44, pdImport:78, pdToGame:87, pdText:95, pdParse:97, pdPaste:109, pdB64:117, pdUnB64:118, pdLink:119, pdFromUrl:120, pdCurve:129, pdImage:132, cardsImage:137
 
 ## js/40-scanner.js  (119 linii)
 _SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki._

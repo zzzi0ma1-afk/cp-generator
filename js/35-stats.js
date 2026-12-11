@@ -35,6 +35,9 @@ function renderStats(){
   const top=[...E].sort((a,b)=>b.price-a.price).slice(0,5);
   const tc=el('div',{class:'stcard'},el('div',{class:'stct',text:'Najdroższe karty'}),...top.map((e,i)=>{const c=cardOf(e);
     return el('div',{class:'strow sttop',onclick:c?()=>colOpen(c):null},el('span',{class:'stn',text:'#'+(i+1)}),thumb(c||{name:e.name},{fetch:true}),el('span',{text:e.name}),el('b',{text:money(e.price)}))}));
+  if(typeof cardsImage==='function')tc.append(el('button',{type:'button',class:'mini stimg',text:'🖼 Obrazek kolekcji',title:'PNG z 12 najcenniejszymi kartami i wartością kolekcji - do pochwalenia się',onclick:ev=>{   // 2.75
+    const seen=new Set(),it=[];[...E].sort((a,b)=>b.price-a.price).forEach(e=>{const c=cardOf(e);if(!c||!c.slug||seen.has(c.slug)||it.length>=12)return;seen.add(c.slug);it.push([c.slug,1,0,money(e.price)])});
+    const nick=(SETT.acc&&SETT.acc.nick)||'';cardsImage({title:nick?'Kolekcja: '+nick:'Moja kolekcja',sub:E.length+' kart · wartość ≈ '+money(E.reduce((s,e)=>s+(+e.price||0),0))+' · najcenniejsze:',foot:'Kolekcja na afternet.pl - kolekcja, ceny i gra Afterlife',file:'kolekcja-afternet',items:it},ev.currentTarget)}}));
   root.append(el('div',{class:'stgrid'},pk,tc));
   // --- rozkłady (paski)
   const bars=(title,rows,total,unit)=>{const mx=Math.max(1,...rows.map(r=>r[1]));
