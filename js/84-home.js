@@ -166,7 +166,7 @@ function homeCotd(){try{
 // 2.84: minigra „Która droższa?” - dwie karty, zgadnij droższą (ceny z Cardmarketu); seria i rekord w localStorage (cp_hl_best)
 function hlOpen(){
   const pool=DB.filter(c=>c.slug&&c.img&&colMinPrice(c)!=null);if(pool.length<4)return gToast('Ceny jeszcze się wczytują - spróbuj za chwilę.');
-  let streak=0,best=+(localStorage.getItem('cp_hl_best')||0),lock=false;
+  let streak=0,best=Math.max(+(localStorage.getItem('cp_hl_best')||0),+SETT.hl||0),lock=false;
   const ov=el('div',{class:'artov hlov'}),box=el('div',{class:'artbox hlbox'}),close=()=>{document.removeEventListener('keydown',k);ov.remove()},k=e=>{if(e.key==='Escape')close()};
   const sc=el('div',{class:'hlsc'}),arena=el('div',{class:'hlar'}),msg=el('div',{class:'hlmsg'});
   const pick=ex=>{let c;for(let i=0;i<50;i++){c=pool[Math.floor(Math.random()*pool.length)];if(!ex||(c!==ex&&Math.abs(colMinPrice(c)-colMinPrice(ex))>=.01))break}return c};
@@ -174,7 +174,7 @@ function hlOpen(){
   const round=()=>{lock=false;msg.textContent='Która karta jest droższa?';msg.className='hlmsg';const a=pick(),b=pick(a);arena.textContent='';
     const side=(c,o)=>{const p=el('span',{class:'hlp',text:'?'}),w=el('button',{type:'button',class:'hlc','aria-label':c.name},thumb(c,{fetch:true}),el('b',{text:c.name}),p);w._p=p;
       w.onclick=()=>{if(lock)return;lock=true;const pa=colMinPrice(c),po=colMinPrice(o),ok=pa>=po;[...arena.children].forEach(x=>{if(x._p){x._p.textContent=money(x===w?pa:po)}});w.classList.add(ok?'ok':'bad');
-        if(ok){streak++;if(streak>best){best=streak;try{localStorage.setItem('cp_hl_best',best)}catch(e){}}msg.textContent=streak>=5&&streak%5===0?'🔥 '+streak+' z rzędu!':'✓ Dobrze!';msg.className='hlmsg pos';try{gSnd&&gSnd('pick')}catch(e){}setTimeout(round,1300)}
+        if(ok){streak++;if(streak>best){best=streak;try{localStorage.setItem('cp_hl_best',best)}catch(e){}if(best>(+SETT.hl||0)&&(best<=10||best%5===0)){SETT.hl=best;persistSettings()}}msg.textContent=streak>=5&&streak%5===0?'🔥 '+streak+' z rzędu!':'✓ Dobrze!';msg.className='hlmsg pos';try{gSnd&&gSnd('pick')}catch(e){}setTimeout(round,1300)}
         else{msg.textContent='✗ Pudło - seria: '+streak;msg.className='hlmsg neg';streak=0;arena.append(el('button',{type:'button',class:'primary hlagain',text:'Jeszcze raz',onclick:round}))}upd()};return w};
     arena.append(side(a,b),el('span',{class:'hlvs',text:'VS'}),side(b,a));upd()};
   box.append(el('div',{class:'hlhead'},el('b',{text:'🎲 Która droższa?'}),sc,el('button',{type:'button',class:'mini',text:'✕','aria-label':'Zamknij',onclick:close})),msg,arena,el('p',{class:'tl',text:'Najniższa cena wydania na Cardmarket. Klawisz Esc zamyka.'}));

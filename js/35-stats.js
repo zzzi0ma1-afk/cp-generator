@@ -107,6 +107,7 @@ function stBadgeData(){
     ['🌐','Profil publiczny','Włącz profil publiczny',(SETT.acc&&SETT.acc.pub)?1:0,1],
     ['🃏','Pierwsza talia','Złóż talię w Konto → Talie',(Array.isArray(SETT.pdecks)&&SETT.pdecks.length)?1:0,1],   // 2.56
     ['🏁','Kompletna talia','Miej wszystkie karty do talii zgodnej z zasadami',(()=>{try{const o=pdOwned();return pdList().some(d=>!pdCheck(d).length&&!pdSum(d,o).n)?1:0}catch(e){return 0}})(),1],
+    ['🎲','Znawca cen','Traf 10 razy z rzędu w „Która droższa?” na Starcie',Math.min(10,Math.max(+SETT.hl||0,+(localStorage.getItem('cp_hl_best')||0))),10],   // 2.85
     ['🎲','Pierwsza wygrana','Wygraj partię w Afterlife',gw,1],
     ['⚔','10 wygranych','Wygraj 10 partii w Afterlife',gw,10]];
   return B;
