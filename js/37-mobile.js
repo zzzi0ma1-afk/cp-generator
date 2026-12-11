@@ -183,3 +183,6 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!MOB_MQ.matches)retu
 (()=>{const S={bsq:'Wykres ceny karty - wpisz nazwę',skadd:'Dodaj kartę ręcznie (nazwa + Enter)'},L={};
   const upd=()=>{for(const id in S){const i=$(id);if(!i)continue;if(!(id in L))L[id]=i.placeholder;i.placeholder=MOB_MQ.matches?S[id]:L[id]}};
   upd();MOB_MQ.addEventListener?MOB_MQ.addEventListener('change',upd):MOB_MQ.addListener(upd)})();
+// 2.53: raz dziennie przypomnienie, gdy karty z listy życzeń są w cenie docelowej
+(function wishDaily(){if(!window.__ready)return setTimeout(wishDaily,800);setTimeout(()=>{try{const d=new Date().toISOString().slice(0,10);if(localStorage.getItem('cp_wish_day')===d)return;const n=mobWishHits();if(!n)return;localStorage.setItem('cp_wish_day',d);
+  gToast('♥ '+n+(n===1?' karta':n<5?' karty':' kart')+' z listy życzeń '+(n===1?'jest':n<5?'są':'jest')+' w cenie docelowej - zobacz w Kolekcji.')}catch(e){}},2500)})();

@@ -110,13 +110,13 @@ renderStats:3, stBadgeData:67, stBdgAll:109, stBadges:110, stMissing:121, stCopy
 _KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publiczny, przycisk Zapisz), baner profilu (Statystyki, Kolekcja),_
 ACC_DEF:4, accGet:5, accSummary:11, accOwned:17, accAv:18, accStats:19, accProg:29, accBanner:32, accTabBtn:42, accImg:49, accRender:51, accPublish:83, pubLink:96, pubShare:97, pubCard:100, pubTry:122, renderPublic:123, pubMyCnt:154
 
-## js/37-mobile.js  (186 linii)
+## js/37-mobile.js  (189 linii)
 _1.50: wersja na telefon - dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy._
 MOB_MQ:4, MOB_IC:5, MOB_TABS:15, MOB_TOOLS:16, mobTab:17, mobCur:18, mobSync:19, mobWishHits:32, mobSheet:33, mobBuild:34, MOB_KT:60, mobSwipe:61, mobFilt:71, mobDense:83, mobFilters:89, mobInit:93, WN_VER:109, whatsNew:117, MOB_BIP:149, mobStandalone:150, mobIOS:151, mobCanInstall:152, mobInstall:155, qxAdd:165, QX_SEL:169, qxScan:170
 
-## js/38-decks.js  (123 linii)
+## js/38-decks.js  (125 linii)
 _2.47: TALIE Z PRAWDZIWYCH KART (Konto → Talie). Talie zapisane w SETT.pdecks (idą do chmury razem z ustawieniami)._
-PD:4, pdList:5, pdSave:6, pdIsLeg:7, pdOwned:8, pdMissing:10, pdCheck:14, pdSum:20, renderDecks:21, pdEditor:42, pdImport:72, pdToGame:81, pdText:89, pdParse:91, pdPaste:101, pdB64:109, pdUnB64:110, pdLink:111, pdFromUrl:112, pdCurve:121
+PD:4, pdList:5, pdSave:6, pdIsLeg:7, pdOwned:8, pdMissing:10, pdCheck:14, pdSum:20, renderDecks:21, pdEditor:43, pdImport:74, pdToGame:83, pdText:91, pdParse:93, pdPaste:103, pdB64:111, pdUnB64:112, pdLink:113, pdFromUrl:114, pdCurve:123
 
 ## js/40-scanner.js  (119 linii)
 _SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki._

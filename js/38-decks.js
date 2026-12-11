@@ -17,7 +17,7 @@ function pdCheck(dk){
   const n={};dk.cards.forEach(s=>n[s]=(n[s]||0)+1);if(Object.values(n).some(x=>x>3))e.push('maks. 3 kopie karty');
   return e;
 }
-function pdSum(dk,own){const m=pdMissing(dk,own),miss=m.filter(x=>x.miss),n=miss.reduce((s,x)=>s+x.miss,0),cost=miss.reduce((s,x)=>s+(x.p||0)*x.miss,0);return{m,miss,n,cost,unk:miss.some(x=>x.p==null)}}
+function pdSum(dk,own){const m=pdMissing(dk,own),miss=m.filter(x=>x.miss),n=miss.reduce((s,x)=>s+x.miss,0),cost=miss.reduce((s,x)=>s+(x.p||0)*x.miss,0),tot=m.reduce((s,x)=>s+(x.p||0)*x.need,0);return{m,miss,n,cost,tot,unk:miss.some(x=>x.p==null)}}
 function renderDecks(){
   const R=$('kt-deck');if(!R)return;R.textContent='';
   if(PD.edit>=0&&pdList()[PD.edit])return pdEditor(R);
@@ -36,6 +36,7 @@ function renderDecks(){
       el('small',{class:S.n?'neg':'pos',text:S.n?'Brakuje '+S.n+' kart'+(S.cost?' - ok. '+money(S.cost)+' ≈ '+(S.cost*rate()).toFixed(0)+' zł':''):'✓ masz wszystkie karty'}),
       el('div',{class:'pdacts'},el('button',{type:'button',class:'mini',text:'Edytuj',onclick:()=>{PD.edit=i;renderDecks()}}),
         el('button',{type:'button',class:'mini',text:'▶ Do Afterlife',onclick:()=>pdToGame(dk)}),
+        el('button',{type:'button',class:'mini',text:'⧉',title:'Kopia talii','aria-label':'Kopia talii '+(dk.name||''),onclick:()=>{L.splice(i+1,0,{name:(dk.name||'Talia')+' (kopia)',legends:dk.legends.slice(),cards:dk.cards.slice()});pdSave();renderDecks()}}),
         el('button',{type:'button',class:'mini',text:'✕',title:'Usuń talię','aria-label':'Usuń talię '+(dk.name||''),onclick:e=>gBubble(e.currentTarget,[['Tak, usuń talię',()=>{L.splice(i,1);pdSave();renderDecks()}],['Anuluj',()=>0]])}))))});
   R.append(g);
 }
@@ -60,6 +61,7 @@ function pdEditor(R){
       el('button',{type:'button',class:'mini',text:'−',title:'Usuń 1','aria-label':'Usuń 1: '+x.c.name,onclick:()=>rem(s)}))};
     side.append(el('div',{class:'pdcount'+(err.length?'':' ok')},el('b',{text:String(dk.cards.length)}),el('span',{text:' / 40-50 kart · Legendy '+dk.legends.length+'/3'})),
       el('small',{class:err.length?'neg':'pos',text:err.length?'⚠ '+err.join(', '):'✓ talia zgodna z zasadami'}),
+      S.tot?el('small',{class:'tl',text:'Cała talia warta ok. '+money(S.tot)+' ≈ '+(S.tot*rate()).toFixed(0)+' zł (najtańsze wydania)'}):null,
       el('div',{class:'pdmiss '+(S.n?'neg':'pos')},S.n?'Brakuje '+S.n+' kart'+(S.cost?' - ok. '+money(S.cost)+' ≈ '+(S.cost*rate()).toFixed(0)+' zł':'')+(S.unk?' (część bez ceny)':''):'✓ Masz wszystkie karty tej talii'),
       S.n?el('button',{type:'button',class:'mini',text:'♡ Brakujące na listę życzeń',onclick:e=>{let n=0;S.miss.forEach(x=>{if(!colWished(x.c)){colWish()[colKey(x.c)]=1;n++}});persistSettings();e.currentTarget.textContent=n?'♥ Dodano '+n+' kart':'♥ Wszystkie już są na liście'}}):null,
       S.n?stCopyBtn('📋 Kopiuj listę brakujących',()=>'Szukam do talii „'+dk.name+'” (Cyberpunk TCG):\n'+S.miss.map(x=>'• '+x.c.name+' ×'+x.miss).join('\n')):null,
