@@ -92,8 +92,9 @@ function renderBest(){
   if(!Object.keys(MK).length){list.append(el('p',{class:'tl',text:'Wczytuję ceny kart…'}));$('bsmore').style.display='none';return}
   const n=Math.min(BF.n,BEST_MAX,items.length);
   if(n){const bx=el('div',{class:'bsbox'});for(let g=0;g<n;g+=BEST_STEP){const grp=el('div',{class:'bsgrp'});items.slice(g,Math.min(g+BEST_STEP,n)).forEach((it,j)=>grp.append(bestRow(it,g+j)));bx.append(grp)}list.append(bx)}
-  try{const mv=bestMovers(items);if(mv)list.append(mv)}catch(e){console.error(e)}
-  try{const rr=bestRarity(all);if(rr)list.append(rr)}catch(e){console.error(e)}
+  let ex=$('bsextra');if(!ex){ex=el('div',{id:'bsextra'});$('bsmore').parentNode.after(ex)}ex.textContent='';   // 2.69: ruchy cen i rzadkości pod „Pokaż więcej”
+  try{const mv=bestMovers(items);if(mv)ex.append(mv)}catch(e){console.error(e)}
+  try{const rr=bestRarity(all);if(rr)ex.append(rr)}catch(e){console.error(e)}
   if(!items.length)list.append(el('p',{class:'tl',text:'Żadna karta nie pasuje do filtrów.'}));
   const more=$('bsmore');more.style.display=(n<items.length&&n<BEST_MAX)?'':'none';more.textContent='Pokaż więcej ('+n+'/'+Math.min(BEST_MAX,items.length)+')';
 }

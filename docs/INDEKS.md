@@ -170,9 +170,9 @@ SH_KEY:4, SH:5, shCache:7, shLoad:8, shStatus:21, shPid:28, shSeries:38, shHist:
 _Przycisk „na górę” (prawy dolny róg): pokazuje się po przewinięciu strony, strzałka z ikony Uncommon._
 (brak deklaracji na najwyższym poziomie)
 
-## js/80-best.js  (120 linii)
+## js/80-best.js  (121 linii)
 _THE BEST: ranking najdroższych wydań kart (ceny Cardmarket zapisane w MK); filtry rarity i zestawów; „Pokaż więcej” do top 25; wykres zmiany ceny._
-BF_KEY:2, MK:3, BF:4, mkSave:5, BEST_MAX:6, bestAll:7, bestShort:12, bestOwn:14, bestItems:21, sparkline:22, bestRow:31, bsOpen:41, bestFilters:42, renderBest:88, bestMovers:102, bestRarity:112
+BF_KEY:2, MK:3, BF:4, mkSave:5, BEST_MAX:6, bestAll:7, bestShort:12, bestOwn:14, bestItems:21, sparkline:22, bestRow:31, bsOpen:41, bestFilters:42, renderBest:88, bestMovers:103, bestRarity:113
 
 ## js/82-wiedza.js  (43 linii)
 _WIEDZA: poradniki o TCG. Lewy spis jest przyklejony (sticky) i podświetla czytany poradnik._
