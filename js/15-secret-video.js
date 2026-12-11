@@ -146,6 +146,15 @@ async function svGrab(from,to,play,cb,queue){
 async function svAudio(){   // dźwięk filmu (48 kHz) albo null, gdy film go nie ma
   try{const b=await new OfflineAudioContext(2,1,48000).decodeAudioData(await SV.file.arrayBuffer());return b.length?b:null}catch(e){return null}
 }
+// krótka próba kodera: niektóre (zwykle sprzętowe) zgłaszają się jako dostępne, a nie oddają klatek albo opisu obrazu - bez niego nie da się złożyć MP4
+async function svProbe(cfg){
+  let ok=false,bad=false,e=null;
+  try{e=new VideoEncoder({output:(k,m)=>{if(m&&m.decoderConfig)ok=true},error:()=>{bad=true}});e.configure(cfg);const c=mkc(cfg.width,cfg.height);c.getContext('2d').fillRect(0,0,c.width,c.height);
+    for(let i=0;i<4;i++){const f=new VideoFrame(c,{timestamp:i*33333});e.encode(f,{keyFrame:!i});f.close()}
+    await Promise.race([e.flush(),new Promise(z=>setTimeout(z,6000))])}catch(x){bad=true}
+  try{if(e&&e.state!=='closed')e.close()}catch(x){}
+  return ok&&!bad;
+}
 async function svExport(){
   if(!SV.on||SV.busy)return;if(!('VideoEncoder' in window))return svMsg('Ta przeglądarka nie zapisuje MP4. Użyj Chrome albo Edge.',true);
   const join=$('svjoin').checked,hide=SV.reg.length>0;
@@ -156,23 +165,26 @@ async function svExport(){
   try{
     const q=+$('svq').value,W0=svv.videoWidth,H0=svv.videoHeight,s=Math.min(1,q/Math.min(W0,H0),1920/Math.max(W0,H0)*(q>1080?2:1)),w=2*Math.round(W0*s/2),h=2*Math.round(H0*s/2);
     const clip=SV.b-SV.a,total=clip+(join?SV.dur:0),parts=join?[[SV.a,SV.b],[0,SV.dur]]:[[SV.a,SV.b]];
-    const br=Math.round(Math.min(30e6,Math.max(4e6,w*h*5)));let cfg=null,vc='avc';
-    for(const[codec,m]of [['avc1.64002a','avc'],['avc1.640033','avc'],['avc1.640028','avc'],['avc1.4d0028','avc'],['avc1.42001f','avc'],['vp09.00.40.08','vp9']]){const c={codec,width:w,height:h,bitrate:br,framerate:30};try{if((await VideoEncoder.isConfigSupported(c)).supported){cfg=c;vc=m;break}}catch(e){}}
+    const br=Math.round(Math.min(30e6,Math.max(4e6,w*h*5)));const cand=[];svMsg('Przygotowuję zapis…');
+    for(const[codec,m,hw]of [...['no-preference','prefer-software'].flatMap(hw=>['avc1.64002a','avc1.640033','avc1.640028','avc1.4d0028','avc1.42001f'].map(k=>[k,'avc',hw])),['vp09.00.40.08','vp9','no-preference']]){const c={codec,width:w,height:h,bitrate:br,framerate:30,hardwareAcceleration:hw};try{if((await VideoEncoder.isConfigSupported(c)).supported)cand.push([c,m])}catch(e){}}
+    const pick=async()=>{while(cand.length){if(SV.cancel)throw new Error('Anulowano.');const k=cand.shift();if(await svProbe(k[0]))return k}return null};
+    let[cfg,vc]=await pick()||[];
     if(!cfg)throw new Error('Przeglądarka nie ma kodeka wideo do MP4. Użyj Chrome albo Edge.');
     let ab=null,acfg=null,ac='aac';
     if($('svsnd').checked){svMsg('Wczytuję dźwięk…');ab=await svAudio();
       if(ab&&'AudioEncoder' in window){const ch=Math.min(2,ab.numberOfChannels);for(const[codec,m]of [['mp4a.40.2','aac'],['opus','opus']]){const c={codec,sampleRate:48000,numberOfChannels:ch,bitrate:160000};try{if((await AudioEncoder.isConfigSupported(c)).supported){acfg=c;ac=m;break}}catch(e){}}}
       if(!acfg){ab=null;lost=1}}
-    const target=new Lib.ArrayBufferTarget(),mux=new Lib.Muxer({target,video:{codec:vc,width:w,height:h},...(acfg?{audio:{codec:ac,numberOfChannels:acfg.numberOfChannels,sampleRate:48000}}:{}),fastStart:'in-memory'});
-    let err=null;
+    for(;;){try{
+    const target=new Lib.ArrayBufferTarget(),mux=new Lib.Muxer({target,video:{codec:vc,width:w,height:h},...(acfg?{audio:{codec:ac,numberOfChannels:acfg.numberOfChannels,sampleRate:48000}}:{}),fastStart:'in-memory',firstTimestampBehavior:'offset'});
+    let err=null,desc=false;const safe=f=>(k,m)=>{try{f(k,m)}catch(e){err=err||e}};   // wyjątek w kodeku inaczej ginie po cichu
     if(acfg){
-      aenc=new AudioEncoder({output:(c,m)=>mux.addAudioChunk(c,m),error:e=>{err=e}});aenc.configure(acfg);let pos=0;const ch=acfg.numberOfChannels;
+      aenc=new AudioEncoder({output:safe((c,m)=>mux.addAudioChunk(c,m)),error:e=>{err=e}});aenc.configure(acfg);let pos=0;const ch=acfg.numberOfChannels;
       for(const[f,t]of parts){const i0=Math.round(f*48000),want=Math.round((t-f)*48000);   // cisza tam, gdzie dźwięk jest krótszy od obrazu - bez tego druga część by się rozjechała
         for(let i=0;i<want;i+=4800){if(SV.cancel)throw new Error('Anulowano.');if(err)throw err;const n=Math.min(4800,want-i),buf=new Float32Array(n*ch);for(let c=0;c<ch;c++)buf.set(ab.getChannelData(c).subarray(Math.min(ab.length,i0+i),Math.min(ab.length,i0+i+n)),c*n);
           const d=new AudioData({format:'f32-planar',sampleRate:48000,numberOfFrames:n,numberOfChannels:ch,timestamp:Math.round(pos*1e6/48000),data:buf});aenc.encode(d);d.close();pos+=n;while(aenc.encodeQueueSize>30)await sleep()}}
       await aenc.flush();if(err)throw err;
     }
-    const c=mkc(w,h),x=c.getContext('2d');enc=new VideoEncoder({output:(k,m)=>mux.addVideoChunk(k,m),error:e=>{err=e}});enc.configure(cfg);
+    const c=mkc(w,h),x=c.getContext('2d');enc=new VideoEncoder({output:safe((k,m)=>{if(m&&m.decoderConfig)desc=true;mux.addVideoChunk(k,m)}),error:e=>{err=e}});enc.configure(cfg);
     let off=0,lastTs=-1,lastKey=-9e9;
     for(let i=0;i<parts.length;i++){const[f,t]=parts[i];let first=true;
       await svGrab(f,t,i>0,tm=>{
@@ -181,9 +193,13 @@ async function svExport(){
         const key=first||ts-lastKey>=2e6;if(key)lastKey=ts;first=false;lastTs=ts;const fr=new VideoFrame(c,{timestamp:ts});enc.encode(fr,{keyFrame:key});fr.close();
         const pr=Math.min(.99,ts/1e6/total);$('svprogi').style.width=pr*100+'%';svMsg('Zapisuję film… '+Math.round(pr*100)+'%. Nie przełączaj karty przeglądarki.');
       },()=>enc.encodeQueueSize);off+=t-f}
-    await enc.flush();if(err)throw err;mux.finalize();
+    await enc.flush();if(err)throw err;if(!desc)throw new Error('Koder wideo nie oddał obrazu.');mux.finalize();
     download(new Blob([target.buffer],{type:'video/mp4'}),SV.file.name.replace(/\.[^.]+$/,'')+(join?'_z_zapowiedzia':'_secret')+'.mp4');
     svMsg('Gotowe - film pobrany ('+svFmt(total)+(lost?', bez dźwięku - nie udało się go odczytać':'')+').'+(vc==='vp9'?' Kodek VP9: nie każdy edytor go otworzy.':''));
+    break}catch(e){   // ten koder zawiódł w trakcie: od nowa z następnym
+      if(SV.cancel||e.message==='Anulowano.')throw new Error('Anulowano.');console.warn('Secret wideo',cfg.codec,cfg.hardwareAcceleration,e);
+      for(const z of [enc,aenc])try{z&&z.state!=='closed'&&z.close()}catch(x){}
+      const k=await pick();if(!k)throw e;[cfg,vc]=k;svMsg('Zapis się nie udał, próbuję innym koderem…')}}
   }catch(e){svMsg(e.message||String(e),e.message!=='Anulowano.')}
   finally{for(const z of [enc,aenc])try{z&&z.state!=='closed'&&z.close()}catch(e){}
     SV.busy=false;svv.pause();svv.muted=muted;$('svexp').disabled=false;$('svcancel').style.display='none';$('svprog').style.display='none';svv.currentTime=back}
