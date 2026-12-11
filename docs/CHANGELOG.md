@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **2.87** - Talie: jaśniejsze nazwy dwóch przycisków kopiowania braków - „Brakujące: lista (Cardmarket)” (format „3 Nazwa”) i „Brakujące: wiadomość (Discord)” (gotowy tekst „Szukam…”).
 - **2.86** - „Która droższa?”: po pudle przycisk „📋 Kopiuj wynik” (seria, rekord i link - wyzwanie dla znajomych).
 - **2.85** - Nowa odznaka „🎲 Znawca cen” (10 trafień z rzędu w „Która droższa?”; teraz 31 odznak). Rekord minigry zapisuje się też w ustawieniach konta (`SETT.hl`, synchronizacja z chmurą).
 - **2.84** - Start: minigra „🎲 Która droższa?” (`hlOpen`) - dwie losowe karty, zgadnij droższą (najniższa cena z Cardmarketu), seria i rekord (`cp_hl_best`). Kafelek w „Co nowego”.
