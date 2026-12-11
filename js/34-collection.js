@@ -3,7 +3,7 @@ const COL_KEY='cp_col_ui_v1';
 let COLS={kt:'add',q:'',types:{},rars:{},sets:{},miss:false,sort:'def',view:'cat',page:0};   // types/rars/sets: false = wyłączone (domyślnie wszystko włączone)
 try{Object.assign(COLS,JSON.parse(localStorage.getItem(COL_KEY)||'{}')||{})}catch(e){}
 if(!COLS.sets||typeof COLS.sets!=='object')COLS.sets={};
-const COL_SORTS=[['def','Domyślnie (numer karty)'],['color','Kolor > Typ > Cena (w rozgrywce)'],['type','Typ'],['name','Nazwa'],['cost','Cena (w rozgrywce)'],['mkt','Cena (w markecie)']];
+const COL_SORTS=[['def','Domyślnie (numer karty)'],['color','Kolor > Typ > Cena (w rozgrywce)'],['type','Typ'],['name','Nazwa'],['cost','Cena (w rozgrywce)'],['mkt','Cena (w markecie)'],['new','Ostatnio dodane']];   // 2.70: + ostatnio dodane
 if(!COL_SORTS.some(x=>x[0]===COLS.sort))COLS.sort='def';
 // 1.47: filtr „Zestaw / box” - domyślnie włączona tylko lewa kolumna (retail) i „nieznany”; zapisane wybory użytkownika mają pierwszeństwo
 function setOn(st,k){const v=st[k];return v===undefined?(/retail/i.test(k)||k===COL_NOSET):v!==false}
@@ -137,6 +137,7 @@ function colList(M){
     def:(x,y)=>nul(colNum(x),colNum(y),(u,v)=>u-v)||nm(x,y),
     type:(x,y)=>ti(x)-ti(y)||nm(x,y),
     name:nm,
+    new:(x,y)=>{const L=c=>{const o=M.own[colKey(c)];return o?(o.lt??(o.lt=Math.max(0,...o.es.map(e=>+e.ts||0)))):0};return L(y)-L(x)||nm(x,y)},
     cost:(x,y)=>nul(x.cost,y.cost,(u,v)=>u-v)||ti(x)-ti(y)||nm(x,y),
     mkt:(x,y)=>nul(colMkt(x),colMkt(y),(u,v)=>v-u)||nm(x,y)}[COLS.sort]||nm;
   a.sort(cmp);

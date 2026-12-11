@@ -155,7 +155,7 @@ function homeDeckTip(){try{if(typeof pdList!=='function'||!pdList().length)retur
 function homeCotd(){try{
   if(typeof DB==='undefined'||!DB.length)return null;const pool=DB.filter(c=>c.slug&&colMinPrice(c)!=null);if(!pool.length)return null;
   const d=new Date(),key=d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate(),c=pool[Math.floor(hRand(key)()*pool.length)];
-  const M=colModel(),o=M.own[colKey(c)],have=o?Object.values(o).reduce((s,x)=>s+(+x||0),0):0,w=colWished(c);
+  const M=colModel(),o=M.own[colKey(c)],have=o?o.n:0,w=colWished(c);
   const im=thumb(c,{fetch:true});
   return el('div',{class:'hcotd',role:'button',tabindex:'0',onclick:()=>colOpen(c),onkeydown:e=>{if(e.key==='Enter')colOpen(c)}},
     im,el('div',{class:'hcotdt'},el('span',{class:'hkick',text:'KARTA DNIA · '+d.toLocaleDateString('pl-PL')}),el('b',{text:c.name}),
