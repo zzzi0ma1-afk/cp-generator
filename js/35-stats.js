@@ -202,5 +202,18 @@ function stWorth(packs,E,RT){
   const row=(l,x,cls)=>el('div',{class:'stw'},el('span',{text:l}),el('b',{class:cls||'',text:x})),zl=x=>x.toFixed(2)+' zł';
   return el('div',{class:'stcard'},el('div',{class:'stct',text:'Czy opłaca się otwierać paczki?'}),
     row('Średnia wartość paczki',zl(avg),avg>=cost?'pos':'neg'),row('Typowa paczka (mediana)',zl(med)),row('Średnia bez najlepszej paczki',zl(rest)),row('Paczka zwróciła koszt',plus+' na '+n),
-    el('div',{class:'tl',text:(avg>=cost?'Przy cenie '+zl(cost)+' za paczkę średnio wychodzi się na plus.':'Paczka kosztuje '+zl(cost)+', więc średnio traci się '+zl(cost-avg)+'.')+' Opłaca się do '+zl(avg)+' za sztukę.'+(n<20?' Policzone z '+n+' paczek - to mało, wynik może się jeszcze mocno zmienić.':'')}));
+    el('div',{class:'tl',text:(avg>=cost?'Przy cenie '+zl(cost)+' za paczkę średnio wychodzi się na plus.':'Paczka kosztuje '+zl(cost)+', więc średnio traci się '+zl(cost-avg)+'.')+' Opłaca się do '+zl(avg)+' za sztukę.'+(n<20?' Policzone z '+n+' paczek - to mało, wynik może się jeszcze mocno zmienić.':'')}),stBoxCalc(avg,E,RT));
 }
+// 2.83: kalkulator boxa - cena boxa i liczba paczek (podpowiedź z Twoich boxów) vs średnia wartość paczki (+ średni topper)
+function stBoxCalc(avg,E,RT){try{
+  const cnt=Object.keys(bxs()).map(b=>packsOfBox(b).filter(p=>ptype(p)!=='topper').length).filter(n=>n>=12).sort((a,b)=>a-b),defN=cnt.length?cnt[cnt.length>>1]:24;   // niepełne boxy (<12 paczek) nie liczą się do podpowiedzi
+  const tops=allPackIds().filter(p=>ptype(p)==='topper').map(p=>E.filter(e=>e.pack===p).reduce((s,e)=>s+e.price*RT,0)).filter(x=>x>0),tAvg=tops.length?tops.reduce((a,b)=>a+b,0)/tops.length:0;
+  let st={};try{st=JSON.parse(localStorage.getItem('cp_boxcalc')||'{}')}catch(e){}
+  const pr=el('input',{type:'number',min:0,step:1,inputmode:'decimal',value:st.p||'','aria-label':'Cena boxa w zł',placeholder:'np. 480'}),nn=el('input',{type:'number',min:1,step:1,value:st.n||defN,'aria-label':'Liczba paczek w boxie'}),out=el('div',{class:'stbcout'});
+  const zl=x=>x.toFixed(2)+' zł',upd=()=>{const p=+pr.value,n=Math.max(1,+nn.value||defN),ev=n*avg+tAvg;try{localStorage.setItem('cp_boxcalc',JSON.stringify({p:pr.value,n:nn.value}))}catch(e){}
+    out.textContent='';out.append(el('div',{class:'stw'},el('span',{text:'Oczekiwana wartość boxa'}),el('b',{text:zl(ev)})),el('div',{class:'tl',text:n+' × '+zl(avg)+(tAvg?' + topper ≈ '+zl(tAvg):'')+'. Box opłaca się do ok. '+zl(ev)+'.'}));
+    if(p>0)out.append(el('div',{class:'stw'},el('span',{text:'Wynik przy cenie '+zl(p)}),el('b',{class:ev>=p?'pos':'neg',text:(ev>=p?'+':'')+zl(ev-p)})))};
+  pr.oninput=upd;nn.oninput=upd;upd();
+  return el('div',{class:'stbc'},el('div',{class:'stsub',text:'Kalkulator boxa'}),el('div',{class:'stbcin'},el('label',{},'Cena boxa (zł) ',pr),el('label',{},'Paczek w boxie ',nn)),out,
+    el('div',{class:'tl',text:'Liczone ze średniej Twoich paczek - to szacunek, nie gwarancja. Jeden dobry strzał potrafi zmienić wszystko.'}))
+}catch(e){console.error(e);return null}}

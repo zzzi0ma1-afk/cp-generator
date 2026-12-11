@@ -102,9 +102,9 @@ COL_BACK_SVG:2
 _KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB - nic tu nie zmienia kolekcji._
 COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colWished:15, colWishToggle:16, colWishT:18, colWishHit:19, colMinPrice:20, colBase:21, colVarName:22, colRarLabel:23, COL_NOSET:25, colSetsOf:26, colRarsOf:35, RORD:42, colEntRar:43, colVariants:49, colVarSets:56, colMinPriceR:63, colOwnOf:64, colSet:65, colNumC:68, colNum:69, colMkt:73, COLC_KEY:80, COLC:81, colcSave:82, colcSrvD:83, colcLoad:84, colParseColors:91, colCI:98, colcBusy:99, colFetchColors:100, colModel:113, colList:125, colTilt:153, colTile:162, colRow:172, BIND_MQ:184, colBinder:186, BIND_PRE:206, bindPre:207, bindAnim:216, bindSnap:217, bindFlip:223, bindRO:273, bindNameH:274, COL_BACK:286, colBackFace:288, colCloudNag:292, COL_LAST:299, colOpen:300, colFB:402, colFilt:403, colUI:437, colBuild:438, colWelcome:454, renderCol:462, colVisible:482, colRefresh:483, ktShow:486, ktVis:494, colTrend:500
 
-## js/35-stats.js  (207 linii)
+## js/35-stats.js  (220 linii)
 _KONTO → „Statystyki” (od 1.45): podsumowanie kolekcji liczone z D.entries / D.meta (tylko odczyt): wydatki i bilans, paczki (najlepsza / najgorsza),_
-renderStats:3, stBadgeData:70, stBdgAll:114, stBadges:115, stMissing:126, stCopyBtn:143, stDupes:146, NL:151, stValueHist:154, BDG_MAX:170, bdgPins:171, bdgPinInfo:173, bdgSetPin:174, bdgPop:177, bdgRow:197, stWorth:199
+renderStats:3, stBadgeData:70, stBdgAll:114, stBadges:115, stMissing:126, stCopyBtn:143, stDupes:146, NL:151, stValueHist:154, BDG_MAX:170, bdgPins:171, bdgPinInfo:173, bdgSetPin:174, bdgPop:177, bdgRow:197, stWorth:199, stBoxCalc:208
 
 ## js/36-account.js  (168 linii)
 _KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publiczny, przycisk Zapisz), baner profilu (Statystyki, Kolekcja),_

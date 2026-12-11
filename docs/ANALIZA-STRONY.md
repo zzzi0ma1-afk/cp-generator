@@ -72,8 +72,8 @@ Problemy widoczne na 375 px:
 
 ## Zostało (propozycje na kolejne kroki)
 
-- Pulpit/strona startowa (wartość i zmiana 7 dni są już w Kolekcji — można je kiedyś wydzielić na osobny ekran).
+- ~~Pulpit/strona startowa~~ - zrobione (zakładka Start: „Twoja kolekcja dziś”, Karta dnia, Co nowego).
 - Powiadomienia push o cenie docelowej (wymaga serwera).
-- Kalkulator opłacalności boxa.
+- ~~Kalkulator opłacalności boxa~~ - zrobione w 2.83 (Statystyki → „Czy opłaca się otwierać paczki?” → Kalkulator boxa).
 - Wersja angielska.
 - Kolejność zakładek na komputerze (Kolekcja pierwsza) i zmiana nazwy „Generator banera” — wymaga Twojej decyzji.
