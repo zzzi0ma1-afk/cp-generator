@@ -146,7 +146,7 @@ function homeMine(){
 const HOME_NEWS=[['🃏','Talie z prawdziwych kart','Złóż talię z kart, które masz - zobaczysz, czego brakuje i za ile. Wklej listę z Discorda albo wyślij link znajomym.',()=>goTab('data','deck')],
   ['🖼','Obrazek talii i kolekcji','Jednym kliknięciem PNG z kartami talii albo z najcenniejszymi kartami kolekcji - prosto na Discorda.',()=>goTab('data','deck')],
   ['🎲','Która droższa?','Minigra na Starcie: zgadnij droższą kartę. Nowość: „Dzienne 10” - te same pary dla wszystkich, wynik do porównania ze znajomymi.',()=>hlOpen()],
-  ['📊','Ceny wg rzadkości','W The Best: ile średnio kosztuje karta Common, a ile Iconic Rare - i która jest najdroższa.',()=>goTab('best')]];
+  ['🔎','Szybkie szukanie','Ctrl+K (na telefonie: Więcej → Szukaj): karta z ceną, zakładka albo poradnik w dwie sekundy. Klawisz „?” pokazuje wszystkie skróty.',()=>{try{qsOpen()}catch(e){}}]];
 function homeNews(){return el('div',{class:'hnews'},el('h3',{class:'hh3',text:'Co nowego'}),el('div',{class:'hnewsg'},...HOME_NEWS.map(([i,t,d,f])=>el('button',{type:'button',class:'hn',onclick:f},el('span',{class:'hni',text:i}),el('b',{text:t}),el('span',{text:d})))))}
 // 2.60: talia najbliższa skompletowania („Brakuje Ci 3 kart do …”)
 function homeDeckTip(){try{if(typeof pdList!=='function'||!pdList().length)return null;const o=pdOwned();let best=null;

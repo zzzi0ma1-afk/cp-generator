@@ -38,7 +38,7 @@ function mobBuild(){
   const mb=el('button',{type:'button'});mb.dataset.m='more';mb.innerHTML='<span class="mic">'+MOB_IC.more+'</span><span>Więcej</span>';mb.setAttribute('aria-haspopup','dialog');mb.onclick=()=>mobSheet(!document.body.classList.contains('msopen'));nav.append(mb);
   const sh=el('div',{class:'msheet',role:'dialog','aria-label':'Więcej'}),shade=el('div',{class:'mshade'});shade.onclick=()=>mobSheet(false);
   const it=(ic,t,fn,m)=>{const b=el('button',{type:'button'});if(m)b.dataset.m=m;b.innerHTML='<span class="mi">'+ic+'</span><span>'+t+'</span>';b.onclick=()=>{mobSheet(false);fn()};return b};
-  const g0=el('div',{class:'mgrid'});g0.append(it('🏠','Strona główna',()=>mobTab('home'),'home'),it('👥','Publiczne',()=>mobTab('public'),'public'),it('📖','Wiedza',()=>mobTab('wiedza'),'wiedza'),it('🔎','Szukaj karty',()=>{try{qsOpen()}catch(e){}}),it('🎲','Która droższa?',()=>{try{hlOpen()}catch(e){}}));   // 2.89
+  const g0=el('div',{class:'mgrid'});g0.append(it('🏠','Strona główna',()=>mobTab('home'),'home'),it('👥','Publiczne',()=>mobTab('public'),'public'),it('📖','Wiedza',()=>mobTab('wiedza'),'wiedza'),it('🔎','Szukaj',()=>{try{qsOpen()}catch(e){}}),it('🎲','Która droższa?',()=>{try{hlOpen()}catch(e){}}));   // 2.89
   const g1=el('div',{class:'mgrid'});g1.append(
     (()=>{const b=it('🎬','Licznik TikTok',()=>mobTab('tiktok'),'tiktok');b.classList.add('own-only');return b})(),
     it('📦','Wideo z paczki',()=>mobTab('pack'),'pack'));
