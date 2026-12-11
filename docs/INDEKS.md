@@ -98,9 +98,9 @@ CHT:3, chZoomed:4, chBuild:5, chPrice:13, drawChart:14, chSetView:56, chZoom:57,
 _DANE: rewers karty jako SVG (COL_BACK_SVG: yellow = zwykła karta, dark = odwrócony rewers Legend). Od 1.49 przerysowany czysto: bryły z krawędziami w pionie/poziomie/45°, proste linie, napis z wektorowych konturów liter (Rajdhani). Jedna bardzo długa linia — NIE otwieraj tego pliku w całości. Źródłowe pliki: assets/images/rewers-*.svg. Używa ich 34-collection.js (colBackFace) i 51-pack-open.js (backImg)._
 COL_BACK_SVG:2
 
-## js/34-collection.js  (499 linii)
+## js/34-collection.js  (501 linii)
 _KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB - nic tu nie zmienia kolekcji._
-COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colWished:15, colWishToggle:16, colWishT:18, colWishHit:19, colMinPrice:20, colBase:21, colVarName:22, colRarLabel:23, COL_NOSET:25, colSetsOf:26, colRarsOf:35, RORD:42, colEntRar:43, colVariants:49, colVarSets:56, colMinPriceR:63, colOwnOf:64, colSet:65, colNumC:68, colNum:69, colMkt:73, COLC_KEY:80, COLC:81, colcSave:82, colcSrvD:83, colcLoad:84, colParseColors:91, colCI:98, colcBusy:99, colFetchColors:100, colModel:113, colList:125, colTilt:151, colTile:160, colRow:170, BIND_MQ:182, colBinder:184, BIND_PRE:204, bindPre:205, bindAnim:214, bindSnap:215, bindFlip:221, bindRO:271, bindNameH:272, COL_BACK:284, colBackFace:286, colCloudNag:290, COL_LAST:297, colOpen:298, colFB:398, colFilt:399, colUI:433, colBuild:434, colWelcome:449, renderCol:457, colVisible:476, colRefresh:477, ktShow:480, ktVis:488, colTrend:494
+COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colWished:15, colWishToggle:16, colWishT:18, colWishHit:19, colMinPrice:20, colBase:21, colVarName:22, colRarLabel:23, COL_NOSET:25, colSetsOf:26, colRarsOf:35, RORD:42, colEntRar:43, colVariants:49, colVarSets:56, colMinPriceR:63, colOwnOf:64, colSet:65, colNumC:68, colNum:69, colMkt:73, COLC_KEY:80, COLC:81, colcSave:82, colcSrvD:83, colcLoad:84, colParseColors:91, colCI:98, colcBusy:99, colFetchColors:100, colModel:113, colList:125, colTilt:151, colTile:160, colRow:170, BIND_MQ:182, colBinder:184, BIND_PRE:204, bindPre:205, bindAnim:214, bindSnap:215, bindFlip:221, bindRO:271, bindNameH:272, COL_BACK:284, colBackFace:286, colCloudNag:290, COL_LAST:297, colOpen:298, colFB:400, colFilt:401, colUI:435, colBuild:436, colWelcome:451, renderCol:459, colVisible:478, colRefresh:479, ktShow:482, ktVis:490, colTrend:496
 
 ## js/35-stats.js  (202 linii)
 _KONTO → „Statystyki” (od 1.45): podsumowanie kolekcji liczone z D.entries / D.meta (tylko odczyt): wydatki i bilans, paczki (najlepsza / najgorsza),_
@@ -114,9 +114,9 @@ ACC_DEF:4, accGet:5, accSummary:11, accOwned:17, accAv:18, accStats:19, accProg:
 _1.50: wersja na telefon - dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy._
 MOB_MQ:4, MOB_IC:5, MOB_TABS:15, MOB_TOOLS:16, mobTab:17, mobCur:18, mobSync:19, mobWishHits:32, mobSheet:33, mobBuild:34, MOB_KT:60, mobSwipe:61, mobFilt:71, mobDense:83, mobFilters:89, mobInit:93, WN_VER:109, whatsNew:117, MOB_BIP:149, mobStandalone:150, mobIOS:151, mobCanInstall:152, mobInstall:155, qxAdd:165, QX_SEL:169, qxScan:170
 
-## js/38-decks.js  (121 linii)
+## js/38-decks.js  (123 linii)
 _2.47: TALIE Z PRAWDZIWYCH KART (Konto → Talie). Talie zapisane w SETT.pdecks (idą do chmury razem z ustawieniami)._
-PD:4, pdList:5, pdSave:6, pdIsLeg:7, pdOwned:8, pdMissing:10, pdCheck:14, pdSum:20, renderDecks:21, pdEditor:42, pdImport:70, pdToGame:79, pdText:87, pdParse:89, pdPaste:99, pdB64:107, pdUnB64:108, pdLink:109, pdFromUrl:110, pdCurve:119
+PD:4, pdList:5, pdSave:6, pdIsLeg:7, pdOwned:8, pdMissing:10, pdCheck:14, pdSum:20, renderDecks:21, pdEditor:42, pdImport:72, pdToGame:81, pdText:89, pdParse:91, pdPaste:101, pdB64:109, pdUnB64:110, pdLink:111, pdFromUrl:112, pdCurve:121
 
 ## js/40-scanner.js  (119 linii)
 _SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki._

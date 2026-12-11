@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **2.51** - Talie: „♡ Brakujące na listę życzeń” jednym kliknięciem; na telefonie pasek z licznikiem talii zawsze na dole ekranu. Szczegóły karty: „W Twoich taliach” z przyciskiem do talii. Telefon: 5 podzakładek Konta w jednym rzędzie.
 - **2.50** - Start: sekcja „Co nowego” (`homeNews`, `HOME_NEWS`) z przyciskami prosto do nowości. Talie: krzywa kosztów (`pdCurve`), kliknięcie karty na liście otwiera jej szczegóły z cenami. Sklep Afterlife: koszulki w dwóch grupach (oryginalny wzór / wzór Afterlife).
 - **2.49** - Talie: „📋 Wklej listę” (karty z tekstu, np. z Discorda: „3 Mantis Blades” albo „Mantis Blades x3”, Legendy rozpoznawane same), „📋 Lista tekstowa” do skopiowania i „🔗 Link do talii” (`?talia=…` - znajomy może zapisać talię u siebie). Skaner: łączna wartość rozpoznanych kart. Wiedza: wyszukiwarka w „Wszystkie artykuły”.
 - **2.48** - Logo AfterNet.pl (litera A z przesunięciem kolorów w kanciastej ramce) w nagłówku, jako ikonka karty przeglądarki i aplikacji (`assets/images/logo.svg`, `icon-192/512.png`). Afterlife: 8 nowych koszulek z oryginalnym wzorem rewersu w innych kolorach (po 100 ED) - razem 16 koszulek.

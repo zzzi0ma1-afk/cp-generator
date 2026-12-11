@@ -227,3 +227,5 @@
   .mnav button.mplus.on::before{display:none}.mnav button.mplus.on{color:var(--y)}
   .mnav button.mplus:active .mic{transform:translateX(-50%) scale(.94)}
 }
+/* 2.51: 5 podzakładek Konta w jednym rzędzie; pasek z licznikiem talii */
+@media(max-width:640px){.ktseg,#tab-data .ktseg{grid-template-columns:repeat(5,1fr)!important}.ktseg button,#tab-data .ktseg>button{font-size:11.5px!important;letter-spacing:0;padding:4px 1px!important}.pdres{max-height:52vh}}

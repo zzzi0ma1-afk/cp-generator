@@ -378,6 +378,8 @@ function colOpen(c,opt){   // opt.ed = wydanie (numer|zestaw) otwarte od razu
      const tg=()=>{const on=colWished(cur);tw.hidden=!on;const t=colWishT(cur),m=colMinPrice(cur);ti.value=t!=null?String(t):'';tw.lastChild.textContent=m!=null?'teraz od '+money(m)+(t!=null&&m<=t?' - osiągnięta ✓':''):''};
      ti.onchange=()=>{const v=parseFloat(String(ti.value).replace(',','.'));const w=colWish(),k=colKey(cur);if(!w[k])return;w[k]=v>0?{t:+v.toFixed(2)}:1;try{persistSettings()}catch(e){}tg();if(colVisible())renderCol()};
      tg();info.append(wb,tw)}
+    {const dl=cur.slug&&typeof pdList==='function'?pdList().filter(d=>d.legends.includes(cur.slug)||d.cards.includes(cur.slug)):[];   // 2.51: w których Twoich taliach jest ta karta
+     if(dl.length)info.append(el('div',{class:'cddecks'},el('small',{class:'tl',text:'W Twoich taliach: '}),...dl.map(d=>el('button',{type:'button',class:'mini',text:d.name+' ×'+(d.legends.includes(cur.slug)?1:d.cards.filter(s=>s===cur.slug).length),onclick:()=>{close();PD.edit=pdList().indexOf(d);goTab('data','deck')}}))))}
     // 1.63: „+ Dodaj do kolekcji” - przejście do formularza z wybraną kartą (pole Cena i wydania podpowiadają się same)
     if(!opt.art&&!opt.eid&&cur.slug&&typeof acPick==='function')info.append(el('button',{type:'button',class:'mini cdadd',text:'+ Dodaj do kolekcji',onclick:()=>{close();const tb=document.querySelector('.tab[data-tab="data"]');if(tb&&!tb.classList.contains('on'))tb.click();ktShow('add');acPick(cur);setTimeout(()=>{const p=$('dprice');if(p){p.focus();smoothEl($('dcard'),120)}},60)}}));
     if(cur.slug){const sb=el('button',{type:'button',class:'mini cdshare',text:'🔗 Udostępnij kartę'});sb.onclick=()=>{const u=location.origin+location.pathname+'?c='+encodeURIComponent(cur.slug);
