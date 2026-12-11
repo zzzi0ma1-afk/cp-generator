@@ -117,7 +117,7 @@ function homeReplay(w,R){
       s.gg.textContent='';for(let i=0;i<7;i++)s.gg.append(el('span',{class:'hdd'+(i<p.g?' on':'')}))});
     const end=fi===G1.fr.length-1;msg.innerHTML='';
     if(end&&G1.win)msg.append(el('b',{text:G1.win.o<0?'REMIS':'WYGRYWA: '+G1.names[G1.win.o]}),el('small',{text:' · '+G1.win.why}));
-    else msg.append(el('small',{class:'hrt',text:'Tura '+Math.ceil(f.t/2)+' · '}),String(f.m||'').replace(/—/g,'-'));
+    else{const m=String(f.m||'').replace(/—/g,'-').replace(/^\s*-\s*|\s*-\s*$/g,'');msg.append(/^Tura\s/.test(m)?'':el('small',{class:'hrt',text:'Tura '+f.t+' · '}),m)}   // 2.89: bez podwójnego „Tura 1 · Tura 1:”
   };
   const tick=()=>{if(!w.isConnected){clearInterval(homeDemo);homeDemo=null;return}
     if(!w.offsetParent||document.hidden)return;   // 2.62: nie liczymy, gdy pokazu nie widać (inna zakładka, karta w tle)
