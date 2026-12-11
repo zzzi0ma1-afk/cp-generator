@@ -40,6 +40,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `00-core.js` | `$`, `el(tag,attrs,…dzieci)`, `clamp`, `money`, `normS`, `uid`, `stampName`, stałe kolorów i typów kart, płynne przewijanie `smoothTo(y)`/`smoothEl(el)` |
 | `05-bars.js` | pasek odtwarzania i panel „Ustawienia eksportu” (`barHTML`/`expHTML`) dla każdej sceny |
 | `10-scene-counter.js` … `14-scene-secret.js` | sceny: Licznik v1 (ukryty), Intro, Licznik v2 (`readV2`/`renderV2`, główny), Ikony (`drawIconShape`, HIT), Secret (pikselizacja) |
+| `15-secret-video.js` | zakładka Secret wideo: `SV` (stan), `svPaint` (klatka z pikselizacją), `svAt` (pozycja obszaru w czasie), `svGrab`/`svExport` (zapis MP4) |
 | `20-cards-data.js` | dane stałe: `CARDS_RAW` (153 karty), `ARTS`, `ART` (adres okładek). Długie linie — nie otwieraj w całości |
 | `21-cards-db.js` | `DB`, `buildDB()`, `bySlug`, `byNorm` |
 | `22-art.js` | okładki (`thumb`, `resolveArt`, `getPage`, okno zmiany okładki) **oraz stan danych**: `D`, `loadD`, `saveD`, `dMsg`, `parsePrice`, `cardOf`, `Wv` |
@@ -133,7 +134,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 - **Historia z serwera** (`75-history-srv.js`): `data/price-history.json` = `{d, p:{idProduktu:[[dzień od 1970, €],…]}}`, tylko zmiany ceny. `shPid(slug,zestaw,numer,cena)` zamienia wydanie na `idProduktu` przez `cmList` (zestaw przez `setId`, numer wariantu, najbliższa cena). `shSeries` przedłuża linię do daty ostatniego sprawdzenia `d`. `shHist` = lokalna sprzed serwera + serwer + lokalna nowsza. Kopia pliku w `cp_srv_hist_v1`. `shLoad()` jest wołane na końcu pliku (async; po wczytaniu odświeża The Best i listę).
 - **Wykres bilansu** (`33-chart.js`): punkty wyłącznie z `D.entries` i `pcost`; przyczyny zmian nie są wymyślane.
 - **Sceny**: `scenes.<nazwa>` ma `p` (prefiks id paska eksportu), `cv`, `W/H`, `total()`, `render(t,czysta)`, `read()`, `name()`, opcjonalnie `alpha()` i `sndAt()` (chwila, w której ma wypaść najgłośniejsze miejsce dźwięku — Licznik v2: start „Naliczania ceny”). Prefiksy: `v` Licznik v2, `c` v1, `i` intro, `k` ikony, `w` wideo z paczki.
-- **Zakładki**: `tiktok` (grupa z podmenu `v2`, `intro`, `counter`, `icons`, `secret`), `scan`, `pack`, `best`, `wiedza`, `public` (profile publiczne, `#pubroot`, `renderPublic`), `data` (w UI „Konto”: podzakładki „Dodaj karty” `#kt-add` i „Kolekcja” `#kt-col`, „Statystyki” `#kt-stat`, „Ustawienia konta” `#kt-acc` — `SETT.acc` zapisywane przyciskiem Zapisz (`36-account.js`); id `tab-data` bez zmian).
+- **Zakładki**: `tiktok` (grupa z podmenu `v2`, `intro`, `counter`, `icons`, `secret`, `secretv`), `scan`, `pack`, `best`, `wiedza`, `public` (profile publiczne, `#pubroot`, `renderPublic`), `data` (w UI „Konto”: podzakładki „Dodaj karty” `#kt-add` i „Kolekcja” `#kt-col`, „Statystyki” `#kt-stat`, „Ustawienia konta” `#kt-acc` — `SETT.acc` zapisywane przyciskiem Zapisz (`36-account.js`); id `tab-data` bez zmian).
 - **Filtr „Zestaw / box”** (The Best `BF.s`, Kolekcja `COLS.sets`): brak wpisu = domyślnie włączone tylko zestawy Retail i „nieznany” (`setOn`).
 - **Binder**: na komputerze 2 strony × 3×3, na telefonie (≤640 px) 2 strony × 2×2 (`bindHalf`, `BIND_MQ`).
 - **Pola z `id`** w formularzach są automatycznie zapamiętywane (`72-settings.js`); wyjątki w `SET_SKIP`.

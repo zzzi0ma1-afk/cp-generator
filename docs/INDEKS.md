@@ -34,6 +34,10 @@ IC:3, cv4:4, lay:5, lsn:6, K:7, ICOL:8, readIcon:9, poly:10, chamf:11, starPts:1
 _Zakładka „Secret” (pikselizacja obrazu): wczytanie zdjęcia, zaznaczanie obszarów, zapis._
 S:3, scv:4, mkc:5, secBlock:6, secPath:7, secRender:13, secDraw:34, secLoad:35, setSMsg:44, sst:46, spt:49, secClose:63, secSave:70
 
+## js/15-secret-video.js  (192 linii)
+_Zakładka „Secret wideo”: przycięcie filmu, pikselizacja obszarów (które mogą jechać za kartą) i zapis MP4; opcjonalnie fragment doklejony na początek całego filmu._
+SV:4, svv:5, svMsg:6, svFmt:7, svAt:9, svLive:13, svPath:14, svPaint:18, svDraw:28, svTl:36, svList:42, svPush:48, svKey:49, svLoad:55, svGo:77, svToggle:78, svTrim:81, svPt:92, svBox:93, svUp:110, svEd:118, svSeek:126, svGrab:128, svAudio:146, svExport:149
+
 ## js/20-cards-data.js  (6 linii)
 _DANE STAŁE: CARDS_RAW (lista 153 kart: slug, nazwa, typ, koszt), ART (adres okładek), ARTS (okładki wpisane na stałe)._
 CARDS_RAW:3, ART:4, ARTS:5
@@ -221,6 +225,8 @@ ROUTE_TAB:4, ROUTE_KT:5, routeBusy:6, routeParse:7, routeOf:15, routeSync:21
 **tab-icons:** tab-icons, stage4, cv4, bar-k, icsel, icd, iccol, iclab, icbg, exp-k
 
 **tab-secret:** tab-secret, sfile, sname, sstage, sempty, scv, sclose, sundo, sclear, sval, sstr, sinv, spng, sjpg, smsg
+
+**tab-secretv:** tab-secretv, svfile, svname, svstage, svempty, svvid, svcv, sved, svplay, svprev, svnext, svtime, svtl, svsel, svkeys, svin, svout, svhead, svsa, svsb, svlen, svfull, svundo, svregs, svtools, svfrom, svto, svall, svkdel, svdel, svstr, svq, svinv, svsnd, svjoin, svexp, svcancel, svprog, svprogi, svmsg
 
 **tab-wiedza:** tab-wiedza, kwnav, kwmain
 

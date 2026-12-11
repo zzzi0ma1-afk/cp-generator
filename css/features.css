@@ -450,3 +450,14 @@ html:not(.owner) .own-only{display:none!important}
 @keyframes chin{from{transform:translateX(40px);opacity:0}}@keyframes chin2{from{transform:translateX(-40px);opacity:0}}
 .kwfine{font-size:12.5px;opacity:.55;margin-top:-4px}
 .chpanel.stp{animation:none}
+/* 2.43: Secret wideo */
+#svstage{position:relative}#svvid{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
+#svcv{width:auto;height:auto;max-width:100%;max-height:66vh;touch-action:none;cursor:crosshair}
+.svbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}.svbar span{opacity:.75;font-size:15px;font-variant-numeric:tabular-nums}
+.svh{margin:22px 0 0}#sved .seg:empty{display:none}#sved [hidden]{display:none!important}
+#svtl{position:relative;height:44px;margin:14px 10px 4px;background:rgba(255,255,255,.07);border:1px solid rgba(252,238,10,.3);touch-action:none;cursor:pointer}
+#svsel{position:absolute;top:0;bottom:0;background:rgba(252,238,10,.2);pointer-events:none}
+#svin,#svout{position:absolute;top:-5px;bottom:-5px;width:14px;background:var(--y);cursor:ew-resize}#svin{transform:translateX(-100%)}
+#svhead{position:absolute;top:-8px;bottom:-8px;width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+#svkeys button{position:absolute;top:14px;width:14px;height:14px;margin-left:-7px;padding:0;min-height:0;background:#00f0ff;border:0;clip-path:none;transform:rotate(45deg);z-index:2}
+#svprog{display:none;height:8px;background:rgba(255,255,255,.1);margin-top:12px}#svprogi{height:100%;width:0;background:var(--y)}

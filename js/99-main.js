@@ -1,7 +1,7 @@
 /* START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli, cloudBoot(), window.__ready. Ładowany ostatni. */
 /* ======================= START ======================= */
 // 2.35: adresy zakładek w części # adresu (strona jest statyczna na GitHub Pages, więc bez osobnych plików)
-const ROUTE_TAB={home:'start',game:'afterlife',v2:'tiktok',intro:'tiktok/intro',counter:'tiktok/licznik-v1',icons:'tiktok/ikony',secret:'tiktok/secret',scan:'skaner',pack:'wideo',best:'the-best',wiedza:'wiedza',public:'publiczne',data:'konto'};
+const ROUTE_TAB={home:'start',game:'afterlife',v2:'tiktok',intro:'tiktok/intro',counter:'tiktok/licznik-v1',icons:'tiktok/ikony',secret:'tiktok/secret',secretv:'tiktok/secret-wideo',scan:'skaner',pack:'wideo',best:'the-best',wiedza:'wiedza',public:'publiczne',data:'konto'};
 const ROUTE_KT={add:'dodaj',col:'kolekcja',stat:'statystyki',acc:'profil'};
 let routeBusy=false;
 function routeParse(){
@@ -25,7 +25,7 @@ function routeSync(){
 }
 window.routeSync=routeSync;
 window.addEventListener('hashchange',()=>{if(window.__ignoreHash){window.__ignoreHash=false;return}const R=routeParse();if(!R)return;routeBusy=true;
-  try{const tb=document.querySelector('.tab[data-tab="'+R.tab+'"]');if(tb&&(!OWN_TABS.includes(R.tab)&&!['v2','intro','counter','icons','secret'].includes(R.tab)||IS_OWNER))tb.click();if(R.kt)ktShow(R.kt)}finally{routeBusy=false}});
+  try{const tb=document.querySelector('.tab[data-tab="'+R.tab+'"]');if(tb&&(!OWN_TABS.includes(R.tab)&&!TT_SUB.includes(R.tab)||IS_OWNER))tb.click();if(R.kt)ktShow(R.kt)}finally{routeBusy=false}});
 // pierwsze wczytanie i narysowanie danych (wcześniej było w 32-data-backup.js; tu mamy pewność, że wszystkie pliki są już załadowane)
 loadD();buildDB();$('dpack').value=D.lastPack||1;showPrev(null);renderD();
 (async()=>{

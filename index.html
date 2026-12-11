@@ -15,7 +15,7 @@
 <title>CP Generator - Cyberpunk TCG: kolekcja, ceny, TikTok</title>
 <script>
 /* WERSJA aplikacji - jedyne miejsce do zmiany przy wydaniu (ma wpływ na napis w rogu i na adresy plików, żeby przeglądarka pobrała świeże wersje) */
-window.APP_VER='2.42';
+window.APP_VER='2.43';
 try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('owner')}catch(e){}
 (function(){var v='?v='+APP_VER;['fonts','base','features','mobile','game'].forEach(function(n){document.write('<link rel="stylesheet" href="css/'+n+'.css'+v+'">')})})();
 </script>
@@ -42,6 +42,7 @@ try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('ow
     <button class="tab stab" data-tab="counter" type="button" style="display:none">Licznik v1</button>
     <button class="tab stab" data-tab="icons" type="button">Ikony</button>
     <button class="tab stab" data-tab="secret" type="button">Secret</button>
+    <button class="tab stab" data-tab="secretv" type="button">Secret wideo</button>
   </div>
 
   <!-- ================= LICZNIK ================= -->
@@ -214,6 +215,44 @@ try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('ow
     <div class="msg" id="smsg"></div>
   </section>
 
+  <section class="panel" id="tab-secretv">
+    <p class="sub">Wytnij fragment filmu, ukryj kartę pod pikselami i pobierz gotową zapowiedź na początek nagrania. Film nie opuszcza Twojego urządzenia.</p>
+    <div class="export" style="margin-top:0"><label class="filebtn">Wybierz film<input id="svfile" type="file" accept="video/*" hidden></label><span id="svname" style="opacity:.7"></span></div>
+    <div class="stage portrait" id="svstage" style="margin-top:12px"><div class="empty" id="svempty">Tu pojawi się film.<br>Wybierz plik albo przeciągnij go na to pole.</div><video id="svvid" playsinline preload="auto"></video><canvas id="svcv" style="display:none"></canvas></div>
+    <div id="sved" hidden>
+      <div class="svbar"><button type="button" id="svplay">▶ Odtwórz</button><button type="button" id="svprev" title="Klatka wstecz" aria-label="Klatka wstecz">‹</button><button type="button" id="svnext" title="Klatka dalej" aria-label="Klatka dalej">›</button><span id="svtime"></span></div>
+      <div id="svtl"><div id="svsel"></div><div id="svkeys"></div><div id="svin" title="Początek fragmentu"></div><div id="svout" title="Koniec fragmentu"></div><div id="svhead"></div></div>
+      <div class="svbar"><button type="button" id="svsa">⟦ Początek tutaj</button><button type="button" id="svsb">Koniec tutaj ⟧</button><span id="svlen"></span></div>
+      <h3 class="svh">Co ukryć</h3>
+      <div class="seg">
+        <button type="button" class="on" data-svm="rect">▭ Prostokąt</button>
+        <button type="button" data-svm="quad">◇ Karta pod kątem</button>
+        <button type="button" data-svm="ellipse">◯ Elipsa</button>
+        <button type="button" id="svfull">Cały kadr</button>
+        <button type="button" id="svundo">↶ Cofnij</button>
+      </div>
+      <p class="hint">Zaznacz kartę, przeciągając po filmie. Gdy karta się rusza: przewiń dalej i przesuń obszar na nią - piksele same przejadą między tymi miejscami (romby na osi czasu).</p>
+      <div class="seg" id="svregs"></div>
+      <div class="seg" id="svtools" hidden>
+        <button type="button" id="svfrom">Ukrywaj od tej chwili</button>
+        <button type="button" id="svto">Ukrywaj do tej chwili</button>
+        <button type="button" id="svall">Ukrywaj cały czas</button>
+        <button type="button" id="svkdel">Usuń punkt ruchu</button>
+        <button type="button" id="svdel">✕ Usuń obszar</button>
+      </div>
+      <div class="grid">
+        <label>Siła pikselizacji<input id="svstr" class="sl" type="range" min="1" max="100" value="35"></label>
+        <label>Jakość<select id="svq"><option value="1080">1080p</option><option value="720">720p</option><option value="2160">Jak w oryginale</option></select></label>
+        <label class="chk" style="align-self:end"><input id="svinv" type="checkbox"> Odwróć (ukryj wszystko poza zaznaczeniem)</label>
+        <label class="chk" style="align-self:end"><input id="svsnd" type="checkbox" checked> Dźwięk</label>
+        <label class="chk" style="align-self:end"><input id="svjoin" type="checkbox"> Doklej fragment na początek całego filmu</label>
+      </div>
+      <div class="export"><button class="primary" id="svexp" type="button">⬇ Pobierz MP4</button><button class="mini" id="svcancel" type="button" style="display:none">Anuluj</button></div>
+      <div id="svprog"><div id="svprogi"></div></div>
+    </div>
+    <div class="msg" id="svmsg"></div>
+  </section>
+
   <!-- ================= WIEDZA ================= -->
   <section class="panel" id="tab-wiedza">
         <div class="kw">
@@ -301,7 +340,7 @@ try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('ow
 <div class="appver" id="appver"></div>
 <script>
 /* Ładowanie skryptów po kolei (zwykłe skrypty, bez modułów - działa też po otwarciu pliku z dysku). Dodając nowy plik, dopisz go w tej liście we właściwym miejscu. */
-(function(){var v='?v='+APP_VER,F=['vendor/mp4-muxer.js','00-core.js','02-owner.js','05-bars.js','10-scene-counter.js','11-scene-intro.js','12-scene-v2.js','13-scene-icons.js','14-scene-secret.js','20-cards-data.js','21-cards-db.js','22-art.js','23-autocomplete.js','24-prices.js','25-dialogs.js','26-price-history.js','27-drag.js','28-rarity.js','29-boxes-undo.js','30-data-list.js','31-counter-generator.js','32-data-backup.js','33-chart.js','34-collection-art.js','34-collection.js','35-stats.js','36-account.js','37-mobile.js','40-scanner.js','41-scanner-video.js','50-scene-pack-video.js','51-pack-art.js','51-pack-open.js','60-export.js','70-cloud.js','71-backup-all.js','72-settings.js','73-cm-data.js','74-pricesrc.js','75-history-srv.js','76-totop.js','80-best.js','82-wiedza.js','84-home.js','85-game-core.js','86-game-cards.js','87-game-ui.js','88-game-table.js','89-game-net.js','90-game-hand.js','99-main.js'];
+(function(){var v='?v='+APP_VER,F=['vendor/mp4-muxer.js','00-core.js','02-owner.js','05-bars.js','10-scene-counter.js','11-scene-intro.js','12-scene-v2.js','13-scene-icons.js','14-scene-secret.js','15-secret-video.js','20-cards-data.js','21-cards-db.js','22-art.js','23-autocomplete.js','24-prices.js','25-dialogs.js','26-price-history.js','27-drag.js','28-rarity.js','29-boxes-undo.js','30-data-list.js','31-counter-generator.js','32-data-backup.js','33-chart.js','34-collection-art.js','34-collection.js','35-stats.js','36-account.js','37-mobile.js','40-scanner.js','41-scanner-video.js','50-scene-pack-video.js','51-pack-art.js','51-pack-open.js','60-export.js','70-cloud.js','71-backup-all.js','72-settings.js','73-cm-data.js','74-pricesrc.js','75-history-srv.js','76-totop.js','80-best.js','82-wiedza.js','84-home.js','85-game-core.js','86-game-cards.js','87-game-ui.js','88-game-table.js','89-game-net.js','90-game-hand.js','99-main.js'];
 document.write(F.map(function(f){return '<script src="js/'+f+v+'"><\/script>'}).join(''));   // jednym ciągiem: przeglądarka pobiera wszystkie pliki równolegle
 var a=document.getElementById('appver');if(a)a.textContent='v'+APP_VER;
 })();
