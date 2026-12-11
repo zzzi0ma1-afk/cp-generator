@@ -47,3 +47,7 @@ loadD();buildDB();$('dpack').value=D.lastPack||1;showPrev(null);renderD();
 {const n=document.querySelector('.fnav');if(n)[['home','Start'],['game','Afterlife'],['best','The Best'],['wiedza','Wiedza'],['public','Publiczne'],['data','Konto']].forEach(([k,x])=>n.append(el('button',{type:'button',text:x,onclick:()=>{const b=document.querySelector('.tab[data-tab="'+k+'"]');if(b)b.click();scrollTo({top:0})}})))}
 // 2.47: nagłówek (logo) zawsze prowadzi na stronę główną
 {const h=document.querySelector('.wrap>h1');if(h){const go=()=>{const b=document.querySelector('.tab[data-tab="home"]');if(b)b.click();window.scrollTo(0,0)};h.addEventListener('click',go);h.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}})}}
+// 2.80: „/” = szukaj na bieżącej zakładce (pierwsze widoczne pole wyszukiwania)
+document.addEventListener('keydown',e=>{if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||'')||(e.target&&e.target.isContentEditable))return;
+  const tab=document.querySelector('.tabpanel.on,[id^="tab-"].on')||document;const f=[...tab.querySelectorAll('input[type=text],input[type=search]')].find(i=>i.offsetParent&&/szukaj|wpisz nazw/i.test((i.placeholder||'')+' '+(i.getAttribute('aria-label')||'')));
+  if(f){e.preventDefault();f.focus();f.select&&f.select()}});

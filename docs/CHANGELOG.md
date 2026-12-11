@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **2.80** - Skrót klawiszowy „/” - kursor w polu wyszukiwania na bieżącej zakładce (Kolekcja, Talie, Rynek, Publiczne); w samym polu „/” wpisuje się normalnie.
 - **2.79** - Dane strukturalne dla wyszukiwarek (JSON-LD `WebApplication`: nazwa, opis, darmowa aplikacja) w index.html.
 - **2.78** - Publiczne: sortowanie „Najwięcej z mojej listy życzeń” - na górze osoby, które mają najwięcej kart, na które polujesz.
 - **2.77** - Publiczne: znaczek „♥ Ma N z Twojej listy życzeń” przy profilach, które mają w binderze karty z Twojej listy (nazwy w podpowiedzi). Start: kafelek „Obrazek talii i kolekcji” w „Co nowego”.
