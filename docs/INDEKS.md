@@ -114,9 +114,9 @@ ACC_DEF:4, accGet:5, accSummary:11, accOwned:17, accAv:18, accStats:19, accProg:
 _1.50: wersja na telefon - dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy._
 MOB_MQ:4, MOB_IC:5, MOB_TABS:15, MOB_TOOLS:16, mobTab:17, mobCur:18, mobSync:19, mobWishHits:32, mobSheet:33, mobBuild:34, MOB_KT:60, mobSwipe:61, mobFilt:71, mobDense:83, mobFilters:89, mobInit:93, WN_VER:109, whatsNew:117, MOB_BIP:149, mobStandalone:150, mobIOS:151, mobCanInstall:152, mobInstall:155, qxAdd:165, QX_SEL:169, qxScan:170
 
-## js/38-decks.js  (125 linii)
+## js/38-decks.js  (126 linii)
 _2.47: TALIE Z PRAWDZIWYCH KART (Konto → Talie). Talie zapisane w SETT.pdecks (idą do chmury razem z ustawieniami)._
-PD:4, pdList:5, pdSave:6, pdIsLeg:7, pdOwned:8, pdMissing:10, pdCheck:14, pdSum:20, renderDecks:21, pdEditor:43, pdImport:74, pdToGame:83, pdText:91, pdParse:93, pdPaste:103, pdB64:111, pdUnB64:112, pdLink:113, pdFromUrl:114, pdCurve:123
+PD:4, pdList:5, pdSave:6, pdIsLeg:7, pdOwned:8, pdMissing:10, pdCheck:14, pdSum:20, renderDecks:21, pdEditor:44, pdImport:75, pdToGame:84, pdText:92, pdParse:94, pdPaste:104, pdB64:112, pdUnB64:113, pdLink:114, pdFromUrl:115, pdCurve:124
 
 ## js/40-scanner.js  (119 linii)
 _SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki._
@@ -178,9 +178,9 @@ BF_KEY:2, MK:3, BF:4, mkSave:5, BEST_MAX:6, bestAll:7, bestShort:12, bestOwn:14,
 _WIEDZA: poradniki o TCG. Lewy spis jest przyklejony (sticky) i podświetla czytany poradnik._
 KW:5, KWCUR:15, kwGet:16, kwLead:17, kwShow:18, kwAll:29, renderWiedza:36
 
-## js/84-home.js  (149 linii)
+## js/84-home.js  (153 linii)
 _STRONA GŁÓWNA („Start”): hero z zachętą do konta, pokazowa partia Afterlife (animacja), funkcje strony, 3 kroki, najdroższe karty._
-goTab:2, homeDemo:3, renderHome:4, homeTop:37, homeDemoOld:44, HOME_GAMES:75, HREC:76, hRand:77, homeRecord:78, homeRecAll:94, homeDemoEl:96, homeReplay:102, gShufH:126, homeMine:128, HOME_NEWS:144, homeNews:148
+goTab:2, homeDemo:3, renderHome:4, homeTop:37, homeDemoOld:44, HOME_GAMES:75, HREC:76, hRand:77, homeRecord:78, homeRecAll:94, homeDemoEl:96, homeReplay:102, gShufH:126, homeMine:128, HOME_NEWS:144, homeNews:148, homeDeckTip:150
 
 ## js/85-game-core.js  (302 linii)
 _AFTERLIFE — silnik gry Cyberpunk TCG (zasady wg gosolo.pl/pelne-zasady). Stan gry G, akcje graczy, walka, kradzież gigów, bot._

@@ -136,7 +136,7 @@ function homeMine(){
     const tile=(v,l,cls)=>el('div',{class:'stat'},el('b',{class:cls||'',text:v}),el('span',{text:l}));
     return el('div',{class:'hmine'},el('h3',{class:'hh3',text:'Twoja kolekcja dziś'}),
       el('div',{class:'stats sttiles'},tile(money(T.now),'wartość ≈ '+(T.now*RT).toFixed(0)+' zł'),tile(T.n?sg(T.d):'bez zmian','w ostatnich 7 dniach',T.n?(T.d>=0?'pos':'neg'):''),
-        hits?el('button',{type:'button',class:'hwish',text:'♥ '+hits+' z listy życzeń w cenie docelowej',onclick:()=>goTab('data','col')}):null),
+        hits?el('button',{type:'button',class:'hwish',text:'♥ '+hits+' z listy życzeń w cenie docelowej',onclick:()=>goTab('data','col')}):null,homeDeckTip()),
       mv.length?el('div',{class:'stcard'},el('div',{class:'stct',text:'Największe zmiany cen Twoich kart - 7 dni'}),...mv.map(x=>el('button',{type:'button',class:'hmv',onclick:()=>colOpen(x.c)},thumb(x.c,{fetch:true}),el('span',{text:x.c.name}),el('span',{class:'tl',text:money(x.o)+' → '+money(x.now)}),el('b',{class:x.d>=0?'pos':'neg',text:(x.d>=0?'▲ ':'▼ ')+money(Math.abs(x.d))})))):null);
   }catch(e){console.error(e);return null}
 }
@@ -146,3 +146,7 @@ const HOME_NEWS=[['🃏','Talie z prawdziwych kart','Złóż talię z kart, któ
   ['🎴','16 koszulek w Afterlife','Nowe rewersy kart za ED - oryginalny wzór w 8 kolorach i neonowe wzory Afterlife.',()=>{goTab('game');try{GV.scr='shop';renderGame()}catch(e){}}],
   ['☁','Postępy gry na każdym urządzeniu','Poziom, ED i karty z Afterlife zapisują się na koncie - na telefonie masz to samo co na komputerze.',()=>goTab('game')]];
 function homeNews(){return el('div',{class:'hnews'},el('h3',{class:'hh3',text:'Co nowego'}),el('div',{class:'hnewsg'},...HOME_NEWS.map(([i,t,d,f])=>el('button',{type:'button',class:'hn',onclick:f},el('span',{class:'hni',text:i}),el('b',{text:t}),el('span',{text:d})))))}
+// 2.60: talia najbliższa skompletowania („Brakuje Ci 3 kart do …”)
+function homeDeckTip(){try{if(typeof pdList!=='function'||!pdList().length)return null;const o=pdOwned();let best=null;
+  pdList().forEach((d,i)=>{const S=pdSum(d,o);if(!S.m.length)return;if(!best||S.n<best.S.n)best={d,i,S}});if(!best)return null;
+  const{d,i,S}=best;return el('button',{type:'button',class:'hwish hdeck',text:S.n?'🃏 Brakuje Ci '+S.n+' kart do talii „'+d.name+'”'+(S.cost?' (ok. '+money(S.cost)+')':''):'🃏 Talia „'+d.name+'” jest kompletna!',onclick:()=>{PD.edit=i;goTab('data','deck')}})}catch(e){return null}}

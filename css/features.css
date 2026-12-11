@@ -509,3 +509,4 @@ html:not(.owner) .own-only{display:none!important}
 .cddecks{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
 .pubdkr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}.pubdkr .pdlegs .th,.pubdkr .pdempty{width:36px;height:50px}.pubdkr>div:nth-child(2){flex:1;min-width:120px}
 .kwbody a{color:var(--y);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(252,238,10,.4)}.kwbody a:hover{border-bottom-color:var(--y)}
+.pdbar{height:6px;margin:2px 0}.hdeck{border-color:#00f0ff!important;color:#00f0ff!important}

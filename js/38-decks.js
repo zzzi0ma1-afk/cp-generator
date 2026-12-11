@@ -33,6 +33,7 @@ function renderDecks(){
       el('div',{class:'pdlegs'},...[0,1,2].map(k=>{const c=bySlug[dk.legends[k]];return c?thumb(c,{fetch:true}):el('span',{class:'pdempty'})})),
       el('b',{class:'pdname',text:dk.name||'Talia'}),
       el('small',{class:'tl',text:dk.cards.length+' kart · '+dk.legends.length+'/3 Legendy'+(err.length?' · ⚠ '+err[0]:'')}),
+      (()=>{const all=S.m.reduce((s,x)=>s+x.need,0),pc=all?Math.round((all-S.n)/all*100):0,b=el('div',{class:'goxpb pdbar',title:pc+'% kart masz'}),f=el('i');f.style.width=pc+'%';b.append(f);return b})(),   // 2.60: pasek kompletności
       el('small',{class:S.n?'neg':'pos',text:S.n?'Brakuje '+S.n+' kart'+(S.cost?' - ok. '+money(S.cost)+' ≈ '+(S.cost*rate()).toFixed(0)+' zł':''):'✓ masz wszystkie karty'}),
       el('div',{class:'pdacts'},el('button',{type:'button',class:'mini',text:'Edytuj',onclick:()=>{PD.edit=i;renderDecks()}}),
         el('button',{type:'button',class:'mini',text:'▶ Do Afterlife',onclick:()=>pdToGame(dk)}),

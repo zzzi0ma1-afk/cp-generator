@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **2.60** - Start: „🃏 Brakuje Ci N kart do talii …” dla talii najbliższej skompletowania (`homeDeckTip`). Talie: pasek kompletności przy każdej talii.
 - **2.59** - Podgląd linku do strony (Open Graph: tytuł, opis, logo) - ładnie wygląda po wklejeniu na Discordzie, Messengerze i Facebooku.
 - **2.58** - Afterlife → Talie: przycisk „📦 Do talii z kart” przy każdej talii - zapisuje ją w Konto → Talie, gdzie widać braki w prawdziwej kolekcji.
 - **2.57** - Start: pokaz partii botów rusza po pierwszej nagranej partii, a kolejne liczą się w tle po jednej (`homeRecAll`) - szybsze wejście na stronę na telefonie.
