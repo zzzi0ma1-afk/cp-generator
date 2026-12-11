@@ -115,7 +115,7 @@ function homeReplay(w,R){
       s.gg.textContent='';for(let i=0;i<7;i++)s.gg.append(el('span',{class:'hdd'+(i<p.g?' on':'')}))});
     const end=fi===G1.fr.length-1;msg.innerHTML='';
     if(end&&G1.win)msg.append(el('b',{text:G1.win.o<0?'REMIS':'WYGRYWA: '+G1.names[G1.win.o]}),el('small',{text:' · '+G1.win.why}));
-    else msg.append(el('small',{class:'hrt',text:'Tura '+Math.ceil(f.t/2)+' · '}),String(f.m||'').replace(/ — /g,' - '));
+    else msg.append(el('small',{class:'hrt',text:'Tura '+Math.ceil(f.t/2)+' · '}),String(f.m||'').replace(/—/g,'-'));
   };
   const tick=()=>{if(!w.isConnected){clearInterval(homeDemo);homeDemo=null;return}
     const G1=R[gi];if(fi<G1.fr.length-1){fi++;draw()}else{if(!w._hold){w._hold=4;return}if(--w._hold>0)return;w._hold=0;gi=(gi+1)%R.length;fi=0;draw()}};

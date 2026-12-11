@@ -758,7 +758,16 @@ const SLEEVES=[{id:'red',n:'Oryginalny rewers',c:0,bg:'var(--bky) center/100% 10
   {id:'violet',n:'Netrunner Violet',c:200,a:'#b26bff',a2:'#ff4fd8',d:'#14062a'},
   {id:'chrome',n:'Chrome',c:250,a:'#d8e2ea',a2:'#7fd8ff',d:'#14181c'},
   {id:'gold',n:'Afterlife Gold',c:300,a:'#ffcf3a',a2:'#ff8a00',d:'#1a1200'},
-  {id:'glitch',n:'Glitch',c:400,a:'#ff00d4',a2:'#00f0ff',d:'#10001a',gl:1}];
+  {id:'glitch',n:'Glitch',c:400,a:'#ff00d4',a2:'#00f0ff',d:'#10001a',gl:1},
+  // 2.48: oryginalny wzór rewersu w innych kolorach
+  {id:'og-red',n:'Oryginał: czerwony',c:100,og:'#ff2a55'},
+  {id:'og-blue',n:'Oryginał: niebieski',c:100,og:'#2aa8ff'},
+  {id:'og-cyan',n:'Oryginał: turkusowy',c:100,og:'#00f0ff'},
+  {id:'og-green',n:'Oryginał: zielony',c:100,og:'#3ddc6a'},
+  {id:'og-violet',n:'Oryginał: fioletowy',c:100,og:'#b26bff'},
+  {id:'og-pink',n:'Oryginał: różowy',c:100,og:'#ff4fd8'},
+  {id:'og-orange',n:'Oryginał: pomarańczowy',c:100,og:'#ff8a00'},
+  {id:'og-white',n:'Oryginał: biały',c:100,og:'#e8eef2'}];
 function gSleeveSvg(m){
   const a=m.a,b=m.a2,d=m.d,ch='M18 4H232L246 18V332L232 346H18L4 332V18Z';
   const tr=[[ 'M30 70H70L84 84V130','M220 280H180L166 266V220','M30 300H60L74 286','M220 50H192L178 64','M40 175H72','M178 175H210']].flat();
@@ -777,7 +786,7 @@ function gSleeveSvg(m){
     '<path d="'+ch+'" fill="url(#s)"/><path d="'+ch+'" fill="none" stroke="'+a+'" stroke-width="5"/><path d="M16 12H234L238 16V334L234 338H16L12 334V16Z" fill="none" stroke="'+b+'" stroke-width="1" opacity=".6"/>'+
     '<path d="M4 60V18L18 4H60M190 4H232L246 18V60M246 290V332L232 346H190M60 346H18L4 332V290" fill="none" stroke="'+b+'" stroke-width="3"/></svg>';
 }
-SLEEVES.forEach(m=>{if(!m.a)return;try{m.bg='url('+URL.createObjectURL(new Blob([gSleeveSvg(m)],{type:'image/svg+xml'}))+') center/100% 100% no-repeat';m.b='transparent'}catch(e){m.bg=m.d;m.b=m.a}});
+SLEEVES.forEach(m=>{if(m.og){try{m.bg='url('+URL.createObjectURL(new Blob([COL_BACK_SVG.yellow.split('#FCEE0A').join(m.og)],{type:'image/svg+xml'}))+') center/100% 100% no-repeat';m.b='transparent'}catch(e){m.bg=m.og;m.b=m.og}return}if(!m.a)return;try{m.bg='url('+URL.createObjectURL(new Blob([gSleeveSvg(m)],{type:'image/svg+xml'}))+') center/100% 100% no-repeat';m.b='transparent'}catch(e){m.bg=m.d;m.b=m.a}});
 const gSlv=()=>SLEEVES.find(x=>x.id===GSV.slv)||SLEEVES[0];
 function gSleevesShop(b){b.append(el('h3',{text:'Koszulki (rewers kart)'}));const r=el('div',{class:'gpacks'});GSV.slvs=GSV.slvs||['red'];
   SLEEVES.forEach(m=>{const own=GSV.slvs.includes(m.id),on=gSlv().id===m.id;r.append(el('div',{class:'gpack gslvp'+(on?' on':'')},el('div',{class:'gslvc',style:'background:'+m.bg+';border-color:'+m.b}),el('b',{text:m.n}),own?null:(k=>k?el('small',{class:'gslvl',text:'albo za darmo na poz. '+k}):null)(Object.keys(GLVR).find(l=>GLVR[l][1]===m.id)),

@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#0a0204">
 <meta name="description" content="AfterNet.pl - Cyberpunk TCG po polsku: kolekcja kart, aktualne ceny, talie, skaner i gra Afterlife w przeglądarce.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="assets/images/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+<link rel="alternate icon" type="image/png" href="assets/images/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/images/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -15,7 +16,7 @@
 <title>AfterNet.pl - Cyberpunk TCG: kolekcja, ceny i gra Afterlife</title>
 <script>
 /* WERSJA aplikacji - jedyne miejsce do zmiany przy wydaniu (ma wpływ na napis w rogu i na adresy plików, żeby przeglądarka pobrała świeże wersje) */
-window.APP_VER='2.47';
+window.APP_VER='2.48';
 try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('owner')}catch(e){}
 (function(){var v='?v='+APP_VER;['fonts','base','features','mobile','game'].forEach(function(n){document.write('<link rel="stylesheet" href="css/'+n+'.css'+v+'">')})})();
 </script>
@@ -23,7 +24,7 @@ try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('ow
 <body>
 <div class="wrap">
   <div class="topbtns"><button type="button" id="setbtn" class="gear" title="Ustawienia" aria-label="Ustawienia">⚙</button><button type="button" id="cloudbtn" class="mini cloudtop" data-st="out">Zaloguj / Zarejestruj</button></div>
-  <h1 title="Strona główna" role="link" tabindex="0">AfterNet.pl // Cyberpunk TCG</h1>
+  <h1 title="Strona główna" role="link" tabindex="0"><img class="hlogo" src="assets/images/logo.svg" alt="" width="34" height="34">AfterNet.pl // Cyberpunk TCG</h1>
   <div class="tabs">
     <button class="tab" data-tab="home" type="button">Start</button>
     <button class="tab tgame" data-tab="game" type="button">Afterlife</button>
