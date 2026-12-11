@@ -28,7 +28,7 @@ Do zrobienia (kolejność wg wpływu):
 - [x] Długie przytrzymanie / prawy klik = podgląd karty (telefon).
 - [x] XP i poziom gracza na ekranie końca (pasek postępu), odznaki za serie.
 - [x] Muzyka tła (cicha, wyłączana) — może później.
-- [ ] Gigi jako trójwymiarowe kości, rozbłysk przy max wartości.
+- [ ] Gigi jako trójwymiarowe kości (rozbłysk przy max wartości - zrobiony w 2.95).
 - [x] Menu jak ekran startowy gry (hero, kafelki talii z Legendami, duży GRAJ).
 - [x] Wersja na telefon (kompaktowy nagłówek, Legendy/Eddies w kolumnie).
 - [x] Naprawione: w czasie początku tury dało się zagrywać karty (blokada G.busy w gLoop).

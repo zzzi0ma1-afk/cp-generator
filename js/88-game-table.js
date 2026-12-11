@@ -258,7 +258,7 @@ async function gRollAnim(o,s,v){
   if(G.fast)return;
   const d=el('div',{class:'groll'+((o!==GME)?' op':'')},el('div',{class:'grd gd'+s},el('b',{text:'?'}),el('small',{text:'d'+s})),el('span',{text:G.p[o].name+' rzuca d'+s}));document.body.append(d);
   gSnd('roll');const b=d.querySelector('b');for(let i=0;i<12;i++){b.textContent=1+Math.floor(Math.random()*s);await gSleep(55+i*8)}
-  b.textContent=v;d.classList.add('done');if(v===s)d.classList.add('max');else if(v===1)d.classList.add('min');await gSleep(750);d.classList.add('out');setTimeout(()=>d.remove(),300);
+  b.textContent=v;d.classList.add('done');if(v===s){d.classList.add('max');d.prepend(el('i',{class:'grring'}));d.lastChild.textContent='MAX! '+G.p[o].name+' wyrzuca '+v+' na d'+s;gSnd('pick')}else if(v===1)d.classList.add('min');await gSleep(750);d.classList.add('out');setTimeout(()=>d.remove(),300);
 }
 async function gFightAnim(a,b,pa,pb){
   if(G.fast)return;const res=pa>pb?0:pb>pa?1:2;if(res<2)gBotSay((res===0?a:b).o!==GME?'kill':'lost');setTimeout(()=>gShake(Math.abs(pa-pb)>=4?2:1),450);
