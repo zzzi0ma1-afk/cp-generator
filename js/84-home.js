@@ -90,7 +90,9 @@ async function homeRecord(spec){
     snap();return{names:[nm(A),nm(B)],fr,win:g.win};
   }finally{window.setTimeout=ost;Math.random=orr;G=G0;GME=M0}
 }
-function homeRecAll(){if(!HREC_P)HREC_P=(async()=>{await gLoad();await gLoadPL();for(const s of HOME_GAMES){try{const r=await homeRecord(s);if(r&&r.win&&r.fr.length>8)HREC.push(r)}catch(e){console.warn('demo',e)}}return HREC})();return HREC_P}
+// 2.57: pokaz rusza po pierwszej partii, kolejne liczą się w tle (po jednej, żeby nie przycinać strony na telefonie)
+function homeRecAll(){if(!HREC_P)HREC_P=(async()=>{await gLoad();await gLoadPL();const one=async s=>{try{const r=await homeRecord(s);if(r&&r.win&&r.fr.length>8)HREC.push(r)}catch(e){console.warn('demo',e)}};
+  let i=0;while(i<HOME_GAMES.length&&!HREC.length)await one(HOME_GAMES[i++]);(async()=>{while(i<HOME_GAMES.length){await new Promise(r=>setTimeout(r,250));await one(HOME_GAMES[i++])}})();return HREC})();return HREC_P}
 function homeDemoEl(){
   const w=el('div',{class:'hdemo hrec'},el('div',{class:'hdlab',text:'AFTERLIFE · partie botów (poziom 3, talie turniejowe)'}));
   const msg=el('div',{class:'hdmsg',text:'Wczytuję nagrane partie…'});w.append(msg);
