@@ -102,6 +102,8 @@ function stBadgeData(){
     ['📦','Pierwszy box','Dodaj pierwszy box z paczkami',boxN,1],
     ['📝','Lista życzeń','Dodaj 10 kart do listy życzeń',wish.length,10],
     ['🌐','Profil publiczny','Włącz profil publiczny',(SETT.acc&&SETT.acc.pub)?1:0,1],
+    ['🃏','Pierwsza talia','Złóż talię w Konto → Talie',(Array.isArray(SETT.pdecks)&&SETT.pdecks.length)?1:0,1],   // 2.56
+    ['🏁','Kompletna talia','Miej wszystkie karty do talii zgodnej z zasadami',(()=>{try{const o=pdOwned();return pdList().some(d=>!pdCheck(d).length&&!pdSum(d,o).n)?1:0}catch(e){return 0}})(),1],
     ['🎲','Pierwsza wygrana','Wygraj partię w Afterlife',gw,1],
     ['⚔','10 wygranych','Wygraj 10 partii w Afterlife',gw,10]];
   return B;
