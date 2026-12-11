@@ -153,8 +153,10 @@ async function cardsImage(o,btn){
       if(cap){x.fillStyle='rgba(10,2,4,.85)';x.fillRect(cx,cy,CW,30);x.fillStyle='#FCEE0A';x.font='700 20px Rajdhani';x.fillText(cap,cx+8,cy+5)}});
     x.fillStyle='#777';x.font='500 15px Rajdhani';x.fillText(o.foot||'afternet.pl - kolekcja, ceny i gra Afterlife',P,H-P-12);
     const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
-    download(blob,(o.file||'afternet')+'.png');
+    const name=(o.file||'afternet')+'.png';   // 2.76: na telefonie od razu „Udostępnij” (Discord, Messenger…), inaczej pobranie
+    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&typeof File==='function'){try{const f=new File([blob],name,{type:'image/png'});if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:o.title})}catch(e2){if(e2&&e2.name!=='AbortError')download(blob,name)}if(btn)btn.textContent='✓ Gotowe';return}}catch(e3){}}
+    download(blob,name);
     if(btn)btn.textContent='✓ Pobrano';
   }catch(e){console.error(e);gToast('Nie udało się narysować obrazka.');if(btn)btn.textContent=t0}
-  finally{if(btn){btn.disabled=false;setTimeout(()=>{if(btn.textContent==='✓ Pobrano')btn.textContent=t0},2500)}}
+  finally{if(btn){btn.disabled=false;setTimeout(()=>{if(btn.textContent.startsWith('✓'))btn.textContent=t0},2500)}}
 }

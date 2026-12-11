@@ -114,7 +114,7 @@ function bestRarity(all){
   const g={};all.forEach(x=>{(g[x.rk]=g[x.rk]||[]).push(x)});const keys=RARS.map(r=>r[0]).filter(k=>g[k]&&g[k].length);if(!keys.length)return null;
   const med=a=>{const s=a.map(x=>x.eur).sort((p,q)=>p-q),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
   const rows=keys.map(k=>{const a=g[k],top=a.reduce((m,x)=>x.eur>m.eur?x:m,a[0]);return{k,n:a.length,md:med(a),top}}),mx=Math.max(...rows.map(r=>r.md))||1;
-  return el('div',{class:'stcard bsrar'},el('div',{class:'stct',text:'Ceny wg rzadkości'}),el('div',{class:'tl',text:'Mediana ceny wszystkich wydań w danej rzadkości (Cardmarket) i najdroższa karta. Kliknij, by zobaczyć kartę.'}),
+  return el('div',{class:'stcard bsrar'},el('div',{class:'stct',text:'Ceny wg rzadkości'}),el('div',{class:'tl'},'Mediana ceny wszystkich wydań w danej rzadkości (Cardmarket) i najdroższa karta. Kliknij, by zobaczyć kartę. ',el('a',{href:'#/wiedza/rzadkosci',text:'Więcej o rzadkościach →'})),   // 2.76
     ...rows.map(r=>{const b=el('i');b.style.width=Math.max(3,r.md/mx*100)+'%';const row=el('div',{class:'strow bsrrow',role:'button',tabindex:'0'},
       el('span',{class:'bsrk'},rarEl({rar:r.k})||'',' '+((RARS.find(x=>x[0]===r.k)||[,r.k])[1])),el('span',{class:'bsrbar'},b),el('b',{text:money(r.md)}),el('span',{class:'tl',text:r.n+' wyd. · max '+money(r.top.eur)+' ('+r.top.c.name.split(' - ')[0]+')'}));
       row.onclick=()=>{try{colOpen(r.top.c)}catch(e){}};row.onkeydown=e=>{if(e.key==='Enter')row.onclick()};return row}))}

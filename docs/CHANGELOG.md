@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **2.76** - Obrazki talii i kolekcji: na telefonie od razu okno „Udostępnij” (Discord, Messenger…), na komputerze pobranie. The Best: link „Więcej o rzadkościach →” do poradnika.
 - **2.75** - Statystyki: „🖼 Obrazek kolekcji” - PNG z 12 najcenniejszymi kartami (z cenami), nickiem i wartością kolekcji. Rysowanie obrazków wspólne dla talii i kolekcji (`cardsImage` w 38-decks.js).
 - **2.74** - Wiedza: nowy poradnik „Rzadkości i wartość kart” (`#/wiedza/rzadkosci`) - rzadkości od Common do Iconic Rare, co wpływa na cenę i jak to sprawdzić na stronie.
 - **2.73** - Talie: „🖼 Obrazek talii” (`pdImage`) - PNG z kartami talii (legendy w żółtych ramkach, liczba kopii), nazwą i wartością - do wrzucenia na Discord albo Instagram.
