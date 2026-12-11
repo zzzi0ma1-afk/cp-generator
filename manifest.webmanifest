@@ -1,7 +1,7 @@
 {
   "name": "AfterNet.pl - Cyberpunk TCG",
   "short_name": "AfterNet",
-  "description": "Kolekcja, ceny i statystyki kart Cyberpunk TCG oraz generator filmów na TikToka.",
+  "description": "Kolekcja kart Cyberpunk TCG, ceny z Cardmarketu, talie, skaner paczek i gra Afterlife w przeglądarce.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,7 +9,68 @@
   "theme_color": "#0a0204",
   "lang": "pl",
   "icons": [
-    {"src": "assets/images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "assets/images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "assets/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Kolekcja",
+      "short_name": "Kolekcja",
+      "url": "./#/konto/kolekcja",
+      "icons": [
+        {
+          "src": "assets/images/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Skaner kart",
+      "short_name": "Skaner",
+      "url": "./#/skaner",
+      "icons": [
+        {
+          "src": "assets/images/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Zagraj w Afterlife",
+      "short_name": "Afterlife",
+      "url": "./#/afterlife",
+      "icons": [
+        {
+          "src": "assets/images/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Moje talie",
+      "short_name": "Talie",
+      "url": "./#/konto/talie",
+      "icons": [
+        {
+          "src": "assets/images/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "categories": [
+    "games",
+    "entertainment",
+    "utilities"
   ]
 }
