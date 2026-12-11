@@ -70,6 +70,10 @@ function stBadgeData(){
   const pb=packs.map(p=>E.filter(e=>e.pack===p).reduce((s,e)=>s+e.price,0)*RT-pcost(p));
   const types=new Set(E.map(e=>{const c=e.slug&&bySlug[e.slug];return c&&c.type}).filter(Boolean));
   const wish=(typeof colWish==='function')?Object.keys(colWish()):[],wishGot=wish.filter(k=>M.own[k]).length;
+  const val=E.reduce((s,e)=>s+(+e.price||0),0),cpy={};E.forEach(e=>{if(e.slug)cpy[e.slug]=(cpy[e.slug]||0)+1});const maxCopies=Math.max(0,...Object.values(cpy));
+  const colorsN=new Set(E.map(e=>{const c=e.slug&&bySlug[e.slug],i=c?colCI(c):null;return i}).filter(i=>i!=null)).size;
+  let boxN=0;try{boxN=new Set(packs.map(p=>boxOf(p)).filter(Boolean)).size}catch(e){}
+  const gw=(typeof GSV!=='undefined'&&GSV.stats&&GSV.stats.w)||0;
   const B=[
     ['🃏','Pierwsza karta','Dodaj pierwszą kartę',E.length,1],
     ['📦','10 paczek','Otwórz 10 paczek',packs.length,10],
@@ -83,15 +87,34 @@ function stBadgeData(){
     ['🧩','Wszystkie typy','Legenda, Jednostka, Sprzęt i Program',types.size,4],
     ['📈','25% kompletu','Zbierz 25% unikalnych kart',ownU,Math.ceil(tot*.25)],
     ['🏆','Połowa kolekcji','Zbierz 50% unikalnych kart',ownU,Math.ceil(tot*.5)],
-    ['♥','Spełnione życzenie','Zdobądź kartę z listy życzeń',wishGot,1]];
+    ['♥','Spełnione życzenie','Zdobądź kartę z listy życzeń',wishGot,1],
+    // 2.47: kolejne odznaki
+    ['🗃','50 paczek','Otwórz 50 paczek',packs.length,50],
+    ['📚','250 kart','Zbierz 250 kart',E.length,250],
+    ['🏛','500 kart','Zbierz 500 kart',E.length,500],
+    ['🎖','5 Legend','Zdobądź 5 różnych Legend',new Set(E.filter(e=>{const c=e.slug&&bySlug[e.slug];return c&&c.type==='legends'}).map(e=>e.slug)).size,5],
+    ['🌈','Wszystkie kolory','Karty w każdym z kolorów',colorsN,COLORS.length],
+    ['🔥','75% kompletu','Zbierz 75% unikalnych kart',ownU,Math.ceil(tot*.75)],
+    ['💠','Komplet','Zbierz wszystkie unikalne karty',ownU,tot],
+    ['💶','Kolekcja za €100','Wartość kolekcji €100',Math.floor(val),100],
+    ['💸','Kolekcja za €500','Wartość kolekcji €500',Math.floor(val),500],
+    ['🃁','Trzy jednakowe','Zbierz 3 kopie tej samej karty',maxCopies,3],
+    ['📦','Pierwszy box','Dodaj pierwszy box z paczkami',boxN,1],
+    ['📝','Lista życzeń','Dodaj 10 kart do listy życzeń',wish.length,10],
+    ['🌐','Profil publiczny','Włącz profil publiczny',(SETT.acc&&SETT.acc.pub)?1:0,1],
+    ['🎲','Pierwsza wygrana','Wygraj partię w Afterlife',gw,1],
+    ['⚔','10 wygranych','Wygraj 10 partii w Afterlife',gw,10]];
   return B;
 }
+let stBdgAll=false;
 function stBadges(){
   const B=stBadgeData(),done=B.filter(b=>b[3]>=b[4]).length;
-  const g=el('div',{class:'stbadges'},...B.map(([i,t,d,v,n])=>{const ok=v>=n,p=Math.min(100,v/n*100);
-    const pin=bdgPins().includes(i),x=el('div',{class:'stbg'+(ok?' ok':'')+(pin?' pin':''),role:'button',tabindex:'0',title:d+(ok?' - zdobyte':' - '+Math.min(v,n)+' / '+n)},el('span',{class:'stbi',text:i}),el('b',{text:t}),el('small',{text:ok?(pin?'📌 przypięta':'zdobyte'):Math.min(v,n)+' / '+n}),ok?'':el('span',{class:'stbp'},el('i',{style:'width:'+p.toFixed(0)+'%'})));
+  const g=el('div',{class:'stbadges'+(stBdgAll?' all':'')},...B.map(([i,t,d,v,n],ix)=>{const ok=v>=n,p=Math.min(100,v/n*100);
+    const pin=bdgPins().includes(i),x=el('div',{class:'stbg'+(ok?' ok':'')+(pin?' pin':'')+(ix>=12?' more':''),role:'button',tabindex:'0',title:d+(ok?' - zdobyte':' - '+Math.min(v,n)+' / '+n)},el('span',{class:'stbi',text:i}),el('b',{text:t}),el('small',{text:ok?(pin?'📌 przypięta':'zdobyte'):Math.min(v,n)+' / '+n}),ok?'':el('span',{class:'stbp'},el('i',{style:'width:'+p.toFixed(0)+'%'})));
     x.onclick=ev=>{ev.stopPropagation();bdgPop(x,{i,t,d,v,n,ok},true)};x.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();x.click()}};return x}));
-  return el('div',{class:'stbw'},el('h3',{class:'sth',text:'Odznaki · '+done+' / '+B.length}),g);
+  // 2.47: widać pierwsze 12, reszta pod „Pokaż więcej”
+  const more=B.length>12?el('button',{type:'button',class:'mini stbmore',text:stBdgAll?'▲ Zwiń':'▼ Pokaż więcej odznak ('+(B.length-12)+')','aria-expanded':String(stBdgAll),onclick:()=>{stBdgAll=!stBdgAll;g.classList.toggle('all',stBdgAll);more.textContent=stBdgAll?'▲ Zwiń':'▼ Pokaż więcej odznak ('+(B.length-12)+')';more.setAttribute('aria-expanded',String(stBdgAll))}}):null;
+  return el('div',{class:'stbw'},el('h3',{class:'sth',text:'Odznaki · '+done+' / '+B.length}),g,more);
 }
 
 // 1.80: „Do kompletu” - ile kart brakuje, ile kosztują razem (najtańsza oferta z rynku), najtańsze i najdroższe brakujące; klik = szczegóły karty
@@ -147,6 +170,7 @@ function bdgSetPin(i,on){const a=SETT.acc=Object.assign({},SETT.acc||{});let p=b
   try{if(a.pub)accPublish()}catch(e){}return true}
 // b = {i,t,d, v,n,ok}; mine = mój profil (pokazuje postęp i przypinanie)
 function bdgPop(anchor,b,mine){
+  if(rtTip&&rtTip._from===anchor){rarHide();return}   // 2.47: drugie kliknięcie w tę samą odznakę zamyka opis
   rarHide();
   const tip=el('div',{class:'rartip bdgtip',role:'dialog','aria-label':'Odznaka '+b.t}),ln=(...k)=>el('div',{class:'ln show'},...k);
   tip.append(ln(el('span',{text:'odznaka/'})),ln(el('span',{text:'├──'}),el('span',{class:'bdgi',text:b.i}),el('b',{class:'bdgt',text:b.t})),
@@ -160,7 +184,7 @@ function bdgPop(anchor,b,mine){
       if(full)tip.append(el('div',{class:'bdgnote',text:'Masz już 3 przypięte odznaki - odepnij jedną, żeby przypiąć tę.'}))}
   }
   tip.onclick=ev=>ev.stopPropagation();
-  document.body.append(tip);rtTip=tip;
+  document.body.append(tip);rtTip=tip;tip._from=anchor;
   const r=anchor.getBoundingClientRect(),w=Math.min(tip.offsetWidth,innerWidth-16),h=tip.offsetHeight;tip.style.maxWidth=(innerWidth-16)+'px';
   tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';tip.style.top=(r.bottom+8+h>innerHeight?Math.max(8,r.top-h-8):r.bottom+8)+'px';
 }

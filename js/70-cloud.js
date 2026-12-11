@@ -40,7 +40,12 @@ function cloudApply(){
     const newE=cloud.map(({o,...r})=>r).concat(loc);if(loc.length)needPush=true;
     if(newE.length!==D.entries.length||newE.some((e,i)=>ser(e,i)!==ser(D.entries[i],i))){D.entries=newE;changed=true}
     CL.last.e={};cloud.forEach(x=>{CL.last.e[String(x.id)]=ser(x,x.o)});
-    let mp=null,ms=null;S.m.forEach(d=>{if(d.id==='packs')mp=d.data().json;if(d.id==='settings')ms=d.data().json});
+    let mp=null,ms=null,mg=null;S.m.forEach(d=>{if(d.id==='packs')mp=d.data().json;if(d.id==='settings')ms=d.data().json;if(d.id==='game')mg=d.data().json});
+    // 2.47: postęp Afterlife. Pierwsze połączenie: zostaje zapis z większym postępem. Potem: zmiana z innego urządzenia, ale nie w trakcie partii.
+    if(typeof GSV!=='undefined'){const lj=JSON.stringify(GSV);
+      if(mg==null)needPush=true;
+      else if(!CL.synced){if(gsScore(JSON.parse(mg))>=gsScore(GSV)){if(mg!==lj)gsAdopt(JSON.parse(mg))}else needPush=true;CL.last.g=mg}
+      else if(mg!==CL.last.g){CL.last.g=mg;if(mg!==lj&&!(typeof G!=='undefined'&&G&&!G.over))gsAdopt(JSON.parse(mg))}}
     if(mp!=null){if(mp!==JSON.stringify(D.meta||{})){D.meta=JSON.parse(mp||'{}');changed=true}CL.last.m=mp}else if(Object.keys(D.meta||{}).length)needPush=true;
     const art={};S.a.forEach(d=>{art[d.id]=d.data().u});
     if(Object.keys(art).length||CL.synced){if(JSON.stringify(art)!==JSON.stringify(artCustom)){artCustom=art;try{localStorage.setItem(ACUS_KEY,JSON.stringify(artCustom))}catch(e){}changed=true}}
@@ -62,11 +67,12 @@ async function cloudPush(){
     D.entries.forEach((e,i)=>{const k=String(e.id);if(CL.last.e[k]!==cur[k])ops.push(b=>b.set(root.collection('e').doc(k),eDoc(e,i)))});
     for(const k in CL.last.e)if(!(k in cur))ops.push(b=>b.delete(root.collection('e').doc(k)));
     const pj=JSON.stringify(D.meta||{});if(CL.last.m!==pj)ops.push(b=>b.set(root.collection('m').doc('packs'),{json:pj}));
+    const gj=typeof GSV!=='undefined'?JSON.stringify(GSV):null;if(gj&&CL.last.g!==gj)ops.push(b=>b.set(root.collection('m').doc('game'),{json:gj}));
     const sj=JSON.stringify(SETT||{});if(CL.last.s!==sj)ops.push(b=>b.set(root.collection('m').doc('settings'),{json:sj}));
     for(const k in artCustom)if(CL.last.a[k]!==artCustom[k])ops.push(b=>b.set(root.collection('a').doc(k),{u:artCustom[k]}));
     for(const k in CL.last.a)if(!(k in artCustom))ops.push(b=>b.delete(root.collection('a').doc(k)));
     for(let i=0;i<ops.length;i+=400){const b=CL.db.batch();ops.slice(i,i+400).forEach(f=>f(b));await b.commit()}
-    CL.last={e:cur,a:Object.assign({},artCustom),m:pj,s:sj};
+    CL.last={e:cur,a:Object.assign({},artCustom),m:pj,s:sj,g:gj||CL.last.g};
     cmsg('Zsynchronizowano ✓ '+new Date().toLocaleTimeString('pl-PL'));
   }catch(e){cmsg('Nie udało się wysłać do chmury: '+(e.message||e),true);CL.dirty=true}
   CL.pushing=false;if(CL.dirty){clearTimeout(CL.t);CL.t=setTimeout(cloudPush,5000)}else cloudApply();

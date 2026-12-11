@@ -820,3 +820,14 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 /* 2.42: przewidywany wynik walki na celu ataku */
 .gfore{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);z-index:6;white-space:nowrap;padding:2px 7px;font:700 12px/1.3 var(--fd,inherit);color:#000;background:#fcee0a;pointer-events:none;box-shadow:0 0 10px rgba(0,0,0,.8)}
 .gfore.w{background:#39e07a}.gfore.l{background:#ff3b5c;color:#fff}
+
+/* 2.47: Start - odtwarzane partie botów */
+.hrec{padding-bottom:12px;min-height:0}.hrec .hdc{width:58px}.hrec .hdrow{flex-wrap:wrap;min-height:84px}
+.hrhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hrhead .hdname{margin:0}.hdname.act{color:var(--y)}
+.hrleg{display:flex;gap:4px}.hrec .hrl{width:30px;border-color:rgba(252,238,10,.5)}.hrl.sp{opacity:.5}.hrback{background:repeating-linear-gradient(45deg,#2a0a12 0 4px,#14060a 4px 8px)}
+.hrinf{margin-left:auto;font-size:13px;opacity:.75}.hdc.sp{transform:rotate(8deg);opacity:.7}.hdc.gear{box-shadow:0 0 0 2px #00f0ff}
+.hrnm{display:flex;align-items:center;justify-content:center;height:100%;font-size:9px;text-align:center;padding:2px;background:#14060a}
+.hrec .hdmsg{min-height:40px;font-size:14px;line-height:1.3;padding:0 6px}.hrec .hdmsg small{opacity:.7}.hrt{color:var(--y);opacity:1!important}
+.hrbar{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:6px}.hrec .hdplay{position:static;transform:none}
+/* 2.47: nowe koszulki - rysunek ma własną ramę */
+#tab-game.gslvx .gmat.me .gk.back.by{border:0}.gslvc{border-radius:3px}

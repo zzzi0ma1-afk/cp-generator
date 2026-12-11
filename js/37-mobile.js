@@ -7,10 +7,13 @@ const MOB_IC={
   best:'<svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg>',
   pub:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.4 3-5 6-5s5.4 1.6 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14c2.6 0 4.4 1.4 5 4"/></svg>',
   wiedza:'<svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>',
+  game:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="2"/><path d="M8 10v5M5.5 12.5h5"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/></svg>',
+  plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
   more:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>'
 };
-const MOB_TABS=[['data','Kolekcja','col'],['best','Rynek','best'],['public','Publiczne','pub'],['wiedza','Wiedza','wiedza']];
-const MOB_TOOLS=new Set(['tiktok','scan','pack']);
+// 2.47: Kolekcja, Rynek, wystający + (Skaner) na środku, Afterlife, Więcej; Publiczne i Wiedza w „Więcej”
+const MOB_TABS=[['data','Kolekcja','col'],['best','Rynek','best'],['scan','Skaner','plus'],['game','Afterlife','game']];
+const MOB_TOOLS=new Set(['tiktok','pack','home','public','wiedza']);
 function mobTab(k){const b=document.querySelector('.tab[data-tab="'+k+'"]');if(b)b.click();window.scrollTo(0,0)}
 function mobCur(){const b=document.querySelector('.tabs>.tab.on');return b?b.dataset.tab:''}
 function mobSync(){
@@ -31,15 +34,14 @@ function mobSheet(on){document.body.classList.toggle('msopen',on)}
 function mobBuild(){
   if(document.querySelector('.mnav'))return;
   const nav=el('nav',{class:'mnav','aria-label':'Menu'});
-  for(const [k,t,i] of MOB_TABS){const b=el('button',{type:'button'});b.dataset.m=k;b.innerHTML='<span class="mic">'+MOB_IC[i]+'</span><span>'+t+'</span>';b.onclick=()=>{mobSheet(false);mobTab(k)};nav.append(b)}
+  for(const [k,t,i] of MOB_TABS){const b=el('button',{type:'button',class:k==='scan'?'mplus':''});b.dataset.m=k;b.innerHTML='<span class="mic">'+MOB_IC[i]+'</span><span>'+t+'</span>';b.onclick=()=>{mobSheet(false);mobTab(k)};nav.append(b)}
   const mb=el('button',{type:'button'});mb.dataset.m='more';mb.innerHTML='<span class="mic">'+MOB_IC.more+'</span><span>Więcej</span>';mb.setAttribute('aria-haspopup','dialog');mb.onclick=()=>mobSheet(!document.body.classList.contains('msopen'));nav.append(mb);
   const sh=el('div',{class:'msheet',role:'dialog','aria-label':'Więcej'}),shade=el('div',{class:'mshade'});shade.onclick=()=>mobSheet(false);
   const it=(ic,t,fn,m)=>{const b=el('button',{type:'button'});if(m)b.dataset.m=m;b.innerHTML='<span class="mi">'+ic+'</span><span>'+t+'</span>';b.onclick=()=>{mobSheet(false);fn()};return b};
-  const g0=el('div',{class:'mgrid'});g0.append(it('🏠','Strona główna',()=>mobTab('home'),'home'),it('🎲','Afterlife - gra',()=>mobTab('game'),'game'));
+  const g0=el('div',{class:'mgrid'});g0.append(it('🏠','Strona główna',()=>mobTab('home'),'home'),it('👥','Publiczne',()=>mobTab('public'),'public'),it('📖','Wiedza',()=>mobTab('wiedza'),'wiedza'));
   const g1=el('div',{class:'mgrid'});g1.append(
     (()=>{const b=it('🎬','Licznik TikTok',()=>mobTab('tiktok'),'tiktok');b.classList.add('own-only');return b})(),
-    it('📦','Wideo z paczki',()=>mobTab('pack'),'pack'),
-    it('📷','Skaner kart',()=>mobTab('scan'),'scan'));
+    it('📦','Wideo z paczki',()=>mobTab('pack'),'pack'));
   const g2=el('div',{class:'mgrid'});g2.append(
     it('⚙','Ustawienia',()=>$('setbtn').click()),
     it('☁','Konto i chmura',()=>$('cloudbtn').click()),
@@ -55,7 +57,7 @@ function mobBuild(){
   mobSync();
 }
 // przesunięcie palcem w lewo/prawo w Koncie przełącza podzakładki (Dodaj ↔ Kolekcja ↔ Statystyki ↔ Profil)
-const MOB_KT=['add','col','stat','acc'];
+const MOB_KT=['add','col','deck','stat','acc'];
 function mobSwipe(){
   const host=$('tab-data');if(!host)return;let sx=0,sy=0,st=0,ok=false;
   host.addEventListener('touchstart',e=>{const t=e.touches[0];ok=e.touches.length===1&&!e.target.closest('input,textarea,select,canvas,.bsheet,.bpg,.chartbox,.aclist,.subtabs,.ktseg,[draggable],.dh');sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
@@ -154,7 +156,7 @@ function mobInstall(){
   if(MOB_BIP){const p=MOB_BIP;MOB_BIP=null;p.prompt();(p.userChoice||Promise.resolve()).then(()=>{if(MOB_IB)MOB_IB.hidden=!mobCanInstall()});return}
   const ov=el('div',{class:'artov'}),box=el('div',{class:'artbox wnbox',tabindex:'-1',role:'dialog','aria-label':'Zainstaluj'});const close=()=>ov.remove();ov.onmousedown=e=>{if(e.target===ov)close()};
   box.append(el('h3',{text:'Dodaj do ekranu początkowego'}),el('div',{class:'wnl'},
-    ...[['1','Stuknij ikonę „Udostępnij” (kwadrat ze strzałką) na pasku Safari.'],['2','Przewiń i wybierz „Do ekranu początkowego”.'],['3','Stuknij „Dodaj” - CP Generator otworzy się jak aplikacja, na pełnym ekranie.']]
+    ...[['1','Stuknij ikonę „Udostępnij” (kwadrat ze strzałką) na pasku Safari.'],['2','Przewiń i wybierz „Do ekranu początkowego”.'],['3','Stuknij „Dodaj” - AfterNet.pl otworzy się jak aplikacja, na pełnym ekranie.']]
       .map(([i,t])=>el('div',{class:'wni'},el('span',{class:'wnic',text:i}),el('div',{},el('p',{text:t}))))),
     el('button',{type:'button',class:'primary',text:'OK',onclick:close}));
   ov.append(box);document.body.append(ov);box.focus();

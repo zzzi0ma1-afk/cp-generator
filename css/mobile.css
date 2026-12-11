@@ -7,7 +7,7 @@
   .wrap{padding:0 10px 24px;position:relative}
   /* nagłówek: jedna niska linia, przycisk chmury tylko z ikoną */
   .wrap>h1{font-size:15px;letter-spacing:.06em;margin:0 -10px 10px;padding:14px 100px 12px 12px;background:linear-gradient(180deg,#14060a,rgba(10,2,4,0));border-bottom:1px solid rgba(252,238,10,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .wrap>h1{font-size:0!important}.wrap>h1::before{content:'CYBERPUNK TCG';font-size:17px;letter-spacing:.08em}.wrap>h1::after{content:' // ' attr(data-t);font-size:12px;letter-spacing:.06em;color:#9d946f;text-transform:lowercase}
+  .wrap>h1{font-size:0!important}.wrap>h1::before{content:'AFTERNET.PL';font-size:17px;letter-spacing:.08em}.wrap>h1::after{content:' // ' attr(data-t);font-size:12px;letter-spacing:.06em;color:#9d946f;text-transform:lowercase}
   .stat{padding:7px 10px!important;min-width:0!important}.stat b{font-size:21px!important}.stat span{font-size:11.5px!important;letter-spacing:.04em!important}
   .topbtns{position:absolute!important;top:6px;right:8px;margin:0!important;gap:6px;z-index:31}
   .topbtns .gear,.topbtns .cloudtop{min-height:36px;height:36px;width:40px;padding:0;font-size:17px;display:flex;align-items:center;justify-content:center}
@@ -217,3 +217,13 @@
 @media(max-width:640px){body .ph2>select{font-size:16px}}
 @media(max-width:640px){.panel .bar>#wplay{min-height:44px;font-size:15px}}
 @media(max-width:640px){.strow.stmrow{min-height:36px;align-items:center}.accfold{min-width:36px;min-height:36px}}
+/* 2.47: środkowy przycisk + (Skaner) wystający nad pasek, jak w TikToku */
+@media(max-width:640px){
+  .mnav{overflow:visible}
+  .mnav button.mplus{justify-content:flex-end;padding-bottom:7px}
+  .mnav button.mplus .mic{position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:54px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--y);color:#0a0204;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);box-shadow:0 0 16px rgba(252,238,10,.45)}
+  .mnav button.mplus .mic::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#00f0ff 0 5px,transparent 5px calc(100% - 5px),#ff3c5a calc(100% - 5px));opacity:.85;z-index:-1}
+  .mnav button.mplus svg{width:28px;height:28px;stroke-width:3}
+  .mnav button.mplus.on::before{display:none}.mnav button.mplus.on{color:var(--y)}
+  .mnav button.mplus:active .mic{transform:translateX(-50%) scale(.94)}
+}

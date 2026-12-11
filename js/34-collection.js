@@ -478,15 +478,15 @@ function colRefresh(){if(colVisible())renderCol();else if(COLS.kt==='stat'&&$('t
 
 // --- podzakładki „Dodaj karty” / „Kolekcja”
 function ktShow(k){
-  COLS.kt=['col','stat','acc'].includes(k)?k:'add';colSave();
+  COLS.kt=['col','deck','stat','acc'].includes(k)?k:'add';colSave();
   ktVis();
-  if(COLS.kt==='col')renderCol();else if(COLS.kt==='acc'){try{accRender()}catch(e){console.error(e)}}else if(COLS.kt==='stat'){try{renderStats()}catch(e){console.error(e)}}else{try{renderD()}catch(e){}}
+  if(COLS.kt==='col')renderCol();else if(COLS.kt==='acc'){try{accRender()}catch(e){console.error(e)}}else if(COLS.kt==='stat'){try{renderStats()}catch(e){console.error(e)}}else if(COLS.kt==='deck'){try{renderDecks()}catch(e){console.error(e)}}else{try{renderD()}catch(e){}}
   try{dnBtnUpd()}catch(e){}
   if(window.routeSync)routeSync();
 }
 document.querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>ktShow(b.dataset.kt));
-function ktVis(){['add','col','stat','acc'].forEach(k=>{const p=$('kt-'+k);if(p)p.hidden=COLS.kt!==k});document.querySelectorAll('[data-kt]').forEach(b=>b.classList.toggle('on',b.dataset.kt===COLS.kt))}
-if(!['add','col','stat','acc'].includes(COLS.kt))COLS.kt='add';
+function ktVis(){['add','col','deck','stat','acc'].forEach(k=>{const p=$('kt-'+k);if(p)p.hidden=COLS.kt!==k});document.querySelectorAll('[data-kt]').forEach(b=>b.classList.toggle('on',b.dataset.kt===COLS.kt))}
+if(!['add','col','deck','stat','acc'].includes(COLS.kt))COLS.kt='add';
 ktVis();
 colcLoad();   // kolory kart z serwera (async; po wczytaniu odświeża Kolekcję)
 

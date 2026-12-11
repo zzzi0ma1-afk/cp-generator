@@ -41,7 +41,7 @@ function homeTop(){
   return el('div',{},el('h3',{class:'hh3',text:'Najdroższe karty dnia'}),el('div',{class:'htop'},...a.map(({c,m})=>{const t=el('button',{type:'button',class:'htc',onclick:()=>{try{colOpen(c)}catch(e){}}},thumb(c,{fetch:true}),el('span',{text:c.name.split(' - ')[0]}),el('b',{text:'€'+m.toFixed(2)}));return t})));
 }
 // ---------- pokazowa partia: dwie strony stołu, karty wchodzą, atak, kradzież giga, licznik do 7 ----------
-function homeDemoEl(){
+function homeDemoOld(){
   const w=el('div',{class:'hdemo'},el('div',{class:'hdlab',text:'AFTERLIFE · partia pokazowa'}));
   const pick=()=>{const l=(typeof DB!=='undefined'?DB:[]).filter(c=>c.img&&c.type&&c.type!=='legends');return gShufH(l.slice()).slice(0,6)};
   const cards=pick();
@@ -69,6 +69,57 @@ function homeDemoEl(){
   };
   if(homeDemo)clearInterval(homeDemo);tick();homeDemo=setInterval(tick,1100);
   return w;
+}
+// 2.47: prawdziwe partie dwóch botów (poziom 3, talie turniejowe). „Nagranie” = ziarno losowania + talie: partia rozgrywa się
+// silnikiem gry w ułamku sekundy (zawsze tak samo), zapisujemy kolejne stany stołu i odtwarzamy je jedna po drugiej, w pętli.
+const HOME_GAMES=[[11,'rrg','bbg'],[23,'berliner','gry'],[37,'mill','rrg'],[41,'bbg','berliner'],[58,'gry','mill'],[64,'berliner','rrg']];
+const HREC=[];let HREC_P=null;
+const hRand=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+async function homeRecord(spec){
+  const[seed,ia,ib]=spec,ds=gDecks(),A=ds.find(d=>d.id===ia),B=ds.find(d=>d.id===ib);if(!A||!B)return null;
+  const nm=d=>d.name.replace(/^(?:⭐|🏆)\s*/u,'').replace(/ — .*/,'').replace(/ \([^)]*\)/,'');
+  const ost=window.setTimeout,orr=Math.random,G0=G,M0=GME,fr=[];let last='',r=null;
+  window.setTimeout=(f,ms,...a)=>ms?ost(f,ms,...a):(queueMicrotask(()=>f(...a)),0);Math.random=hRand(seed);
+  try{
+    gNew({...A,name:nm(A)},{...B,name:nm(B)},{lvl:3});const g=G;g.p[0].bot=g.p[1].bot=true;g.p[0].lvl=g.p[1].lvl=3;g.fast=true;g.ui={toast:()=>0};
+    const snap=m=>{const f={m:m||last,t:g.turn,a:g.act,p:g.p.map(p=>({f:p.field.map(u=>[u.d.slug,gPow(u),u.spent?1:0,u.gear.length]),l:p.legends.map(l=>[l.d.slug,l.up?1:0,l.spent?1:0]),g:p.gigs.length,h:p.hand.length,e:p.eddies.length}))};
+      const k=JSON.stringify(f.p);if(fr.length&&fr[fr.length-1].k===k){fr[fr.length-1].m=f.m;return}f.k=k;fr.push(f)};
+    g.onLog=t=>{last=t;snap(t)};g.onUpd=()=>snap();
+    (async()=>{let k=0;while(!g.win&&k<300){await gStartTurn();if(g.win)break;await gBotTurn(g.act);if(!g.win)await gEndTurn();k++}return 1})().catch(()=>0).then(x=>r=x);
+    for(let q=0;q<20000&&r===null;q++)await Promise.resolve();
+    snap();return{names:[nm(A),nm(B)],fr,win:g.win};
+  }finally{window.setTimeout=ost;Math.random=orr;G=G0;GME=M0}
+}
+function homeRecAll(){if(!HREC_P)HREC_P=(async()=>{await gLoad();await gLoadPL();for(const s of HOME_GAMES){try{const r=await homeRecord(s);if(r&&r.win&&r.fr.length>8)HREC.push(r)}catch(e){console.warn('demo',e)}}return HREC})();return HREC_P}
+function homeDemoEl(){
+  const w=el('div',{class:'hdemo hrec'},el('div',{class:'hdlab',text:'AFTERLIFE · partie botów (poziom 3, talie turniejowe)'}));
+  const msg=el('div',{class:'hdmsg',text:'Wczytuję nagrane partie…'});w.append(msg);
+  homeRecAll().then(R=>{if(!w.isConnected)return;if(!R.length){const o=homeDemoOld();w.replaceWith(o);return}homeReplay(w,R)}).catch(()=>{if(w.isConnected)w.replaceWith(homeDemoOld())});
+  return w;
+}
+function homeReplay(w,R){
+  let gi=0,fi=0;const lab=w.querySelector('.hdlab'),msg=w.querySelector('.hdmsg');msg.remove();
+  const side=()=>{const nm=el('div',{class:'hdname'}),leg=el('div',{class:'hrleg'}),row=el('div',{class:'hdrow'}),gg=el('div',{class:'hdg'}),inf=el('span',{class:'hrinf'});return{nm,leg,row,gg,inf}};
+  const S=[side(),side()],mid=el('div',{class:'hdmid'},S[1].gg,msg,S[0].gg),nx=el('button',{type:'button',class:'mini hrnext',text:'Następna partia ⏭',onclick:()=>{gi=(gi+1)%R.length;fi=0;draw()}});
+  S[1].row.classList.add('op');S[0].row.classList.add('me');
+  const head=s=>el('div',{class:'hrhead'},s.nm,s.leg,s.inf);
+  w.append(head(S[1]),S[1].row,mid,S[0].row,head(S[0]),el('div',{class:'hrbar'},nx,el('button',{type:'button',class:'primary hdplay',text:'Zagraj naprawdę ▶',onclick:()=>goTab('game')})));
+  const card=(slug,cls,pw)=>{const d=el('div',{class:'hdc in '+(cls||'')}),c=typeof bySlug!=='undefined'&&bySlug[slug];if(c)try{d.append(thumb(c,{fetch:true}))}catch(e){}else d.append(el('span',{class:'hrnm',text:GDATA[slug]?GDATA[slug].name:slug}));if(pw!=null)d.append(el('span',{class:'hdp',text:String(pw)}));d.title=(GDATA[slug]&&GDATA[slug].name)||'';return d};
+  const KEEP=new Map();
+  const draw=()=>{
+    const G1=R[gi],f=G1.fr[fi];lab.textContent='AFTERLIFE · partia '+(gi+1)+'/'+R.length+' · '+G1.names[0]+' vs '+G1.names[1]+' · boty poz. 3';
+    [0,1].forEach(o=>{const s=S[o],p=f.p[o];s.nm.textContent=G1.names[o]+(f.a===o&&!(fi===G1.fr.length-1)?' ◀':'');s.nm.classList.toggle('act',f.a===o);
+      s.leg.textContent='';p.l.forEach(([sl,up,sp])=>s.leg.append(up?card(sl,'hrl'+(sp?' sp':'')):el('div',{class:'hdc in hrl hrback'})));
+      s.inf.textContent='✋ '+p.h+' · € '+p.e;
+      s.row.textContent='';p.f.forEach(([sl,pw,sp,ge])=>s.row.append(card(sl,(sp?'sp':'')+(ge?' gear':''),pw)));
+      s.gg.textContent='';for(let i=0;i<7;i++)s.gg.append(el('span',{class:'hdd'+(i<p.g?' on':'')}))});
+    const end=fi===G1.fr.length-1;msg.innerHTML='';
+    if(end&&G1.win)msg.append(el('b',{text:G1.win.o<0?'REMIS':'WYGRYWA: '+G1.names[G1.win.o]}),el('small',{text:' · '+G1.win.why}));
+    else msg.append(el('small',{class:'hrt',text:'Tura '+Math.ceil(f.t/2)+' · '}),String(f.m||'').replace(/ — /g,' - '));
+  };
+  const tick=()=>{if(!w.isConnected){clearInterval(homeDemo);homeDemo=null;return}
+    const G1=R[gi];if(fi<G1.fr.length-1){fi++;draw()}else{if(!w._hold){w._hold=4;return}if(--w._hold>0)return;w._hold=0;gi=(gi+1)%R.length;fi=0;draw()}};
+  if(homeDemo)clearInterval(homeDemo);draw();homeDemo=setInterval(tick,900);
 }
 const gShufH=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // 2.46: „Twoja kolekcja dziś” - wartość, zmiana w 7 dni i karty, których cena najbardziej się ruszyła (tylko gdy w spisie są karty)

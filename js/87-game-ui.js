@@ -2,7 +2,11 @@
 const GS_KEY='cp_game_v1';
 let GSV=(()=>{try{return JSON.parse(localStorage.getItem(GS_KEY))||{}}catch(e){return{}}})();
 GSV.ed=GSV.ed??150;GSV.decks=GSV.decks||[];GSV.stats=GSV.stats||{w:0,l:0};GSV.own=GSV.own||{};GSV.tr=GSV.tr??true;GSV.lvl=GSV.lvl||2;
-const gsSave=()=>{try{localStorage.setItem(GS_KEY,JSON.stringify(GSV))}catch(e){}};
+const gsSave=()=>{try{localStorage.setItem(GS_KEY,JSON.stringify(GSV))}catch(e){}try{cloudDirty()}catch(e){}};   // 2.47: postęp idzie też do chmury (m/game)
+// postęp z chmury: „wartość” zapisu do wyboru przy pierwszym połączeniu (wygrywa ten z większym postępem, a nie nowszy)
+const gsScore=o=>o?(o.xp||0)+((o.stats&&(o.stats.w+o.stats.l))||0)*20+Object.keys(o.own||{}).length*5+(o.decks||[]).length*3+(o.rp||0):0;
+function gsAdopt(o){GSV=o||{};GSV.ed=GSV.ed??150;GSV.decks=GSV.decks||[];GSV.stats=GSV.stats||{w:0,l:0};GSV.own=GSV.own||{};GSV.tr=GSV.tr??true;GSV.lvl=GSV.lvl||2;
+  try{localStorage.setItem(GS_KEY,JSON.stringify(GSV))}catch(e){}try{if(active==='game'&&!(typeof G!=='undefined'&&G&&!G.over))renderGame()}catch(e){}}
 const today=()=>new Date().toISOString().slice(0,10);
 let GPL=null,GDECKS=[];   // tłumaczenia PL, talie oficjalne i turniejowe (data/game-decks.json)
 async function gLoadPL(){if(!GDECKS.length)try{GDECKS=await (await fetch('data/game-decks.json?v='+(window.APP_VER||''))).json()}catch(e){}

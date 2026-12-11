@@ -750,11 +750,34 @@ function gTutTick(){const T=GT.tut;if(!T||!G||G.win)return;let st=GTUT[T.i];
   document.body.append(box)}
 
 // ---------- koszulki (rewersy kart) ----------
+// 2.47: koszulki jako rysowany wektorowo rewers (rama ze ściętymi rogami, ścieżki obwodów, godło Afterlife, „glitch”) w wielu kolorach
 const SLEEVES=[{id:'red',n:'Oryginalny rewers',c:0,bg:'var(--bky) center/100% 100%',b:'transparent'},
-  {id:'neon',n:'Neon Blue',c:150,bg:'repeating-linear-gradient(45deg,#00203a 0 6px,#001326 6px 12px)',b:'#2aa8ff'},
-  {id:'toxic',n:'Toxic Green',c:150,bg:'repeating-linear-gradient(-45deg,#0b2a10 0 5px,#061a09 5px 10px)',b:'#3ddc6a'},
-  {id:'gold',n:'Afterlife Gold',c:300,bg:'linear-gradient(135deg,#3a2c00,#1a1200 50%,#3a2c00)',b:'#ffcf3a'},
-  {id:'glitch',n:'Glitch',c:400,bg:'repeating-linear-gradient(0deg,#1a0020 0 3px,#00141a 3px 6px,#20000a 6px 9px)',b:'#ff00d4'}];
+  {id:'crimson',n:'Crimson Ripper',c:150,a:'#ff003c',a2:'#ff7a00',d:'#1e0008'},
+  {id:'neon',n:'Neon Blue',c:150,a:'#2aa8ff',a2:'#00f0ff',d:'#00162a'},
+  {id:'toxic',n:'Toxic Green',c:150,a:'#3ddc6a',a2:'#c8ff00',d:'#04170a'},
+  {id:'violet',n:'Netrunner Violet',c:200,a:'#b26bff',a2:'#ff4fd8',d:'#14062a'},
+  {id:'chrome',n:'Chrome',c:250,a:'#d8e2ea',a2:'#7fd8ff',d:'#14181c'},
+  {id:'gold',n:'Afterlife Gold',c:300,a:'#ffcf3a',a2:'#ff8a00',d:'#1a1200'},
+  {id:'glitch',n:'Glitch',c:400,a:'#ff00d4',a2:'#00f0ff',d:'#10001a',gl:1}];
+function gSleeveSvg(m){
+  const a=m.a,b=m.a2,d=m.d,ch='M18 4H232L246 18V332L232 346H18L4 332V18Z';
+  const tr=[[ 'M30 70H70L84 84V130','M220 280H180L166 266V220','M30 300H60L74 286','M220 50H192L178 64','M40 175H72','M178 175H210']].flat();
+  let g='';if(m.gl)for(let k=0;k<9;k++){const y=20+((k*137)%300),h=2+(k%3)*2,x=(k*53)%120;g+='<rect x="'+x+'" y="'+y+'" width="'+(60+(k*29)%110)+'" height="'+h+'" fill="'+(k%2?a:b)+'" opacity=".55"/>'}
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 350"><defs><radialGradient id="r" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="'+d+'" stop-opacity="1"/><stop offset="1" stop-color="#050103"/></radialGradient>'+
+    '<pattern id="p" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V14" stroke="'+a+'" stroke-width="1" opacity=".09"/></pattern>'+
+    '<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
+    '<filter id="gw" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+
+    '<path d="'+ch+'" fill="url(#r)"/><path d="'+ch+'" fill="url(#p)"/>'+
+    '<g fill="none" stroke="'+a+'" stroke-width="2" opacity=".55">'+tr.map(x=>'<path d="'+x+'"/>').join('')+'</g>'+
+    '<g fill="'+d+'" stroke="'+b+'" stroke-width="2">'+[[30,70],[84,130],[220,280],[166,220],[30,300],[220,50],[40,175],[210,175]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3.5"/>').join('')+'</g>'+g+
+    '<g filter="url(#gw)"><path d="M125 110L178 175L125 240L72 175Z" fill="'+d+'" stroke="'+a+'" stroke-width="4"/><path d="M125 128L164 175L125 222L86 175Z" fill="none" stroke="'+b+'" stroke-width="1.5" opacity=".7"/>'+
+    '<path d="M104 202L125 146L146 202H136L131 188H119L114 202ZM121 180H129L125 168Z" fill="'+a+'" fill-rule="evenodd"/></g>'+
+    '<text x="125" y="276" text-anchor="middle" font-family="Rajdhani,Arial,sans-serif" font-weight="700" font-size="19" letter-spacing="6" fill="'+a+'">AFTERLIFE</text>'+
+    '<rect x="88" y="284" width="74" height="3" fill="'+b+'"/><text x="125" y="82" text-anchor="middle" font-family="monospace" font-size="9" letter-spacing="3" fill="'+b+'" opacity=".7">// NIGHT CITY //</text>'+
+    '<path d="'+ch+'" fill="url(#s)"/><path d="'+ch+'" fill="none" stroke="'+a+'" stroke-width="5"/><path d="M16 12H234L238 16V334L234 338H16L12 334V16Z" fill="none" stroke="'+b+'" stroke-width="1" opacity=".6"/>'+
+    '<path d="M4 60V18L18 4H60M190 4H232L246 18V60M246 290V332L232 346H190M60 346H18L4 332V290" fill="none" stroke="'+b+'" stroke-width="3"/></svg>';
+}
+SLEEVES.forEach(m=>{if(!m.a)return;try{m.bg='url('+URL.createObjectURL(new Blob([gSleeveSvg(m)],{type:'image/svg+xml'}))+') center/100% 100% no-repeat';m.b='transparent'}catch(e){m.bg=m.d;m.b=m.a}});
 const gSlv=()=>SLEEVES.find(x=>x.id===GSV.slv)||SLEEVES[0];
 function gSleevesShop(b){b.append(el('h3',{text:'Koszulki (rewers kart)'}));const r=el('div',{class:'gpacks'});GSV.slvs=GSV.slvs||['red'];
   SLEEVES.forEach(m=>{const own=GSV.slvs.includes(m.id),on=gSlv().id===m.id;r.append(el('div',{class:'gpack gslvp'+(on?' on':'')},el('div',{class:'gslvc',style:'background:'+m.bg+';border-color:'+m.b}),el('b',{text:m.n}),own?null:(k=>k?el('small',{class:'gslvl',text:'albo za darmo na poz. '+k}):null)(Object.keys(GLVR).find(l=>GLVR[l][1]===m.id)),

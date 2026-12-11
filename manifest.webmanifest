@@ -1,6 +1,6 @@
 {
-  "name": "CP Generator — Cyberpunk TCG",
-  "short_name": "CP TCG",
+  "name": "AfterNet.pl - Cyberpunk TCG",
+  "short_name": "AfterNet",
   "description": "Kolekcja, ceny i statystyki kart Cyberpunk TCG oraz generator filmów na TikToka.",
   "start_url": "./",
   "scope": "./",
