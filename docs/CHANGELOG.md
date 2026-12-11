@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **3.12** - Wiedza, „Skróty i drobiazgi”: opis „Dzienne 10” (seria 🔥 w Chmurze, odznaka „Codzienny gracz”, nowe pary o 1:00) i strzałek w „Która droższa?”.
 - **3.11** - „Dzienne 10”: na ekranie wyniku odliczanie do nowych par („Nowe pary za 3 h 12 min”; dzień liczony w UTC, czyli od 1:00 czasu polskiego).
 - **3.10** - „Która droższa?” i „Dzienne 10”: po każdej rundzie widać różnicę cen obu kart („✓ Dobrze! · różnica €1.37”).
 - **3.09** - „Dzienne 10”: na ekranie wyniku przycisk „🎲 Graj dalej bez limitu” (przejście do zwykłej „Która droższa?”).
