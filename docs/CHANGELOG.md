@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **2.92** - Tytuł karty przeglądarki zależny od zakładki (`routeTitle` w 99-main.js), np. „Talie - AfterNet.pl”, „Rzadkości i wartość kart - AfterNet.pl” - czytelniejsza historia, zakładki i udostępnione linki.
 - **2.91** - „Która droższa?”: rosnąca trudność - od 3 trafień ceny w parze różnią się najwyżej 6×, od 8 trafień najwyżej 3×.
 - **2.90** - Wiedza, „Jak korzystać z AfterNet.pl”: nowa sekcja „8. Skróty i drobiazgi” (Ctrl+K, „/”, Karta dnia, Która droższa?, obrazki PNG, kalkulator boxa) i dopiski o skrótach aplikacji i kopii z Afterlife.
 - **2.89** - Telefon, menu „Więcej”: „🔎 Szukaj karty” i „🎲 Która droższa?”. Pokaz partii na Starcie: bez podwójnego „Tura 1 · - Tura 1: …” i numer tury zgodny z silnikiem gry. Podpowiedź klawiszy w szukaniu ukryta na ekranach dotykowych.

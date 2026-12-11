@@ -19,8 +19,13 @@ function routeOf(){
   let r=ROUTE_TAB[t]||t;if(t==='wiedza'&&typeof KWCUR!=='undefined'&&KWCUR)r+='/'+KWCUR;if(t==='data'){try{r+='/'+ROUTE_KT[COLS.kt||'add']}catch(e){}}
   return r;
 }
+// 2.92: tytuł karty przeglądarki zależny od zakładki (historia, zakładki, udostępnianie)
+const RT_BASE=document.title,RT_NAMES={home:'',game:'Afterlife - gra',scan:'Skaner kart',pack:'Wideo z paczek',best:'Rynek - ceny kart',wiedza:'Wiedza',public:'Publiczne profile',v2:'TikTok',intro:'TikTok',counter:'TikTok',icons:'TikTok',secret:'TikTok',secretv:'TikTok'},RT_KT={add:'Dodaj karty',col:'Kolekcja',deck:'Talie',stat:'Statystyki',acc:'Profil'};
+function routeTitle(){const a=typeof active!=='undefined'?active:'home';let t=a==='data'?RT_KT[(typeof COLS!=='undefined'&&COLS.kt)||'col']||'Konto':RT_NAMES[a]||'';
+  if(a==='wiedza'&&typeof KWCUR!=='undefined'&&KWCUR){try{t=kwGet(KWCUR).title}catch(e){}}document.title=t?(/AfterNet\.pl/.test(t)?t:t+' - AfterNet.pl'):RT_BASE}
+window.addEventListener('hashchange',()=>setTimeout(()=>{try{routeTitle()}catch(e){}},80));
 function routeSync(){
-  if(routeBusy||!window.__ready)return;
+  if(routeBusy||!window.__ready)return;try{routeTitle()}catch(e){}
   const want='#/'+routeOf();if(want==='#/'||location.hash===want)return;
   try{history.replaceState(history.state,'',location.pathname+location.search+want)}catch(e){location.hash=want}
 }
