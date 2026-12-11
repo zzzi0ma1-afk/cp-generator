@@ -168,11 +168,11 @@ function homeCotd(){try{
 function hlOpen(){
   const pool=DB.filter(c=>c.slug&&c.img&&colMinPrice(c)!=null);if(pool.length<4)return gToast('Ceny jeszcze się wczytują - spróbuj za chwilę.');
   let streak=0,best=Math.max(+(localStorage.getItem('cp_hl_best')||0),+SETT.hl||0),lock=false;
-  const ov=el('div',{class:'artov hlov'}),box=el('div',{class:'artbox hlbox'}),close=()=>{document.removeEventListener('keydown',k);ov.remove()},k=e=>{if(e.key==='Escape')close()};
+  const ov=el('div',{class:'artov hlov'}),box=el('div',{class:'artbox hlbox'}),close=()=>{document.removeEventListener('keydown',k);ov.remove()},k=e=>{if(e.key==='Escape')close();else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/INPUT|TEXTAREA/.test(e.target.tagName||'')){const c=ov.querySelectorAll('.hlc');if(c.length===2){e.preventDefault();c[e.key==='ArrowLeft'?0:1].click()}}};
   const sc=el('div',{class:'hlsc'}),arena=el('div',{class:'hlar'}),msg=el('div',{class:'hlmsg'});
   const pick=ex=>{const lim=streak<3?1e9:streak<8?6:3;let c;for(let i=0;i<200;i++){c=pool[Math.floor(Math.random()*pool.length)];if(!ex)break;const a=colMinPrice(c),b=colMinPrice(ex),r=Math.max(a,b)/Math.max(.01,Math.min(a,b));if(c!==ex&&Math.abs(a-b)>=.01&&(r<=lim||i>150))break}return c};   // 2.91: im dłuższa seria, tym bliższe ceny
   const upd=()=>{sc.textContent='Seria: '+streak+' · Rekord: '+best};
-  const round=()=>{lock=false;msg.textContent='Która karta jest droższa?';msg.className='hlmsg';const a=pick(),b=pick(a);arena.textContent='';
+  const round=()=>{lock=false;msg.textContent='Która karta jest droższa?'+(matchMedia('(hover:hover)').matches?' (← →)':'');msg.className='hlmsg';const a=pick(),b=pick(a);arena.textContent='';
     const side=(c,o)=>{const p=el('span',{class:'hlp',text:'?'}),w=el('button',{type:'button',class:'hlc','aria-label':c.name},thumb(c,{fetch:true}),el('b',{text:c.name}),p);w._p=p;
       w.onclick=()=>{if(lock)return;lock=true;const pa=colMinPrice(c),po=colMinPrice(o),ok=pa>=po;[...arena.children].forEach(x=>{if(x._p){x._p.textContent=money(x===w?pa:po)}});w.classList.add(ok?'ok':'bad');
         if(ok){streak++;if(streak>best){best=streak;try{localStorage.setItem('cp_hl_best',best)}catch(e){}if(best>(+SETT.hl||0)&&(best<=10||best%5===0)){SETT.hl=best;persistSettings()}}msg.textContent=streak>=5&&streak%5===0?'🔥 '+streak+' z rzędu!':'✓ Dobrze!';msg.className='hlmsg pos';try{gSnd&&gSnd('pick')}catch(e){}setTimeout(round,1300)}
@@ -187,13 +187,13 @@ function hlDaily(){
   const d=new Date(),day=d.toISOString().slice(0,10),R=hRand(d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()+777),pairs=[];
   while(pairs.length<10){const a=pool[Math.floor(R()*pool.length)],b=pool[Math.floor(R()*pool.length)];if(a!==b&&Math.abs(colMinPrice(a)-colMinPrice(b))>=.01)pairs.push([a,b])}
   let st={};try{st=JSON.parse(localStorage.getItem('cp_hl_day')||'{}')}catch(e){}
-  const ov=el('div',{class:'artov hlov'}),box=el('div',{class:'artbox hlbox'}),close=()=>{document.removeEventListener('keydown',k);ov.remove()},k=e=>{if(e.key==='Escape')close()};
+  const ov=el('div',{class:'artov hlov'}),box=el('div',{class:'artbox hlbox'}),close=()=>{document.removeEventListener('keydown',k);ov.remove()},k=e=>{if(e.key==='Escape')close();else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/INPUT|TEXTAREA/.test(e.target.tagName||'')){const c=ov.querySelectorAll('.hlc');if(c.length===2){e.preventDefault();c[e.key==='ArrowLeft'?0:1].click()}}};
   const sc=el('div',{class:'hlsc'}),arena=el('div',{class:'hlar'}),msg=el('div',{class:'hlmsg'});let i=0,grid='';
   const share=()=>{const ok=(grid.match(/🟩/g)||[]).length,t='🎲 Która droższa? '+day+' - '+ok+'/10\n'+grid+'\n'+location.origin+location.pathname;
     return el('button',{type:'button',class:'primary hlagain',text:'📋 Kopiuj wynik',onclick:e=>{const b=e.currentTarget;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='✓ Skopiowano'},()=>prompt('Skopiuj:',t))}})};
   const end=()=>{const ok=(grid.match(/🟩/g)||[]).length;try{localStorage.setItem('cp_hl_day',JSON.stringify({d:day,g:grid}))}catch(e){}document.querySelectorAll('.hhld').forEach(b=>{b.textContent='📅 Dzienne 10: '+ok+'/10 ✓';b.classList.add('on')});
     msg.textContent='Wynik dnia: '+ok+'/10'+(ok===10?' - perfekcyjnie! 🔥':ok>=7?' - świetnie!':'');msg.className='hlmsg '+(ok>=5?'pos':'neg');arena.textContent='';arena.append(el('div',{class:'hlgrid',text:grid}),share(),el('div',{class:'tl',text:'Nowe pary jutro. Te same dla wszystkich - porównaj wynik ze znajomymi.'}))};
-  const round=()=>{if(i>=10)return end();sc.textContent='Para '+(i+1)+' / 10';msg.textContent='Która karta jest droższa?';msg.className='hlmsg';arena.textContent='';const[a,b]=pairs[i];let lock=false;
+  const round=()=>{if(i>=10)return end();sc.textContent='Para '+(i+1)+' / 10';msg.textContent='Która karta jest droższa?'+(matchMedia('(hover:hover)').matches?' (← →)':'');msg.className='hlmsg';arena.textContent='';const[a,b]=pairs[i];let lock=false;
     const side=(c,o)=>{const p=el('span',{class:'hlp',text:'?'}),w=el('button',{type:'button',class:'hlc','aria-label':c.name},thumb(c,{fetch:true}),el('b',{text:c.name}),p);w._p=p;
       w.onclick=()=>{if(lock)return;lock=true;const pa=colMinPrice(c),po=colMinPrice(o),ok=pa>=po;[...arena.children].forEach(x=>{if(x._p)x._p.textContent=money(x===w?pa:po)});w.classList.add(ok?'ok':'bad');grid+=ok?'🟩':'🟥';msg.textContent=ok?'✓ Dobrze!':'✗ Pudło';msg.className='hlmsg '+(ok?'pos':'neg');i++;setTimeout(round,1200)};return w};
     arena.append(side(a,b),el('span',{class:'hlvs',text:'VS'}),side(b,a))};
