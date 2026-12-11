@@ -505,6 +505,7 @@ function gDeckEdit(){
     side.append(ls)};
   GEL.append(el('div',{class:'ghead'},el('button',{type:'button',class:'mini',text:'← Talie',onclick:()=>{gZoom(null);GV.scr='decks';renderGame()}}),nm,
     el('button',{type:'button',class:'primary',text:'⚡ Uzupełnij do 40',title:'Dobiera karty pasujące do Legend (najpierw Twoje)',onclick:()=>{const n=gAutoFill(dk);if(n<0)return gToast('Najpierw wybierz 3 Legendy.');gToast(dk.cards.length<40?'Dodano '+n+' — brakuje kart do 40. Zdobądź więcej w Sklepie albo Kolekcji.':n?'Dodano '+n+' kart.':'Talia ma już 40+ kart.');gsSave();draw()}}),
+    typeof cardsImage==='function'?el('button',{type:'button',class:'mini',text:'🖼 Obrazek',title:'PNG z kartami tej talii - do wrzucenia na Discord',onclick:e=>{const n={};dk.cards.forEach(x=>n[x]=(n[x]||0)+1);cardsImage({title:(dk.name||'Talia').replace(/^(?:⭐|🏆)\s*/u,''),sub:'Talia Afterlife · '+dk.legends.length+' legendy · '+dk.cards.length+' kart',foot:'Zagraj w Afterlife na afternet.pl',file:'afterlife-'+(normS(dk.name||'talia').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'talia'),items:dk.legends.map(x=>[x,1,1]).concat(Object.keys(n).sort((a,b)=>((GDATA[a]||{}).cost||0)-((GDATA[b]||{}).cost||0)).map(x=>[x,n[x],0]))},e.currentTarget)}}):null,   // 2.81
     el('button',{type:'button',class:'mini',text:'Usuń talię',onclick:e=>{e.stopPropagation();gBubble(e.currentTarget,[['Tak, usuń talię',()=>{GSV.decks.splice(GV.edit,1);gsSave();GV.scr='decks';renderGame()}],['Anuluj',()=>0]])}})),
     fbar,el('div',{class:'gdewrap'},grid,side),pill);
   draw();
