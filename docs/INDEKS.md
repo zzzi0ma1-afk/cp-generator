@@ -206,9 +206,9 @@ NET:4, NET_PRE:5, gNetLib:6, gNetSend:7, gSer:9, gNetSnap:10, NHID:16, gMat1:17,
 _AFTERLIFE — najeżdżanie na karty w ręce i w ręce startowej (2.42)._
 HOV:4, gHovPick:5, gHovSet:14, gHovRun:17
 
-## js/99-main.js  (88 linii)
+## js/99-main.js  (94 linii)
 _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli, cloudBoot(), window.__ready. Ładowany ostatni._
-ROUTE_TAB:4, ROUTE_KT:5, routeBusy:6, routeParse:7, routeOf:16, RT_BASE:23, routeTitle:24, routeSync:27, qsOpen:60, kbHelp:72
+ROUTE_TAB:4, ROUTE_KT:5, routeBusy:6, routeParse:7, routeOf:16, RT_BASE:23, routeTitle:24, routeSync:27, qsNav:61, qsOpen:66, kbHelp:78
 
 ## Identyfikatory elementów w index.html (wg zakładek)
 

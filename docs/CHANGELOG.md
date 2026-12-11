@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **3.01** - Ctrl+K jako paleta (`qsNav`): nad kartami pasujące zakładki, poradniki z Wiedzy i minigry (np. „talie”, „rzadk”, „gra”) - Enter przechodzi.
 - **3.00** - Start: obok „Która droższa?” przycisk „📅 Dzienne 10” ze stanem dnia (np. „Dzienne 10: 7/10 ✓”, odświeża się po rozegraniu); opis w „Co nowego”.
 - **2.99** - Dostępność: wszystkie okna `.artov` dostają rolę dialogu (`aria-modal`) i etykietę z nagłówka, fokus przechodzi do okna, a po zamknięciu wraca do przycisku, który je otworzył (MutationObserver w 99-main.js).
 - **2.98** - Szybkie szukanie (Ctrl+K): przy pustym polu lista „Ostatnio oglądane” - 8 ostatnio otwartych kart (`cp_recent`, zapisywane w `colOpen`).

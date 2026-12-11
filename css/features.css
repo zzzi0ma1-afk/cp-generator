@@ -535,3 +535,4 @@ html:not(.owner) .own-only{display:none!important}
 .qsrh{font-size:12px;margin:2px 0 4px;text-align:left}
 .artbox[tabindex="-1"]:focus{outline:none}
 .hhlw{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.hhlw .hhl{flex:1 1 260px;margin:0}.hhld.on{opacity:.75}
+.qsnav .qsi{width:34px;text-align:center;font-size:20px;flex:none}.qsnav b{font-size:12px}
