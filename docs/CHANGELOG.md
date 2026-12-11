@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **2.74** - Wiedza: nowy poradnik „Rzadkości i wartość kart” (`#/wiedza/rzadkosci`) - rzadkości od Common do Iconic Rare, co wpływa na cenę i jak to sprawdzić na stronie.
 - **2.73** - Talie: „🖼 Obrazek talii” (`pdImage`) - PNG z kartami talii (legendy w żółtych ramkach, liczba kopii), nazwą i wartością - do wrzucenia na Discord albo Instagram.
 - **2.72** - Szybsze ładowanie: czcionki Rajdhani przeniesione z base64 w `css/fonts.css` (245 KB blokujące wyświetlanie) do plików WOFF w `assets/fonts` (81 KB, z preload i `font-display:swap`).
 - **2.71** - Aplikacja (PWA): skróty po przytrzymaniu ikony - Kolekcja, Skaner, Afterlife, Talie; nowy opis w `manifest.webmanifest`.

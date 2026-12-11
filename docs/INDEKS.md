@@ -174,9 +174,9 @@ _Przycisk „na górę” (prawy dolny róg): pokazuje się po przewinięciu str
 _THE BEST: ranking najdroższych wydań kart (ceny Cardmarket zapisane w MK); filtry rarity i zestawów; „Pokaż więcej” do top 25; wykres zmiany ceny._
 BF_KEY:2, MK:3, BF:4, mkSave:5, BEST_MAX:6, bestAll:7, bestShort:12, bestOwn:14, bestItems:21, sparkline:22, bestRow:31, bsOpen:41, bestFilters:42, renderBest:88, bestMovers:103, bestRarity:113
 
-## js/82-wiedza.js  (43 linii)
+## js/82-wiedza.js  (44 linii)
 _WIEDZA: poradniki o TCG. Lewy spis jest przyklejony (sticky) i podświetla czytany poradnik._
-KW:5, KWCUR:15, kwGet:16, kwLead:17, kwShow:18, kwAll:29, renderWiedza:36
+KW:5, KWCUR:16, kwGet:17, kwLead:18, kwShow:19, kwAll:30, renderWiedza:37
 
 ## js/84-home.js  (166 linii)
 _STRONA GŁÓWNA („Start”): hero z zachętą do konta, pokazowa partia Afterlife (animacja), funkcje strony, 3 kroki, najdroższe karty._
