@@ -96,7 +96,9 @@ function pdParse(t){
   String(t||'').split(/\r?\n/).forEach(l=>{l=l.trim();if(!l)return;
     if(/^(legend[a-z]*|karty|cards|deck|talia|main)\b.*:?$/i.test(l)&&!/^\d/.test(l)){first=false;return}
     let m=l.match(/^(\d+)\s*x?\s+(.+)$/i)||null,n=1,nm=l;if(m){n=+m[1];nm=m[2]}else if((m=l.match(/^(.+?)\s+x?(\d+)$/i))){n=+m[2];nm=m[1]}
-    nm=nm.replace(/\s*\(.*?\)\s*$/,'');const c=findCardByText(nm);
+    nm=nm.replace(/\s*\(.*?\)\s*$/,'');const exact=byNorm[normS(nm)];   // 2.63: pierwsza linia bez liczby = nazwa talii (chyba że to dokładna nazwa karty); krótkich tekstów nie zgadujemy
+    if(first&&!m&&!dk.name&&!exact){dk.name=l.slice(0,60);first=false;return}
+    const c=exact||(normS(nm).length>=4?findCardByText(nm):null);
     if(!c||!c.slug){if(first&&!m&&!dk.name){dk.name=l.slice(0,60)}else bad.push(l);first=false;return}first=false;
     if(c.type==='legends'){if(!dk.legends.includes(c.slug)&&dk.legends.length<3)dk.legends.push(c.slug)}else for(let i=0;i<Math.min(n,3);i++)dk.cards.push(c.slug)});
   return{dk,bad};

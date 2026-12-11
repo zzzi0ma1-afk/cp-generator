@@ -123,9 +123,10 @@ function colModel(){
   return{own,cards,vg};
 }
 function colList(M){
-  const q=normS(COLS.q);
+  const q=normS(COLS.q);const DSL=COLS.donly&&typeof pdList==='function'?new Set(pdList().flatMap(d=>d.legends.concat(d.cards))):null;
   const a=M.cards.filter(c=>{
     if(COLS.wonly){if(!colWish()[colKey(c)])return false}
+    if(COLS.donly&&DSL){if(!c.slug||!DSL.has(c.slug))return false}   // 2.63: tylko karty z moich talii
     if(q&&!((c.s||normS(c.name+' '+(c.pl||''))).includes(q)))return false;
     if(COLS.types[c.type||'other']===false)return false;
     if(![...colSetsOf(c,M.own[colKey(c)])].some(x=>setOn(COLS.sets,x)))return false;
@@ -142,7 +143,7 @@ function colList(M){
   const out=[];for(const c of a)for(const v of colVariants(c,M.own[colKey(c)])){
     if(COLS.rars[v.vr]===false)continue;
     if(![...colVarSets(v)].some(x=>setOn(COLS.sets,x)))continue;
-    if(!COLS.wonly&&!v.vo&&!COLS.miss)continue;
+    if(!COLS.wonly&&!COLS.donly&&!v.vo&&!COLS.miss)continue;
     out.push(v)}
   return out;
 }
@@ -444,7 +445,8 @@ function colBuild(){
   const stat=el('div',{class:'colstat tl'}),grid=el('div',{class:'colgrid'});
   const wo=el('input',{type:'checkbox'});wo.checked=!!COLS.wonly;
   wo.onchange=()=>{COLS.wonly=wo.checked;COLS.page=0;colSave();renderCol()};
-  root.append(el('div',{class:'colbar'},el('label',{class:'colq'},'Szukaj',q),el('label',{class:'colmiss'},miss,' Pokaż nieposiadane (wyszarzone)'),el('label',{class:'colmiss colwo'},wo,' ♥ Tylko lista życzeń')),views,fbox,stat,grid);
+  root.append(el('div',{class:'colbar'},el('label',{class:'colq'},'Szukaj',q),el('label',{class:'colmiss'},miss,' Pokaż nieposiadane (wyszarzone)'),el('label',{class:'colmiss colwo'},wo,' ♥ Tylko lista życzeń'),
+    (()=>{const d=el('input',{type:'checkbox'});d.checked=!!COLS.donly;d.onchange=()=>{COLS.donly=d.checked;COLS.page=0;colSave();renderCol()};const l=el('label',{class:'colmiss colwo coldk'},d,' 🃏 Tylko z moich talii');l.hidden=!(typeof pdList==='function'&&pdList().length);return l})()),views,fbox,stat,grid);
   colUI={stat,grid,wo};
 }
 // 1.50: pusta kolekcja - powitanie z 3 krokami zamiast suchego komunikatu
@@ -460,6 +462,7 @@ function renderCol(){
   if(!colUI)colBuild();
   {const old=$('kt-col').querySelector(':scope>.accban');if(old)old.remove();const bn=typeof accBanner==='function'&&accBanner({fold:true});if(bn)$('kt-col').prepend(bn)}   // 1.49: baner profilu nad kartami (strzałka chowa)
   {const o=$('kt-col').querySelector(':scope>.clnag');if(o)o.remove();const n=colCloudNag();if(n)$('kt-col').prepend(n)}   // 1.62: przypomnienie o Chmurze
+  {const l=document.querySelector('.coldk');if(l){const has=typeof pdList==='function'&&pdList().length>0;l.hidden=!has;if(!has&&COLS.donly){COLS.donly=false;l.querySelector('input').checked=false}}}   // 2.63
   const M=colModel(),a=colList(M),g=colUI.grid;COL_LAST=[...new Set(a.map(v=>v.vbase||v))];{const kt=$('kt-col');if(kt)kt.classList.toggle('cvcat',COLS.view==='cat')}   // 2.13: „2/3 w rzędzie” tylko w Katalogu
   g.textContent='';g.className='colgrid'+(COLS.view==='list'?' list':COLS.view==='binder'?' bind':'');
   const ownedU=Object.keys(M.own).length,total=DB.length,pieces=D.entries.length;
