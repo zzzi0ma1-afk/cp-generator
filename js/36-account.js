@@ -106,6 +106,8 @@ function pubCard(p,mine,id){
     b.onclick=()=>{if(g){g.remove();g=null;b.textContent='Binder ('+bd.length+') ▼';return}g=el('div',{class:'pubgrid'},bd.map(([k,n])=>{const c=bySlug[k];const t=el('div',{class:'pubt',title:c.name+(n>1?' ×'+n:'')},thumb(c,{fetch:true}),n>1?el('span',{class:'cc-n',text:'×'+n}):null);t.onclick=()=>colOpen(c);if(!mine&&!pubMyCnt()[k])t.classList.add('pubneed');return t}));wrap.append(g);b.textContent='Binder ('+bd.length+') ▲'};
     card.querySelector('.accbi').append(b);
   }
+  if(!mine&&bd.length){try{const W=colWish(),hit=bd.filter(([k])=>bySlug[k]&&W[colKey(bySlug[k])]).map(x=>bySlug[x[0]]);   // 2.77: karty z mojej listy życzeń
+    if(hit.length){const h=el('span',{class:'pubwish',title:'Z Twojej listy życzeń: '+hit.map(c=>c.name).join(', '),text:'♥ Ma '+hit.length+' z Twojej listy życzeń'});card.querySelector('.accbi').append(h);card.dataset.wish=hit.length}}catch(e){}}
   if(!mine&&bd.length&&D.entries.length){   // 1.81: pomocnik wymiany
     const my=pubMyCnt(),their=new Set(bd.map(x=>x[0])),need=bd.filter(([k])=>!my[k]).map(x=>x[0]),give=Object.keys(my).filter(k=>my[k]>=2&&!their.has(k)&&bySlug[k]);
     if(need.length||give.length){let tp=null;const tb=el('button',{type:'button',class:'mini pubtr',text:'🔄 Wymiana: '+need.length+' ⇄ '+give.length});
