@@ -1,7 +1,7 @@
 /* KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publiczny, przycisk Zapisz), baner profilu (Statystyki, Kolekcja),
    przycisk zakładki „Konto” z nickiem i avatarem, zakładka „Publiczne” (profile z Firestore: pub/{uid}).
    Dane: SETT.acc = {nick, av (data-URL 96×96), pub, st, bd}; zapis tylko przyciskiem „Zapisz” (persistSettings → też chmura). */
-const ACC_DEF={nick:'',av:'',pub:false,st:true,bd:true};
+const ACC_DEF={nick:'',av:'',pub:false,st:true,bd:true,dk:false};
 function accGet(){
   const a=Object.assign({},ACC_DEF,SETT.acc||{});
   if(!SETT.acc&&SETT.f){if('accpub'in SETT.f)a.pub=!!SETT.f.accpub;if('accpubst'in SETT.f)a.st=!!SETT.f.accpubst;if('accpubbd'in SETT.f)a.bd=!!SETT.f.accpubbd}   // wybór z 1.47
@@ -60,7 +60,7 @@ function accRender(){
   fi.onchange=async()=>{const f=fi.files[0];fi.value='';if(!f)return;try{d.av=await accImg(f);drawAv();mark()}catch(e){msg.textContent=e.message;msg.className='msg accmsg err'}};
   const pick=el('label',{class:'filebtn'},'🖼 Wybierz avatar',fi),rm=el('button',{type:'button',class:'mini',text:'Usuń avatar',onclick:()=>{d.av='';drawAv();mark()}});
   const cb=(v,lab,on)=>{const i=el('input',{type:'checkbox'});i.checked=!!v;i.onchange=()=>{on(i.checked);mark()};return el('label',{class:'chk'},i,' '+lab)};
-  const sub=el('div',{class:'accsub'+(d.pub?' on':'')},el('div',{class:'acct',text:'Co ma być publiczne'}),cb(d.st,'Statystyki',v=>d.st=v),cb(d.bd,'Binder kart',v=>d.bd=v));
+  const sub=el('div',{class:'accsub'+(d.pub?' on':'')},el('div',{class:'acct',text:'Co ma być publiczne'}),cb(d.st,'Statystyki',v=>d.st=v),cb(d.bd,'Binder kart',v=>d.bd=v),cb(d.dk,'Moje talie',v=>d.dk=v));
   const pub=cb(d.pub,'Konto publiczne',v=>{d.pub=v;sub.classList.toggle('on',v)});pub.classList.add('accmain');
   save.onclick=async()=>{
     // 2.12: nick bez rozróżniania wielkości liter musi być wolny (nicks/{klucz} w Firestore), zarezerwowane tylko dla właściciela
@@ -68,7 +68,7 @@ function accRender(){
     if(bad)return fail(bad);
     if(nn&&!(await nickFree(nn)))return fail('Nick „'+nn+'” jest już zajęty - wybierz inny.');
     if(nn&&CL.db&&CL.user){try{await nickClaim(nn,(SETT.acc||{}).nick)}catch(e){return fail('Nick „'+nn+'” jest już zajęty - wybierz inny.')}}
-    nick.value=nn;d.nick=nn;SETT.acc=Object.assign({},SETT.acc||{},{nick:d.nick,av:d.av,pub:!!d.pub,st:!!d.st,bd:!!d.bd});persistSettings();
+    nick.value=nn;d.nick=nn;SETT.acc=Object.assign({},SETT.acc||{},{nick:d.nick,av:d.av,pub:!!d.pub,st:!!d.st,bd:!!d.bd,dk:!!d.dk});persistSettings();
     dirty=false;save.classList.remove('dirty');accTabBtn();msg.className='msg accmsg';msg.textContent='Zapisano ✓';
     const r=await accPublish();if(r)msg.textContent='Zapisano ✓ · '+r.t,msg.className='msg accmsg'+(r.err?' err':'');
   };
@@ -85,7 +85,7 @@ async function accPublish(){
   if(!CL.db||!CL.user)return a.pub?{t:'profil widać tylko u Ciebie - zaloguj się w „☁ Chmura”, aby zobaczyli go inni'}:null;
   const ref=CL.db.collection('pub').doc(CL.user.uid);
   try{
-    if(a.pub&&(a.nick||a.av)){await ref.set({nick:nickNorm(a.nick),av:a.av||'',pin:bdgPinInfo(),st:a.st?accSummary():null,bd:a.bd?accOwned().map(x=>x.join('*')):null,t:Date.now()});return{t:'profil publiczny zaktualizowany'}}
+    if(a.pub&&(a.nick||a.av)){await ref.set({nick:nickNorm(a.nick),av:a.av||'',pin:bdgPinInfo(),st:a.st?accSummary():null,bd:a.bd?accOwned().map(x=>x.join('*')):null,dk:a.dk?pubDecks():null,t:Date.now()});return{t:'profil publiczny zaktualizowany'}}
     if(a.pub)return{t:'ustaw nick lub avatar, aby profil pojawił się w „Publiczne”'};
     await ref.delete();return{t:'profil usunięty z „Publiczne”'};
   }catch(e){return{err:true,t:'chmura odrzuciła zapis profilu ('+(e.code||e.message)+'). Właściciel strony musi dodać w Firebase → Firestore → Rules: match /pub/{uid} { allow read: if true; allow write: if request.auth.uid == uid; }'}}
@@ -116,6 +116,13 @@ function pubCard(p,mine,id){
         el('div',{class:'stsub',text:'Twoje duplikaty, których nie ma ('+give.length+')'}),give.length?grid(give):el('p',{class:'tl',text:'-'}),
         el('p',{class:'tl',text:'Duplikat = masz co najmniej 2 sztuki. Dogadajcie się np. na grupie lub Discordzie.'}));card.after(tp)};
       card.querySelector('.accbi').append(tb)}}
+  if(Array.isArray(p.dk)&&p.dk.length){   // 2.54: talie na profilu - podgląd i zapis u siebie
+    let g=null;const b=el('button',{type:'button',class:'mini pubdk',text:'Talie ('+p.dk.length+') ▼'});
+    b.onclick=()=>{if(g){g.remove();g=null;b.textContent='Talie ('+p.dk.length+') ▼';return}b.textContent='Talie ('+p.dk.length+') ▲';
+      g=el('div',{class:'pubtrp'},...p.dk.map(x=>{let o;try{o=JSON.parse(x)}catch(e){return null}const[nm,lg,cs]=o,n=cs.reduce((s,c)=>s+c[1],0);
+        return el('div',{class:'pubdkr'},el('div',{class:'pdlegs'},...lg.slice(0,3).map(s=>bySlug[s]?thumb(bySlug[s],{fetch:true}):el('span',{class:'pdempty'}))),el('div',{},el('b',{text:nm}),el('small',{class:'tl',text:' · '+n+' kart'})),
+          el('button',{type:'button',class:'mini',text:'⬇ Zapisz u siebie',onclick:e=>{const dk={name:String(nm).slice(0,60),legends:lg.filter(s=>bySlug[s]).slice(0,3),cards:[]};cs.forEach(([s,k])=>{if(bySlug[s])for(let i=0;i<Math.min(3,k);i++)dk.cards.push(s)});pdList().push(dk);pdSave();e.currentTarget.textContent='✓ Zapisano w Konto → Talie'}}))}).filter(Boolean));card.after(g)};
+    card.querySelector('.accbi').append(b)}
   if(id){const sb=el('button',{type:'button',class:'mini pubsh',text:'🔗 Udostępnij'});sb.onclick=()=>pubShare(id,p.nick,sb);card.querySelector('.accbi').append(sb);wrap.dataset.u=id}
   return wrap;
 }
@@ -134,7 +141,7 @@ async function renderPublic(){
   const list=el('div',{class:'publist'});root.append(list);
   const a=accGet(),uid=CL.user&&CL.user.uid;
   if(!a.pub)list.append(el('div',{class:'pubcta'},el('span',{text:'Twojego profilu tu jeszcze nie ma. Pokaż kolekcję innym i znajdź osoby do wymiany.'}),el('button',{type:'button',class:'mini',text:'Włącz profil publiczny →',onclick:()=>{const tb=document.querySelector('.tab[data-tab="data"]');if(tb)tb.click();ktShow('acc');window.scrollTo(0,0)}})));   // 1.98
-  if(a.pub&&(a.nick||a.av))list.append(pubCard({nick:a.nick,av:a.av,pin:bdgPinInfo(),st:a.st?accSummary():null,bd:a.bd?accOwned().map(x=>x.join('*')):null},true,uid));
+  if(a.pub&&(a.nick||a.av))list.append(pubCard({nick:a.nick,av:a.av,pin:bdgPinInfo(),st:a.st?accSummary():null,bd:a.bd?accOwned().map(x=>x.join('*')):null,dk:a.dk?pubDecks():null},true,uid));
   const note=el('p',{class:'note'});root.append(note);
   if(!CL.db){if(pubTry++<6){note.textContent='Łączenie z chmurą…';setTimeout(()=>{if($('tab-public').classList.contains('on'))renderPublic()},1500)}else note.textContent='Brak połączenia z chmurą - widać tylko Twój profil.';return}
   pubTry=0;note.textContent='Wczytywanie profili…';
@@ -152,3 +159,5 @@ async function renderPublic(){
 document.addEventListener('DOMContentLoaded',()=>{try{accTabBtn()}catch(e){}});
 
 function pubMyCnt(){const m={};D.entries.forEach(e=>{if(e.slug)m[e.slug]=(m[e.slug]||0)+1});return m}
+// 2.54: talie do profilu publicznego (maks. 6, w zwartej postaci: [nazwa, legendy, [[karta, kopie]…]])
+function pubDecks(){if(typeof pdList!=='function')return null;return pdList().slice(0,6).map(d=>{const n={};d.cards.forEach(s=>n[s]=(n[s]||0)+1);return JSON.stringify([String(d.name||'Talia').slice(0,60),d.legends.slice(0,3),Object.entries(n)])})}

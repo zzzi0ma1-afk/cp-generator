@@ -106,9 +106,9 @@ COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colW
 _KONTO → „Statystyki” (od 1.45): podsumowanie kolekcji liczone z D.entries / D.meta (tylko odczyt): wydatki i bilans, paczki (najlepsza / najgorsza),_
 renderStats:3, stBadgeData:67, stBdgAll:109, stBadges:110, stMissing:121, stCopyBtn:138, stDupes:141, NL:146, stValueHist:149, BDG_MAX:165, bdgPins:166, bdgPinInfo:168, bdgSetPin:169, bdgPop:172, bdgRow:192, stWorth:194
 
-## js/36-account.js  (155 linii)
+## js/36-account.js  (164 linii)
 _KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publiczny, przycisk Zapisz), baner profilu (Statystyki, Kolekcja),_
-ACC_DEF:4, accGet:5, accSummary:11, accOwned:17, accAv:18, accStats:19, accProg:29, accBanner:32, accTabBtn:42, accImg:49, accRender:51, accPublish:83, pubLink:96, pubShare:97, pubCard:100, pubTry:122, renderPublic:123, pubMyCnt:154
+ACC_DEF:4, accGet:5, accSummary:11, accOwned:17, accAv:18, accStats:19, accProg:29, accBanner:32, accTabBtn:42, accImg:49, accRender:51, accPublish:83, pubLink:96, pubShare:97, pubCard:100, pubTry:129, renderPublic:130, pubMyCnt:161, pubDecks:163
 
 ## js/37-mobile.js  (189 linii)
 _1.50: wersja na telefon - dolny pasek nawigacji (.mnav), arkusz „Więcej” (.msheet), zwijane filtry (.mfbtn) i rozwijane opisy._

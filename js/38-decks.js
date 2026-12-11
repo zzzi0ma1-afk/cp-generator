@@ -3,7 +3,7 @@
    oraz kopiowanie talii do Afterlife - tam pokazuje się, czego brakuje w cyfrowej kolekcji (gMissing / gMissShow z 88-game-table.js). */
 const PD={edit:-1,q:'',t:''};
 const pdList=()=>(SETT.pdecks=Array.isArray(SETT.pdecks)?SETT.pdecks:[]);
-const pdSave=()=>persistSettings();
+const pdSave=()=>{persistSettings();clearTimeout(PD.pt);PD.pt=setTimeout(()=>{try{const a=accGet();if(a.pub&&a.dk&&typeof accPublish==='function')accPublish()}catch(e){}},4000)};   // 2.54: talie na profilu publicznym odświeżają się same
 const pdIsLeg=s=>{const c=bySlug[s];return !!(c&&c.type==='legends')};
 function pdOwned(){const o={};D.entries.forEach(e=>{if(e.slug)o[e.slug]=(o[e.slug]||0)+1});return o}
 // czego brakuje w prawdziwej kolekcji: [{c, need, have, miss, p}]
