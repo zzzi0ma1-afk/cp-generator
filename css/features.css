@@ -525,3 +525,7 @@ html:not(.owner) .own-only{display:none!important}
 @media (hover:none){.qsh{display:none}}
 .pubtop{margin-top:14px}
 .hlgrid{flex-basis:100%;text-align:center;font-size:28px;letter-spacing:4px;margin:6px 0}
+/* 2.96: szkielet miniatury podczas ładowania obrazka */
+.th.ldg{background:linear-gradient(100deg,#14060a 35%,#2b0e16 50%,#14060a 65%);background-size:300% 100%;animation:thsk 1.3s linear infinite}
+@keyframes thsk{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.th.ldg{animation:none}}

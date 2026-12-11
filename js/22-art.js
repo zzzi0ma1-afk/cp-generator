@@ -81,7 +81,8 @@ function thumb(c,o){   // o.eid = id wpisu w spisie → własna okładka tylko d
   const ph=()=>{w.textContent='';w.append(el('span',{class:'ph',text:c&&c.type?TYPE_L[c.type]:'?'}))};
   ph();if(!c)return w;
   const og=c.slug?'https://ripperdeck.gg/cards/'+c.slug+'/opengraph-image':null;
-  const show=(src,next)=>{const im=new Image();im.referrerPolicy='no-referrer';im.decoding='async';im.alt=c.name;im.onerror=()=>{next?next():0};im.onload=()=>{w.textContent='';w.append(im)};if(w._seen)im.src=src;else thLazy(w,()=>{w._seen=1;im.src=src})};
+  const show=(src,next)=>{const im=new Image();im.referrerPolicy='no-referrer';im.decoding='async';im.alt=c.name;w.classList.add('ldg');im.onerror=()=>{if(next)next();else w.classList.remove('ldg')};im.onload=()=>{w.classList.remove('ldg');w.textContent='';w.append(im)};   // 2.96: .ldg = szkielet podczas ładowania
+if(w._seen)im.src=src;else thLazy(w,()=>{w._seen=1;im.src=src})};
   const tryOg=()=>{if(og)show(og)};
   const ec=o.eid?artCustom['e:'+o.eid]:null,custom=ec==='rd'?null:ec;
   const ps=o.ps||(o.eid?((D.entries.find(e=>e.id===o.eid)||{}).ps):null),pf=paFile(c.slug,ps),cc=ec==='rd'?null:artCustom[ckey(c)];

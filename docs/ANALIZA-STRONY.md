@@ -32,7 +32,7 @@ Przegląd strony na żywo (desktop 800 px i telefon 375 px), jako nowy użytkown
 - **Onboarding**: przy pustej kolekcji zamiast „Kolekcja jest pusta…” dać 3 kroki z przyciskami: „1. Dodaj pierwszą kartę → 2. Zobacz wartość → 3. Zrób film na TikToka”.
 - **Dodaj karty**: duży pusty podgląd „?” jest przed formularzem (na telefonie zajmuje cały ekran). Podgląd powinien być mały, obok pola „Karta”, i pojawiać się dopiero po wyborze karty.
 - **Ceny**: przy każdej cenie pokazywać datę i źródło małym tekstem (już częściowo jest w The Best), a przy statystykach podawać kwoty w zł i €.
-- **The Best**: na górze wpisy z obrazkami ładują się z opóźnieniem. Dobrze byłoby dodać szary „szkielet” karty zamiast pustej ramki. Wykres mógłby mieć oś czasu i tooltip.
+- ~~**The Best**: na górze wpisy z obrazkami ładują się z opóźnieniem. Dobrze byłoby dodać szary „szkielet” karty zamiast pustej ramki. Wykres mógłby mieć oś czasu i tooltip.~~ (szkielet miniatur - 2.96)
 - **Wiedza**: nad gotowym artykułem wciąż wisi baner „COMING SOON”. Trzeba go usunąć albo zamienić na „Więcej poradników wkrótce” na dole.
 - **Stopka** (MP4, PNG, eksport, import) powinna być tylko w ⚙ Ustawieniach albo zwinięta do „Kopia danych ▾”.
 - **Szybkość**: ładuje się 40+ plików JS naraz. Można dzielić je na „kolekcja” i „wideo/TikTok” i ładować te drugie dopiero po wejściu w zakładkę (`F` w `index.html`).
