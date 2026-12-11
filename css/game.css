@@ -833,3 +833,4 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 #tab-game.gslvx .gmat.me .gk.back.by{border:0}.gslvc{border-radius:3px}
 .gmode2.gwatchb{cursor:pointer;text-align:left;opacity:1;border:1px solid var(--y);background:rgba(252,238,10,.06);text-transform:none;letter-spacing:0;min-height:0;align-items:center;color:#f3ecd0}.gwatchbox{max-width:900px;width:calc(100vw - 20px);max-height:94vh;overflow-y:auto}.gwatchbox .hrec .hdc{width:78px}.gwatchbox .hrec .hrl{width:40px}.gwatchbox .hrec .hdplay{display:none}
 .gdk .gdkreal{margin-top:4px;font-size:12px;padding:4px 8px;min-height:0}
+.gmatmini{display:flex;flex-direction:column;gap:6px;margin:8px auto;width:88%;padding:6px;border:1px dashed rgba(255,255,255,.18)}.gmmrow{display:flex;justify-content:center;gap:5px}.gmmrow i{width:17%;aspect-ratio:5/7;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25)}.gmmrow.me i{border-color:rgba(252,238,10,.6)}

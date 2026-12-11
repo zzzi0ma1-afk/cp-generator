@@ -190,9 +190,9 @@ GDATA:3, GKW:4, gLoad:5, gPlayable:12, G:13, gInst:14, DICE:15, gShuf:16, roll:1
 _AFTERLIFE — efekty kart (GC[slug]). Haki: play, attack, defeated, call, spend{cost,quick,fn,ok}, aura, selfPow, cost, costMod,_
 buff:4, discardR:5, discardMe:6, trashTop:7, toHandFrom:8, searchTop:9, defR:10, spendR:11, cmpCred:12, hasCls:13, oneOf:14, giveSpend:15, once:16, hostOf:17, yes:18, gearsOf:20, killGear:21, gigSwap:23, readyEddies:26, gigTouched:27, plac:28, GC:29, gSpendables:186, gUseSpend:193
 
-## js/87-game-ui.js  (247 linii)
+## js/87-game-ui.js  (248 linii)
 _AFTERLIFE — interfejs: lobby (graj z botem / ze znajomym / ranking), talie, sklep (ED), nagrody dzienne i zadania, stół do gry, tłumaczenie kart._
-GS_KEY:2, GSV:3, gsSave:5, gsScore:7, gsAdopt:8, today:10, GPL:11, gLoadPL:12, COLN:14, gText:15, gFmt:16, gTextEl:17, gStarter:19, gDeckCheck:29, GDECK_MAX:40, gOwn:41, gMissing:42, gGrantStart:43, gMyDecks:44, gDecks:45, QUESTS:47, gDaily:48, gQuest:53, PACKS:55, gOpenPack:56, gSellVal:62, GV:64, renderGame:65, gMenu:85, gQuests:95, gShop:101, gPackShow:115, gRules:120, gDecksView:131, gDeckEdit:139, gArt:158, gCardEl:159, gPowSafe:167, gEndResolve:169, GSVlvl:170, gLoop:171, gOnEnd:180, gUiReaction:186, gWelcome:201, gReport:211, gReports:236
+GS_KEY:2, GSV:3, gsSave:5, gsScore:7, gsAdopt:8, today:10, GPL:11, gLoadPL:12, COLN:14, gText:15, gFmt:16, gTextEl:17, gStarter:19, gDeckCheck:29, GDECK_MAX:40, gOwn:41, gMissing:42, gGrantStart:43, gMyDecks:44, gDecks:45, QUESTS:47, gDaily:48, gQuest:53, PACKS:55, gOpenPack:56, gSellVal:62, GV:64, renderGame:65, gMenu:85, gQuests:95, gShop:101, gPackShow:116, gRules:121, gDecksView:132, gDeckEdit:140, gArt:159, gCardEl:160, gPowSafe:168, gEndResolve:170, GSVlvl:171, gLoop:172, gOnEnd:181, gUiReaction:187, gWelcome:202, gReport:212, gReports:237
 
 ## js/88-game-table.js  (919 linii)
 _AFTERLIFE 2.38 — stół jak prawdziwa mata (fixer z lewej, pole, Legendy + Eddies pod polem, talia/trash z prawej, paski gigów przy krawędzi),_

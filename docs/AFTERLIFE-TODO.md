@@ -32,7 +32,7 @@ Do zrobienia (kolejność wg wpływu):
 - [x] Menu jak ekran startowy gry (hero, kafelki talii z Legendami, duży GRAJ).
 - [x] Wersja na telefon (kompaktowy nagłówek, Legendy/Eddies w kolumnie).
 - [x] Naprawione: w czasie początku tury dało się zagrywać karty (blokada G.busy w gLoop).
-- [ ] Sklep: podgląd maty na miniaturze stołu.
+- [x] Sklep: podgląd maty na miniaturze stołu (2.82: .gmatmini).
 - [ ] Animacja zagrania karty przez bota: karta leci z wachlarza rewersów (FLIP działa po gid — sprawdzić wizualnie).
 - [x] Ekran VS, talie jako kafelki, wizualny kreator talii, otwieranie paczek z animacją, licznik €$.
 - [x] CHANGELOG + CO-GDZIE dla 2.39 przygotowane (commity lokalne, NIE wypchnięte).
@@ -60,8 +60,8 @@ Do zrobienia (kolejność wg wpływu):
 - [x] Bilans talii, remis≠porażka, ostrzeżenie gigów na telefonie, przechył 3D w ręce, wstrząs, lądowanie karty, uzupełnij do 40, siatka w hero, Wyzwanie dnia. Limit 91% o ~22:47 UTC → czekam na 00:40 UTC.
 ## Pomysły na sesję po 1:40
 - [ ] Animacja kart bota lecących z jego ręki (sprawdzić wizualnie).
-- [ ] Ekran „Kolekcja” w grze: ile kart z ilu posiadasz, z filtrami.
-- [ ] Dźwięk/efekt przy awansie poziomu na ekranie końca.
+- [x] Ekran „Kolekcja” w grze: ile kart z ilu posiadasz, z filtrami (już jest).
+- [x] Dźwięk/efekt przy awansie poziomu na ekranie końca (już jest: gSnd lvl + .glvup w gOnEnd).
 - [ ] Pełny test regresji + publikacja + shutdown /s /t 300.
 - [x] (po 1:40) Awans z animacją, zakładka Kolekcja, karta bota z ręki, znacznik ⚔.
 ## Test silnika (szybki, odporny na ukrytą kartę)

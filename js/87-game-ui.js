@@ -103,7 +103,8 @@ function gShop(b){
   const row=el('div',{class:'gpacks'});PACKS.forEach(pk=>row.append(el('div',{class:'gpack'},el('b',{text:pk.name}),el('span',{text:pk.n+' kart'}),el('button',{type:'button',class:'primary',text:pk.cost+' ED',onclick:()=>{const r=gOpenPack(pk);if(!r)return gToast('Za mało ED.');gPackShow(r)}}))));
   b.append(row);
   b.append(el('h3',{text:'Maty do gry (tło stołu)'}));const mr=el('div',{class:'gpacks'});GSV.mats=GSV.mats||['std'];
-  MATS.forEach(m=>{const own=GSV.mats.includes(m.id),on=gMat().id===m.id;mr.append(el('div',{class:'gpack gmatp'+(on?' on':''),style:'background:'+m.bg},el('b',{text:m.n}),
+  MATS.forEach(m=>{const own=GSV.mats.includes(m.id),on=gMat().id===m.id;mr.append(el('div',{class:'gpack gmatp'+(on?' on':''),style:'background:'+m.bg},el('b',{text:m.n}),el('div',{class:'gmatmini','aria-hidden':'true'},...[0,1].map(r=>el('div',{class:'gmmrow'+(r?' me':'')},...[0,1,2,3].map(()=>el('i'))))),   // 2.82: miniatura stołu na macie
+    
     el('button',{type:'button',class:on?'mini':'primary',text:on?'✓ używana':own?'Użyj':m.c+' ED',onclick:()=>{if(!own){if(GSV.ed<m.c)return gToast('Za mało ED.');GSV.ed-=m.c;GSV.mats.push(m.id)}GSV.mat=m.id;gsSave();renderGame()}})))});
   b.append(mr);
   if(typeof gCotd==='function')gCotd(b);
