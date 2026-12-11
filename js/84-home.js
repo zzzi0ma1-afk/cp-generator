@@ -26,7 +26,8 @@ function renderHome(){
     ['🎲','Afterlife','Graj z botem, zbieraj ED, otwieraj cyfrowe paczki. Zagraj ze znajomym przez link.',()=>goTab('game')],
     ['📖','Wiedza','Zasady, słowniczek i poradniki po polsku.',()=>goTab('wiedza')]];
   const steps=[['1','Załóż konto','Kolekcja zapisuje się w chmurze i działa na telefonie i komputerze.'],['2','Dodaj karty','Wpisz albo zeskanuj karty z paczek - ceny policzą się same.'],['3','Graj i chwal się','Zagraj w Afterlife, zdobywaj odznaki i pokaż binder znajomym.']];
-  R.append(hero,...[homeMine(),homeCotd(),el('button',{type:'button',class:'hwish hhl',text:'🎲 Która droższa? Sprawdź, jak znasz ceny kart'+(+(localStorage.getItem('cp_hl_best')||0)?' (rekord: '+localStorage.getItem('cp_hl_best')+')':''),onclick:hlOpen})].filter(Boolean),homeNews(),
+  R.append(hero,...[homeMine(),homeCotd(),(()=>{let st={};try{st=JSON.parse(localStorage.getItem('cp_hl_day')||'{}')}catch(e){}const done=st.d===new Date().toISOString().slice(0,10)&&st.g,ok=done?(st.g.match(/🟩/g)||[]).length:0;   // 3.00: stan „Dzienne 10”
+    return el('div',{class:'hhlw'},el('button',{type:'button',class:'hwish hhl',text:'🎲 Która droższa? Sprawdź, jak znasz ceny kart'+(+(localStorage.getItem('cp_hl_best')||0)?' (rekord: '+localStorage.getItem('cp_hl_best')+')':''),onclick:hlOpen}),el('button',{type:'button',class:'hwish hhl hhld'+(done?' on':''),text:done?'📅 Dzienne 10: '+ok+'/10 ✓':'📅 Dzienne 10 - nowe pary dziś',onclick:hlDaily}))})()].filter(Boolean),homeNews(),
     el('h3',{class:'hh3',text:'Co tu znajdziesz'}),
     el('div',{class:'hfeat'},...feats.map(([i,t,d,f])=>el('button',{type:'button',class:'hf',onclick:f},el('span',{class:'hfi',text:i}),el('b',{text:t}),el('span',{text:d})))),
     el('h3',{class:'hh3',text:'Zacznij w 3 krokach'}),
@@ -144,7 +145,7 @@ function homeMine(){
 // 2.50: „Co nowego” - kilka ostatnich nowości z przyciskiem, który od razu je otwiera
 const HOME_NEWS=[['🃏','Talie z prawdziwych kart','Złóż talię z kart, które masz - zobaczysz, czego brakuje i za ile. Wklej listę z Discorda albo wyślij link znajomym.',()=>goTab('data','deck')],
   ['🖼','Obrazek talii i kolekcji','Jednym kliknięciem PNG z kartami talii albo z najcenniejszymi kartami kolekcji - prosto na Discorda.',()=>goTab('data','deck')],
-  ['🎲','Która droższa?','Minigra na Starcie: dwie karty, zgadnij, która kosztuje więcej. Ile trafisz z rzędu?',()=>hlOpen()],
+  ['🎲','Która droższa?','Minigra na Starcie: zgadnij droższą kartę. Nowość: „Dzienne 10” - te same pary dla wszystkich, wynik do porównania ze znajomymi.',()=>hlOpen()],
   ['📊','Ceny wg rzadkości','W The Best: ile średnio kosztuje karta Common, a ile Iconic Rare - i która jest najdroższa.',()=>goTab('best')]];
 function homeNews(){return el('div',{class:'hnews'},el('h3',{class:'hh3',text:'Co nowego'}),el('div',{class:'hnewsg'},...HOME_NEWS.map(([i,t,d,f])=>el('button',{type:'button',class:'hn',onclick:f},el('span',{class:'hni',text:i}),el('b',{text:t}),el('span',{text:d})))))}
 // 2.60: talia najbliższa skompletowania („Brakuje Ci 3 kart do …”)
@@ -190,7 +191,7 @@ function hlDaily(){
   const sc=el('div',{class:'hlsc'}),arena=el('div',{class:'hlar'}),msg=el('div',{class:'hlmsg'});let i=0,grid='';
   const share=()=>{const ok=(grid.match(/🟩/g)||[]).length,t='🎲 Która droższa? '+day+' - '+ok+'/10\n'+grid+'\n'+location.origin+location.pathname;
     return el('button',{type:'button',class:'primary hlagain',text:'📋 Kopiuj wynik',onclick:e=>{const b=e.currentTarget;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='✓ Skopiowano'},()=>prompt('Skopiuj:',t))}})};
-  const end=()=>{const ok=(grid.match(/🟩/g)||[]).length;try{localStorage.setItem('cp_hl_day',JSON.stringify({d:day,g:grid}))}catch(e){}
+  const end=()=>{const ok=(grid.match(/🟩/g)||[]).length;try{localStorage.setItem('cp_hl_day',JSON.stringify({d:day,g:grid}))}catch(e){}document.querySelectorAll('.hhld').forEach(b=>{b.textContent='📅 Dzienne 10: '+ok+'/10 ✓';b.classList.add('on')});
     msg.textContent='Wynik dnia: '+ok+'/10'+(ok===10?' - perfekcyjnie! 🔥':ok>=7?' - świetnie!':'');msg.className='hlmsg '+(ok>=5?'pos':'neg');arena.textContent='';arena.append(el('div',{class:'hlgrid',text:grid}),share(),el('div',{class:'tl',text:'Nowe pary jutro. Te same dla wszystkich - porównaj wynik ze znajomymi.'}))};
   const round=()=>{if(i>=10)return end();sc.textContent='Para '+(i+1)+' / 10';msg.textContent='Która karta jest droższa?';msg.className='hlmsg';arena.textContent='';const[a,b]=pairs[i];let lock=false;
     const side=(c,o)=>{const p=el('span',{class:'hlp',text:'?'}),w=el('button',{type:'button',class:'hlc','aria-label':c.name},thumb(c,{fetch:true}),el('b',{text:c.name}),p);w._p=p;
