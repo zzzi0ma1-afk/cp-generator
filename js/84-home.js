@@ -26,7 +26,7 @@ function renderHome(){
     ['🎲','Afterlife','Graj z botem, zbieraj ED, otwieraj cyfrowe paczki. Zagraj ze znajomym przez link.',()=>goTab('game')],
     ['📖','Wiedza','Zasady, słowniczek i poradniki po polsku.',()=>goTab('wiedza')]];
   const steps=[['1','Załóż konto','Kolekcja zapisuje się w chmurze i działa na telefonie i komputerze.'],['2','Dodaj karty','Wpisz albo zeskanuj karty z paczek - ceny policzą się same.'],['3','Graj i chwal się','Zagraj w Afterlife, zdobywaj odznaki i pokaż binder znajomym.']];
-  R.append(hero,...[homeMine(),homeCotd()].filter(Boolean),homeNews(),
+  R.append(hero,...[homeMine(),homeCotd(),el('button',{type:'button',class:'hwish hhl',text:'🎲 Która droższa? Sprawdź, jak znasz ceny kart'+(+(localStorage.getItem('cp_hl_best')||0)?' (rekord: '+localStorage.getItem('cp_hl_best')+')':''),onclick:hlOpen})].filter(Boolean),homeNews(),
     el('h3',{class:'hh3',text:'Co tu znajdziesz'}),
     el('div',{class:'hfeat'},...feats.map(([i,t,d,f])=>el('button',{type:'button',class:'hf',onclick:f},el('span',{class:'hfi',text:i}),el('b',{text:t}),el('span',{text:d})))),
     el('h3',{class:'hh3',text:'Zacznij w 3 krokach'}),
@@ -144,7 +144,7 @@ function homeMine(){
 // 2.50: „Co nowego” - kilka ostatnich nowości z przyciskiem, który od razu je otwiera
 const HOME_NEWS=[['🃏','Talie z prawdziwych kart','Złóż talię z kart, które masz - zobaczysz, czego brakuje i za ile. Wklej listę z Discorda albo wyślij link znajomym.',()=>goTab('data','deck')],
   ['🖼','Obrazek talii i kolekcji','Jednym kliknięciem PNG z kartami talii albo z najcenniejszymi kartami kolekcji - prosto na Discorda.',()=>goTab('data','deck')],
-  ['🎴','16 koszulek w Afterlife','Nowe rewersy kart za ED - oryginalny wzór w 8 kolorach i neonowe wzory Afterlife.',()=>{goTab('game');try{GV.scr='shop';renderGame()}catch(e){}}],
+  ['🎲','Która droższa?','Minigra na Starcie: dwie karty, zgadnij, która kosztuje więcej. Ile trafisz z rzędu?',()=>hlOpen()],
   ['📊','Ceny wg rzadkości','W The Best: ile średnio kosztuje karta Common, a ile Iconic Rare - i która jest najdroższa.',()=>goTab('best')]];
 function homeNews(){return el('div',{class:'hnews'},el('h3',{class:'hh3',text:'Co nowego'}),el('div',{class:'hnewsg'},...HOME_NEWS.map(([i,t,d,f])=>el('button',{type:'button',class:'hn',onclick:f},el('span',{class:'hni',text:i}),el('b',{text:t}),el('span',{text:d})))))}
 // 2.60: talia najbliższa skompletowania („Brakuje Ci 3 kart do …”)
@@ -163,3 +163,19 @@ function homeCotd(){try{
       el('span',{class:'hcotdp',text:'od '+money(colMinPrice(c))}),
       el('span',{class:have?'pos':'tl',text:have?'✓ Masz ją w kolekcji'+(have>1?' ('+have+')':''):(w?'♥ Na Twojej liście życzeń':'Nie masz jej jeszcze')})))
 }catch(e){console.error(e);return null}}
+// 2.84: minigra „Która droższa?” - dwie karty, zgadnij droższą (ceny z Cardmarketu); seria i rekord w localStorage (cp_hl_best)
+function hlOpen(){
+  const pool=DB.filter(c=>c.slug&&c.img&&colMinPrice(c)!=null);if(pool.length<4)return gToast('Ceny jeszcze się wczytują - spróbuj za chwilę.');
+  let streak=0,best=+(localStorage.getItem('cp_hl_best')||0),lock=false;
+  const ov=el('div',{class:'artov hlov'}),box=el('div',{class:'artbox hlbox'}),close=()=>{document.removeEventListener('keydown',k);ov.remove()},k=e=>{if(e.key==='Escape')close()};
+  const sc=el('div',{class:'hlsc'}),arena=el('div',{class:'hlar'}),msg=el('div',{class:'hlmsg'});
+  const pick=ex=>{let c;for(let i=0;i<50;i++){c=pool[Math.floor(Math.random()*pool.length)];if(!ex||(c!==ex&&Math.abs(colMinPrice(c)-colMinPrice(ex))>=.01))break}return c};
+  const upd=()=>{sc.textContent='Seria: '+streak+' · Rekord: '+best};
+  const round=()=>{lock=false;msg.textContent='Która karta jest droższa?';msg.className='hlmsg';const a=pick(),b=pick(a);arena.textContent='';
+    const side=(c,o)=>{const p=el('span',{class:'hlp',text:'?'}),w=el('button',{type:'button',class:'hlc','aria-label':c.name},thumb(c,{fetch:true}),el('b',{text:c.name}),p);w._p=p;
+      w.onclick=()=>{if(lock)return;lock=true;const pa=colMinPrice(c),po=colMinPrice(o),ok=pa>=po;[...arena.children].forEach(x=>{if(x._p){x._p.textContent=money(x===w?pa:po)}});w.classList.add(ok?'ok':'bad');
+        if(ok){streak++;if(streak>best){best=streak;try{localStorage.setItem('cp_hl_best',best)}catch(e){}}msg.textContent=streak>=5&&streak%5===0?'🔥 '+streak+' z rzędu!':'✓ Dobrze!';msg.className='hlmsg pos';try{gSnd&&gSnd('pick')}catch(e){}setTimeout(round,1300)}
+        else{msg.textContent='✗ Pudło - seria: '+streak;msg.className='hlmsg neg';streak=0;arena.append(el('button',{type:'button',class:'primary hlagain',text:'Jeszcze raz',onclick:round}))}upd()};return w};
+    arena.append(side(a,b),el('span',{class:'hlvs',text:'VS'}),side(b,a));upd()};
+  box.append(el('div',{class:'hlhead'},el('b',{text:'🎲 Która droższa?'}),sc,el('button',{type:'button',class:'mini',text:'✕','aria-label':'Zamknij',onclick:close})),msg,arena,el('p',{class:'tl',text:'Najniższa cena wydania na Cardmarket. Klawisz Esc zamyka.'}));
+  ov.append(box);ov.onmousedown=e=>{if(e.target===ov)close()};document.addEventListener('keydown',k);document.body.append(ov);round()}
