@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **2.55** - Wiedza: nowy poradnik „Jak złożyć pierwszą talię” (`#/wiedza/talia`) - zasady budowy, style gry, krzywa kosztów, 5 kroków i narzędzia strony. Linki w poradnikach w kolorach strony.
 - **2.54** - Profil publiczny: nowa opcja „Moje talie” (Konto → Ustawienia konta). Talie (do 6) widać w „Publiczne” pod przyciskiem „Talie”, każdą można zapisać u siebie jednym kliknięciem (`pubDecks`); profil odświeża się sam po zmianie talii.
 - **2.53** - Talie: wartość całej talii (najtańsze wydania), przycisk ⧉ kopii talii. Raz dziennie przypomnienie, gdy karty z listy życzeń są w cenie docelowej (`wishDaily` w `37-mobile.js`).
 - **2.52** - Afterlife: „📺 Tryb widza” w menu gry (`gWatch`) - nagrane partie botów w dużym oknie. Pokaz partii: kliknięcie karty otwiera jej szczegóły, zakryte Legendy mają prawdziwy rewers.
