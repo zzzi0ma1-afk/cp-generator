@@ -132,7 +132,7 @@ let pubTry=0;
 async function renderPublic(){
   const root=$('pubroot');if(!root)return;root.textContent='';
   root.append(el('h2',{class:'pubh',text:'Publiczne profile'}),el('p',{class:'sub',text:'Konta kolekcjonerów, którzy włączyli „Konto publiczne” w Konto → Ustawienia konta.'}));
-  const PS=[['t','Najnowsze'],['v','Największa wartość'],['u','Najwięcej unikalnych'],['bal','Najlepszy bilans'],['bgn','Najwięcej odznak']];
+  const PS=[['t','Najnowsze'],['v','Największa wartość'],['u','Najwięcej unikalnych'],['bal','Najlepszy bilans'],['bgn','Najwięcej odznak'],['wish','Najwięcej z mojej listy życzeń']];
   const sel=el('select',{'aria-label':'Sortuj profile'},...PS.map(([k,t])=>{const o=el('option',{value:k,text:t});if(k===(window.PUB_SORT||'t'))o.selected=true;return o}));
   sel.onchange=()=>{window.PUB_SORT=sel.value;renderPublic()};
   const pq=el('input',{type:'text',placeholder:'szukaj nicku',autocapitalize:'off',spellcheck:'false',enterkeyhint:'search','aria-label':'Szukaj profilu po nicku',value:window.PUB_Q||''});
@@ -150,7 +150,9 @@ async function renderPublic(){
   try{
     const q=await CL.db.collection('pub').orderBy('t','desc').limit(60).get();let n=0;
     const arr=[];q.forEach(doc=>{if(doc.id!==uid)arr.push([doc.id,doc.data()])});
-    const k=window.PUB_SORT||'t';if(k!=='t')arr.sort((x,y)=>((y[1].st||{})[k]??-1e9)-((x[1].st||{})[k]??-1e9));
+    const k=window.PUB_SORT||'t';
+    if(k==='wish'){const Wl=colWish(),wn=d=>(d.bd||[]).reduce((s,x)=>{const c=bySlug[String(x).split('*')[0]];return s+(c&&Wl[colKey(c)]?1:0)},0);arr.forEach(x=>x[2]=wn(x[1]));arr.sort((x,y)=>y[2]-x[2])}   // 2.78
+    else if(k!=='t')arr.sort((x,y)=>((y[1].st||{})[k]??-1e9)-((x[1].st||{})[k]??-1e9));
     const want=new URLSearchParams(location.search).get('u');
     if(want&&want!==uid&&!arr.some(x=>x[0]===want)){try{const d=await CL.db.collection('pub').doc(want).get();if(d.exists)arr.unshift([want,d.data()])}catch(e){}}
     arr.forEach(([id,d])=>{list.append(pubCard(d,false,id));n++});try{window.PUB_F&&window.PUB_F()}catch(e){}
