@@ -788,9 +788,9 @@ function gSleeveSvg(m){
 }
 SLEEVES.forEach(m=>{if(m.og){try{m.bg='url('+URL.createObjectURL(new Blob([COL_BACK_SVG.yellow.split('#FCEE0A').join(m.og)],{type:'image/svg+xml'}))+') center/100% 100% no-repeat';m.b='transparent'}catch(e){m.bg=m.og;m.b=m.og}return}if(!m.a)return;try{m.bg='url('+URL.createObjectURL(new Blob([gSleeveSvg(m)],{type:'image/svg+xml'}))+') center/100% 100% no-repeat';m.b='transparent'}catch(e){m.bg=m.d;m.b=m.a}});
 const gSlv=()=>SLEEVES.find(x=>x.id===GSV.slv)||SLEEVES[0];
-function gSleevesShop(b){b.append(el('h3',{text:'Koszulki (rewers kart)'}));const r=el('div',{class:'gpacks'});GSV.slvs=GSV.slvs||['red'];
-  SLEEVES.forEach(m=>{const own=GSV.slvs.includes(m.id),on=gSlv().id===m.id;r.append(el('div',{class:'gpack gslvp'+(on?' on':'')},el('div',{class:'gslvc',style:'background:'+m.bg+';border-color:'+m.b}),el('b',{text:m.n}),own?null:(k=>k?el('small',{class:'gslvl',text:'albo za darmo na poz. '+k}):null)(Object.keys(GLVR).find(l=>GLVR[l][1]===m.id)),
-    el('button',{type:'button',class:on?'mini':'primary',text:on?'✓ używana':own?'Użyj':m.c+' ED',onclick:()=>{if(!own){if(GSV.ed<m.c)return gToast('Za mało ED.');GSV.ed-=m.c;GSV.slvs.push(m.id)}GSV.slv=m.id;gsSave();renderGame()}})))});b.append(r)}
+function gSleevesShop(b){b.append(el('h3',{text:'Koszulki (rewers kart)'}));GSV.slvs=GSV.slvs||['red'];
+  [['Oryginalny wzór',m=>m.id==='red'||m.og],['Wzór Afterlife',m=>m.a]].forEach(([gt,gf])=>{const r=el('div',{class:'gpacks'});b.append(el('h4',{class:'gslvh',text:gt}),r);SLEEVES.filter(gf).forEach(m=>{const own=GSV.slvs.includes(m.id),on=gSlv().id===m.id;r.append(el('div',{class:'gpack gslvp'+(on?' on':'')},el('div',{class:'gslvc',style:'background:'+m.bg+';border-color:'+m.b}),el('b',{text:m.n}),own?null:(k=>k?el('small',{class:'gslvl',text:'albo za darmo na poz. '+k}):null)(Object.keys(GLVR).find(l=>GLVR[l][1]===m.id)),
+    el('button',{type:'button',class:on?'mini':'primary',text:on?'✓ używana':own?'Użyj':m.c+' ED',onclick:()=>{if(!own){if(GSV.ed<m.c)return gToast('Za mało ED.');GSV.ed-=m.c;GSV.slvs.push(m.id)}GSV.slv=m.id;gsSave();renderGame()}})))})})}
 
 // ---------- panel dźwięku ----------
 const gVol=()=>GSV.vol==null?1:GSV.vol;

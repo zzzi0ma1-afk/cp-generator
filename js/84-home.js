@@ -26,7 +26,7 @@ function renderHome(){
     ['🎲','Afterlife','Graj z botem, zbieraj ED, otwieraj cyfrowe paczki. Zagraj ze znajomym przez link.',()=>goTab('game')],
     ['📖','Wiedza','Zasady, słowniczek i poradniki po polsku.',()=>goTab('wiedza')]];
   const steps=[['1','Załóż konto','Kolekcja zapisuje się w chmurze i działa na telefonie i komputerze.'],['2','Dodaj karty','Wpisz albo zeskanuj karty z paczek - ceny policzą się same.'],['3','Graj i chwal się','Zagraj w Afterlife, zdobywaj odznaki i pokaż binder znajomym.']];
-  R.append(hero,...[homeMine()].filter(Boolean),
+  R.append(hero,...[homeMine()].filter(Boolean),homeNews(),
     el('h3',{class:'hh3',text:'Co tu znajdziesz'}),
     el('div',{class:'hfeat'},...feats.map(([i,t,d,f])=>el('button',{type:'button',class:'hf',onclick:f},el('span',{class:'hfi',text:i}),el('b',{text:t}),el('span',{text:d})))),
     el('h3',{class:'hh3',text:'Zacznij w 3 krokach'}),
@@ -138,3 +138,9 @@ function homeMine(){
       mv.length?el('div',{class:'stcard'},el('div',{class:'stct',text:'Największe zmiany cen Twoich kart - 7 dni'}),...mv.map(x=>el('button',{type:'button',class:'hmv',onclick:()=>colOpen(x.c)},thumb(x.c,{fetch:true}),el('span',{text:x.c.name}),el('span',{class:'tl',text:money(x.o)+' → '+money(x.now)}),el('b',{class:x.d>=0?'pos':'neg',text:(x.d>=0?'▲ ':'▼ ')+money(Math.abs(x.d))})))):null);
   }catch(e){console.error(e);return null}
 }
+// 2.50: „Co nowego” - kilka ostatnich nowości z przyciskiem, który od razu je otwiera
+const HOME_NEWS=[['🃏','Talie z prawdziwych kart','Złóż talię z kart, które masz - zobaczysz, czego brakuje i za ile. Wklej listę z Discorda albo wyślij link znajomym.',()=>goTab('data','deck')],
+  ['📷','Ceny prosto ze skanera','Skaner nagrań pokazuje cenę przy każdej rozpoznanej karcie i sumę całej paczki.',()=>goTab('scan')],
+  ['🎴','16 koszulek w Afterlife','Nowe rewersy kart za ED - oryginalny wzór w 8 kolorach i neonowe wzory Afterlife.',()=>{goTab('game');try{GV.scr='shop';renderGame()}catch(e){}}],
+  ['☁','Postępy gry na każdym urządzeniu','Poziom, ED i karty z Afterlife zapisują się na koncie - na telefonie masz to samo co na komputerze.',()=>goTab('game')]];
+function homeNews(){return el('div',{class:'hnews'},el('h3',{class:'hh3',text:'Co nowego'}),el('div',{class:'hnewsg'},...HOME_NEWS.map(([i,t,d,f])=>el('button',{type:'button',class:'hn',onclick:f},el('span',{class:'hni',text:i}),el('b',{text:t}),el('span',{text:d})))))}

@@ -502,3 +502,7 @@ html:not(.owner) .own-only{display:none!important}
 @media(max-width:640px){.wrap>h1{display:flex;align-items:center}.wrap>h1::after{margin-left:6px;white-space:pre}.wrap>h1 .hlogo{width:26px;height:26px;margin-right:8px;flex:none;order:-1}}
 .pdta{width:100%;min-height:220px;font:15px/1.4 ui-monospace,Consolas,monospace;margin:8px 0}
 .sksum{align-self:center;margin-left:auto;font-size:17px}.kwallq{width:100%;margin-top:10px}.kwallc[hidden]{display:none}
+.pdln{all:unset;cursor:pointer;overflow:hidden;text-overflow:ellipsis}.pdln:hover{color:var(--y);text-decoration:underline}
+.pdcurve{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;height:90px;margin:8px 0 2px}.pdcb{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}.pdcb i{display:block;width:70%;background:var(--y);min-height:2px;box-shadow:0 0 8px rgba(252,238,10,.4)}.pdcb b{font-size:12px}.pdcb small{font-size:11px;opacity:.6}
+.gslvh{margin:14px 0 6px;color:#9d946f;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.hnewsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.hn{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;text-transform:none;letter-spacing:0;padding:14px;min-height:0;border-left:3px solid #00f0ff;background:rgba(0,240,255,.04)}.hn b{font-size:17px;color:#f3ecd0}.hn span:last-child{font-size:14px;opacity:.75;font-weight:400;line-height:1.35}.hni{font-size:24px}
