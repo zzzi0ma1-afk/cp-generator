@@ -50,4 +50,14 @@ loadD();buildDB();$('dpack').value=D.lastPack||1;showPrev(null);renderD();
 // 2.80: „/” = szukaj na bieżącej zakładce (pierwsze widoczne pole wyszukiwania)
 document.addEventListener('keydown',e=>{if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||'')||(e.target&&e.target.isContentEditable))return;
   const tab=document.querySelector('.tabpanel.on,[id^="tab-"].on')||document;const f=[...tab.querySelectorAll('input[type=text],input[type=search]')].find(i=>i.offsetParent&&/szukaj|wpisz nazw/i.test((i.placeholder||'')+' '+(i.getAttribute('aria-label')||'')));
-  if(f){e.preventDefault();f.focus();f.select&&f.select()}});
+  if(f){e.preventDefault();f.focus();f.select&&f.select()}else if(typeof qsOpen==='function'&&!document.querySelector('.artov')){e.preventDefault();qsOpen()}});
+// 2.88: szybkie szukanie karty z każdego miejsca - Ctrl+K (albo „/”, gdy zakładka nie ma własnego pola); Enter otwiera kartę
+function qsOpen(){if(document.querySelector('.qsov'))return;if(typeof DB==='undefined'||!DB.length)return;
+  const ov=el('div',{class:'artov qsov'}),inp=el('input',{type:'text',class:'qsin',placeholder:'Szukaj karty (nazwa po angielsku lub polsku)…','aria-label':'Szukaj karty',autocomplete:'off',spellcheck:'false'}),list=el('div',{class:'qsl',role:'listbox'});
+  let res=[],sel=0;const close=()=>{ov.remove()},go=c=>{close();try{colOpen(c)}catch(e){}};
+  const draw=()=>{list.textContent='';res.forEach((c,i)=>{const p=colMinPrice(c);const r=el('div',{class:'qsr'+(i===sel?' on':''),role:'option'},thumb(c,{fetch:true}),el('span',{text:c.name+(c.pl&&c.pl!==c.name?' · '+c.pl:'')}),el('b',{text:p!=null?money(p):''}));r.onmousedown=e=>{e.preventDefault();go(c)};list.append(r)});
+    if(!res.length&&inp.value.trim())list.append(el('div',{class:'tl qsr',text:'Brak kart pasujących do „'+inp.value.trim()+'”.'}))};
+  inp.oninput=()=>{const q=normS(inp.value);sel=0;if(!q){res=[];return draw()}const a=DB.filter(c=>(c.s||normS(c.name+' '+(c.pl||''))).includes(q));a.sort((x,y)=>(normS(x.name).startsWith(q)?0:1)-(normS(y.name).startsWith(q)?0:1)||x.name.localeCompare(y.name));res=a.slice(0,8);draw()};
+  inp.onkeydown=e=>{if(e.key==='Escape'){close()}else if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(res.length-1,sel+1);draw()}else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);draw()}else if(e.key==='Enter'&&res[sel]){e.preventDefault();go(res[sel])}};
+  ov.onmousedown=e=>{if(e.target===ov)close()};ov.append(el('div',{class:'artbox qsbox'},inp,list,el('div',{class:'tl qsh',text:'↑↓ wybór · Enter otwiera · Esc zamyka'})));document.body.append(ov);setTimeout(()=>inp.focus(),0)}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='k'||e.key==='K')){e.preventDefault();qsOpen()}});
