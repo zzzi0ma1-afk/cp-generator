@@ -169,7 +169,7 @@ function hlOpen(){
   let streak=0,best=Math.max(+(localStorage.getItem('cp_hl_best')||0),+SETT.hl||0),lock=false;
   const ov=el('div',{class:'artov hlov'}),box=el('div',{class:'artbox hlbox'}),close=()=>{document.removeEventListener('keydown',k);ov.remove()},k=e=>{if(e.key==='Escape')close()};
   const sc=el('div',{class:'hlsc'}),arena=el('div',{class:'hlar'}),msg=el('div',{class:'hlmsg'});
-  const pick=ex=>{let c;for(let i=0;i<50;i++){c=pool[Math.floor(Math.random()*pool.length)];if(!ex||(c!==ex&&Math.abs(colMinPrice(c)-colMinPrice(ex))>=.01))break}return c};
+  const pick=ex=>{const lim=streak<3?1e9:streak<8?6:3;let c;for(let i=0;i<200;i++){c=pool[Math.floor(Math.random()*pool.length)];if(!ex)break;const a=colMinPrice(c),b=colMinPrice(ex),r=Math.max(a,b)/Math.max(.01,Math.min(a,b));if(c!==ex&&Math.abs(a-b)>=.01&&(r<=lim||i>150))break}return c};   // 2.91: im dłuższa seria, tym bliższe ceny
   const upd=()=>{sc.textContent='Seria: '+streak+' · Rekord: '+best};
   const round=()=>{lock=false;msg.textContent='Która karta jest droższa?';msg.className='hlmsg';const a=pick(),b=pick(a);arena.textContent='';
     const side=(c,o)=>{const p=el('span',{class:'hlp',text:'?'}),w=el('button',{type:'button',class:'hlc','aria-label':c.name},thumb(c,{fetch:true}),el('b',{text:c.name}),p);w._p=p;
