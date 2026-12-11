@@ -155,6 +155,8 @@ async function svProbe(cfg){
   try{if(e&&e.state!=='closed')e.close()}catch(x){}
   return ok&&!bad;
 }
+// nie każda przeglądarka podaje długość klatki (k.duration = null), a muxer jej wymaga - stąd wersje Raw z własną
+const svRaw=(k,def)=>{const d=new Uint8Array(k.byteLength);k.copyTo(d);return[d,k.type,k.timestamp,k.duration>0?k.duration:def]};
 async function svExport(){
   if(!SV.on||SV.busy)return;if(!('VideoEncoder' in window))return svMsg('Ta przeglądarka nie zapisuje MP4. Użyj Chrome albo Edge.',true);
   const join=$('svjoin').checked,hide=SV.reg.length>0;
@@ -178,19 +180,19 @@ async function svExport(){
     const target=new Lib.ArrayBufferTarget(),mux=new Lib.Muxer({target,video:{codec:vc,width:w,height:h},...(acfg?{audio:{codec:ac,numberOfChannels:acfg.numberOfChannels,sampleRate:48000}}:{}),fastStart:'in-memory',firstTimestampBehavior:'offset'});
     let err=null,desc=false;const safe=f=>(k,m)=>{try{f(k,m)}catch(e){err=err||e}};   // wyjątek w kodeku inaczej ginie po cichu
     if(acfg){
-      aenc=new AudioEncoder({output:safe((c,m)=>mux.addAudioChunk(c,m)),error:e=>{err=e}});aenc.configure(acfg);let pos=0;const ch=acfg.numberOfChannels;
+      aenc=new AudioEncoder({output:safe((c,m)=>mux.addAudioChunkRaw(...svRaw(c,ac==='aac'?21333:20000),m)),error:e=>{err=e}});aenc.configure(acfg);let pos=0;const ch=acfg.numberOfChannels;
       for(const[f,t]of parts){const i0=Math.round(f*48000),want=Math.round((t-f)*48000);   // cisza tam, gdzie dźwięk jest krótszy od obrazu - bez tego druga część by się rozjechała
         for(let i=0;i<want;i+=4800){if(SV.cancel)throw new Error('Anulowano.');if(err)throw err;const n=Math.min(4800,want-i),buf=new Float32Array(n*ch);for(let c=0;c<ch;c++)buf.set(ab.getChannelData(c).subarray(Math.min(ab.length,i0+i),Math.min(ab.length,i0+i+n)),c*n);
           const d=new AudioData({format:'f32-planar',sampleRate:48000,numberOfFrames:n,numberOfChannels:ch,timestamp:Math.round(pos*1e6/48000),data:buf});aenc.encode(d);d.close();pos+=n;while(aenc.encodeQueueSize>30)await sleep()}}
       await aenc.flush();if(err)throw err;
     }
-    const c=mkc(w,h),x=c.getContext('2d');enc=new VideoEncoder({output:safe((k,m)=>{if(m&&m.decoderConfig)desc=true;mux.addVideoChunk(k,m)}),error:e=>{err=e}});enc.configure(cfg);
+    const c=mkc(w,h),x=c.getContext('2d');enc=new VideoEncoder({output:safe((k,m)=>{if(m&&m.decoderConfig)desc=true;mux.addVideoChunkRaw(...svRaw(k,33333),m)}),error:e=>{err=e}});enc.configure(cfg);
     let off=0,lastTs=-1,lastKey=-9e9;
     for(let i=0;i<parts.length;i++){const[f,t]=parts[i];let first=true;
       await svGrab(f,t,i>0,tm=>{
         if(SV.cancel)throw new Error('Anulowano.');if(err)throw err;
         const ts=Math.round((off+Math.max(0,tm-f))*1e6);if(ts<=lastTs)return;svPaint(x,w,h,tm,i===0);
-        const key=first||ts-lastKey>=2e6;if(key)lastKey=ts;first=false;lastTs=ts;const fr=new VideoFrame(c,{timestamp:ts});enc.encode(fr,{keyFrame:key});fr.close();
+        const key=first||ts-lastKey>=2e6;if(key)lastKey=ts;first=false;lastTs=ts;const fr=new VideoFrame(c,{timestamp:ts,duration:33333});enc.encode(fr,{keyFrame:key});fr.close();
         const pr=Math.min(.99,ts/1e6/total);$('svprogi').style.width=pr*100+'%';svMsg('Zapisuję film… '+Math.round(pr*100)+'%. Nie przełączaj karty przeglądarki.');
       },()=>enc.encodeQueueSize);off+=t-f}
     await enc.flush();if(err)throw err;if(!desc)throw new Error('Koder wideo nie oddał obrazu.');mux.finalize();
