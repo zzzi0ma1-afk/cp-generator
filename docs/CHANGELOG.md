@@ -3,6 +3,7 @@
 > Historia wersji. Dopisuj nowy wpis na górze przy każdym wydaniu (razem ze zwiększeniem `APP_VER` w `index.html`). Opis AKTUALNEGO stanu projektu jest w `CO-GDZIE.md`, nie tutaj — starsze wpisy mogą opisywać zachowania, które później zmieniono.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **2.46** - Przezroczysty **WEBM bez zacinek**: przeglądarki nie kodują VP9 z alfą (`alpha:'keep'`), więc eksport po cichu spadał do nagrywania na żywo. Teraz dwa kodery (kolor + przezroczystość jako jasność I420), klatka po klatce, z kontrolą liczby klatek; `sleep()` nie zwalnia w karcie w tle. Start: „Twoja kolekcja dziś” (`homeMine`). Statystyki: „Czy opłaca się otwierać paczki?” (`stWorth`). Liczniki paczki: ↻ powtórz jeden, 📋 opis na TikToka (`genCaption`). Secret wideo: okładka JPG.
 - **2.45** - Secret wideo: zapis działa też w przeglądarkach, które nie podają długości klatek (błąd „duration must be…”).
 - **2.44** - Secret wideo: naprawiony błąd zapisu „colorSpace” - koder jest sprawdzany przed zapisem, a gdy zawiedzie, zapis idzie kolejnym (programowym).
 - **2.43** - TikTok: nowa podzakładka **Secret wideo** (`js/15-secret-video.js`): przycięcie filmu, pikselizacja obszarów (prostokąt, karta pod kątem, elipsa, cały kadr) z punktami ruchu, eksport MP4 z dźwiękiem, opcjonalnie fragment doklejony na początek całego filmu.

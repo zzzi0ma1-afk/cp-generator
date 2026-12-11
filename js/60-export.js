@@ -1,7 +1,8 @@
 /* EKSPORT PNG/MP4/GIF/APNG/WEBM/MOV (exportPNG, exportMP4, exportGIF, exportAPNG, exportWEBM, exportMOV; dźwięk sndLoad/sndTrack), download(). */
 /* ======================= EKSPORT ======================= */
 let cancel=false,dlHook=null;
-const sleep=()=>new Promise(r=>setTimeout(r,0));
+// oddanie sterowania przeglądarce; MessageChannel zamiast setTimeout, bo ten w karcie w tle czeka całą sekundę
+const sleep=()=>new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();r()};c.port2.postMessage(0)});
 function setMsg(p,t,err){const e=$(p+'msg');e.textContent=t||'';e.className='msg'+(err?' err':'')}
 function setProg(p,x){$(p+'prog').style.display=x==null?'none':'block';if(x!=null)$(p+'progi').style.width=(100*x)+'%'}
 function busy(sc,b){exporting=b;document.querySelectorAll('.xb').forEach(x=>x.disabled=b);$(sc.p+'bcancel').style.display=b?'':'none';if(!b)setProg(sc.p,null)}
@@ -187,33 +188,51 @@ async function webmOpus(ab){
   const pre=new DataView(desc.buffer,desc.byteOffset).getUint16(10,true);
   return{ch,priv:desc,delayNs:Math.round(pre/48000*1e9),chunks};
 }
+// 2.46: przezroczysty WEBM też klatka po klatce. Przeglądarki nie kodują VP9 z alfą (alpha:'keep' = nieobsługiwane), więc kodujemy dwa obrazy:
+// kolor i osobno przezroczystość (jako jasność klatki I420, 0..255 bez przeliczania), a webmBuild łączy je w jednym pliku (BlockAdditions).
+const webmStore=(list,onErr)=>({output:c=>{const d=new Uint8Array(c.byteLength);c.copyTo(d);list.push({ts:c.timestamp,t:Math.round(c.timestamp/1000),key:c.type==='key',data:d})},error:onErr});
+function alphaSplit(d,w,h,und,ya){   // d: RGBA klatki -> kolor bez przezroczystości (w miejscu), ya: płaszczyzna Y z przezroczystością
+  for(let k=0,i=0;i<w*h;i++,k+=4){const a=d[k+3];ya[i]=a;if(a<8){d[k]=und[k];d[k+1]=und[k+1];d[k+2]=und[k+2]}d[k+3]=255}
+}
 async function exportWEBM(sc){
   if(!('VideoEncoder' in window))return exportWEBMrt(sc);
-  const p=sc.p,fps=+$(p+'mfps').value,S=scaled(sc,+$(p+'msc').value),T=sc.total(),n=Math.max(1,Math.round(T*fps)),alpha=!!(sc.alpha&&sc.alpha());
-  const br=Math.round(Math.min(20e6,Math.max(4e6,S.w*S.h*16)));
+  const p=sc.p,fps=+$(p+'mfps').value,S=scaled(sc,+$(p+'msc').value),T=sc.total(),n=Math.max(1,Math.round(T*fps)),alpha=!!(sc.alpha&&sc.alpha()),w=S.w,h=S.h;
+  const br=Math.round(Math.min(20e6,Math.max(4e6,w*h*16)));
   let cfg=null,cid=null;
-  for(const[codec,id]of[['vp09.00.10.08','V_VP9'],['vp8','V_VP8']]){const c={codec,width:S.w,height:S.h,bitrate:br,framerate:fps,alpha:alpha?'keep':'discard'};
+  for(const[codec,id]of[['vp09.00.10.08','V_VP9'],['vp09.00.41.08','V_VP9'],['vp8','V_VP8']]){const c={codec,width:w,height:h,bitrate:br,framerate:fps};
     try{if((await VideoEncoder.isConfigSupported(c)).supported){cfg=c;cid=id;break}}catch(e){}}
-  if(!cfg)return exportWEBMrt(sc);   // np. przezroczystość nieobsługiwana przez koder - stare nagrywanie
+  if(!cfg)return exportWEBMrt(sc);
   let ab=null;if(sndOn(sc)){setMsg(p,'Przygotowanie dźwięku…');ab=await sndTrack(sc,T)}
-  const video=[];let encErr=null;
-  const enc=new VideoEncoder({output:(c,m)=>{const d=new Uint8Array(c.byteLength);c.copyTo(d);const a=m&&m.alphaSideData?new Uint8Array(m.alphaSideData):null;video.push({t:Math.round(c.timestamp/1000),key:c.type==='key',data:d,alpha:a})},error:e=>{encErr=e}});
-  enc.configure(cfg);
-  for(let i=0;i<n;i++){
-    if(cancel)throw new Error('Anulowano.');
-    if(encErr)throw encErr;
-    sc.render(Math.min(i/fps,endT(sc)),false);
-    if(alpha)S.x.clearRect(0,0,S.w,S.h);else{S.x.fillStyle='#000';S.x.fillRect(0,0,S.w,S.h)}
-    S.x.drawImage(sc.cv,0,0,S.w,S.h);
-    const fr=new VideoFrame(S.c,{timestamp:Math.round(i*1e6/fps),duration:Math.round(1e6/fps),alpha:alpha?'keep':'discard'});
-    enc.encode(fr,{keyFrame:i%(fps*2)===0});fr.close();
-    while(enc.encodeQueueSize>6)await sleep();
-    if(i%4===0){setProg(p,i/n*.9);setMsg(p,'Kodowanie WEBM… '+Math.round(i/n*90)+'%');await sleep()}
-  }
-  await enc.flush();enc.close();if(encErr)throw encErr;
+  const video=[],mask=[];let encErr=null;const bad=e=>{encErr=encErr||e};
+  const enc=new VideoEncoder(webmStore(video,bad)),encA=alpha?new VideoEncoder(webmStore(mask,bad)):null;
+  let U=null,yuv=null;
+  if(alpha){U=mkc(w,h).getContext('2d',{willReadFrequently:true});yuv=new Uint8Array(w*h*3/2);yuv.fill(128,w*h)}
+  try{
+    enc.configure(cfg);if(encA)encA.configure({...cfg,bitrate:Math.round(br/2)});
+    for(let i=0;i<n;i++){
+      if(cancel)throw new Error('Anulowano.');
+      if(encErr)throw encErr;
+      sc.render(Math.min(i/fps,endT(sc)),false);
+      const tm={timestamp:Math.round(i*1e6/fps),duration:Math.round(1e6/fps)},kf={keyFrame:i%(fps*2)===0};
+      if(alpha)S.x.clearRect(0,0,w,h);else{S.x.fillStyle='#000';S.x.fillRect(0,0,w,h)}
+      S.x.drawImage(sc.cv,0,0,w,h);
+      if(alpha){
+        // pod przezroczyste piksele podkładamy kolor sąsiadów - inaczej kompresja robi ciemną obwódkę wokół napisów
+        U.clearRect(0,0,w,h);for(const[a,b]of[[-3,0],[3,0],[0,-3],[0,3],[-2,-2],[2,2],[-2,2],[2,-2]])U.drawImage(S.c,a,b);
+        const im=S.x.getImageData(0,0,w,h);alphaSplit(im.data,w,h,U.getImageData(0,0,w,h).data,yuv);S.x.putImageData(im,0,0);
+        const fa=new VideoFrame(yuv,{format:'I420',codedWidth:w,codedHeight:h,...tm});encA.encode(fa,kf);fa.close();
+      }
+      const fr=new VideoFrame(S.c,{...tm,alpha:'discard'});enc.encode(fr,kf);fr.close();
+      while(enc.encodeQueueSize>6||(encA&&encA.encodeQueueSize>6)){if(encErr)throw encErr;await sleep()}
+      if(i%4===0){setProg(p,i/n*.9);setMsg(p,'Kodowanie WEBM… '+Math.round(i/n*90)+'%');await sleep()}
+    }
+    await enc.flush();if(encA)await encA.flush();if(encErr)throw encErr;
+  }finally{for(const e of [enc,encA])try{e&&e.state!=='closed'&&e.close()}catch(x){}}
+  if(video.length!==n)throw new Error('Koder zgubił '+(n-video.length)+' klatek - spróbuj pobrać jeszcze raz.');
+  if(alpha){const by=new Map(mask.map(m=>[m.ts,m.data]));for(const v of video){v.alpha=by.get(v.ts);if(!v.alpha)throw new Error('Koder zgubił klatkę przezroczystości - spróbuj pobrać jeszcze raz.')}}
   let au=null;if(ab){setMsg(p,'Kodowanie dźwięku…');try{au=await webmOpus(ab)}catch(e){au=null}}
-  download(webmBuild({w:S.w,h:S.h,codec:cid,alpha,durMs:T*1000,video,audio:au}),sc.name()+'.webm');
-  setMsg(p,'Gotowe - WEBM pobrany ('+(cid==='V_VP9'?'VP9':'VP8')+', klatka po klatce'+(alpha?', z przezroczystością':'')+(au?', z dźwiękiem':ab?', bez dźwięku - przeglądarka nie koduje Opus':'')+').');
+  download(webmBuild({w,h,codec:cid,alpha,durMs:T*1000,video,audio:au}),sc.name()+'.webm');
+  setMsg(p,'Gotowe - WEBM pobrany ('+n+' klatek bez gubienia'+(alpha?', z przezroczystością':'')+(au?', z dźwiękiem':ab?', bez dźwięku - przeglądarka nie koduje Opus':'')+').');
 }
 async function exportWEBMrt(sc){
   if(!window.MediaRecorder)throw new Error('Ta przeglądarka nie nagrywa WEBM (MediaRecorder). Użyj Chrome/Edge/Firefox.');

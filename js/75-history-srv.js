@@ -15,7 +15,7 @@ async function shLoad(){
     SH=j;shCache.clear();ok=true;try{localStorage.setItem(SH_KEY,JSON.stringify(j))}catch(e){}
   }catch(e){}
   shStatus();
-  if(ok){try{renderBest()}catch(e){}try{renderD()}catch(e){}}
+  if(ok){try{if(active==='home')renderHome()}catch(e){}try{renderBest()}catch(e){}try{renderD()}catch(e){}}
   return ok;
 }
 function shStatus(){

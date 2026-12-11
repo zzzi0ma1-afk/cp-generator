@@ -15,7 +15,7 @@
 <title>CP Generator - Cyberpunk TCG: kolekcja, ceny, TikTok</title>
 <script>
 /* WERSJA aplikacji - jedyne miejsce do zmiany przy wydaniu (ma wpływ na napis w rogu i na adresy plików, żeby przeglądarka pobrała świeże wersje) */
-window.APP_VER='2.45';
+window.APP_VER='2.46';
 try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('owner')}catch(e){}
 (function(){var v='?v='+APP_VER;['fonts','base','features','mobile','game'].forEach(function(n){document.write('<link rel="stylesheet" href="css/'+n+'.css'+v+'">')})})();
 </script>
@@ -247,7 +247,7 @@ try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('ow
         <label class="chk" style="align-self:end"><input id="svsnd" type="checkbox" checked> Dźwięk</label>
         <label class="chk" style="align-self:end"><input id="svjoin" type="checkbox"> Doklej fragment na początek całego filmu</label>
       </div>
-      <div class="export"><button class="primary" id="svexp" type="button">⬇ Pobierz MP4</button><button class="mini" id="svcancel" type="button" style="display:none">Anuluj</button></div>
+      <div class="export"><button class="primary" id="svexp" type="button">⬇ Pobierz MP4</button><button type="button" id="svcov" title="Zapisuje klatkę, którą teraz widać, z pikselami">⬇ Okładka (JPG)</button><button class="mini" id="svcancel" type="button" style="display:none">Anuluj</button></div>
       <div id="svprog"><div id="svprogi"></div></div>
     </div>
     <div class="msg" id="svmsg"></div>

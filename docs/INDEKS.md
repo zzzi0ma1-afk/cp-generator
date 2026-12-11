@@ -34,7 +34,7 @@ IC:3, cv4:4, lay:5, lsn:6, K:7, ICOL:8, readIcon:9, poly:10, chamf:11, starPts:1
 _Zakładka „Secret” (pikselizacja obrazu): wczytanie zdjęcia, zaznaczanie obszarów, zapis._
 S:3, scv:4, mkc:5, secBlock:6, secPath:7, secRender:13, secDraw:34, secLoad:35, setSMsg:44, sst:46, spt:49, secClose:63, secSave:70
 
-## js/15-secret-video.js  (210 linii)
+## js/15-secret-video.js  (214 linii)
 _Zakładka „Secret wideo”: przycięcie filmu, pikselizacja obszarów (które mogą jechać za kartą) i zapis MP4; opcjonalnie fragment doklejony na początek całego filmu._
 SV:4, svv:5, svMsg:6, svFmt:7, svAt:9, svLive:13, svPath:14, svPaint:18, svDraw:28, svTl:36, svList:42, svPush:48, svKey:49, svLoad:55, svGo:77, svToggle:78, svTrim:81, svPt:92, svBox:93, svUp:110, svEd:118, svSeek:126, svGrab:128, svAudio:146, svProbe:150, svRaw:159, svExport:160
 
@@ -82,9 +82,9 @@ UNDO:3, pushUndo:4, updUndo:5, undo:6, bxs:9, allPackIds:10, boxOf:11, boxOrder:
 _Zakładka DANE - lista: przenoszenie ± (movePack), wiersz karty (entryRow), wykres bilansu (drawChart), renderD/renderD0 i przełączniki widoków._
 dview:3, movePack:4, entryRow:13, packCost:23, NBP_KEY:25, rate:26, nbpShow:27, nbpLoad:28, dnObs:39, dnLock:41, dnMob:42, dnSet:43, dnBtnUpd:44, buildDNav:57, renderD:77, renderD0:78
 
-## js/31-counter-generator.js  (64 linii)
+## js/31-counter-generator.js  (72 linii)
 _GENEROWANIE LICZNIKÓW dla paczki: genPack, genPanel, ZIP (zipFiles), nazwy plików._
-GEN:3, safeName:4, zipFiles:5, genPack:18, genPanel:44
+GEN:3, safeName:4, zipFiles:5, genCaption:19, genPack:23, genPanel:51
 
 ## js/32-data-backup.js  (56 linii)
 _Eksport/import samego spisu kart (JSON/CSV), import listy kart, czyszczenie._
@@ -102,9 +102,9 @@ COL_BACK_SVG:2
 _KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB - nic tu nie zmienia kolekcji._
 COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colWished:15, colWishToggle:16, colWishT:18, colWishHit:19, colMinPrice:20, colBase:21, colVarName:22, colRarLabel:23, COL_NOSET:25, colSetsOf:26, colRarsOf:35, RORD:42, colEntRar:43, colVariants:49, colVarSets:56, colMinPriceR:63, colOwnOf:64, colSet:65, colNumC:68, colNum:69, colMkt:73, COLC_KEY:80, COLC:81, colcSave:82, colcSrvD:83, colcLoad:84, colParseColors:91, colCI:98, colcBusy:99, colFetchColors:100, colModel:113, colList:125, colTilt:151, colTile:160, colRow:170, BIND_MQ:182, colBinder:184, BIND_PRE:204, bindPre:205, bindAnim:214, bindSnap:215, bindFlip:221, bindRO:271, bindNameH:272, COL_BACK:284, colBackFace:286, colCloudNag:290, COL_LAST:297, colOpen:298, colFB:398, colFilt:399, colUI:433, colBuild:434, colWelcome:449, renderCol:457, colVisible:476, colRefresh:477, ktShow:480, ktVis:488, colTrend:494
 
-## js/35-stats.js  (168 linii)
+## js/35-stats.js  (178 linii)
 _KONTO → „Statystyki” (od 1.45): podsumowanie kolekcji liczone z D.entries / D.meta (tylko odczyt): wydatki i bilans, paczki (najlepsza / najgorsza),_
-renderStats:3, stBadgeData:66, stBadges:88, stMissing:97, stCopyBtn:114, stDupes:117, NL:122, stValueHist:125, BDG_MAX:141, bdgPins:142, bdgPinInfo:144, bdgSetPin:145, bdgPop:148, bdgRow:167
+renderStats:3, stBadgeData:67, stBadges:89, stMissing:98, stCopyBtn:115, stDupes:118, NL:123, stValueHist:126, BDG_MAX:142, bdgPins:143, bdgPinInfo:145, bdgSetPin:146, bdgPop:149, bdgRow:168, stWorth:170
 
 ## js/36-account.js  (155 linii)
 _KONTO (od 1.49): Konto → „Ustawienia konta” (nick, avatar, profil publiczny, przycisk Zapisz), baner profilu (Statystyki, Kolekcja),_
@@ -134,9 +134,9 @@ PACK_ART:2
 _ANIMACJA OTWIERANIA PACZKI (od 1.35) na początku filmu w zakładce „Wideo”: zamknięta paczka → rozcięcie od góry → karty wysuwają się rewersami do kamery → obrót → pierwsza karta._
 OPEN_T:3, packOK:6, BACK_IMG:8, backImg:9, backVar:13, packShape:16, drawPack:23, drawPackOld:30, drawBack:43, drawBackOld:48, drawOpening:57, glow2:107
 
-## js/60-export.js  (312 linii)
+## js/60-export.js  (331 linii)
 _EKSPORT PNG/MP4/GIF/APNG/WEBM/MOV (exportPNG, exportMP4, exportGIF, exportAPNG, exportWEBM, exportMOV; dźwięk sndLoad/sndTrack), download()._
-cancel:3, sleep:4, setMsg:5, setProg:6, busy:7, download:8, scaled:9, endT:10, exportPNG:12, exportMP4:18, frameData:47, emptyA:48, grabFrame:50, matteFix:52, CRCT:54, crc32:55, pngChunk:56, pngParts:57, exportAPNG:60, exportGIF:83, SND:103, sndLoad:104, sndTrack:116, sndOn:122, webmDur:124, EB:137, webmBuild:149, webmOpus:174, exportWEBM:190, exportWEBMrt:218, qtB:250, qtW:251, QT_M:252, qtTrak:253, exportMOV:261, run:298
+cancel:3, sleep:5, setMsg:6, setProg:7, busy:8, download:9, scaled:10, endT:11, exportPNG:13, exportMP4:19, frameData:48, emptyA:49, grabFrame:51, matteFix:53, CRCT:55, crc32:56, pngChunk:57, pngParts:58, exportAPNG:61, exportGIF:84, SND:104, sndLoad:105, sndTrack:117, sndOn:123, webmDur:125, EB:138, webmBuild:150, webmOpus:175, webmStore:193, alphaSplit:194, exportWEBM:197, exportWEBMrt:237, qtB:269, qtW:270, QT_M:271, qtTrak:272, exportMOV:280, run:317
 
 ## js/70-cloud.js  (162 linii)
 _CHMURA Firebase: logowanie (Google/e-mail), synchronizacja kart/paczek/ustawień/okładek (cloudApply/cloudPush), okno ☁ Chmura._
@@ -174,9 +174,9 @@ BF_KEY:2, MK:3, BF:4, mkSave:5, BEST_MAX:6, bestAll:7, bestShort:12, bestOwn:14,
 _WIEDZA: poradniki o TCG. Lewy spis jest przyklejony (sticky) i podświetla czytany poradnik._
 KW:5, kwObs:13, renderWiedza:14
 
-## js/84-home.js  (74 linii)
+## js/84-home.js  (90 linii)
 _STRONA GŁÓWNA („Start”): hero z zachętą do konta, pokazowa partia Afterlife (animacja), funkcje strony, 3 kroki, najdroższe karty._
-goTab:2, homeDemo:3, renderHome:4, homeTop:37, homeDemoEl:44, gShufH:73
+goTab:2, homeDemo:3, renderHome:4, homeTop:37, homeDemoEl:44, gShufH:73, homeMine:75
 
 ## js/85-game-core.js  (302 linii)
 _AFTERLIFE — silnik gry Cyberpunk TCG (zasady wg gosolo.pl/pelne-zasady). Stan gry G, akcje graczy, walka, kradzież gigów, bot._
@@ -226,7 +226,7 @@ ROUTE_TAB:4, ROUTE_KT:5, routeBusy:6, routeParse:7, routeOf:15, routeSync:21
 
 **tab-secret:** tab-secret, sfile, sname, sstage, sempty, scv, sclose, sundo, sclear, sval, sstr, sinv, spng, sjpg, smsg
 
-**tab-secretv:** tab-secretv, svfile, svname, svstage, svempty, svvid, svcv, sved, svplay, svprev, svnext, svtime, svtl, svsel, svkeys, svin, svout, svhead, svsa, svsb, svlen, svfull, svundo, svregs, svtools, svfrom, svto, svall, svkdel, svdel, svstr, svq, svinv, svsnd, svjoin, svexp, svcancel, svprog, svprogi, svmsg
+**tab-secretv:** tab-secretv, svfile, svname, svstage, svempty, svvid, svcv, sved, svplay, svprev, svnext, svtime, svtl, svsel, svkeys, svin, svout, svhead, svsa, svsb, svlen, svfull, svundo, svregs, svtools, svfrom, svto, svall, svkdel, svdel, svstr, svq, svinv, svsnd, svjoin, svexp, svcov, svcancel, svprog, svprogi, svmsg
 
 **tab-wiedza:** tab-wiedza, kwnav, kwmain
 

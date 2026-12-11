@@ -13,7 +13,7 @@ function renderHome(){
       el('div',{class:'hcta'},
         logged?el('button',{type:'button',class:'primary',text:'▶ Zagraj w Afterlife',onclick:()=>goTab('game')}):el('button',{type:'button',class:'primary',text:'Załóż darmowe konto',onclick:()=>{const b=$('cloudbtn');if(b)b.click()}}),
         el('button',{type:'button',class:logged?'':'',text:logged?'Moja kolekcja':'▶ Zagraj w Afterlife',onclick:()=>logged?goTab('data','col'):goTab('game')}),
-        el('button',{type:'button',class:'hlink',text:'Dodaj pierwsze karty →',onclick:()=>goTab('data','add')})),
+        el('button',{type:'button',class:'hlink',text:nE?'Dodaj karty →':'Dodaj pierwsze karty →',onclick:()=>goTab('data','add')})),
       el('div',{class:'hstats'},
         el('div',{},el('b',{text:String((typeof DB!=='undefined'&&DB.length)||153)}),el('span',{text:'kart w bazie'})),
         el('div',{},el('b',{text:'codziennie'}),el('span',{text:'aktualne ceny'})),
@@ -23,10 +23,10 @@ function renderHome(){
     ['€','Ceny z Cardmarketu','Wartość kolekcji, bilans paczek i boxów, historia cen.',()=>goTab('best')],
     ['📷','Skaner kart','Nagraj otwieranie paczek - strona sama rozpozna karty.',()=>goTab('scan')],
     ['👥','Profil publiczny','Pokaż kolekcję, przypnij odznaki, znajdź osoby do wymiany.',()=>goTab('public')],
-    ['🎲','Afterlife','Graj z botem, zbieraj ED, otwieraj cyfrowe paczki. Gra ze znajomym już wkrótce.',()=>goTab('game')],
+    ['🎲','Afterlife','Graj z botem, zbieraj ED, otwieraj cyfrowe paczki. Zagraj ze znajomym przez link.',()=>goTab('game')],
     ['📖','Wiedza','Zasady, słowniczek i poradniki po polsku.',()=>goTab('wiedza')]];
   const steps=[['1','Załóż konto','Kolekcja zapisuje się w chmurze i działa na telefonie i komputerze.'],['2','Dodaj karty','Wpisz albo zeskanuj karty z paczek - ceny policzą się same.'],['3','Graj i chwal się','Zagraj w Afterlife, zdobywaj odznaki i pokaż binder znajomym.']];
-  R.append(hero,
+  R.append(hero,...[homeMine()].filter(Boolean),
     el('h3',{class:'hh3',text:'Co tu znajdziesz'}),
     el('div',{class:'hfeat'},...feats.map(([i,t,d,f])=>el('button',{type:'button',class:'hf',onclick:f},el('span',{class:'hfi',text:i}),el('b',{text:t}),el('span',{text:d})))),
     el('h3',{class:'hh3',text:'Zacznij w 3 krokach'}),
@@ -71,3 +71,19 @@ function homeDemoEl(){
   return w;
 }
 const gShufH=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// 2.46: „Twoja kolekcja dziś” - wartość, zmiana w 7 dni i karty, których cena najbardziej się ruszyła (tylko gdy w spisie są karty)
+function homeMine(){
+  try{
+    if(!D.entries.length)return null;
+    const T=colTrend(),RT=rate(),cut=Date.now()-7*864e5,by={};
+    D.entries.forEach(e=>{const c=cardOf(e),h=histOf(e);if(!c||!h||h.length<2)return;
+      let o=null;for(const x of h){if(x[0]<=cut)o=x[1];else break}if(o==null)o=h[0][1];const now=h[h.length-1][1],k=hkey(e);
+      if(isFinite(o)&&isFinite(now)&&Math.abs(now-o)>=.05&&!by[k])by[k]={c,o,now,d:now-o}});
+    const mv=Object.values(by).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,5),hits=mobWishHits(),sg=v=>(v>=0?'+':'-')+money(Math.abs(v));
+    const tile=(v,l,cls)=>el('div',{class:'stat'},el('b',{class:cls||'',text:v}),el('span',{text:l}));
+    return el('div',{class:'hmine'},el('h3',{class:'hh3',text:'Twoja kolekcja dziś'}),
+      el('div',{class:'stats sttiles'},tile(money(T.now),'wartość ≈ '+(T.now*RT).toFixed(0)+' zł'),tile(T.n?sg(T.d):'bez zmian','w ostatnich 7 dniach',T.n?(T.d>=0?'pos':'neg'):''),
+        hits?el('button',{type:'button',class:'hwish',text:'♥ '+hits+' z listy życzeń w cenie docelowej',onclick:()=>goTab('data','col')}):null),
+      mv.length?el('div',{class:'stcard'},el('div',{class:'stct',text:'Największe zmiany cen Twoich kart - 7 dni'}),...mv.map(x=>el('button',{type:'button',class:'hmv',onclick:()=>colOpen(x.c)},thumb(x.c,{fetch:true}),el('span',{text:x.c.name}),el('span',{class:'tl',text:money(x.o)+' → '+money(x.now)}),el('b',{class:x.d>=0?'pos':'neg',text:(x.d>=0?'▲ ':'▼ ')+money(Math.abs(x.d))})))):null);
+  }catch(e){console.error(e);return null}
+}

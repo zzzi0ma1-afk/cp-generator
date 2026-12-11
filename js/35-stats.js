@@ -30,6 +30,7 @@ function renderStats(){
   const plus=pv.filter(x=>x.b>=0).length;
   const pk=el('div',{class:'stcard'},el('div',{class:'stct',text:'Paczki - bilans każdej'}),el('div',{class:'tl',text:'Na plusie: '+plus+' z '+pv.length+' ('+pct(plus,pv.length)+') · średnio '+zl(pv.reduce((s,x)=>s+x.b,0)/pv.length)+' na paczkę'}),
     ...pv.slice(0,3).map(prow),pv.length>5?el('div',{class:'tl stdots',text:'…'}):null,...(pv.length>3?pv.slice(Math.max(3,pv.length-2)).map(prow):[]));
+  try{const w=stWorth(packs.filter(p=>ptype(p)!=='topper'),E,RT);if(w)root.append(w)}catch(e){console.error(e)}
   // --- najdroższe karty
   const top=[...E].sort((a,b)=>b.price-a.price).slice(0,5);
   const tc=el('div',{class:'stcard'},el('div',{class:'stct',text:'Najdroższe karty'}),...top.map((e,i)=>{const c=cardOf(e);
@@ -165,3 +166,12 @@ function bdgPop(anchor,b,mine){
 }
 // przypięte odznaki pod avatarem (profil publiczny i baner); klik = opis
 function bdgRow(pins){if(!pins||!pins.length)return null;return el('div',{class:'bdgrow'},...pins.slice(0,BDG_MAX).map(b=>{const s=el('button',{type:'button',class:'bdgpb',title:b.t,'aria-label':'Odznaka: '+b.t,text:b.i});s.onclick=ev=>{ev.stopPropagation();bdgPop(s,b,false)};return s}))}
+// 2.46: „Czy opłaca się otwierać?” - z własnych paczek: ile średnio warta jest paczka, do jakiej ceny się opłaca i ile wyniku robi jeden strzał
+function stWorth(packs,E,RT){
+  const v=packs.map(p=>E.filter(e=>e.pack===p).reduce((s,e)=>s+e.price*RT,0)).filter(x=>x>0);if(v.length<3)return null;
+  const n=v.length,avg=v.reduce((a,b)=>a+b,0)/n,s=[...v].sort((a,b)=>a-b),med=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2,best=s[n-1],rest=(avg*n-best)/(n-1),cost=packCost(),plus=v.filter(x=>x>=cost).length;
+  const row=(l,x,cls)=>el('div',{class:'stw'},el('span',{text:l}),el('b',{class:cls||'',text:x})),zl=x=>x.toFixed(2)+' zł';
+  return el('div',{class:'stcard'},el('div',{class:'stct',text:'Czy opłaca się otwierać paczki?'}),
+    row('Średnia wartość paczki',zl(avg),avg>=cost?'pos':'neg'),row('Typowa paczka (mediana)',zl(med)),row('Średnia bez najlepszej paczki',zl(rest)),row('Paczka zwróciła koszt',plus+' na '+n),
+    el('div',{class:'tl',text:(avg>=cost?'Przy cenie '+zl(cost)+' za paczkę średnio wychodzi się na plus.':'Paczka kosztuje '+zl(cost)+', więc średnio traci się '+zl(cost-avg)+'.')+' Opłaca się do '+zl(avg)+' za sztukę.'+(n<20?' Policzone z '+n+' paczek - to mało, wynik może się jeszcze mocno zmienić.':'')}));
+}

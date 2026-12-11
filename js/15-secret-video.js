@@ -206,4 +206,8 @@ async function svExport(){
   finally{for(const z of [enc,aenc])try{z&&z.state!=='closed'&&z.close()}catch(e){}
     SV.busy=false;svv.pause();svv.muted=muted;$('svexp').disabled=false;$('svcancel').style.display='none';$('svprog').style.display='none';svv.currentTime=back}
 }
+$('svcov').onclick=async()=>{   // bieżąca klatka z pikselami jako obrazek na okładkę
+  if(!SV.on||SV.busy)return;svv.pause();const c=mkc(svv.videoWidth,svv.videoHeight);svPaint(c.getContext('2d'),c.width,c.height,svv.currentTime);
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.93));if(!b)return svMsg('Nie udało się zapisać okładki.',true);download(b,SV.file.name.replace(/\.[^.]+$/,'')+'_okladka.jpg');svMsg('Gotowe - okładka pobrana.');
+};
 $('svexp').onclick=svExport;$('svcancel').onclick=()=>{SV.cancel=true};
