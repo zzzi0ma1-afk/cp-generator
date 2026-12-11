@@ -76,3 +76,12 @@ function kbHelp(){if(document.querySelector('.kbov'))return;const ov=el('div',{c
   ov.append(el('div',{class:'artbox kbbox'},el('div',{class:'hlhead'},el('b',{text:'⌨ Skróty klawiszowe'}),el('button',{type:'button',class:'mini',text:'✕','aria-label':'Zamknij',onclick:close})),tb));
   ov.onmousedown=e=>{if(e.target===ov)close()};document.addEventListener('keydown',k);document.body.append(ov)}
 document.addEventListener('keydown',e=>{if(e.key!=='?'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;if(document.querySelector('.artov'))return;e.preventDefault();kbHelp()});
+// 2.99: dostępność okien (.artov): rola dialogu + etykieta, fokus do okna, a po zamknięciu powrót fokusu tam, gdzie był
+new MutationObserver(ms=>{for(const m of ms){
+  m.addedNodes.forEach(n=>{if(!(n instanceof HTMLElement)||!n.classList.contains('artov'))return;const b=n.querySelector('.artbox')||n;n._prev=document.activeElement;
+    if(!b.getAttribute('role')){b.setAttribute('role','dialog');b.setAttribute('aria-modal','true')}
+    if(!b.getAttribute('aria-label')&&!b.getAttribute('aria-labelledby')){const h=b.querySelector('h2,h3,.hlhead b,b');if(h&&h.textContent.trim())b.setAttribute('aria-label',h.textContent.trim().slice(0,80))}
+    setTimeout(()=>{if(n.isConnected&&!n.contains(document.activeElement)){if(!b.hasAttribute('tabindex'))b.tabIndex=-1;try{b.focus({preventScroll:true})}catch(e){}}},30)});
+  m.removedNodes.forEach(n=>{if(!(n instanceof HTMLElement)||!n.classList.contains('artov'))return;const p=n._prev;
+    if(p&&p.isConnected&&(document.activeElement===document.body||!document.activeElement||!document.activeElement.isConnected)&&!document.querySelector('.artov'))try{p.focus({preventScroll:true})}catch(e){}})}})
+  .observe(document.body,{childList:true});

@@ -533,3 +533,4 @@ html:not(.owner) .own-only{display:none!important}
 .kbl .stsub{margin-top:12px}
 .kbbox .hlhead{display:flex;justify-content:space-between;align-items:center}
 .qsrh{font-size:12px;margin:2px 0 4px;text-align:left}
+.artbox[tabindex="-1"]:focus{outline:none}
