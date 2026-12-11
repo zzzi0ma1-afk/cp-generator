@@ -511,3 +511,4 @@ html:not(.owner) .own-only{display:none!important}
 .kwbody a{color:var(--y);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(252,238,10,.4)}.kwbody a:hover{border-bottom-color:var(--y)}
 .pdbar{height:6px;margin:2px 0}.hdeck{border-color:#00f0ff!important;color:#00f0ff!important}
 .colwo[hidden]{display:none}
+.bsrar .bsrrow{display:grid;grid-template-columns:130px 1fr 70px;gap:4px 10px;align-items:center;cursor:pointer}.bsrar .bsrrow .tl{grid-column:1/-1;font-size:11px;margin-top:-2px}.bsrbar{height:8px;background:#222;border:1px solid #333}.bsrbar i{display:block;height:100%;background:var(--y)}.bsrk{display:flex;align-items:center;gap:4px;text-transform:capitalize}

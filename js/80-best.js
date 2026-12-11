@@ -93,6 +93,7 @@ function renderBest(){
   const n=Math.min(BF.n,BEST_MAX,items.length);
   if(n){const bx=el('div',{class:'bsbox'});for(let g=0;g<n;g+=BEST_STEP){const grp=el('div',{class:'bsgrp'});items.slice(g,Math.min(g+BEST_STEP,n)).forEach((it,j)=>grp.append(bestRow(it,g+j)));bx.append(grp)}list.append(bx)}
   try{const mv=bestMovers(items);if(mv)list.append(mv)}catch(e){console.error(e)}
+  try{const rr=bestRarity(all);if(rr)list.append(rr)}catch(e){console.error(e)}
   if(!items.length)list.append(el('p',{class:'tl',text:'Żadna karta nie pasuje do filtrów.'}));
   const more=$('bsmore');more.style.display=(n<items.length&&n<BEST_MAX)?'':'none';more.textContent='Pokaż więcej ('+n+'/'+Math.min(BEST_MAX,items.length)+')';
 }
@@ -107,3 +108,12 @@ function bestMovers(items){
   const row=x=>{const r=el('div',{class:'strow stmrow',role:'button',tabindex:'0'},el('span',{text:x.it.c.name}),el('span',{class:'tl',text:money(x.o)+' → '+money(x.l)}),el('b',{class:x.pc>0?'pos':'neg',text:(x.pc>0?'▲ +':'▼ −')+Math.abs(x.pc).toFixed(0)+'%'}));r.onclick=()=>colOpen(x.it.c);return r};
   return el('div',{class:'stcard bsmov'},el('div',{class:'stct',text:'Ruchy cen - 7 dni'}),el('div',{class:'tl',text:'Karty z bieżących filtrów (od €0.50), wg historii cen z serwera.'}),
     up.length?el('div',{class:'stsub',text:'Najbardziej podrożały'}):null,...up.map(row),dn.length?el('div',{class:'stsub',text:'Najbardziej potaniały'}):null,...dn.map(row))}
+// 2.65: „Ceny wg rzadkości” - mediana, najtańsza i najdroższa karta w każdej rzadkości (wszystkie wydania z Cardmarketu)
+function bestRarity(all){
+  const g={};all.forEach(x=>{(g[x.rk]=g[x.rk]||[]).push(x)});const keys=RARS.map(r=>r[0]).filter(k=>g[k]&&g[k].length);if(!keys.length)return null;
+  const med=a=>{const s=a.map(x=>x.eur).sort((p,q)=>p-q),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+  const rows=keys.map(k=>{const a=g[k],top=a.reduce((m,x)=>x.eur>m.eur?x:m,a[0]);return{k,n:a.length,md:med(a),top}}),mx=Math.max(...rows.map(r=>r.md))||1;
+  return el('div',{class:'stcard bsrar'},el('div',{class:'stct',text:'Ceny wg rzadkości'}),el('div',{class:'tl',text:'Mediana ceny wszystkich wydań w danej rzadkości (Cardmarket) i najdroższa karta. Kliknij, by zobaczyć kartę.'}),
+    ...rows.map(r=>{const b=el('i');b.style.width=Math.max(3,r.md/mx*100)+'%';const row=el('div',{class:'strow bsrrow',role:'button',tabindex:'0'},
+      el('span',{class:'bsrk'},rarEl({rar:r.k})||'',' '+((RARS.find(x=>x[0]===r.k)||[,r.k])[1])),el('span',{class:'bsrbar'},b),el('b',{text:money(r.md)}),el('span',{class:'tl',text:r.n+' wyd. · max '+money(r.top.eur)+' ('+r.top.c.name.split(' - ')[0]+')'}));
+      row.onclick=()=>{try{colOpen(r.top.c)}catch(e){}};row.onkeydown=e=>{if(e.key==='Enter')row.onclick()};return row}))}
