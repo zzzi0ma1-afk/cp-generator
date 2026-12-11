@@ -104,7 +104,7 @@ function homeReplay(w,R){
   S[1].row.classList.add('op');S[0].row.classList.add('me');
   const head=s=>el('div',{class:'hrhead'},s.nm,s.leg,s.inf);
   w.append(head(S[1]),S[1].row,mid,S[0].row,head(S[0]),el('div',{class:'hrbar'},nx,el('button',{type:'button',class:'primary hdplay',text:'Zagraj naprawdę ▶',onclick:()=>goTab('game')})));
-  const card=(slug,cls,pw)=>{const d=el('div',{class:'hdc in '+(cls||'')}),c=typeof bySlug!=='undefined'&&bySlug[slug];if(c)try{d.append(thumb(c,{fetch:true}))}catch(e){}else d.append(el('span',{class:'hrnm',text:GDATA[slug]?GDATA[slug].name:slug}));if(pw!=null)d.append(el('span',{class:'hdp',text:String(pw)}));d.title=(GDATA[slug]&&GDATA[slug].name)||'';return d};
+  const card=(slug,cls,pw)=>{const d=el('div',{class:'hdc in '+(cls||'')}),c=typeof bySlug!=='undefined'&&bySlug[slug];if(c){try{d.append(thumb(c,{fetch:true}))}catch(e){}d.onclick=()=>{try{colOpen(c)}catch(e){}};d.style.cursor='pointer'}else d.append(el('span',{class:'hrnm',text:GDATA[slug]?GDATA[slug].name:slug}));if(pw!=null)d.append(el('span',{class:'hdp',text:String(pw)}));d.title=(GDATA[slug]&&GDATA[slug].name)||'';return d};
   const KEEP=new Map();
   const draw=()=>{
     const G1=R[gi],f=G1.fr[fi];lab.textContent='AFTERLIFE · partia '+(gi+1)+'/'+R.length+' · '+G1.names[0]+' vs '+G1.names[1]+' · boty poz. 3';
