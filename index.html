@@ -22,9 +22,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="AfterNet">
 <title>AfterNet.pl - Cyberpunk TCG: kolekcja, ceny i gra Afterlife</title>
+<!-- 2.72: czcionki jako osobne pliki -->
+<link rel="preload" href="assets/fonts/rajdhani-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/rajdhani-600.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/rajdhani-500.woff" as="font" type="font/woff" crossorigin>
 <script>
 /* WERSJA aplikacji - jedyne miejsce do zmiany przy wydaniu (ma wpływ na napis w rogu i na adresy plików, żeby przeglądarka pobrała świeże wersje) */
-window.APP_VER='2.71';
+window.APP_VER='2.72';
 try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('owner')}catch(e){}
 (function(){var v='?v='+APP_VER;['fonts','base','features','mobile','game'].forEach(function(n){document.write('<link rel="stylesheet" href="css/'+n+'.css'+v+'">')})})();
 </script>

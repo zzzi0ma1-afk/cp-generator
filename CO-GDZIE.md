@@ -22,7 +22,7 @@ CO-GDZIE.md                ten plik (główna dokumentacja)
 .github/workflows/prices.yml   automat: codzienne ceny + historia
 assets/images/             rewers-ciemny.svg, rewers-zolty.svg (grafiki referencyjne; kod ich NIE ładuje — te same rewersy są wbudowane w js/34-collection-art.js)
 assets/audio/money.mp3     dźwięk do eksportu WEBM/MOV Licznika v2 (ładowany przez fetch, `sndLoad` w 60-export.js)
-css/                       fonts.css (base64, nie edytować), base.css, features.css, mobile.css (telefon ≤640 px, ładowany ostatni)
+css/                       fonts.css (3x @font-face → assets/fonts/rajdhani-500/600/700.woff), base.css, features.css, mobile.css (telefon ≤640 px, ładowany ostatni)
 data/price-history.json    historia cen (zapisuje automat; nie edytować ręcznie)
 data/printing-art.json     obrazki wydań {d, a:{slug:{"numer|zestaw":plik}}} (zapisuje automat razem z printings.json)
 data/printings.json       wydania kart {d, m:{slug:[[zestaw,numer,rarity],…]}} BEZ cen (zapisuje automat; kolejność numerów = kolejność idProduktu Cardmarket, tak parujemy)
@@ -116,7 +116,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 - Style funkcji (boxy, rarity, skaner, The Best `.bs*`, Kolekcja `.col*`/`.cd*`, wykres `.chpanel`, okno Chmura `.cl-*`, stopka): `css/features.css`.
 - Wygląd na telefonie (dolny pasek, arkusz Więcej, zwijane filtry, nadpisania układu): `css/mobile.css` + `js/37-mobile.js`.
 - PWA: `sw.js` (service worker: najpierw sieć, kopia offline; przy zmianie strategii zmień nazwę cache `C`), `manifest.webmanifest`, ikony `assets/images/icon-192.png`/`icon-512.png` (meta w `<head>` `index.html`).
-- Czcionki: `css/fonts.css` (nie ruszać).
+- Czcionki: `css/fonts.css` + pliki `assets/fonts/rajdhani-*.woff` (od 2.72; preload w index.html).
 - Wygląd na canvasie (liczniki, intro, ikony, paczka): kod rysujący w `10…14-scene-*.js`, `50-scene-pack-video.js`, `51-pack-open.js` (nie CSS).
 - Wygląd wiersza karty: `entryRow` + `features.css`.
 - Rewers karty: `js/34-collection-art.js` (SVG zwektoryzowany ze zdjęcia; Legendy = `dark`, reszta = `yellow`, wybór w `colBackFace(c)` w `34-collection.js` i `backImg` w `51-pack-open.js`).
@@ -187,7 +187,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 - **Wydanie:** zwiększ `APP_VER` w `index.html` (jedyne miejsce) i dopisz wpis w `docs/CHANGELOG.md`.
 
 ## 11. Bezpieczne dodawanie funkcji (lista kontrolna)
-1. Znajdź plik w §3/§4; otwórz tylko jego (lub fragment: `grep -n`, `sed -n`). Nie otwieraj w całości plików z długimi liniami: `34-collection-art.js`, `51-pack-art.js`, `73-cm-data.js`, `20-cards-data.js`, `fonts.css`.
+1. Znajdź plik w §3/§4; otwórz tylko jego (lub fragment: `grep -n`, `sed -n`). Nie otwieraj w całości plików z długimi liniami: `34-collection-art.js`, `51-pack-art.js`, `73-cm-data.js`, `20-cards-data.js`.
 2. Sprawdź, czy kod uruchamiany przy ładowaniu nie woła czegoś z pliku ładowanego później (§6).
 3. Elementy DOM tylko przez `el()`; okienka przez `askConfirm/askAlert/askThree` (nie `confirm/alert`); zapis przez `saveD()`.
 4. Składnia (jeśli jest Node): `cat js/0*.js js/1*.js js/2*.js js/3*.js js/4*.js js/5*.js js/6*.js js/7*.js js/8*.js js/9*.js > /tmp/all.js && node --check /tmp/all.js`.
@@ -222,7 +222,7 @@ GitHub Pages z gałęzi `main`, folder `/ (root)`; publikacja („pages build an
 - Wbudowanie `PACK_ART` i `COL_BACK_SVG` jako data-URL/SVG w JS (canvas nie może być „skażony” przy eksporcie wideo — nie zamieniaj na zewnętrzne pliki).
 - `id` elementów i klucze `localStorage` (łamią zapisane dane użytkownika i testy); `id="tab-data"` / `data-tab="data"`.
 - `js/73-cm-data.js` i `data/price-history.json` — pisze je automat.
-- `css/fonts.css`, `js/vendor/mp4-muxer.js` — nie edytować.
+- `js/vendor/mp4-muxer.js` — nie edytować.
 - Format `data/price-history.json` (czyta go `75-history-srv.js`, pisze `tools/update_history.py` — zmieniaj oba naraz).
 - Konfiguracja Firebase `FB_DEFAULT` i struktura Firestore.
 - Nazwy plików JS (loader, `make_index.py`, odwołania w dokumentacji).
