@@ -4,7 +4,7 @@ const CHT={N:0,v0:0,v1:0,sel:null,S:[],meta:[],geo:null};   // sel = {key,m}; kl
 const chZoomed=()=>CHT.N>1&&(CHT.v1-CHT.v0)<CHT.N-1-1e-6;
 function chBuild(){
   const RT=rate(),g={};D.entries.forEach(e=>(g[e.pack]=g[e.pack]||[]).push(e));
-  const ids=Object.keys(g).map(Number).sort((a,b)=>a-b),marks=[],meta=[{t:'start',key:'start'}];
+  const ord=packsOpenOrder(),ids=Object.keys(g).map(Number).sort((a,b)=>{const i=ord.indexOf(a),j=ord.indexOf(b);return (i<0?1e9:i)-(j<0?1e9:j)||a-b}),marks=[]   /* 1.0217: kolejność otwierania (boxy wg spisu) */,meta=[{t:'start',key:'start'}];
   const build=m=>{let v=0;const pts=[[0,0]];ids.forEach(p=>{v-=pcost(p);if(m==='a'){marks.push([pts.length,p]);meta.push({t:'pack',key:'p'+p,p})}pts.push([pts.length,v]);
     g[p].forEach(e=>{v+=chPrice(e,m)*RT;if(m==='a')meta.push({t:'card',key:'e'+e.id,e,p});pts.push([pts.length,v])})});return pts};
   const a=build('a'),r=build('r');

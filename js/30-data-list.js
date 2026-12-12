@@ -71,12 +71,13 @@ function dnReorder(inner){
     el('button',{type:'button',class:'mini',text:'✓ Gotowe',onclick:()=>{DNRE=false;buildDNav()}}))}
 // spis treści (jak w Wiedzy): skok do boxu / paczki; widoczny w widokach „wg boxów” i „wg paczek”
 function buildDNav(){
+  try{dpDraw()}catch(e){}   // 1.0217: listy boxów i paczek w formularzu dodawania
   const nav=$('dnav'),wrap=$('dwrap'),out=$('dlist');if(!nav)return;
   nav.textContent='';if(dnObs){dnObs.disconnect();dnObs=null}dnSet(false);if(dview!=='boxes'&&out)out.style.paddingBottom='';
   const items=[];
   if(dview==='boxes')out.querySelectorAll(':scope > .boxg').forEach((g,i)=>{
     const inp=g.querySelector('.boxh .pname');items.push([g,inp?(inp.value||'Box '+(i+1)):'Bez boxu','kwb',g.dataset.box]);
-    g.querySelectorAll('.grp[data-pack]').forEach(q=>{const p=+q.dataset.pack;items.push([q,(ptype(p)==='topper'?'Box Topper #':'Paczka #')+packOrd(p),'kwp'])});
+    g.querySelectorAll('.grp[data-pack]').forEach(q=>{const p=+q.dataset.pack;items.push([q,(ptype(p)==='topper'?'Box Topper #':'Paczka #')+packOrd(p),'kwp',null,g.dataset.box])});
   });
   else if(dview==='packs')out.querySelectorAll(':scope > .grp[data-pack]').forEach(q=>items.push([q,plabel(+q.dataset.pack),'kwp']));
   wrap.classList.toggle('nonav',!items.length);if(!items.length){dnBtnUpd();return}
@@ -88,9 +89,9 @@ function buildDNav(){
     el('button',{type:'button',class:'mini dnre'+(DNRE?' on':''),text:'⠿',title:DNRE?'Zakończ przesuwanie boxów':'Przesuń boxy (zmień kolejność)','aria-pressed':DNRE?'true':'false',onclick:()=>{DNRE=!DNRE;buildDNav();if(DNRE&&dnMob())dnSet(true)}})):null));
   if(bx&&DNRE){dnReorder(inner);return}
   const links=new Map();
-  items.forEach(([t,label,cls,bid],i)=>{t.id='dn-'+i;
+  items.forEach(([t,label,cls,bid,pb],i)=>{t.id='dn-'+i;
     const l=el('a',{href:'#dn-'+i,class:'kwl '+cls,text:label,onclick:e=>{e.preventDefault();dnSet(false);dnLock=Date.now()+1300;inner.querySelectorAll('.kwl.on').forEach(x=>x.classList.remove('on'));l.classList.add('on');
-      const g=t.closest&&t.closest('.boxg[data-box]');if(g&&typeof bxSetAct==='function')bxSetAct(g.dataset.box,true);smoothEl(t)}});links.set(t,l);
+      const g=t.closest&&t.closest('.boxg[data-box]');if(g&&typeof bxSetAct==='function')bxSetAct(g.dataset.box,true);smoothEl(t)}});links.set(t,l);if(pb)l.dataset.bxp=pb;
     inner.append(bid&&typeof bxTgBtn==='function'?el('div',{class:'kwbrow'},l,bxTgBtn(bid)):l)});
   if(bx)boxIds().concat('_loose').forEach(id=>{try{bxTgUpd(id)}catch(e){}});
   dnBtnUpd();

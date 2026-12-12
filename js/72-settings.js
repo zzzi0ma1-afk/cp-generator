@@ -1,7 +1,7 @@
 /* Zapamiętywanie ustawień pól formularzy w przeglądarce (SETT) i przycisk „Przywróć domyślne”. */
 /* ======================= ZAPAMIĘTYWANIE USTAWIEŃ ======================= */
 const SET_KEY='cp_settings_v1';
-const SET_SKIP=new Set(['v2end','dcard','dprice','dfilter','dpack','sfile','dimj','dimc','bsq']);
+const SET_SKIP=new Set(['v2end','dcard','dprice','dfilter','dpack','dbox','dpsel','dboxnew','sfile','dimj','dimc','bsq']);
 const setOK=e=>!!(e&&e.id&&(e.tagName==='SELECT'||e.tagName==='INPUT')&&e.type!=='file'&&e.type!=='button'&&!e.readOnly&&!SET_SKIP.has(e.id)&&!/seek$/.test(e.id));
 let SETT={};try{SETT=JSON.parse(localStorage.getItem(SET_KEY)||'{}')||{}}catch(e){}
 function persistSettings(){cloudDirty();try{localStorage.setItem(SET_KEY,JSON.stringify(SETT))}catch(e){}}

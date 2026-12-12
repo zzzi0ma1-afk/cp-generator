@@ -30,7 +30,7 @@
 <link rel="preload" href="assets/fonts/rajdhani-500.woff" as="font" type="font/woff" crossorigin>
 <script>
 /* WERSJA aplikacji - jedyne miejsce do zmiany przy wydaniu (ma wpływ na napis w rogu i na adresy plików, żeby przeglądarka pobrała świeże wersje) */
-window.APP_VER='1.0216';
+window.APP_VER='1.0217';
 /* 1.0216: ?watch=1 = ramka pokazu partii (Start, Tryb widza): nic nie zapisuje w przeglądarce, bez Chmury i dźwięku */
 try{if(/[?&]watch=1/.test(location.search)&&window.parent!==window){window.WATCH=1;var SP=Storage.prototype;SP.setItem=SP.removeItem=SP.clear=function(){};document.documentElement.classList.add('watch')}}catch(e){}
 try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('owner')}catch(e){}
@@ -297,12 +297,12 @@ try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('ow
       <button type="button" data-kt="acc" role="tab"><span class="lf">Ustawienia konta</span><span class="ls">Profil</span></button>
     </div>
     <div class="ktp" id="kt-add">
-    <p class="sub">Spis kart z paczek: wpisz kartę (podpowiedzi z obrazkiem), numer paczki i cenę. Wszystko zapisuje się automatycznie na tym urządzeniu, w przeglądarce.</p>
+    <p class="sub">Spis kart z paczek: wybierz box i paczkę (domyślnie najnowsza), wpisz kartę (podpowiedzi z obrazkiem) i cenę. Wszystko zapisuje się automatycznie na tym urządzeniu, w przeglądarce.</p>
     <div class="dform">
       <div class="dpreview" id="dprev"></div>
       <div class="dfields">
         <div class="grid">
-          <label>Paczka nr<input id="dpack" type="text" inputmode="numeric" value="1"><span id="dpackhint" class="tl"></span></label>
+          <label class="dbpw">Box i paczka<span class="dbp"><select id="dbox" aria-label="Box"></select><input id="dboxnew" type="text" placeholder="nazwa nowego boxu (opcjonalnie)" hidden><select id="dpsel" aria-label="Paczka"></select></span><input id="dpack" type="hidden" value="1"><span id="dpackhint" class="tl"></span></label>
           <label class="acwrap">Karta<input id="dcard" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="zacznij pisać, np. sandevi"><div class="aclist" id="dac"></div></label>
           <label>Cena (€)<input id="dprice" type="text" inputmode="decimal" enterkeyhint="done" placeholder="0.14"></label>
         </div>

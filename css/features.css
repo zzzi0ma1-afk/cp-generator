@@ -563,3 +563,13 @@ html:not(.owner) .own-only{display:none!important}
 .dnrr.drag{border-color:var(--y);background:rgba(252,238,10,.18);box-shadow:0 6px 18px rgba(0,0,0,.6)}
 .dnrh{cursor:grab;touch-action:none;font-size:20px;color:var(--y);padding:0 4px;line-height:1}.dnrr.drag .dnrh{cursor:grabbing}
 .dnrt{font-size:13px;margin:6px 0 0}
+/* 1.0217: paczki zwiniętego boxu chowają się w spisie */
+#dnav .kwl.kwp{max-height:3em;overflow:hidden;transition:max-height .3s ease,opacity .25s ease,padding .3s ease,margin .3s ease}
+#dnav .kwl.kwp.shut{max-height:0;opacity:0;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0;pointer-events:none}
+/* 1.0217: wybór boxu i paczki przy dodawaniu kart */
+.dbp{display:flex;flex-direction:column;gap:6px}
+.dbp select{width:100%}
+.dbp select.dpnew,#dboxnew{color:#9a9a9a;font-style:italic}
+#dboxnew{background:rgba(255,255,255,.04);border-style:dashed}
+#dboxnew:focus{color:inherit;font-style:normal}
+@media(max-width:760px){.dform .dfields .grid .dbpw{grid-column:1/-1}.dbp{flex-direction:row;flex-wrap:wrap}.dbp select{flex:1 1 140px;min-width:0}#dboxnew{flex:1 1 100%;order:3}}

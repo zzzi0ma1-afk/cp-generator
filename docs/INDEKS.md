@@ -54,7 +54,7 @@ ART_KEY:3, artCache:4, artCustom:5, saveArt:6, saveArtCustom:7, ckey:8, prevCard
 _Pole „Karta” w formularzu dodawania: podpowiedzi (acSearch/acRender/acPick) i podgląd (showPrev)._
 dcard:3, acNumWant:5, numNorm:6, numEq:7, acNumSearch:8, acSearch:19, showPrev:26, acRender:32, acPick:43
 
-## js/24-prices.js  (64 linii)
+## js/24-prices.js  (65 linii)
 _CENY (Cardmarket): fetchHtml (+proxy), getPrices, suggestPrice, addEntry (dodanie wpisu)._
 PRC_PROXIES:3, fetchHtml:4, pickDefaultPrinting:18, getPrices:19, psug:20, psugClear:21, chipLabel:23, suggestPrice:24, addEntry:52
 
@@ -74,13 +74,13 @@ dragOK:3, dragHandle:4, drag:5, dragEnd:6
 _RARITY: ikony SVG, mapa slug→rarity (RAR), ściągawka po najechaniu (rarShow), rarEl()._
 RARS:3, RPATH:5, RVB:13, rarKey:15, RAR:16, setRar:17, rarIcon:18, rtTimer:21, rarHide:22, rarShow:23, rarEl:35
 
-## js/29-boxes-undo.js  (94 linii)
+## js/29-boxes-undo.js  (126 linii)
 _BOXY (nazwa setu, ikonka, numeracja topper/paczki w boxie), widok „wg boxów” (renderBoxes) i COFANIE (pushUndo/undo)._
-UNDO:3, pushUndo:4, updUndo:5, undo:6, bxs:9, allPackIds:10, boxOf:11, boxOrder:12, packsOfBox:13, boxIds:16, BXUI:17, bxOpen:18, bxAllIds:19, bxG:20, bxTgUpd:21, bxAnim:23, bxSetAct:35, bxToggle:37, bxAll:38, bxTgBtn:39, bxSpacer:41, bxObs:45, bxObserve:46, newPackId:52, packOrd:53, boxName:54, updPackHint:55, iconFromBlob:57, ensureBoxes:58, addPackTo:59, typBtn:60, packBlock2:61, boxBlock:74, renderBoxes:86
+UNDO:3, pushUndo:4, updUndo:5, undo:6, bxs:9, allPackIds:10, boxOf:11, boxOrder:12, packsOfBox:13, packsOpenOrder:15, boxIds:18, BXUI:20, bxUiSave:21, bxOpen:22, bxAllIds:23, bxG:24, bxTgUpd:25, bxAnim:28, bxSetAct:40, bxToggle:42, bxAll:43, bxTgBtn:44, bxSpacer:46, bxObs:50, bxObserve:51, newPackId:57, packOrd:58, boxName:59, updPackHint:60, DPF:65, dpE:66, dpKart:68, dpLoose:69, dpFrom:70, dpDraw:71, dpResolve:82, iconFromBlob:89, ensureBoxes:90, addPackTo:91, typBtn:92, packBlock2:93, boxBlock:106, renderBoxes:118
 
-## js/30-data-list.js  (140 linii)
+## js/30-data-list.js  (141 linii)
 _Zakładka DANE - lista: przenoszenie ± (movePack), wiersz karty (entryRow), wykres bilansu (drawChart), renderD/renderD0 i przełączniki widoków._
-dview:3, movePack:4, entryRow:13, packCost:23, NBP_KEY:25, rate:26, nbpShow:27, nbpLoad:28, dnObs:39, dnLock:41, dnMob:42, dnSet:43, dnBtnUpd:44, DNRE:57, dnReorder:58, buildDNav:73, renderD:102, renderD0:103
+dview:3, movePack:4, entryRow:13, packCost:23, NBP_KEY:25, rate:26, nbpShow:27, nbpLoad:28, dnObs:39, dnLock:41, dnMob:42, dnSet:43, dnBtnUpd:44, DNRE:57, dnReorder:58, buildDNav:73, renderD:103, renderD0:104
 
 ## js/31-counter-generator.js  (72 linii)
 _GENEROWANIE LICZNIKÓW dla paczki: genPack, genPanel, ZIP (zipFiles), nazwy plików._
@@ -240,4 +240,4 @@ ROUTE_TAB:4, ROUTE_KT:5, routeBusy:6, routeParse:7, routeOf:16, RT_BASE:23, rout
 
 **tab-public:** tab-public, pubroot
 
-**tab-data:** tab-data, kt-add, dprev, dpack, dpackhint, dcard, dac, dprice, dpsug, dadd, dnote, dmsg, dpackcost, drateinfo, dstats, chA, chR, chreset, dchart, dundo, dfilter, dwrap, dnav, dlist, dexj, dexc, dimj, dclr, dimc, dclrc, dbinfo, kt-col, kt-deck, kt-stat, kt-acc
+**tab-data:** tab-data, kt-add, dprev, dbox, dboxnew, dpsel, dpack, dpackhint, dcard, dac, dprice, dpsug, dadd, dnote, dmsg, dpackcost, drateinfo, dstats, chA, chR, chreset, dchart, dundo, dfilter, dwrap, dnav, dlist, dexj, dexc, dimj, dclr, dimc, dclrc, dbinfo, kt-col, kt-deck, kt-stat, kt-acc

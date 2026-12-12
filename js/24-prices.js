@@ -53,11 +53,12 @@ function addEntry(){
   dMsg('');
   const name=dcard.value.trim();if(!name){dMsg('Wpisz nazwę karty.',true);return}
   const price=parsePrice($('dprice').value);if(price==null){dMsg('Wpisz cenę, np. 0.14',true);return}
+  if(typeof dpResolve==='function')dpResolve();   // 1.0217: nowy box / paczka z list wyboru
   const pack=Math.max(1,parseInt($('dpack').value,10)||D.lastPack||1);
   const c=selCard||byNorm[normS(name)]||null;
   D.entries.push({id:uid(),pack,name:c?c.name:name,slug:c&&c.slug||null,ps:(c&&c.slug&&curPs)||null,rar:(c&&c.slug&&curRar)||null,price,ts:Date.now()});
   D.lastPack=pack;$('dpack').value=pack;saveD();renderD();
-  dcard.value='';$('dprice').value='';selCard=null;psugClear();showPrev(null);dMsg('Dodano: '+(c?c.name:name)+' · paczka '+pack+' · '+money(price));dcard.focus();
+  dcard.value='';$('dprice').value='';selCard=null;psugClear();showPrev(null);dMsg('Dodano: '+(c?c.name:name)+' · '+(()=>{try{const b=boxOf(pack);return (b?boxName(b,boxIds().indexOf(b))+', ':'')+(ptype(pack)==='topper'?'box topper #':'paczka #')+packOrd(pack)}catch(e){return 'paczka '+pack}})()+' · '+money(price));dcard.focus();
   try{if(typeof MOB_MQ!=='undefined'&&MOB_MQ.matches&&navigator.vibrate)navigator.vibrate(15)}catch(e){}   // 2.08: krótka wibracja na telefonie = karta dodana
 }
 $('dadd').onclick=addEntry;
