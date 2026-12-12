@@ -538,3 +538,17 @@ html:not(.owner) .own-only{display:none!important}
 .qsnav .qsi{width:34px;text-align:center;font-size:20px;flex:none}.qsnav b{font-size:12px}
 .hlstk{flex-basis:100%;text-align:center;color:var(--y);font-weight:700;margin-bottom:4px}
 .qsown{color:#39ff6a;font-style:normal;font-size:13px}.qswl{color:#ff5a7e;font-style:normal}
+/* 1.0214: baner minigier na Starcie + dwa jednakowe przyciski */
+.hlpromo{border:1px solid var(--y);background:linear-gradient(120deg,rgba(252,238,10,.12),rgba(255,40,80,.06) 60%,transparent);padding:16px;margin:0 0 14px}
+.hlpbody{display:flex;gap:18px;align-items:center}
+.hlpair{display:flex;align-items:center;gap:4px;flex:none}
+.hlpc .th{width:64px;height:89px;border-color:var(--y)}.hlpc.l{transform:rotate(-7deg)}.hlpc.r{transform:rotate(7deg)}
+.hlpv{font:700 28px Rajdhani,sans-serif;color:var(--y);width:22px;text-align:center}
+.hlptag{display:inline-block;background:var(--y);color:#000;font-weight:700;font-size:12px;letter-spacing:.14em;padding:1px 8px}
+.hlptx h3{margin:6px 0 4px;font-size:24px;text-transform:uppercase;letter-spacing:.03em}
+.hlptx p{margin:0;opacity:.85;font-size:15px;line-height:1.35}
+.hhlw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.hhlb{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px;min-height:66px;width:100%;margin:0;box-sizing:border-box}
+.hhli{font-size:26px;flex:none}
+.hhlt{display:flex;flex-direction:column;min-width:0;gap:2px}.hhlt b{font-size:18px}.hhlt small{opacity:.8;font-size:13px;text-transform:none;letter-spacing:0;font-weight:500}
+@media(max-width:560px){.hhli{display:none}.hlpc .th{width:46px;height:64px}.hlpbody{gap:12px}.hlptx h3{font-size:19px}.hlptx p{font-size:14px}.hhlb{padding:8px 10px;gap:8px}.hhli{font-size:20px}.hhlt b{font-size:16px}.hhlt small{font-size:12px}}
