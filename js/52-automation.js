@@ -12,6 +12,9 @@ const auFmt=t=>{t=Math.max(0,t||0);return Math.floor(t/60)+':'+(t%60).toFixed(2)
 const auId=()=>Math.random().toString(36).slice(2,9);
 const AU_KEY='cp_auto_v1',AU_POS_KEY='cp_auto_pos',AU_SNAP=[.1,.3,.5,.7,.9];
 AU.pos=(()=>{const d={c:{x:.5,y:.16,s:.92},i:{x:.5,y:.34,s:.9}};try{const j=JSON.parse(localStorage.getItem(AU_POS_KEY)||'null');if(j&&j.c&&j.i)return j}catch(e){}return d})();
+// ceny: karty w kolekcji są w €, a licznik liczy w zł - karta dostaje kwotę w zł po kursie NBP z chwili dodania (c.pln); paczka jest od razu w zł
+const auR2=v=>Math.round(v*100)/100,auZl=v=>auR2(v).toFixed(2).replace('.',',')+' zł';
+const auPln=c=>c.k==='card'?(c.pln!=null?+c.pln:auR2((+c.price||0)*rate())):(+c.price||0);
 const auSavePos=()=>{try{localStorage.setItem(AU_POS_KEY,JSON.stringify(AU.pos))}catch(e){}};
 // zapisane pozycje (własne linie przyciągania) - wspólne dla wszystkich filmów
 const AU_LINES_KEY='cp_auto_lines';
@@ -64,7 +67,7 @@ function auAuto(D,role){
 }
 function auChain(sp){   // etapy licznika: kwota przed kartą (a), zmiana (delta), czasy
   const real=sp.filter(x=>x.c.k!=='intro'),cards=real.filter(x=>x.c.k==='card'),st=[];let bal=AU.start;   // k:'pack' = cena za paczkę: działa odwrotnie niż karta
-  real.forEach(x=>{const j=cards.indexOf(x),D=x.o1-x.o0,role=j<0?'':(cards.length===1||j===cards.length-1)?'last':j===0?'first':'',delta=(x.c.k==='pack'?-AU.sign:AU.sign)*(+x.c.price||0);
+  real.forEach(x=>{const j=cards.indexOf(x),D=x.o1-x.o0,role=j<0?'':(cards.length===1||j===cards.length-1)?'last':j===0?'first':'',delta=(x.c.k==='pack'?-AU.sign:AU.sign)*auPln(x.c);
     st.push({x,D,tm:x.c.tm||auAuto(D,role),auto:auAuto(D,role),a:bal,delta,end:bal+delta});bal+=delta});
   // następna karta od razu: panel z ceną zostaje wysunięty, więc dla widza to jeden licznik bez znikania
   st.forEach((s,j)=>{const n=st[j+1],p=st[j-1];s.keep=!!(n&&n.x.o0-s.x.o1<.05&&s.tm.he<.8);s.open=!!(p&&p.keep)});
@@ -220,7 +223,7 @@ function auDrop(id){
     if(a===i){c.a=it[i+1].g.id;return true}c.b=it[i-1].g.id;return true});
   if(d.k==='intro')AU.cards=AU.cards.filter(c=>c.k!=='intro');
   const c={id:auId(),k:d.k,a:id,b:id,snd:''};
-  if(d.k==='intro')c.cfg=auIntroCfg();else if(d.k==='pack')Object.assign(c,{name:'Cena za paczkę',price:d.price});else Object.assign(c,{eid:d.e.id,name:d.e.name,slug:d.e.slug||null,ps:d.e.ps||null,price:d.e.price});
+  if(d.k==='intro')c.cfg=auIntroCfg();else if(d.k==='pack')Object.assign(c,{name:'Cena za paczkę',price:d.price});else Object.assign(c,{eid:d.e.id,name:d.e.name,slug:d.e.slug||null,ps:d.e.ps||null,price:d.e.price,pln:auR2(d.e.price*rate()),kurs:rate()});
   AU.cards.push(c);auChanged();
 }
 function auStr0(e,c,side){   // rozciąganie / skracanie karty na sąsiednie fragmenty
@@ -252,10 +255,10 @@ function auTl(){
     sg.append(d)});
   for(const c of AU.cards){let i0=auIdx(it,c.a),i1=auIdx(it,c.b);if(i0<0||i1<0)continue;if(i1<i0)[i0,i1]=[i1,i0];
     const l=it[i0].b0*pps,w=Math.max(8,(it[i1].b1-it[i0].b0)*pps),sp=AU.P.sp.find(q=>q.c===c);
-    const ch=el('div',{class:'auchip'+(c.k==='intro'?' intro':c.k==='pack'?' pack':'')+(c.snd==='none'?' nos':'')+(c.tm?' tmd':''),style:`left:${l}px;width:${w}px`,title:(c.k==='intro'?'Intro':c.name+' · '+money(+c.price||0))+(sp?' · '+(sp.o1-sp.o0).toFixed(2)+' s':' · na usuniętych fragmentach')+' · kliknij: ustawienia'});
+    const ch=el('div',{class:'auchip'+(c.k==='intro'?' intro':c.k==='pack'?' pack':'')+(c.snd==='none'?' nos':'')+(c.tm?' tmd':''),style:`left:${l}px;width:${w}px`,title:(c.k==='intro'?'Intro':c.name+' · '+auZl(auPln(c))+(c.k==='card'?' ('+money(+c.price||0)+')':''))+(sp?' · '+(sp.o1-sp.o0).toFixed(2)+' s':' · na usuniętych fragmentach')+' · kliknij: ustawienia'});
     const hl=el('i',{class:'auh l',title:'Przeciągnij, aby rozciągnąć'}),hr=el('i',{class:'auh r',title:'Przeciągnij, aby rozciągnąć'});
     hl.onpointerdown=e=>auStr0(e,c,'a');hr.onpointerdown=e=>auStr0(e,c,'b');
-    ch.append(hl);if(c.k==='intro')ch.append(el('span',{class:'auit',text:'INTRO'}));else if(c.k==='pack')ch.append(el('span',{class:'auit',text:'📦 '+money(+c.price||0)}));else ch.append(thumb(auCardObj(c),{eid:c.eid,fetch:false}),el('span',{text:c.name}));
+    ch.append(hl);if(c.k==='intro')ch.append(el('span',{class:'auit',text:'INTRO'}));else if(c.k==='pack')ch.append(el('span',{class:'auit',text:'📦 '+auZl(+c.price||0)}));else ch.append(thumb(auCardObj(c),{eid:c.eid,fetch:false}),el('span',{text:c.name}));
     if(c.snd==='none')ch.append(el('em',{text:'🔇'}));else if(c.snd==='cus')ch.append(el('em',{text:'🎵'}));ch.append(hr);
     ch.onclick=e=>{if(e.target.classList.contains('auh'))return;auCardMenu(c,e)};ln.append(ch)}
   $('auhead').style.left=(AU.t*pps)+'px';
@@ -296,8 +299,8 @@ function auCardMenu(c,e){
       const f=(lab,key)=>{const i=el('input',{type:'text',value:c.cfg[key]||''});i.onfocus=()=>auPush();i.onchange=()=>{c.cfg[key]=i.value;auChanged()};return el('label',{class:'aurow'},el('span',{text:lab}),i)};
       p.append(f('Dzień (X)','x'),f('Z ilu dni (Y)','y'),f('Napis główny','title'),f('Słowo przy numerze','pre'),el('p',{class:'hint',text:'Długość intro = długość fragmentów pod kafelkiem. Rozciągnij kafelek, żeby trwało dłużej.'}))}
     else if(c.k==='pack'){p.append(el('h4',{text:'Cena za paczkę'}));const i=el('input',{type:'text',inputmode:'decimal',value:String(c.price)});i.onfocus=()=>auPush();i.onchange=()=>{c.price=Math.max(0,num(i.value));auChanged()};
-      p.append(el('label',{class:'aurow'},el('span',{text:'Koszt paczki'}),i),el('p',{class:'hint',text:'Dolicza się do salda odwrotnie niż karty (nowa paczka = większy dług do odrobienia).'}))}
-    else p.append(el('h4',{text:c.name+' · '+money(+c.price||0)}));
+      p.append(el('label',{class:'aurow'},el('span',{text:'Koszt paczki (zł)'}),i),el('p',{class:'hint',text:'Odejmuje się od salda (karty dodają). Karty są przeliczane z € na zł po kursie NBP.'}))}
+    else p.append(el('h4',{text:c.name+' · '+auZl(auPln(c))}),el('p',{class:'hint',text:money(+c.price||0)+' × kurs NBP '+(+(c.kurs||rate())).toFixed(4)+(c.kurs?' (z chwili dodania)':' (dzisiejszy)')}));
     p.append(auB(c.snd==='none'?'🔊 Przywróć dźwięk':'🔇 Usuń dźwięk',()=>{auPush();c.snd=c.snd==='none'?'':'none';auChanged()}),
       auB(c.snd==='cus'?'🎵 Zmień własny dźwięk':'🎵 Dodaj własny dźwięk',()=>auCustomSnd(c)));
     if(c.snd==='cus')p.append(auB('↺ Dźwięk domyślny ('+(c.k==='intro'?'glitch':'money')+')',()=>{auPush();c.snd='';auChanged()}));
@@ -362,14 +365,15 @@ function auBoxes(){
 $('aubox').onchange=e=>{AU.box=e.target.value;AU.pack=null;auBoxes()};
 $('aupack').onchange=e=>{AU.pack=+e.target.value;auCards()};
 function auCards(){
+  if(NBP.t!==nbpDay())nbpLoad().then(ok=>{if(ok)auCards()});   // dzisiejszy kurs € → zł
   const w=$('aucards');w.textContent='';const used=new Set(AU.cards.map(c=>c.eid));
   const tile=(d,inner,cls,tip)=>{const t=el('div',{class:'autile '+(cls||''),draggable:'true',title:tip},...inner);
     t.ondragstart=ev=>{AU.dragCard=d;ev.dataTransfer.setData('text/plain','au');ev.dataTransfer.effectAllowed='copy'};t.ondragend=()=>{AU.dragCard=null};return t};
   w.append(tile({k:'intro'},[el('div',{class:'th auith',text:'INTRO'}),el('span',{text:'Intro'}),el('b',{text:'glitch'})],'intro'+(AU.cards.some(c=>c.k==='intro')?' used':''),'Baner „Dzień X/Y” z dźwiękiem glitch - przeciągnij na fragment'));
   {let pc=22;try{pc=AU.pack!=null?pcost(AU.pack):packCost()}catch(e){}
-    w.append(tile({k:'pack',price:pc},[el('div',{class:'th auith aupk',text:'📦'}),el('span',{text:'Cena za paczkę'}),el('b',{text:money(pc)})],'pack','Koszt paczki - dolicza się do salda; przeciągnij na fragment (np. przy otwieraniu kolejnej paczki)'))}
+    w.append(tile({k:'pack',price:pc},[el('div',{class:'th auith aupk',text:'📦'}),el('span',{text:'Cena za paczkę'}),el('b',{text:auZl(pc)})],'pack','Koszt paczki w zł - odejmuje się od salda; przeciągnij na fragment (np. przy otwieraniu kolejnej paczki)'))}
   const es=AU.pack==null?[]:D.entries.filter(e=>e.pack===AU.pack);
-  for(const e of es)w.append(tile({k:'card',e},[thumb(bySlug[e.slug]||{name:e.name},{eid:e.id,fetch:false}),el('span',{text:e.name}),el('b',{text:money(e.price)})],used.has(e.id)?'used':'',e.name+' · przeciągnij na fragment'));
+  for(const e of es)w.append(tile({k:'card',e},[thumb(bySlug[e.slug]||{name:e.name},{eid:e.id,fetch:false}),el('span',{text:e.name}),el('b',{text:auZl(e.price*rate()),title:money(e.price)})],used.has(e.id)?'used':'',e.name+' · przeciągnij na fragment'));
   if(!es.length)w.append(el('p',{class:'hint',text:'W tej paczce nie ma jeszcze kart - dodaj je w Konto → Dodaj karty.'}));
 }
 
