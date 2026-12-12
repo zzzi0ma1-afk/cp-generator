@@ -50,7 +50,7 @@ function shapePath(c,g){
 function renderV2(t,clean){
   const c=ctx3,W=CW,H=VH,E=VEXT,T=V.t;
   const i=Math.floor(t*30),r=rng(i*7919+29);
-  const g=t<T.r0?ease3((t-T.e0)/VEXT_T):1-ease3((t-T.r0)/VEXT_T);
+  const sl=V.sl||VEXT_T,g=t<T.r0?ease3((t-T.e0)/sl):1-ease3((t-T.r0)/sl);   // V.sl: własny czas wysuwania (Automatyzacja)
   const bv=t<T.bc0?V.a:(t>=T.bc1?V.end:V.a+V.delta*ease3((t-T.bc0)/V.cd));
   const pv=t<T.pc0?0:(t<T.bc0?(t>=T.pc1?V.delta:V.delta*ease3((t-T.pc0)/V.pc)):V.end-bv);
   const pCount=t>=T.pc0&&t<T.pc1,bCount=t>=T.bc0&&t<T.bc1,done=t>=T.bc1;

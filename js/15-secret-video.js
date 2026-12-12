@@ -68,7 +68,7 @@ svv.addEventListener('loadedmetadata',()=>{
 });
 svv.addEventListener('error',()=>{if(svv.src)svMsg('Nie udało się wczytać filmu. Najpewniejszy format to MP4 (H.264).',true)});
 for(const n of ['seeked','loadeddata','pause'])svv.addEventListener(n,()=>svDraw());
-(function loop(){if(SV.on&&!SV.busy&&!svv.paused){if(active!=='secretv')svv.pause();else{if(svv.currentTime>=SV.b-.01)svv.currentTime=SV.a;svDraw()}}requestAnimationFrame(loop)})();
+(function loop(){if(SV.on&&!SV.busy&&!svv.paused){if(active!=='secretv'&&!SV.modal)svv.pause();else{if(svv.currentTime>=SV.b-.01)svv.currentTime=SV.a;svDraw()}}requestAnimationFrame(loop)})();
 svv.addEventListener('ended',()=>{if(SV.busy)return;svv.currentTime=SV.a});
 $('svfile').addEventListener('change',e=>{svLoad(e.target.files[0]);e.target.value=''});
 $('svstage').addEventListener('dragover',e=>e.preventDefault());
@@ -85,7 +85,7 @@ $('svsa').onclick=()=>svTrim('a',svv.currentTime);$('svsb').onclick=()=>svTrim('
   tl.addEventListener('pointerdown',e=>{if(!SV.on||SV.busy||e.target.closest('#svkeys button'))return;e.preventDefault();svv.pause();d=e.target.id==='svin'?'a':e.target.id==='svout'?'b':'h';tl.setPointerCapture(e.pointerId);mv(e)});
   const mv=e=>{if(!d)return;const t=tm(e);if(d!=='h')svTrim(d,t);svGo(d==='a'?SV.a:d==='b'?SV.b:t)};
   tl.addEventListener('pointermove',mv);for(const n of ['pointerup','pointercancel'])tl.addEventListener(n,()=>d=null)}
-document.addEventListener('keydown',e=>{if(active!=='secretv'||!SV.on||SV.busy||/INPUT|SELECT|TEXTAREA|BUTTON/.test((e.target&&e.target.tagName)||''))return;
+document.addEventListener('keydown',e=>{if((active!=='secretv'&&!SV.modal)||!SV.on||SV.busy||/INPUT|SELECT|TEXTAREA|BUTTON/.test((e.target&&e.target.tagName)||''))return;
   if(e.key===' '){e.preventDefault();svToggle()}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();svv.pause();svGo(svv.currentTime+(e.key==='ArrowLeft'?-1:1)/30)}
   else if((e.key==='z'||e.key==='Z')&&e.ctrlKey){e.preventDefault();$('svundo').click()}});
 // ---------- rysowanie obszarów ----------

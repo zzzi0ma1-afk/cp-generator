@@ -138,6 +138,10 @@ PACK_ART:2
 _ANIMACJA OTWIERANIA PACZKI (od 1.35) na początku filmu w zakładce „Wideo”: zamknięta paczka → rozcięcie od góry → karty wysuwają się rewersami do kamery → obrót → pierwsza karta._
 OPEN_T:3, packOK:6, BACK_IMG:8, backImg:9, backVar:13, packShape:16, drawPack:23, drawPackOld:30, drawBack:43, drawBackOld:48, drawOpening:57, glow2:107
 
+## js/52-automation.js  (520 linii)
+_Zakładka „Automatyzacja” (TikTok, tylko właściciel): montaż nagrania z otwierania paczki._
+AU:7, auv:9, auMsg:10, auFmt:11, auId:12, AU_KEY:13, auSavePos:15, auKey:18, auSave:19, auLoadProj:21, auPush:22, auUndo:23, auDB:25, auIdb:26, auSnd:27, auItems:35, auIdx:41, auSpans:42, auAuto:50, auChain:61, auV:69, auPrepV:75, auIntroCfg:86, auPrepIntro:87, auPlan:91, AU_SM:100, auPix:101, auRects:111, auOverlay:113, auDraw:125, auSeekTo:136, auEnter:141, auTick:142, auSndCross:148, auPlaySnd:149, auPlay:150, auPause:159, auToggle:160, auStep:161, auTlScroll:162, auChanged:165, auCut:166, auKill:173, auDrop:179, auStr0:188, auTl:200, auCardObj:225, auPop:232, auPopOut:237, auPopClose:238, auB:239, auSegMenu:240, auCardMenu:255, auCustomSnd:268, auTimer:273, auIntroEdit:289, auBoxes:311, auCards:324, auLoad:335, auNav:359, auPt:377, auHit:378, auUp:386, auWas:420, auSeek:437, auGrab:439, auTS:459, auAudio:465, auExport:475
+
 ## js/60-export.js  (331 linii)
 _EKSPORT PNG/MP4/GIF/APNG/WEBM/MOV (exportPNG, exportMP4, exportGIF, exportAPNG, exportWEBM, exportMOV; dźwięk sndLoad/sndTrack), download()._
 cancel:3, sleep:5, setMsg:6, setProg:7, busy:8, download:9, scaled:10, endT:11, exportPNG:13, exportMP4:19, frameData:48, emptyA:49, grabFrame:51, matteFix:53, CRCT:55, crc32:56, pngChunk:57, pngParts:58, exportAPNG:61, exportGIF:84, SND:104, sndLoad:105, sndTrack:117, sndOn:123, webmDur:125, EB:138, webmBuild:150, webmOpus:175, webmStore:193, alphaSplit:194, exportWEBM:197, exportWEBMrt:237, qtB:269, qtW:270, QT_M:271, qtTrak:272, exportMOV:280, run:317
@@ -231,6 +235,8 @@ ROUTE_TAB:4, ROUTE_KT:5, routeBusy:6, routeParse:7, routeOf:16, RT_BASE:23, rout
 **tab-secret:** tab-secret, sfile, sname, sstage, sempty, scv, sclose, sundo, sclear, sval, sstr, sinv, spng, sjpg, smsg
 
 **tab-secretv:** tab-secretv, svfile, svname, svstage, svempty, svvid, svcv, sved, svplay, svprev, svnext, svtime, svtl, svsel, svkeys, svin, svout, svhead, svsa, svsb, svlen, svfull, svundo, svregs, svtools, svfrom, svto, svall, svkdel, svdel, svstr, svq, svinv, svsnd, svjoin, svexp, svcov, svcancel, svprog, svprogi, svmsg
+
+**tab-auto:** tab-auto, aufile, auname, austage, auempty, auvid, aucv, autt, auside, aushowtt, auscc, ausci, ausign, auexp, authumb, aucancel, auprog, auprogi, aued, aunav, austart, autl, autlin, aulane, ausegs, aumute, auhead, auzoom, auundo, aubox, aupack, aucards, aumsg
 
 **tab-wiedza:** tab-wiedza, kwnav, kwmain
 

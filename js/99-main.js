@@ -1,7 +1,7 @@
 /* START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli, cloudBoot(), window.__ready. Ładowany ostatni. */
 /* ======================= START ======================= */
 // 2.35: adresy zakładek w części # adresu (strona jest statyczna na GitHub Pages, więc bez osobnych plików)
-const ROUTE_TAB={home:'start',game:'afterlife',v2:'tiktok',intro:'tiktok/intro',counter:'tiktok/licznik-v1',icons:'tiktok/ikony',secret:'tiktok/secret',secretv:'tiktok/secret-wideo',scan:'skaner',pack:'wideo',best:'the-best',wiedza:'wiedza',public:'publiczne',data:'konto'};
+const ROUTE_TAB={home:'start',game:'afterlife',v2:'tiktok',intro:'tiktok/intro',counter:'tiktok/licznik-v1',icons:'tiktok/ikony',secret:'tiktok/secret',secretv:'tiktok/secret-wideo',auto:'tiktok/automatyzacja',scan:'skaner',pack:'wideo',best:'the-best',wiedza:'wiedza',public:'publiczne',data:'konto'};
 const ROUTE_KT={add:'dodaj',col:'kolekcja',deck:'talie',stat:'statystyki',acc:'profil'};
 let routeBusy=false;
 function routeParse(){
@@ -20,7 +20,7 @@ function routeOf(){
   return r;
 }
 // 2.92: tytuł karty przeglądarki zależny od zakładki (historia, zakładki, udostępnianie)
-const RT_BASE=document.title,RT_NAMES={home:'',game:'Afterlife - gra',scan:'Skaner kart',pack:'Wideo z paczek',best:'Rynek - ceny kart',wiedza:'Wiedza',public:'Publiczne profile',v2:'TikTok',intro:'TikTok',counter:'TikTok',icons:'TikTok',secret:'TikTok',secretv:'TikTok'},RT_KT={add:'Dodaj karty',col:'Kolekcja',deck:'Talie',stat:'Statystyki',acc:'Profil'};
+const RT_BASE=document.title,RT_NAMES={home:'',game:'Afterlife - gra',scan:'Skaner kart',pack:'Wideo z paczek',best:'Rynek - ceny kart',wiedza:'Wiedza',public:'Publiczne profile',v2:'TikTok',intro:'TikTok',counter:'TikTok',icons:'TikTok',secret:'TikTok',secretv:'TikTok',auto:'TikTok'},RT_KT={add:'Dodaj karty',col:'Kolekcja',deck:'Talie',stat:'Statystyki',acc:'Profil'};
 function routeTitle(){const a=typeof active!=='undefined'?active:'home';let t=a==='data'?RT_KT[(typeof COLS!=='undefined'&&COLS.kt)||'col']||'Konto':RT_NAMES[a]||'';
   if(a==='wiedza'&&typeof KWCUR!=='undefined'&&KWCUR){try{t=kwGet(KWCUR).title}catch(e){}}document.title=t?(/AfterNet\.pl/.test(t)?t:t+' - AfterNet.pl'):RT_BASE}
 window.addEventListener('hashchange',()=>setTimeout(()=>{try{routeTitle()}catch(e){}},80));
