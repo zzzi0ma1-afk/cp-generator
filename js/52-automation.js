@@ -59,8 +59,8 @@ function auAuto(D,role){
   const r=v=>Math.round(Math.max(0,v)*100)/100;return{hs:0,pc:r(pc),ph:r(ph),cd:r(cd),he:r(he)};
 }
 function auChain(sp){   // etapy licznika: kwota przed kartą (a), zmiana (delta), czasy
-  const real=sp.filter(x=>x.c.k==='card'),st=[];let bal=AU.start;
-  real.forEach((x,j)=>{const D=x.o1-x.o0,role=(real.length===1||j===real.length-1)?'last':j===0?'first':'',delta=AU.sign*(+x.c.price||0);
+  const real=sp.filter(x=>x.c.k!=='intro'),cards=real.filter(x=>x.c.k==='card'),st=[];let bal=AU.start;   // k:'pack' = cena za paczkę: działa odwrotnie niż karta
+  real.forEach(x=>{const j=cards.indexOf(x),D=x.o1-x.o0,role=j<0?'':(cards.length===1||j===cards.length-1)?'last':j===0?'first':'',delta=(x.c.k==='pack'?-AU.sign:AU.sign)*(+x.c.price||0);
     st.push({x,D,tm:x.c.tm||auAuto(D,role),auto:auAuto(D,role),a:bal,delta,end:bal+delta});bal+=delta});
   // następna karta od razu: panel z ceną zostaje wysunięty, więc dla widza to jeden licznik bez znikania
   st.forEach((s,j)=>{const n=st[j+1],p=st[j-1];s.keep=!!(n&&n.x.o0-s.x.o1<.05&&s.tm.he<.8);s.open=!!(p&&p.keep)});
@@ -70,14 +70,14 @@ function auV(s){   // obiekt V dla renderV2, czasy liczone od początku karty
   const tm=s.tm,sl=Math.max(.2,Math.min(VEXT_T,(tm.pc||1)*.6));
   const e0=s.open?-10:tm.hs,pc0=s.open?tm.hs:tm.hs+Math.min(sl*.6,tm.pc*.4),pc1=Math.max(pc0+.05,tm.hs+tm.pc),bc0=pc1+tm.ph,bc1=bc0+Math.max(.05,tm.cd);
   const r0=s.keep?1e9:bc1+Math.min(.15,tm.he*.25);
-  return Object.assign({},AU.vb,{a:s.a,delta:s.delta,end:s.end,pc:pc1-pc0,cd:Math.max(.05,tm.cd),sl,t:{e0,pc0,pc1,bc0,bc1,r0,r1:r0+sl},total:s.D});
+  return Object.assign({},AU.vb,{lab:s.x.c.k==='pack'?'CENA PACZKI':AU.vb.lab,a:s.a,delta:s.delta,end:s.end,pc:pc1-pc0,cd:Math.max(.05,tm.cd),sl,t:{e0,pc0,pc1,bc0,bc1,r0,r1:r0+sl},total:s.D});
 }
 function auPrepV(st){   // wygląd licznika z zakładki Licznik v2; wielkość cyfr wspólna dla całego filmu (bez skoków między kartami)
   readV2();const sep=$('v2sep').checked;AU.vb={bgm:'transparent',tag:$('v2tag').value,bl:$('v2bl').value,lab:$('v2lab').value,cur:$('v2cur').value,sep};
   let big=Math.abs(AU.start),bd=0;for(const s of st){big=Math.max(big,Math.abs(s.a),Math.abs(s.end));bd=Math.max(bd,Math.abs(s.delta))}
   const c=ctx3;c.font='700 150px Rajdhani';const worst=fmt(-big,sep),cw=c.measureText('0').width;let need=0;for(const ch of worst)need+=/\d/.test(ch)?cw:c.measureText(ch).width;
   const L={fs:Math.min(150,150*(CW-120-380)/need)};
-  c.font='600 24px Rajdhani';L.tagW=Math.max(270,c.measureText(AU.vb.tag).width+60);L.labW=Math.max(230,c.measureText(AU.vb.lab).width+60);
+  c.font='600 24px Rajdhani';L.tagW=Math.max(270,c.measureText(AU.vb.tag).width+60);L.labW=Math.max(230,c.measureText(AU.vb.lab).width+60,c.measureText('CENA PACZKI').width+60);
   c.font='700 100px Rajdhani';const wp=fmtP(-Math.max(bd,.01),sep),cw2=c.measureText('0').width;let needP=0;for(const ch of wp)needP+=/\d/.test(ch)?cw2:c.measureText(ch).width;
   L.pfs=Math.min(110,(VEXT-46)/.72,100*Math.max(120,PWID-44-L.labW-40)/needP);
   c.font='700 104px Rajdhani';const sw=c.measureText(AU.vb.cur).width;L.curFs=sw>230?104*230/sw:104;
@@ -182,7 +182,7 @@ function auDrop(id){
     if(a===i){c.a=it[i+1].g.id;return true}c.b=it[i-1].g.id;return true});
   if(d.k==='intro')AU.cards=AU.cards.filter(c=>c.k!=='intro');
   const c={id:auId(),k:d.k,a:id,b:id,snd:''};
-  if(d.k==='intro')c.cfg=auIntroCfg();else Object.assign(c,{eid:d.e.id,name:d.e.name,slug:d.e.slug||null,ps:d.e.ps||null,price:d.e.price});
+  if(d.k==='intro')c.cfg=auIntroCfg();else if(d.k==='pack')Object.assign(c,{name:'Cena za paczkę',price:d.price});else Object.assign(c,{eid:d.e.id,name:d.e.name,slug:d.e.slug||null,ps:d.e.ps||null,price:d.e.price});
   AU.cards.push(c);auChanged();
 }
 function auStr0(e,c,side){   // rozciąganie / skracanie karty na sąsiednie fragmenty
@@ -214,10 +214,10 @@ function auTl(){
     sg.append(d)});
   for(const c of AU.cards){let i0=auIdx(it,c.a),i1=auIdx(it,c.b);if(i0<0||i1<0)continue;if(i1<i0)[i0,i1]=[i1,i0];
     const l=it[i0].b0*pps,w=Math.max(8,(it[i1].b1-it[i0].b0)*pps),sp=AU.P.sp.find(q=>q.c===c);
-    const ch=el('div',{class:'auchip'+(c.k==='intro'?' intro':'')+(c.snd==='none'?' nos':'')+(c.tm?' tmd':''),style:`left:${l}px;width:${w}px`,title:(c.k==='intro'?'Intro':c.name+' · '+money(+c.price||0))+(sp?' · '+(sp.o1-sp.o0).toFixed(2)+' s':' · na usuniętych fragmentach')+' · kliknij: ustawienia'});
+    const ch=el('div',{class:'auchip'+(c.k==='intro'?' intro':c.k==='pack'?' pack':'')+(c.snd==='none'?' nos':'')+(c.tm?' tmd':''),style:`left:${l}px;width:${w}px`,title:(c.k==='intro'?'Intro':c.name+' · '+money(+c.price||0))+(sp?' · '+(sp.o1-sp.o0).toFixed(2)+' s':' · na usuniętych fragmentach')+' · kliknij: ustawienia'});
     const hl=el('i',{class:'auh l',title:'Przeciągnij, aby rozciągnąć'}),hr=el('i',{class:'auh r',title:'Przeciągnij, aby rozciągnąć'});
     hl.onpointerdown=e=>auStr0(e,c,'a');hr.onpointerdown=e=>auStr0(e,c,'b');
-    ch.append(hl);if(c.k==='intro')ch.append(el('span',{class:'auit',text:'INTRO'}));else ch.append(thumb(auCardObj(c),{eid:c.eid,fetch:false}),el('span',{text:c.name}));
+    ch.append(hl);if(c.k==='intro')ch.append(el('span',{class:'auit',text:'INTRO'}));else if(c.k==='pack')ch.append(el('span',{class:'auit',text:'📦 '+money(+c.price||0)}));else ch.append(thumb(auCardObj(c),{eid:c.eid,fetch:false}),el('span',{text:c.name}));
     if(c.snd==='none')ch.append(el('em',{text:'🔇'}));else if(c.snd==='cus')ch.append(el('em',{text:'🎵'}));ch.append(hr);
     ch.onclick=e=>{if(e.target.classList.contains('auh'))return;auCardMenu(c,e)};ln.append(ch)}
   $('auhead').style.left=(AU.t*pps)+'px';
@@ -257,11 +257,13 @@ function auCardMenu(c,e){
     if(c.k==='intro'){c.cfg=c.cfg||auIntroCfg();p.append(el('h4',{text:'Intro - baner „Dzień X/Y”'}));
       const f=(lab,key)=>{const i=el('input',{type:'text',value:c.cfg[key]||''});i.onfocus=()=>auPush();i.onchange=()=>{c.cfg[key]=i.value;auChanged()};return el('label',{class:'aurow'},el('span',{text:lab}),i)};
       p.append(f('Dzień (X)','x'),f('Z ilu dni (Y)','y'),f('Napis główny','title'),f('Słowo przy numerze','pre'),el('p',{class:'hint',text:'Długość intro = długość fragmentów pod kafelkiem. Rozciągnij kafelek, żeby trwało dłużej.'}))}
+    else if(c.k==='pack'){p.append(el('h4',{text:'Cena za paczkę'}));const i=el('input',{type:'text',inputmode:'decimal',value:String(c.price)});i.onfocus=()=>auPush();i.onchange=()=>{c.price=Math.max(0,num(i.value));auChanged()};
+      p.append(el('label',{class:'aurow'},el('span',{text:'Koszt paczki'}),i),el('p',{class:'hint',text:'Dolicza się do salda odwrotnie niż karty (nowa paczka = większy dług do odrobienia).'}))}
     else p.append(el('h4',{text:c.name+' · '+money(+c.price||0)}));
     p.append(auB(c.snd==='none'?'🔊 Przywróć dźwięk':'🔇 Usuń dźwięk',()=>{auPush();c.snd=c.snd==='none'?'':'none';auChanged()}),
       auB(c.snd==='cus'?'🎵 Zmień własny dźwięk':'🎵 Dodaj własny dźwięk',()=>auCustomSnd(c)));
     if(c.snd==='cus')p.append(auB('↺ Dźwięk domyślny ('+(c.k==='intro'?'glitch':'money')+')',()=>{auPush();c.snd='';auChanged()}));
-    if(c.k==='card')p.append(auB('⏱ Popraw timer'+(c.tm?' (własny)':''),()=>auTimer(c)));
+    if(c.k!=='intro')p.append(auB('⏱ Popraw timer'+(c.tm?' (własny)':''),()=>auTimer(c)));
     p.append(auB('✕ Zdejmij z osi',()=>{auPush();AU.cards=AU.cards.filter(q=>q!==c);auChanged()},'danger'));
   });
 }
@@ -326,6 +328,8 @@ function auCards(){
   const tile=(d,inner,cls,tip)=>{const t=el('div',{class:'autile '+(cls||''),draggable:'true',title:tip},...inner);
     t.ondragstart=ev=>{AU.dragCard=d;ev.dataTransfer.setData('text/plain','au');ev.dataTransfer.effectAllowed='copy'};t.ondragend=()=>{AU.dragCard=null};return t};
   w.append(tile({k:'intro'},[el('div',{class:'th auith',text:'INTRO'}),el('span',{text:'Intro'}),el('b',{text:'glitch'})],'intro'+(AU.cards.some(c=>c.k==='intro')?' used':''),'Baner „Dzień X/Y” z dźwiękiem glitch - przeciągnij na fragment'));
+  {let pc=22;try{pc=AU.pack!=null?pcost(AU.pack):packCost()}catch(e){}
+    w.append(tile({k:'pack',price:pc},[el('div',{class:'th auith aupk',text:'📦'}),el('span',{text:'Cena za paczkę'}),el('b',{text:money(pc)})],'pack','Koszt paczki - dolicza się do salda; przeciągnij na fragment (np. przy otwieraniu kolejnej paczki)'))}
   const es=AU.pack==null?[]:D.entries.filter(e=>e.pack===AU.pack);
   for(const e of es)w.append(tile({k:'card',e},[thumb(bySlug[e.slug]||{name:e.name},{eid:e.id,fetch:false}),el('span',{text:e.name}),el('b',{text:money(e.price)})],used.has(e.id)?'used':'',e.name+' · przeciągnij na fragment'));
   if(!es.length)w.append(el('p',{class:'hint',text:'W tej paczce nie ma jeszcze kart - dodaj je w Konto → Dodaj karty.'}));
