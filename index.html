@@ -30,7 +30,7 @@
 <link rel="preload" href="assets/fonts/rajdhani-500.woff" as="font" type="font/woff" crossorigin>
 <script>
 /* WERSJA aplikacji - jedyne miejsce do zmiany przy wydaniu (ma wpływ na napis w rogu i na adresy plików, żeby przeglądarka pobrała świeże wersje) */
-window.APP_VER='1.0222';
+window.APP_VER='1.0223';
 /* 1.0216: ?watch=1 = ramka pokazu partii (Start, Tryb widza): nic nie zapisuje w przeglądarce, bez Chmury i dźwięku */
 try{if(/[?&]watch=1/.test(location.search)&&window.parent!==window){window.WATCH=1;var SP=Storage.prototype;SP.setItem=SP.removeItem=SP.clear=function(){};document.documentElement.classList.add('watch')}}catch(e){}
 try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('owner')}catch(e){}
@@ -281,7 +281,7 @@ try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('ow
         <label class="chk"><input id="aushowtt" type="checkbox"> Podgląd jak na TikToku</label>
         <label>Rozmiar licznika<input id="auscc" class="sl" type="range" min="30" max="100" value="92"></label>
         <label>Rozmiar intro<input id="ausci" class="sl" type="range" min="30" max="100" value="90"></label>
-        <label>Karty na liczniku<select id="ausign"><option value="-1">odejmują od kwoty startowej</option><option value="1">dodają do kwoty startowej</option></select></label>
+        <label>Karty na liczniku<select id="ausign"><option value="1">karty dodają, paczka odejmuje</option><option value="-1">karty odejmują, paczka dodaje</option></select></label>
         <p class="hint">Licznik i intro przesuwasz myszką na podglądzie. Z wciśniętym Shift przyciągają się do jednej z 5 wysokości ekranu albo do zapisanych pozycji (różowe linie).</p>
         <div class="export"><button type="button" id="aupsave" title="Zapamiętuje obecne miejsce licznika albo intro jako linię przyciągania">📌 Zapisz pozycję</button><button type="button" id="aupslist">Zapisane pozycje</button></div>
         <div class="export"><button class="primary" id="auexp" type="button">⬇ Pobierz MP4</button><button type="button" id="authumb" title="Klatka wybrana w intro, z pikselami, bez napisów">⬇ Miniatura (JPG)</button><button class="mini" id="aucancel" type="button" style="display:none">Anuluj</button></div>

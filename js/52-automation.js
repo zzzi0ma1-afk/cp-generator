@@ -4,7 +4,7 @@
    Karta na osi: {id,k:'intro'|'card',a,b (id pierwszego i ostatniego fragmentu),eid,name,slug,ps,price,snd:''|'none'|'cus',cus,tm,cfg}.
    Z kart liczy się licznik v2 (renderV2 z 12-scene-v2.js), baner Intro (renderIntro) i dźwięki (money / glitch / własny).
    Piksele w intro rysuje edytor z Secret wideo (otwierany w okienku), zapis MP4 jak tam: WebCodecs + mp4-muxer, wszystko w przeglądarce. */
-const AU={on:false,file:null,url:null,dur:0,segs:[],cards:[],clip:null,start:0,sign:-1,hist:[],t:0,T:0,cur:0,play:false,busy:false,cancel:false,zoom:0,
+const AU={on:false,file:null,url:null,dur:0,segs:[],cards:[],clip:null,start:0,sign:1,hist:[],t:0,T:0,cur:0,play:false,busy:false,cancel:false,zoom:0,
   box:null,pack:null,snd:{},P:null,VL:null,vb:null,pps:1,drag:null,dragCard:null,pop:null,ac:null};
 const auv=$('auvid'),auc=$('aucv'),aux=auc.getContext('2d');
 const auMsg=(t,err)=>{const e=$('aumsg');e.textContent=t||'';e.className='msg'+(err?' err':'')};
@@ -20,7 +20,7 @@ const auSaveLines=()=>{try{localStorage.setItem(AU_LINES_KEY,JSON.stringify(AU.l
 
 // ---------- zapis montażu (na film: nazwa + rozmiar pliku) ----------
 const auKey=()=>AU.file?AU.file.name+'|'+AU.file.size:'';
-function auSave(){if(!AU.file)return;try{const all=JSON.parse(localStorage.getItem(AU_KEY)||'{}');all[auKey()]={segs:AU.segs,cards:AU.cards,clip:AU.clip,start:AU.start,sign:AU.sign,ts:Date.now()};
+function auSave(){if(!AU.file)return;try{const all=JSON.parse(localStorage.getItem(AU_KEY)||'{}');all[auKey()]={segs:AU.segs,cards:AU.cards,clip:AU.clip,start:AU.start,sgn:AU.sign,ts:Date.now()};
   const ks=Object.keys(all).sort((a,b)=>all[b].ts-all[a].ts);ks.slice(8).forEach(k=>delete all[k]);localStorage.setItem(AU_KEY,JSON.stringify(all))}catch(e){}}
 function auLoadProj(){try{const p=JSON.parse(localStorage.getItem(AU_KEY)||'{}')[auKey()];if(p&&Array.isArray(p.segs)&&p.segs.length&&p.segs.every(g=>g.e<=AU.dur+.5))return p}catch(e){}return null}
 function auPush(){AU.hist.push(JSON.stringify({segs:AU.segs,cards:AU.cards,clip:AU.clip,start:AU.start}));if(AU.hist.length>80)AU.hist.shift()}
@@ -385,7 +385,7 @@ auv.addEventListener('loadedmetadata',()=>{
   const go=()=>{
     AU.dur=auv.duration;const W=auv.videoWidth,H=auv.videoHeight,s=Math.min(1,1100/Math.max(W,H));auc.width=Math.round(W*s);auc.height=Math.round(H*s);
     const p=auLoadProj();
-    if(p){AU.segs=p.segs;AU.cards=p.cards||[];AU.clip=p.clip||null;AU.start=+p.start||0;AU.sign=p.sign===1?1:-1}
+    if(p){AU.segs=p.segs;AU.cards=p.cards||[];AU.clip=p.clip||null;AU.start=+p.start||0;AU.sign=p.sgn===-1?-1:1}
     else{AU.segs=[{id:auId(),s:0,e:AU.dur,mute:false,del:false,sp:1}];AU.cards=[];AU.clip=null;AU.start=0}
     AU.hist=[];AU.t=0;AU.cur=0;AU.on=true;auc.hidden=false;$('auempty').style.display='none';$('aued').hidden=false;$('auside').hidden=false;
     $('austart').value=String(AU.start);$('ausign').value=String(AU.sign);
