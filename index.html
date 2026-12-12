@@ -30,7 +30,7 @@
 <link rel="preload" href="assets/fonts/rajdhani-500.woff" as="font" type="font/woff" crossorigin>
 <script>
 /* WERSJA aplikacji - jedyne miejsce do zmiany przy wydaniu (ma wpływ na napis w rogu i na adresy plików, żeby przeglądarka pobrała świeże wersje) */
-window.APP_VER='1.0217';
+window.APP_VER='1.0218';
 /* 1.0216: ?watch=1 = ramka pokazu partii (Start, Tryb widza): nic nie zapisuje w przeglądarce, bez Chmury i dźwięku */
 try{if(/[?&]watch=1/.test(location.search)&&window.parent!==window){window.WATCH=1;var SP=Storage.prototype;SP.setItem=SP.removeItem=SP.clear=function(){};document.documentElement.classList.add('watch')}}catch(e){}
 try{if(localStorage.getItem('cp_own'))document.documentElement.classList.add('owner')}catch(e){}

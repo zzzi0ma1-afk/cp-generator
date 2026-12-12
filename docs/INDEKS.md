@@ -74,9 +74,9 @@ dragOK:3, dragHandle:4, drag:5, dragEnd:6
 _RARITY: ikony SVG, mapa slug→rarity (RAR), ściągawka po najechaniu (rarShow), rarEl()._
 RARS:3, RPATH:5, RVB:13, rarKey:15, RAR:16, setRar:17, rarIcon:18, rtTimer:21, rarHide:22, rarShow:23, rarEl:35
 
-## js/29-boxes-undo.js  (126 linii)
+## js/29-boxes-undo.js  (128 linii)
 _BOXY (nazwa setu, ikonka, numeracja topper/paczki w boxie), widok „wg boxów” (renderBoxes) i COFANIE (pushUndo/undo)._
-UNDO:3, pushUndo:4, updUndo:5, undo:6, bxs:9, allPackIds:10, boxOf:11, boxOrder:12, packsOfBox:13, packsOpenOrder:15, boxIds:18, BXUI:20, bxUiSave:21, bxOpen:22, bxAllIds:23, bxG:24, bxTgUpd:25, bxAnim:28, bxSetAct:40, bxToggle:42, bxAll:43, bxTgBtn:44, bxSpacer:46, bxObs:50, bxObserve:51, newPackId:57, packOrd:58, boxName:59, updPackHint:60, DPF:65, dpE:66, dpKart:68, dpLoose:69, dpFrom:70, dpDraw:71, dpResolve:82, iconFromBlob:89, ensureBoxes:90, addPackTo:91, typBtn:92, packBlock2:93, boxBlock:106, renderBoxes:118
+UNDO:3, pushUndo:4, updUndo:5, undo:6, bxs:9, allPackIds:10, boxOf:11, boxOrder:12, packsOfBox:13, packsOpenOrder:15, boxIds:18, BXUI:20, bxUiSave:21, bxOpen:22, bxAllIds:23, bxG:24, bxTgUpd:25, bxAnim:28, bxSetAct:40, bxToggle:42, bxAll:43, bxTgBtn:44, bxSpacer:46, bxObs:50, bxObserve:51, newPackId:57, packOrd:58, boxName:59, updPackHint:60, DPF:65, dpE:66, dpKart:68, dpLoose:69, dpFrom:70, dpDraw:71, dpResolve:84, iconFromBlob:91, ensureBoxes:92, addPackTo:93, typBtn:94, packBlock2:95, boxBlock:108, renderBoxes:120
 
 ## js/30-data-list.js  (141 linii)
 _Zakładka DANE - lista: przenoszenie ± (movePack), wiersz karty (entryRow), wykres bilansu (drawChart), renderD/renderD0 i przełączniki widoków._

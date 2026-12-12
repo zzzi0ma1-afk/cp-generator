@@ -71,12 +71,14 @@ function dpFrom(p){if(p&&allPackIds().includes(p)){DPF.box=boxOf(p)||'_loose';DP
 function dpDraw(){
   const bs=$('dbox'),ps=$('dpsel'),nw=$('dboxnew');if(!bs||!ps)return;const ids=boxIds(),loose=dpLoose();
   if(DPF.box!=='new'&&!(DPF.box==='_loose'&&loose.length)&&!ids.includes(DPF.box))DPF.box=ids.length?ids[ids.length-1]:loose.length?'_loose':'new';
-  bs.textContent='';ids.forEach((b,i)=>bs.append(el('option',{value:b,text:boxName(b,i)})));if(loose.length)bs.append(el('option',{value:'_loose',text:'Bez boxu'}));
-  bs.append(el('option',{value:'new',text:'➕ Nowy box'}));bs.value=DPF.box;nw.hidden=DPF.box!=='new';bs.classList.toggle('dpnew',DPF.box==='new');
+  // 1.0218: najnowszy box na górze, „➕ Nowy box” jako druga pozycja, starsze niżej
+  bs.textContent='';const bo=b=>el('option',{value:b,text:boxName(b,ids.indexOf(b))}),nb=el('option',{value:'new',text:'➕ Nowy box'}),rv=ids.slice().reverse();
+  if(rv.length){bs.append(bo(rv[0]),nb);rv.slice(1).forEach(b=>bs.append(bo(b)))}else bs.append(nb);if(loose.length)bs.append(el('option',{value:'_loose',text:'Bez boxu'}));bs.value=DPF.box;nw.hidden=DPF.box!=='new';bs.classList.toggle('dpnew',DPF.box==='new');
   const pk=DPF.box==='new'?[]:DPF.box==='_loose'?loose:packsOfBox(DPF.box),reg=pk.filter(p=>ptype(p)!=='topper'),newest=reg.length?Math.max(...reg):pk.length?Math.max(...pk):null;
   if(DPF.pack!=='new'&&DPF.pack!=='newtop'&&!pk.includes(DPF.pack))DPF.pack=newest!=null?newest:'new';
-  ps.textContent='';pk.forEach(p=>{const n=D.entries.filter(e=>e.pack===p).length;ps.append(el('option',{value:String(p),text:(p===newest?'★ ':'')+(ptype(p)==='topper'?'Box topper #':'Paczka #')+packOrd(p)+' · '+n+' '+dpKart(n)}))});
-  ps.append(el('option',{value:'new',text:'➕ Nowa paczka'}),el('option',{value:'newtop',text:'➕ Nowy topper'}));ps.value=String(DPF.pack);ps.classList.toggle('dpnew',typeof DPF.pack!=='number');
+  // 1.0218: najnowsza paczka na górze, „➕ Nowa paczka” jako druga pozycja, starsze niżej, „➕ Nowy topper” na końcu
+  ps.textContent='';const po=p=>{const n=D.entries.filter(e=>e.pack===p).length;return el('option',{value:String(p),text:(p===newest?'★ ':'')+(ptype(p)==='topper'?'Box topper #':'Paczka #')+packOrd(p)+' · '+n+' '+dpKart(n)})},np=el('option',{value:'new',text:'➕ Nowa paczka'});
+  const pr=newest!=null?[newest,...pk.filter(p=>p!==newest).reverse()]:[];if(pr.length){ps.append(po(pr[0]),np);pr.slice(1).forEach(p=>ps.append(po(p)))}else ps.append(np);ps.append(el('option',{value:'newtop',text:'➕ Nowy topper'}));ps.value=String(DPF.pack);ps.classList.toggle('dpnew',typeof DPF.pack!=='number');
   dpDesc.set.call(dpE,typeof DPF.pack==='number'?DPF.pack:'');updPackHint()}
 {const o=updPackHint;updPackHint=function(){o();const p=+dpDesc.get.call(dpE),h=$('dpackhint');if(!h||!p)return;const b=boxOf(p),pk=b?packsOfBox(b):dpLoose(),reg=pk.filter(x=>ptype(x)!=='topper');if(pk.length>1&&p===Math.max(...(reg.length?reg:pk)))h.textContent+=' · ★ najnowsza w tym boxie'}}
 function dpResolve(){
