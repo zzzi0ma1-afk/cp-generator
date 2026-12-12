@@ -497,9 +497,21 @@ let auWas=false;
 })();
 
 // ---------- miniatura ----------
+function auThumbText(){   // dwie linie napisu na miniaturze z ustawień intro: „Cyberpunk TCG” / „Opening Dzień X”
+  const ic=AU.cards.find(c=>c.k==='intro'),cfg=Object.assign(auIntroCfg(),ic&&ic.cfg||{}),t=String(cfg.title||'').trim();
+  const m=t.match(/^(.*?)\s*\bopening\b\s*(.*?)$/i),name=m?(m[1]+' '+m[2]).trim():t,op=m?'Opening ':'';
+  return[name||'Cyberpunk TCG',(op+(cfg.pre||'Dzień')+' '+(cfg.x||'')).trim()]}
+function auThumbLabel(x,W,H,lines){   // czarna ramka z cyjanowym i różowym przesunięciem jak w TikToku, na dole kadru
+  let fs=W*.085;const F=f=>`800 ${f}px "Segoe UI","Helvetica Neue",Arial,sans-serif`;x.save();x.font=F(fs);
+  let tw=Math.max(...lines.map(l=>x.measureText(l).width));const maxW=W*.8;if(tw>maxW){fs*=maxW/tw;x.font=F(fs);tw=Math.max(...lines.map(l=>x.measureText(l).width))}
+  const px=fs*.62,py=fs*.42,lh=fs*1.2,bw=tw+px*2,bh=lh*lines.length+py*2-fs*.2,bx=(W-bw)/2,by=H*.935-bh,d=Math.max(3,W*.022),r=W*.028;
+  const rr=(ox,oy,col)=>{x.fillStyle=col;x.beginPath();x.roundRect(bx+ox,by+oy,bw,bh,r);x.fill()};
+  rr(d,d,'#FE2C55');rr(-d,-d,'#25F4EE');rr(0,0,'#000');
+  x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';lines.forEach((l,i)=>x.fillText(l,W/2,by+py+lh*(i+.5)-fs*.1));x.restore()}
 $('authumb').onclick=async()=>{
   if(!AU.on||AU.busy)return;if(!AU.clip)return auMsg('Najpierw stwórz intro: kliknij fragment z kartą → „Stwórz z tego intro” i wybierz tam klatkę.',true);
   auPause();await auSeek(AU.clip.thumb);const c=mkc(auv.videoWidth,auv.videoHeight);auPix(c.getContext('2d'),c.width,c.height,AU.clip.thumb,AU.clip);auAdjApply(c.getContext('2d'),c.width,c.height);
+  if($('authtxt').checked)auThumbLabel(c.getContext('2d'),c.width,c.height,auThumbText());
   const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.93));auSeekTo(AU.t);if(!b)return auMsg('Nie udało się zapisać miniatury.',true);
   download(b,AU.file.name.replace(/\.[^.]+$/,'')+'_miniatura.jpg');auMsg('Gotowe - miniatura pobrana.');
 };
