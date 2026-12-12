@@ -4,6 +4,7 @@
 > Numeracja: od 12.12.2026 wersje mają postać **1.0NNN**, gdzie NNN to kolejny numer wydania. Stary zapis X.YY (podany w nawiasie) przelicza się tak: NNN = (X−1)·100 + YY, np. 3.13 → 1.0213. Komentarze w kodzie (np. „// 2.86:”) używają starego zapisu.
 > Uwaga: wpisów 1.36–1.39 nie ma (nie zostały dopisane w tamtym czasie).
 
+- **1.0215** - Boxy (Konto → Dodaj karty, „wg boxów”): rozwinięty jest tylko box, który właśnie oglądasz - przy przewijaniu poprzedni płynnie się zwija, a następny rozwija (strona nie skacze). Strzałka ▸/▾ przy każdym boxie (w nagłówku i w spisie) przypina go jako rozwinięty; „⇊” w nagłówku spisu rozwija wszystkie. „⠿” w spisie włącza przesuwanie boxów: przeciągnij za uchwyt albo strzałki ↑↓ na klawiaturze; kolejność (D.meta._boxord) zapisuje się w Chmurze i da się cofnąć.
 - **1.0214** - Nowa numeracja wersji 1.0NNN (3.13 = 1.0213). Start: baner minigry „Która karta jest droższa?” z dwiema kartami i dwa jednakowe przyciski („Która droższa?” i „Dzienne 10”: tytuł + podpis ze stanem); poprawka napisu „null” obok „Jeszcze raz” po pudle przy wyniku 0.
 - **1.0213** (3.13) - „Która droższa?”: ostatnie 30 pokazanych kart nie wraca od razu - mniej powtórek w długiej serii.
 - **1.0212** (3.12) - Wiedza, „Skróty i drobiazgi”: opis „Dzienne 10” (seria 🔥 w Chmurze, odznaka „Codzienny gracz”, nowe pary o 1:00) i strzałek w „Która droższa?”.

@@ -74,13 +74,13 @@ dragOK:3, dragHandle:4, drag:5, dragEnd:6
 _RARITY: ikony SVG, mapa slug→rarity (RAR), ściągawka po najechaniu (rarShow), rarEl()._
 RARS:3, RPATH:5, RVB:13, rarKey:15, RAR:16, setRar:17, rarIcon:18, rtTimer:21, rarHide:22, rarShow:23, rarEl:35
 
-## js/29-boxes-undo.js  (55 linii)
+## js/29-boxes-undo.js  (94 linii)
 _BOXY (nazwa setu, ikonka, numeracja topper/paczki w boxie), widok „wg boxów” (renderBoxes) i COFANIE (pushUndo/undo)._
-UNDO:3, pushUndo:4, updUndo:5, undo:6, bxs:9, allPackIds:10, boxOf:11, boxOrder:12, packsOfBox:13, newPackId:14, packOrd:15, boxName:16, updPackHint:17, iconFromBlob:19, ensureBoxes:20, addPackTo:21, typBtn:22, packBlock2:23, boxBlock:36, renderBoxes:48
+UNDO:3, pushUndo:4, updUndo:5, undo:6, bxs:9, allPackIds:10, boxOf:11, boxOrder:12, packsOfBox:13, boxIds:16, BXUI:17, bxOpen:18, bxAllIds:19, bxG:20, bxTgUpd:21, bxAnim:23, bxSetAct:35, bxToggle:37, bxAll:38, bxTgBtn:39, bxSpacer:41, bxObs:45, bxObserve:46, newPackId:52, packOrd:53, boxName:54, updPackHint:55, iconFromBlob:57, ensureBoxes:58, addPackTo:59, typBtn:60, packBlock2:61, boxBlock:74, renderBoxes:86
 
-## js/30-data-list.js  (115 linii)
+## js/30-data-list.js  (140 linii)
 _Zakładka DANE - lista: przenoszenie ± (movePack), wiersz karty (entryRow), wykres bilansu (drawChart), renderD/renderD0 i przełączniki widoków._
-dview:3, movePack:4, entryRow:13, packCost:23, NBP_KEY:25, rate:26, nbpShow:27, nbpLoad:28, dnObs:39, dnLock:41, dnMob:42, dnSet:43, dnBtnUpd:44, buildDNav:57, renderD:77, renderD0:78
+dview:3, movePack:4, entryRow:13, packCost:23, NBP_KEY:25, rate:26, nbpShow:27, nbpLoad:28, dnObs:39, dnLock:41, dnMob:42, dnSet:43, dnBtnUpd:44, DNRE:57, dnReorder:58, buildDNav:73, renderD:102, renderD0:103
 
 ## js/31-counter-generator.js  (72 linii)
 _GENEROWANIE LICZNIKÓW dla paczki: genPack, genPanel, ZIP (zipFiles), nazwy plików._

@@ -552,3 +552,14 @@ html:not(.owner) .own-only{display:none!important}
 .hhli{font-size:26px;flex:none}
 .hhlt{display:flex;flex-direction:column;min-width:0;gap:2px}.hhlt b{font-size:18px}.hhlt small{opacity:.8;font-size:13px;text-transform:none;letter-spacing:0;font-weight:500}
 @media(max-width:560px){.hhli{display:none}.hlpc .th{width:46px;height:64px}.hlpbody{gap:12px}.hlptx h3{font-size:19px}.hlptx p{font-size:14px}.hhlb{padding:8px 10px;gap:8px}.hhli{font-size:20px}.hhlt b{font-size:16px}.hhlt small{font-size:12px}}
+/* 1.0215: zwijane boxy, spis z przyciskami ⇊ i ⠿, przesuwanie boxów */
+.boxg.shut>.boxcol{display:none}
+.boxtg{min-width:32px;padding:2px 8px;font-size:16px;line-height:1}
+.dnh{display:flex;align-items:center;justify-content:space-between;gap:8px}.dnh h4{margin:0}
+.dnhb{display:flex;gap:6px}.dnhb .mini{min-width:34px;padding:3px 8px;font-size:16px;line-height:1}.dnre.on{background:var(--y);color:#000}
+.kwbrow{display:flex;align-items:center;gap:4px}.kwbrow .kwl{flex:1;min-width:0}.kwbrow .boxtg{min-width:28px;padding:2px 6px;font-size:14px}
+.dnrl{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.dnrr{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);background:rgba(252,238,10,.05);font-weight:700;text-transform:uppercase;font-size:14px;user-select:none}
+.dnrr.drag{border-color:var(--y);background:rgba(252,238,10,.18);box-shadow:0 6px 18px rgba(0,0,0,.6)}
+.dnrh{cursor:grab;touch-action:none;font-size:20px;color:var(--y);padding:0 4px;line-height:1}.dnrr.drag .dnrh{cursor:grabbing}
+.dnrt{font-size:13px;margin:6px 0 0}

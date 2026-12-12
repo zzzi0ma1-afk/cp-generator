@@ -53,21 +53,46 @@ function dnBtnUpd(){
   window.addEventListener('scroll',dnBtnUpd,{passive:true});window.addEventListener('resize',dnBtnUpd);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')dnSet(false)});
 })();
+// 1.0215: przesuwanie boxów w spisie - przeciągnij za ⠿ (mysz i dotyk) albo strzałki ↑↓ na klawiaturze
+let DNRE=false;
+function dnReorder(inner){
+  const ids=boxIds(),list=el('div',{class:'dnrl'});
+  const save=()=>{const o=[...list.children].map(x=>x.dataset.id);if(o.join()!==boxIds().join()){pushUndo('kolejność boxów');D.meta._boxord=o;saveD();renderD()}};
+  ids.forEach((id,i)=>{const h=el('span',{class:'dnrh',text:'⠿',tabindex:'0',role:'button','aria-label':'Przesuń box '+boxName(id,i)+' (strzałki góra/dół)'}),r=el('div',{class:'dnrr','data-id':id},h,el('span',{text:boxName(id,i)}));
+    h.onkeydown=e=>{if(e.key==='ArrowUp'&&r.previousElementSibling){e.preventDefault();list.insertBefore(r,r.previousElementSibling);h.focus();save()}else if(e.key==='ArrowDown'&&r.nextElementSibling){e.preventDefault();list.insertBefore(r.nextElementSibling,r);h.focus();save()}};
+    h.onpointerdown=e=>{e.preventDefault();r.classList.add('drag');
+      const mv=ev=>{const ch=[...list.children],ir=ch.indexOf(r);let t=ch.length;for(let k=0;k<ch.length;k++){if(ch[k]===r)continue;const bb=ch[k].getBoundingClientRect();if(ev.clientY<bb.top+bb.height/2){t=k;break}}
+        // przesuwamy sąsiadów, nie sam wiersz - przeniesienie przeciąganego elementu zerwałoby przechwycenie wskaźnika
+        if(t>ir+1)for(let k=0;k<t-ir-1;k++)list.insertBefore(r.nextElementSibling,r);else if(t<ir)for(let k=0;k<ir-t;k++)list.insertBefore(r.previousElementSibling,r.nextSibling)};
+      let done=0;const up=()=>{if(done++)return;window.removeEventListener('pointermove',mv);['pointerup','pointercancel'].forEach(k=>window.removeEventListener(k,up));r.classList.remove('drag');save()};
+      window.addEventListener('pointermove',mv);['pointerup','pointercancel'].forEach(k=>window.addEventListener(k,up))};
+    list.append(r)});
+  inner.append(el('p',{class:'tl dnrt',text:ids.length>1?'Złap ⠿ i przeciągnij box w górę lub w dół. Kolejność zapisuje się od razu.':'Masz jeden box - dodaj kolejny, żeby zmieniać kolejność.'}),list,
+    el('button',{type:'button',class:'mini',text:'✓ Gotowe',onclick:()=>{DNRE=false;buildDNav()}}))}
 // spis treści (jak w Wiedzy): skok do boxu / paczki; widoczny w widokach „wg boxów” i „wg paczek”
 function buildDNav(){
   const nav=$('dnav'),wrap=$('dwrap'),out=$('dlist');if(!nav)return;
-  nav.textContent='';if(dnObs){dnObs.disconnect();dnObs=null}dnSet(false);
+  nav.textContent='';if(dnObs){dnObs.disconnect();dnObs=null}dnSet(false);if(dview!=='boxes'&&out)out.style.paddingBottom='';
   const items=[];
   if(dview==='boxes')out.querySelectorAll(':scope > .boxg').forEach((g,i)=>{
-    const inp=g.querySelector('.boxh .pname');items.push([g,inp?(inp.value||'Box '+(i+1)):'Bez boxu','kwb']);
+    const inp=g.querySelector('.boxh .pname');items.push([g,inp?(inp.value||'Box '+(i+1)):'Bez boxu','kwb',g.dataset.box]);
     g.querySelectorAll('.grp[data-pack]').forEach(q=>{const p=+q.dataset.pack;items.push([q,(ptype(p)==='topper'?'Box Topper #':'Paczka #')+packOrd(p),'kwp'])});
   });
   else if(dview==='packs')out.querySelectorAll(':scope > .grp[data-pack]').forEach(q=>items.push([q,plabel(+q.dataset.pack),'kwp']));
   wrap.classList.toggle('nonav',!items.length);if(!items.length){dnBtnUpd();return}
   const inner=el('div',{class:'kwin'});nav.append(inner);
-  inner.append(el('h4',{text:'Spis'}));const links=new Map();
-  items.forEach(([t,label,cls],i)=>{t.id='dn-'+i;
-    const l=el('a',{href:'#dn-'+i,class:'kwl '+cls,text:label,onclick:e=>{e.preventDefault();dnSet(false);dnLock=Date.now()+1300;inner.querySelectorAll('.kwl.on').forEach(x=>x.classList.remove('on'));l.classList.add('on');smoothEl(t)}});links.set(t,l);inner.append(l)});
+  // 1.0215: nagłówek spisu - „⇊” rozwija wszystkie boxy, „⠿” włącza przesuwanie boxów
+  const bx=dview==='boxes'&&typeof boxIds==='function';
+  inner.append(el('div',{class:'dnh'},el('h4',{text:'Spis'}),bx?el('span',{class:'dnhb'},
+    el('button',{type:'button',class:'mini dnall',text:'⇊',title:'Rozwiń wszystkie boxy',onclick:()=>{bxAll()}}),
+    el('button',{type:'button',class:'mini dnre'+(DNRE?' on':''),text:'⠿',title:DNRE?'Zakończ przesuwanie boxów':'Przesuń boxy (zmień kolejność)','aria-pressed':DNRE?'true':'false',onclick:()=>{DNRE=!DNRE;buildDNav();if(DNRE&&dnMob())dnSet(true)}})):null));
+  if(bx&&DNRE){dnReorder(inner);return}
+  const links=new Map();
+  items.forEach(([t,label,cls,bid],i)=>{t.id='dn-'+i;
+    const l=el('a',{href:'#dn-'+i,class:'kwl '+cls,text:label,onclick:e=>{e.preventDefault();dnSet(false);dnLock=Date.now()+1300;inner.querySelectorAll('.kwl.on').forEach(x=>x.classList.remove('on'));l.classList.add('on');
+      const g=t.closest&&t.closest('.boxg[data-box]');if(g&&typeof bxSetAct==='function')bxSetAct(g.dataset.box,true);smoothEl(t)}});links.set(t,l);
+    inner.append(bid&&typeof bxTgBtn==='function'?el('div',{class:'kwbrow'},l,bxTgBtn(bid)):l)});
+  if(bx)boxIds().concat('_loose').forEach(id=>{try{bxTgUpd(id)}catch(e){}});
   dnBtnUpd();
   if(!('IntersectionObserver'in window))return;
   dnObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&Date.now()>dnLock){inner.querySelectorAll('.kwl.on').forEach(x=>x.classList.remove('on'));const l=links.get(en.target);l.classList.add('on');

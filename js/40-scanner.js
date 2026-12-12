@@ -83,17 +83,17 @@ function renderScan(){
   });
   const bar=$('skbar');bar.textContent='';if(!SCN.items.length)return;
   const ids=allPackIds().filter(p=>{const m=D.meta[p];return D.entries.some(e=>e.pack===p)||(m&&m.box)}),n=SCN.items.filter(x=>x.card).length,lb=scanTargetBox();
-  const plab=p=>plabel(p)+(boxOf(p)?' · '+boxName(boxOf(p),Object.keys(bxs()).indexOf(boxOf(p))):'');
+  const plab=p=>plabel(p)+(boxOf(p)?' · '+boxName(boxOf(p),boxIds().indexOf(boxOf(p))):'');
   const sel=el('select',null,...ids.map(p=>el('option',{value:p,text:plab(p)})));if(ids.length)sel.value=ids[ids.length-1];
   const nextNo=lb?packsOfBox(lb).filter(x=>ptype(x)==='pack').length+1:ids.length+1;
-  bar.append(el('button',{class:'primary',type:'button',text:'➕ Dodaj '+n+' kart do nowej paczki (PACZKA #'+nextNo+(lb?' · '+boxName(lb,Object.keys(bxs()).indexOf(lb)):'')+')',onclick:()=>addScanned(null)}),
+  bar.append(el('button',{class:'primary',type:'button',text:'➕ Dodaj '+n+' kart do nowej paczki (PACZKA #'+nextNo+(lb?' · '+boxName(lb,boxIds().indexOf(lb)):'')+')',onclick:()=>addScanned(null)}),
     ids.length?el('button',{class:'primary',type:'button',text:'➕ Dodaj do wybranej paczki:',onclick:()=>addScanned(+sel.value)}):null,ids.length?sel:null,
     el('button',{class:'mini',type:'button',text:'Wyczyść listę',onclick:()=>{SCN.items=[];renderScan()}}));
   {const ok=SCN.items.filter(x=>x.card),ps=ok.map(x=>typeof colMinPrice==='function'?colMinPrice(x.card):null),sum=ps.reduce((a,b)=>a+(b||0),0),nop=ps.filter(p=>p==null).length;   // 2.49: łączna wartość rozpoznanych kart
    if(ok.length)bar.append(el('span',{class:'skpr sksum',text:'Razem ≈ '+money(sum)+' ≈ '+(sum*rate()).toFixed(2).replace('.',',')+' zł'+(nop?' (bez ceny: '+nop+')':'')}))}
 }
 // box, do którego trafi nowa paczka ze skanera: ostatni box (jeśli są boxy)
-function scanTargetBox(){const k=Object.keys(bxs());return k.length?k[k.length-1]:null}
+function scanTargetBox(){const k=boxIds();return k.length?k[k.length-1]:null}
 async function addScanned(pack){
   const items=SCN.items.filter(x=>x.card),skipped=SCN.items.length-items.length;
   if(!items.length){skmsg('Brak rozpoznanych kart - wybierz karty na liście.',true);return}
