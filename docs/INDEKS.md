@@ -138,9 +138,9 @@ PACK_ART:2
 _ANIMACJA OTWIERANIA PACZKI (od 1.35) na początku filmu w zakładce „Wideo”: zamknięta paczka → rozcięcie od góry → karty wysuwają się rewersami do kamery → obrót → pierwsza karta._
 OPEN_T:3, packOK:6, BACK_IMG:8, backImg:9, backVar:13, packShape:16, drawPack:23, drawPackOld:30, drawBack:43, drawBackOld:48, drawOpening:57, glow2:107
 
-## js/52-automation.js  (573 linii)
+## js/52-automation.js  (591 linii)
 _Zakładka „Automatyzacja” (TikTok, tylko właściciel): montaż nagrania z otwierania paczki._
-AU:7, auv:9, auMsg:10, auFmt:11, auId:12, AU_KEY:13, auR2:16, auPln:17, auSavePos:18, AU_LINES_KEY:20, auSaveLines:22, auKey:25, auSave:26, auLoadProj:28, auPush:29, auUndo:30, auDB:32, auIdb:33, auSnd:34, auItems:42, auIdx:48, auSpans:49, auAuto:57, auChain:68, auV:76, auPrepV:82, auIntroCfg:93, auPrepIntro:94, auPlan:98, AU_SM:107, auPix:108, auRects:118, auOverlay:120, auSnapDraw:132, auSnap:140, auPosSave:143, auPosList:153, auDraw:164, auSeekTo:176, auEnter:181, auTick:182, auSndCross:188, auPlaySnd:189, auPlay:190, auPause:200, auToggle:201, auStep:202, auTlScroll:203, auChanged:206, auCut:207, auKill:214, auDrop:220, auStr0:229, auTl:241, auCardObj:266, auPop:273, auPopOut:278, auPopClose:279, auB:280, auSegMenu:281, auCardMenu:296, auCustomSnd:311, auTimer:316, auIntroEdit:332, auBoxes:354, auCards:367, AU_HEVC:381, auSniff:382, auLoad:384, auNav:411, auPt:430, auHit:431, auUp:439, auWas:473, auSeek:490, auGrab:492, auTS:512, auAudio:518, auExport:528
+AU:7, auv:9, auMsg:10, auFmt:11, auId:12, AU_KEY:13, auR2:16, auPln:17, auSavePos:18, AU_LINES_KEY:20, auSaveLines:22, auKey:25, auSave:26, auLoadProj:28, auPush:29, auUndo:30, auDB:32, auIdb:33, auSnd:34, auItems:42, auIdx:48, auSpans:49, auAuto:57, auChain:68, auV:76, auPrepV:82, auIntroCfg:93, auPrepIntro:94, auPlan:98, AU_SM:107, auPix:108, auRects:118, auOverlay:120, auSnapDraw:132, auSnap:140, auPosSave:143, auPosList:153, auDraw:164, auSeekTo:176, auEnter:181, auTick:182, auSndCross:188, auPlaySnd:189, auPlay:191, auPause:201, auToggle:202, auStep:203, auTlScroll:204, auChanged:207, auSndKey:209, auVolOf:210, auVolUI:211, auCut:223, auKill:230, auDrop:236, auStr0:245, auTl:257, auCardObj:282, auPop:289, auPopOut:294, auPopClose:295, auB:296, auSegMenu:297, auCardMenu:312, auCustomSnd:330, auTimer:335, auIntroEdit:351, auBoxes:373, auCards:386, AU_HEVC:400, auSniff:401, auLoad:403, auNav:430, auPt:448, auHit:449, auUp:457, auWas:491, auSeek:508, auGrab:510, auTS:530, auAudio:536, auExport:546
 
 ## js/53-auto-adjust.js  (82 linii)
 _Automatyzacja: suwaki „Dostosuj” jak w TikToku (jasność, kontrast, nasycenie, blask, temperatura...)._
@@ -240,7 +240,7 @@ ROUTE_TAB:4, ROUTE_KT:5, routeBusy:6, routeParse:7, routeOf:16, RT_BASE:23, rout
 
 **tab-secretv:** tab-secretv, svfile, svname, svstage, svempty, svvid, svcv, sved, svplay, svprev, svnext, svtime, svtl, svsel, svkeys, svin, svout, svhead, svsa, svsb, svlen, svfull, svundo, svregs, svtools, svfrom, svto, svall, svkdel, svdel, svstr, svq, svinv, svsnd, svjoin, svexp, svcov, svcancel, svprog, svprogi, svmsg
 
-**tab-auto:** tab-auto, aufile, auname, austage, auempty, auvid, aucv, autt, auside, aushowtt, auscc, ausci, ausign, auadj, aupsave, aupslist, auexp, authumb, aucancel, auprog, auprogi, aued, aunav, austart, autl, autlin, aulane, ausegs, aumute, auhead, auzoom, auundo, aubox, aupack, aucards, aumsg
+**tab-auto:** tab-auto, aufile, auname, austage, auempty, auvid, aucv, autt, auside, aushowtt, auscc, ausci, auvol, auadj, aupsave, aupslist, auexp, authumb, aucancel, auprog, auprogi, aued, aunav, austart, autl, autlin, aulane, ausegs, aumute, auhead, auzoom, auundo, aubox, aupack, aucards, aumsg
 
 **tab-wiedza:** tab-wiedza, kwnav, kwmain
 

@@ -4,7 +4,7 @@
    Karta na osi: {id,k:'intro'|'card',a,b (id pierwszego i ostatniego fragmentu),eid,name,slug,ps,price,snd:''|'none'|'cus',cus,tm,cfg}.
    Z kart liczy się licznik v2 (renderV2 z 12-scene-v2.js), baner Intro (renderIntro) i dźwięki (money / glitch / własny).
    Piksele w intro rysuje edytor z Secret wideo (otwierany w okienku), zapis MP4 jak tam: WebCodecs + mp4-muxer, wszystko w przeglądarce. */
-const AU={on:false,file:null,url:null,dur:0,segs:[],cards:[],clip:null,start:0,sign:1,hist:[],t:0,T:0,cur:0,play:false,busy:false,cancel:false,zoom:0,
+const AU={on:false,file:null,url:null,dur:0,segs:[],cards:[],clip:null,start:0,vol:{},hist:[],t:0,T:0,cur:0,play:false,busy:false,cancel:false,zoom:0,
   box:null,pack:null,snd:{},P:null,VL:null,vb:null,pps:1,drag:null,dragCard:null,pop:null,ac:null};
 const auv=$('auvid'),auc=$('aucv'),aux=auc.getContext('2d');
 const auMsg=(t,err)=>{const e=$('aumsg');e.textContent=t||'';e.className='msg'+(err?' err':'')};
@@ -23,10 +23,10 @@ const auSaveLines=()=>{try{localStorage.setItem(AU_LINES_KEY,JSON.stringify(AU.l
 
 // ---------- zapis montażu (na film: nazwa + rozmiar pliku) ----------
 const auKey=()=>AU.file?AU.file.name+'|'+AU.file.size:'';
-function auSave(){if(!AU.file)return;try{const all=JSON.parse(localStorage.getItem(AU_KEY)||'{}');all[auKey()]={segs:AU.segs,cards:AU.cards,clip:AU.clip,start:AU.start,sgn:AU.sign,adj:AU.adj,ts:Date.now()};
+function auSave(){if(!AU.file)return;try{const all=JSON.parse(localStorage.getItem(AU_KEY)||'{}');all[auKey()]={segs:AU.segs,cards:AU.cards,clip:AU.clip,start:AU.start,adj:AU.adj,vol:AU.vol,ts:Date.now()};
   const ks=Object.keys(all).sort((a,b)=>all[b].ts-all[a].ts);ks.slice(8).forEach(k=>delete all[k]);localStorage.setItem(AU_KEY,JSON.stringify(all))}catch(e){}}
 function auLoadProj(){try{const p=JSON.parse(localStorage.getItem(AU_KEY)||'{}')[auKey()];if(p&&Array.isArray(p.segs)&&p.segs.length&&p.segs.every(g=>g.e<=AU.dur+.5))return p}catch(e){}return null}
-function auPush(){AU.hist.push(JSON.stringify({segs:AU.segs,cards:AU.cards,clip:AU.clip,start:AU.start,adj:AU.adj}));if(AU.hist.length>80)AU.hist.shift()}
+function auPush(){AU.hist.push(JSON.stringify({segs:AU.segs,cards:AU.cards,clip:AU.clip,start:AU.start,adj:AU.adj,vol:AU.vol}));if(AU.hist.length>80)AU.hist.shift()}
 function auUndo(){if(!AU.hist.length)return auMsg('Nie ma czego cofnąć.');const s=JSON.parse(AU.hist.pop());Object.assign(AU,s);$('austart').value=String(AU.start);auAdjUI();auChanged();auMsg('Cofnięto.')}
 // własne dźwięki kart: IndexedDB (pliki są za duże na localStorage)
 const auDB=()=>new Promise((res,rej)=>{const r=indexedDB.open('cp_auto',1);r.onupgradeneeded=()=>r.result.createObjectStore('snd');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
@@ -67,7 +67,7 @@ function auAuto(D,role){
 }
 function auChain(sp){   // etapy licznika: kwota przed kartą (a), zmiana (delta), czasy
   const real=sp.filter(x=>x.c.k!=='intro'),cards=real.filter(x=>x.c.k==='card'),st=[];let bal=AU.start;   // k:'pack' = cena za paczkę: działa odwrotnie niż karta
-  real.forEach(x=>{const j=cards.indexOf(x),D=x.o1-x.o0,role=j<0?'':(cards.length===1||j===cards.length-1)?'last':j===0?'first':'',delta=(x.c.k==='pack'?-AU.sign:AU.sign)*auPln(x.c);
+  real.forEach(x=>{const j=cards.indexOf(x),D=x.o1-x.o0,role=j<0?'':(cards.length===1||j===cards.length-1)?'last':j===0?'first':'',delta=(x.c.k==='pack'?-1:1)*auPln(x.c);
     st.push({x,D,tm:x.c.tm||auAuto(D,role),auto:auAuto(D,role),a:bal,delta,end:bal+delta});bal+=delta});
   // następna karta od razu: panel z ceną zostaje wysunięty, więc dla widza to jeden licznik bez znikania
   st.forEach((s,j)=>{const n=st[j+1],p=st[j-1];s.keep=!!(n&&n.x.o0-s.x.o1<.05&&s.tm.he<.8);s.open=!!(p&&p.keep)});
@@ -99,7 +99,7 @@ function auPlan(){
   const it=auItems(),sp=auSpans(it),st=auChain(sp),snds=[],intros=[];
   for(const x of sp){const c=x.c;if(c.k==='intro')intros.push({o0:x.o0,o1:x.o1,c});
     if(c.snd==='none')continue;const s=st.find(q=>q.x===x);
-    snds.push({t:x.o0+(s?s.tm.hs:0),key:c.snd==='cus'&&c.cus?c.cus:(c.k==='intro'?'glitch':'money')})}
+    snds.push({t:x.o0+(s?s.tm.hs:0),key:auSndKey(c),c})}
   AU.P={it,sp,st,snds,intros};auPrepV(st);for(const n of intros)n.L=auPrepIntro(n.c.cfg||auIntroCfg(),n.o1-n.o0);
 }
 
@@ -185,8 +185,9 @@ function auTick(){
     if(j>=it.length){auPause();return}const pT=AU.T;auEnter(j);auSndCross(pT,AU.T);return}
   const pT=AU.T;AU.t=x.b0+Math.max(0,vt-x.s);AU.T=x.o0+Math.max(0,vt-x.s)/x.sp;auSndCross(pT,AU.T);
 }
-function auSndCross(a,b){if(b>a&&b-a<.5)for(const s of AU.P.snds)if(s.t>a&&s.t<=b)auPlaySnd(s.key)}
-async function auPlaySnd(key){try{const ac=AU.ac;if(!ac)return;const b=await auSnd(key);if(!b||!AU.play)return;const n=ac.createBufferSource();n.buffer=b;n.connect(ac.destination);n.start()}catch(e){}}
+function auSndCross(a,b){if(b>a&&b-a<.5)for(const s of AU.P.snds)if(s.t>a&&s.t<=b)auPlaySnd(s.key,auVolOf(s.c))}
+async function auPlaySnd(key,vol,force){try{if(force&&!AU.ac)AU.ac=new (window.AudioContext||window.webkitAudioContext)();const ac=AU.ac;if(!ac)return;if(ac.state==='suspended')ac.resume();const b=await auSnd(key);if(!b||!(AU.play||force))return;
+  const n=ac.createBufferSource(),g=ac.createGain();g.gain.value=vol==null?1:vol;n.buffer=b;n.connect(g);g.connect(ac.destination);n.start()}catch(e){}}
 function auPlay(){
   if(!AU.on||AU.busy)return;const it=AU.P.it;
   try{if(!AU.ac)AU.ac=new (window.AudioContext||window.webkitAudioContext)();if(AU.ac.state==='suspended')AU.ac.resume()}catch(e){}
@@ -194,7 +195,7 @@ function auPlay(){
   if(it[j].g&&it[j].g.del){while(j<it.length&&it[j].g&&it[j].g.del)j++;if(j>=it.length)return auMsg('Dalej są już tylko usunięte fragmenty.');auEnter(j)}
   else auSeekTo(AU.t);
   for(const k of ['money','glitch'])auSnd(k).catch(()=>{});
-  AU.play=true;for(const s of AU.P.snds)if(s.t>=AU.T-.04&&s.t<=AU.T+.04)auPlaySnd(s.key);
+  AU.play=true;for(const s of AU.P.snds)if(s.t>=AU.T-.04&&s.t<=AU.T+.04)auPlaySnd(s.key,auVolOf(s.c));
   auv.play().catch(()=>{AU.play=false});const b=$('auplay');if(b)b.textContent='⏸';
 }
 function auPause(){AU.play=false;try{auv.pause()}catch(e){}const b=$('auplay');if(b)b.textContent='▶'}
@@ -203,7 +204,22 @@ function auStep(s){auPause();auSeekTo(AU.t+s);auTlScroll()}
 function auTlScroll(){const tl=$('autl'),x=AU.t*AU.pps;if(x<tl.scrollLeft+20||x>tl.scrollLeft+tl.clientWidth-20)tl.scrollLeft=x-tl.clientWidth/2}
 
 // ---------- edycja ----------
-function auChanged(light){auPlan();auTl();auSeekTo(AU.t,true);auCards();if(!light)auSave()}
+function auChanged(light){auPlan();auTl();auSeekTo(AU.t,true);auCards();auVolUI();if(!light)auSave()}
+// ---------- głośność dźwięków: suwak na dźwięk dla całego filmu (AU.vol[klucz]) + własny poziom karty (c.vol) ----------
+const auSndKey=c=>c.snd==='cus'&&c.cus?c.cus:(c.k==='intro'?'glitch':'money');
+const auVolOf=c=>{const v=c&&c.vol!=null?c.vol:AU.vol[auSndKey(c)];return(v==null?100:+v)/100};
+function auVolUI(){
+  const box=$('auvol');if(!box)return;const keys=[];
+  for(const c of AU.cards){if(c.snd==='none')continue;const k=auSndKey(c);if(!keys.some(q=>q.k===k))keys.push({k,n:k==='glitch'?'Intro (glitch)':k==='money'?'Karty i paczki (money)':'Własny: '+(c.cusN||'dźwięk')})}
+  const sig=keys.map(q=>q.k+'='+(AU.vol[q.k]??100)+'/'+AU.cards.filter(c=>c.snd!=='none'&&auSndKey(c)===q.k).length).join('|');if(box.dataset.sig===sig)return;box.dataset.sig=sig;box.replaceChildren();
+  if(!keys.length){box.append(el('p',{class:'hint',text:'Dźwięki pojawią się tu, gdy położysz na osi intro, kartę albo paczkę.'}));return}
+  for(const q of keys){const v0=AU.vol[q.k]??100,r=el('input',{type:'range',class:'sl',min:'0',max:'100',step:'1',value:String(v0)}),o=el('span',{class:'auadv',text:v0+'%'});
+    r.addEventListener('pointerdown',()=>auPush());r.addEventListener('keydown',()=>auPush());
+    r.addEventListener('input',()=>{AU.vol[q.k]=+r.value;o.textContent=r.value+'%';for(const c of AU.cards)if(auSndKey(c)===q.k)delete c.vol;box.dataset.sig='';auSave()});
+    r.addEventListener('change',()=>{auTl();auPlaySnd(q.k,+r.value/100,true)});
+    const n=AU.cards.filter(c=>c.snd!=='none'&&auSndKey(c)===q.k).length;
+    box.append(el('label',{class:'auadr auvr',title:'Ustawia ten poziom na wszystkich '+n+' kafelkach z tym dźwiękiem'},el('span',{text:q.n+(n>1?' ×'+n:'')}),r,o))}
+}
 function auCut(){
   const it=AU.P.it,x=it[AU.cur];if(!x||!x.g)return auMsg('Tu nie da się ciąć - to intro z pikselami.',true);
   const g=x.g,ts=g.s+(AU.t-x.b0);if(ts-g.s<.05||g.e-ts<.05)return auMsg('Za blisko istniejącego cięcia.');
@@ -303,6 +319,9 @@ function auCardMenu(c,e){
     else p.append(el('h4',{text:c.name+' · '+auZl(auPln(c))}),el('p',{class:'hint',text:money(+c.price||0)+' × kurs NBP '+(+(c.kurs||rate())).toFixed(4)+(c.kurs?' (z chwili dodania)':' (dzisiejszy)')}));
     p.append(auB(c.snd==='none'?'🔊 Przywróć dźwięk':'🔇 Usuń dźwięk',()=>{auPush();c.snd=c.snd==='none'?'':'none';auChanged()}),
       auB(c.snd==='cus'?'🎵 Zmień własny dźwięk':'🎵 Dodaj własny dźwięk',()=>auCustomSnd(c)));
+    if(c.snd!=='none'){const v0=Math.round(auVolOf(c)*100),r=el('input',{type:'range',class:'sl',min:'0',max:'100',step:'1',value:String(v0)}),o=el('span',{class:'auadv',text:v0+'%'});
+      r.addEventListener('pointerdown',()=>auPush());r.addEventListener('input',()=>{c.vol=+r.value;o.textContent=r.value+'%';auSave()});r.addEventListener('change',()=>{auTl();auPlaySnd(auSndKey(c),+r.value/100,true)});
+      p.append(el('label',{class:'auadr',title:'Tylko ten kafelek. Suwak u góry ustawia jeden poziom dla wszystkich.'},el('span',{text:'Głośność'}),r,o))}
     if(c.snd==='cus')p.append(auB('↺ Dźwięk domyślny ('+(c.k==='intro'?'glitch':'money')+')',()=>{auPush();c.snd='';auChanged()}));
     if(c.k!=='intro')p.append(auB('⏱ Popraw timer'+(c.tm?' (własny)':''),()=>auTimer(c)));
     p.append(auB('✕ Zdejmij z osi',()=>{auPush();AU.cards=AU.cards.filter(q=>q!==c);auChanged()},'danger'));
@@ -311,7 +330,7 @@ function auCardMenu(c,e){
 function auCustomSnd(c){
   const f=el('input',{type:'file',accept:'audio/*'});f.onchange=async()=>{const x=f.files[0];if(!x)return;
     try{const id='c:'+auId(),data=await x.arrayBuffer();await new OfflineAudioContext(2,1,48000).decodeAudioData(data.slice(0));await auIdb(id,{name:x.name,data});
-      auPush();c.snd='cus';c.cus=id;auChanged();auMsg('Dźwięk „'+x.name+'” przypisany.')}catch(e){auMsg('Nie udało się odczytać tego pliku dźwiękowego.',true)}};f.click();
+      auPush();c.snd='cus';c.cus=id;c.cusN=x.name;auChanged();auMsg('Dźwięk „'+x.name+'” przypisany.')}catch(e){auMsg('Nie udało się odczytać tego pliku dźwiękowego.',true)}};f.click();
 }
 function auTimer(c){   // własne czasy licznika v2 dla jednej karty
   auPopClose();
@@ -391,11 +410,11 @@ auv.addEventListener('loadedmetadata',()=>{
   const go=()=>{
     AU.dur=auv.duration;const W=auv.videoWidth,H=auv.videoHeight,s=Math.min(1,1100/Math.max(W,H));auc.width=Math.round(W*s);auc.height=Math.round(H*s);
     const p=auLoadProj();
-    if(p){AU.segs=p.segs;AU.cards=p.cards||[];AU.clip=p.clip||null;AU.start=+p.start||0;AU.sign=p.sgn===-1?-1:1;AU.adj=Object.assign(auAdj0(),p.adj||{})}
-    else{AU.segs=[{id:auId(),s:0,e:AU.dur,mute:false,del:false,sp:1}];AU.cards=[];AU.clip=null;AU.start=0;AU.adj=auAdj0()}
+    if(p){AU.segs=p.segs;AU.cards=p.cards||[];AU.clip=p.clip||null;AU.start=+p.start||0;AU.adj=Object.assign(auAdj0(),p.adj||{});AU.vol=p.vol||{}}
+    else{AU.segs=[{id:auId(),s:0,e:AU.dur,mute:false,del:false,sp:1}];AU.cards=[];AU.clip=null;AU.start=0;AU.adj=auAdj0();AU.vol={}}
     auAdjUI();
     AU.hist=[];AU.t=0;AU.cur=0;AU.on=true;auc.hidden=false;$('auempty').style.display='none';$('aued').hidden=false;$('auside').hidden=false;
-    $('austart').value=String(AU.start);$('ausign').value=String(AU.sign);
+    $('austart').value=String(AU.start);
     $('auname').textContent=AU.file.name+' ('+W+'×'+H+', '+auFmt(AU.dur)+')'+(p?' · wczytano zapisany montaż':'');auMsg('');
     auNav();auBoxes();auChanged(true);auSeekTo(0);
   };
@@ -417,7 +436,6 @@ function auNav(){
 }
 $('austart').addEventListener('focus',()=>auPush());
 $('austart').addEventListener('input',()=>{AU.start=num($('austart').value);auPlan();auSave()});
-$('ausign').addEventListener('change',()=>{auPush();AU.sign=+$('ausign').value;auChanged()});
 $('auzoom').addEventListener('input',()=>{AU.zoom=+$('auzoom').value;if(AU.on){auTl();auTlScroll()}});
 $('auundo').onclick=auUndo;
 $('aupsave').onclick=auPosSave;$('aupslist').onclick=auPosList;
@@ -520,8 +538,8 @@ async function auAudio(P,total){   // dźwięk gotowego filmu: nagranie (bez wyc
   try{src=await new OfflineAudioContext(2,1,SR).decodeAudioData(await AU.file.arrayBuffer());if(!src.length)src=null}catch(e){src=null}
   if(src)for(const x of P.it){if(x.g&&(x.g.del||x.g.mute))continue;const o=Math.round(x.o0*SR),s0=Math.round(x.s*SR),len=Math.round((x.e-x.s)*SR);
     for(let c=0;c<2;c++){const d=src.getChannelData(Math.min(c,src.numberOfChannels-1)),O=out[c];if(x.sp===1){for(let i=0;i<len&&o+i<N;i++)O[o+i]=d[s0+i]||0}else auTS(d,s0,len,x.sp,O,o,N)}}
-  for(const s of P.snds){const b=await auSnd(s.key).catch(()=>null);if(!b)continue;const o=Math.round(s.t*SR);
-    for(let c=0;c<2;c++){const d=b.getChannelData(Math.min(c,b.numberOfChannels-1)),O=out[c];for(let i=0;i<d.length&&o+i<N;i++)if(o+i>=0)O[o+i]+=d[i]}}
+  for(const s of P.snds){const b=await auSnd(s.key).catch(()=>null),v=auVolOf(s.c);if(!b||v<=0)continue;const o=Math.round(s.t*SR);
+    for(let c=0;c<2;c++){const d=b.getChannelData(Math.min(c,b.numberOfChannels-1)),O=out[c];for(let i=0;i<d.length&&o+i<N;i++)if(o+i>=0)O[o+i]+=d[i]*v}}
   for(const O of out)for(let i=0;i<N;i++){const v=O[i];if(v>1)O[i]=1;else if(v<-1)O[i]=-1}
   return{out,has:!!src||P.snds.length>0};
 }
