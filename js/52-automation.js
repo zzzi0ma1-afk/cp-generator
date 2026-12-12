@@ -20,11 +20,11 @@ const auSaveLines=()=>{try{localStorage.setItem(AU_LINES_KEY,JSON.stringify(AU.l
 
 // ---------- zapis montażu (na film: nazwa + rozmiar pliku) ----------
 const auKey=()=>AU.file?AU.file.name+'|'+AU.file.size:'';
-function auSave(){if(!AU.file)return;try{const all=JSON.parse(localStorage.getItem(AU_KEY)||'{}');all[auKey()]={segs:AU.segs,cards:AU.cards,clip:AU.clip,start:AU.start,sgn:AU.sign,ts:Date.now()};
+function auSave(){if(!AU.file)return;try{const all=JSON.parse(localStorage.getItem(AU_KEY)||'{}');all[auKey()]={segs:AU.segs,cards:AU.cards,clip:AU.clip,start:AU.start,sgn:AU.sign,adj:AU.adj,ts:Date.now()};
   const ks=Object.keys(all).sort((a,b)=>all[b].ts-all[a].ts);ks.slice(8).forEach(k=>delete all[k]);localStorage.setItem(AU_KEY,JSON.stringify(all))}catch(e){}}
 function auLoadProj(){try{const p=JSON.parse(localStorage.getItem(AU_KEY)||'{}')[auKey()];if(p&&Array.isArray(p.segs)&&p.segs.length&&p.segs.every(g=>g.e<=AU.dur+.5))return p}catch(e){}return null}
-function auPush(){AU.hist.push(JSON.stringify({segs:AU.segs,cards:AU.cards,clip:AU.clip,start:AU.start}));if(AU.hist.length>80)AU.hist.shift()}
-function auUndo(){if(!AU.hist.length)return auMsg('Nie ma czego cofnąć.');const s=JSON.parse(AU.hist.pop());Object.assign(AU,s);$('austart').value=String(AU.start);auChanged();auMsg('Cofnięto.')}
+function auPush(){AU.hist.push(JSON.stringify({segs:AU.segs,cards:AU.cards,clip:AU.clip,start:AU.start,adj:AU.adj}));if(AU.hist.length>80)AU.hist.shift()}
+function auUndo(){if(!AU.hist.length)return auMsg('Nie ma czego cofnąć.');const s=JSON.parse(AU.hist.pop());Object.assign(AU,s);$('austart').value=String(AU.start);auAdjUI();auChanged();auMsg('Cofnięto.')}
 // własne dźwięki kart: IndexedDB (pliki są za duże na localStorage)
 const auDB=()=>new Promise((res,rej)=>{const r=indexedDB.open('cp_auto',1);r.onupgradeneeded=()=>r.result.createObjectStore('snd');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 async function auIdb(k,v){const db=await auDB();return new Promise((res,rej)=>{const tx=db.transaction('snd',v===undefined?'readonly':'readwrite'),st=tx.objectStore('snd'),q=v===undefined?st.get(k):st.put(v,k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
@@ -161,6 +161,7 @@ function auPosList(){   // okno ze wszystkimi zapisanymi pozycjami
 function auDraw(){
   const W=auc.width,H=auc.height,it=AU.P.it,x=it[AU.cur];
   if(x&&x.clip)auPix(aux,W,H,auv.currentTime,AU.clip);else{aux.imageSmoothingEnabled=true;aux.drawImage(auv,0,0,W,H)}
+  auAdjApply(aux,W,H);
   if(x&&x.g&&x.g.del){aux.fillStyle='rgba(255,0,60,.38)';aux.fillRect(0,0,W,H);aux.fillStyle='#fff';aux.font=`700 ${Math.round(W/13)}px Rajdhani`;aux.textAlign='center';aux.textBaseline='middle';aux.fillText('USUNIĘTY FRAGMENT',W/2,H/2)}
   else auOverlay(aux,W,H,AU.T);
   if(AU.drag&&AU.drag.snap)auSnapDraw(W,H);
@@ -190,7 +191,8 @@ function auPlay(){
   if(it[j].g&&it[j].g.del){while(j<it.length&&it[j].g&&it[j].g.del)j++;if(j>=it.length)return auMsg('Dalej są już tylko usunięte fragmenty.');auEnter(j)}
   else auSeekTo(AU.t);
   for(const k of ['money','glitch'])auSnd(k).catch(()=>{});
-  AU.play=true;auv.play().catch(()=>{AU.play=false});const b=$('auplay');if(b)b.textContent='⏸';
+  AU.play=true;for(const s of AU.P.snds)if(s.t>=AU.T-.04&&s.t<=AU.T+.04)auPlaySnd(s.key);
+  auv.play().catch(()=>{AU.play=false});const b=$('auplay');if(b)b.textContent='⏸';
 }
 function auPause(){AU.play=false;try{auv.pause()}catch(e){}const b=$('auplay');if(b)b.textContent='▶'}
 const auToggle=()=>AU.play?auPause():auPlay();
@@ -385,8 +387,9 @@ auv.addEventListener('loadedmetadata',()=>{
   const go=()=>{
     AU.dur=auv.duration;const W=auv.videoWidth,H=auv.videoHeight,s=Math.min(1,1100/Math.max(W,H));auc.width=Math.round(W*s);auc.height=Math.round(H*s);
     const p=auLoadProj();
-    if(p){AU.segs=p.segs;AU.cards=p.cards||[];AU.clip=p.clip||null;AU.start=+p.start||0;AU.sign=p.sgn===-1?-1:1}
-    else{AU.segs=[{id:auId(),s:0,e:AU.dur,mute:false,del:false,sp:1}];AU.cards=[];AU.clip=null;AU.start=0}
+    if(p){AU.segs=p.segs;AU.cards=p.cards||[];AU.clip=p.clip||null;AU.start=+p.start||0;AU.sign=p.sgn===-1?-1:1;AU.adj=Object.assign(auAdj0(),p.adj||{})}
+    else{AU.segs=[{id:auId(),s:0,e:AU.dur,mute:false,del:false,sp:1}];AU.cards=[];AU.clip=null;AU.start=0;AU.adj=auAdj0()}
+    auAdjUI();
     AU.hist=[];AU.t=0;AU.cur=0;AU.on=true;auc.hidden=false;$('auempty').style.display='none';$('aued').hidden=false;$('auside').hidden=false;
     $('austart').value=String(AU.start);$('ausign').value=String(AU.sign);
     $('auname').textContent=AU.file.name+' ('+W+'×'+H+', '+auFmt(AU.dur)+')'+(p?' · wczytano zapisany montaż':'');auMsg('');
@@ -474,7 +477,7 @@ let auWas=false;
 // ---------- miniatura ----------
 $('authumb').onclick=async()=>{
   if(!AU.on||AU.busy)return;if(!AU.clip)return auMsg('Najpierw stwórz intro: kliknij fragment z kartą → „Stwórz z tego intro” i wybierz tam klatkę.',true);
-  auPause();await auSeek(AU.clip.thumb);const c=mkc(auv.videoWidth,auv.videoHeight);auPix(c.getContext('2d'),c.width,c.height,AU.clip.thumb,AU.clip);
+  auPause();await auSeek(AU.clip.thumb);const c=mkc(auv.videoWidth,auv.videoHeight);auPix(c.getContext('2d'),c.width,c.height,AU.clip.thumb,AU.clip);auAdjApply(c.getContext('2d'),c.width,c.height);
   const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.93));auSeekTo(AU.t);if(!b)return auMsg('Nie udało się zapisać miniatury.',true);
   download(b,AU.file.name.replace(/\.[^.]+$/,'')+'_miniatura.jpg');auMsg('Gotowe - miniatura pobrana.');
 };
@@ -547,7 +550,7 @@ async function auExport(){
         await auGrab(it.s,it.e,it.sp,tm=>{
           if(AU.cancel)throw new Error('Anulowano.');if(err)throw err;
           const T=it.o0+Math.max(0,tm-it.s)/it.sp,ts=Math.round(T*1e6);if(ts-lastTs<30000||T>=it.o1+1e-4)return;
-          if(it.clip)auPix(x,w,h,tm,AU.clip);else{x.imageSmoothingEnabled=true;x.drawImage(auv,0,0,w,h)}auOverlay(x,w,h,T);
+          if(it.clip)auPix(x,w,h,tm,AU.clip);else{x.imageSmoothingEnabled=true;x.drawImage(auv,0,0,w,h)}auAdjApply(x,w,h);auOverlay(x,w,h,T);
           const key=first||ts-lastKey>=2e6;if(key)lastKey=ts;first=false;lastTs=ts;const fr=new VideoFrame(c,{timestamp:ts,duration:33333});enc.encode(fr,{keyFrame:key});fr.close();
           const pr=Math.min(.99,T/total);$('auprogi').style.width=pr*100+'%';auMsg('Zapisuję film… '+Math.round(pr*100)+'%. Nie przełączaj karty przeglądarki.');
         },()=>enc.encodeQueueSize)}

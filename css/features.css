@@ -627,3 +627,5 @@ html:not(.owner) .own-only{display:none!important}
 .auchip.pack{background:rgba(255,0,60,.16);border-color:#ff4d6d}.auchip.pack .auit{color:#ff8fa3}.auchip.pack .auh{background:rgba(255,0,60,.5)}.autile.pack{border-color:#ff4d6d}.aupk{font-size:30px}
 /* 1.0222 zapisane pozycje w Automatyzacji */
 .aulines{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto;margin:6px 0 12px}.auline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 8px;border:1px solid rgba(255,43,214,.35);background:rgba(255,43,214,.06)}.auline b{flex:1;min-width:90px}.aulsw{width:18px;height:0;border-top:2px dashed #ff2bd6}.auline .danger{border-color:#ff4d6d;color:#ff8fa3}
+/* 1.0224 Dostosuj obraz w Automatyzacji */
+.auadjw{border:1px solid rgba(0,240,255,.25);padding:8px 10px;margin:6px 0}.auadjw h4{margin:0 0 6px}.auadr{display:grid!important;grid-template-columns:92px 1fr 38px;align-items:center;gap:8px;margin:2px 0!important}.auadr>span:first-child{font-size:13px}.auadv{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}.auadm{margin:6px 0}.auadm summary{cursor:pointer;font-size:13px;opacity:.85;margin-bottom:4px}
