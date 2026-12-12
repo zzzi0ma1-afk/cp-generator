@@ -62,7 +62,7 @@ function gZoom(d,u){
 // ---------- render ----------
 function gRender(){
   if(!G||!GEL)return;const my=G.act===GME&&!G.win&&!G.busy&&!GT.mode;const sx=GEL.scrollTop;const flip=gFlipFirst();GEL.textContent='';gWinOn(true);GEL.style.setProperty('--cz',GSV.csz||1);{const sl=gSlv();GEL.style.setProperty('--slv',sl.bg);GEL.style.setProperty('--slvb',sl.b);GEL.classList.toggle('gslvx',sl.id!=='red')}
-  const head=el('div',{class:'ghead'},el('div',{class:'glogo'},el('b',{text:'AFTERLIFE'}),el('span',{text:'Tura '+G.turn+(G.over?' · DOGRYWKA':'')+' · '+(G.win?'koniec gry':G.act===GME?'Twoja tura':GT.net?'tura rywala':'tura bota')})),
+  const head=el('div',{class:'ghead'},el('div',{class:'glogo'},el('b',{text:'AFTERLIFE'}),el('span',{text:'Tura '+G.turn+(G.over?' · DOGRYWKA':'')+' · '+(G.win?'koniec gry':GT.watch?'tura: '+G.p[G.act].name:G.act===GME?'Twoja tura':GT.net?'tura rywala':'tura bota')})),
     el('div',{class:'gwallet'},el('button',{type:'button',class:'mini gicon gmore',title:'Więcej opcji',text:'⚙',onclick:e=>{e.stopPropagation();GEL.classList.toggle('gshowopt')}}),el('button',{type:'button',class:'mini gicon',title:'Podpowiedź ruchu (H)',text:'💡',onclick:e=>{e.stopPropagation();gSuggest()}}),el('button',{type:'button',class:'mini gicon',title:'Emotki',text:'💬',onclick:e=>{e.stopPropagation();gBubble(e.currentTarget,GEMO.map(t=>[t,()=>gEmote(t)]))}}),el('button',{type:'button',class:'mini gicon',title:'Sterowanie',text:'?',onclick:gHelp}),el('button',{type:'button',class:'mini gicon',title:'Rozmiar kart',text:'Karty '+({1:'M',0.88:'S',1.14:'L'}[GSV.csz||1]||'M'),onclick:()=>{const o=[0.88,1,1.14],i=o.indexOf(GSV.csz||1);GSV.csz=o[(i+1)%3];gsSave();gRender()}}),el('button',{type:'button',class:'mini gicon'+(GSV.autoend?'':' off'),title:'Auto-koniec tury, gdy nie masz już ruchów: '+(GSV.autoend?'wł.':'wył.'),text:'⏭',onclick:()=>{GSV.autoend=GSV.autoend?0:1;gsSave();gToast('Auto-koniec tury: '+(GSV.autoend?'włączony':'wyłączony'));gRender()}}),el('button',{type:'button',class:'mini gicon',title:'Tempo animacji',text:(GSV.spd===.5?'⏩ ×2':'▶ ×1'),onclick:()=>{GSV.spd=GSV.spd===.5?1:.5;gsSave();gRender()}}),el('button',{type:'button',class:'mini gicon'+(GSV.mus?'':' off'),title:'Muzyka tła',text:'🎵',onclick:()=>{GSV.mus=GSV.mus?0:1;gsSave();gMusic(!!GSV.mus);gRender()}}),el('button',{type:'button',class:'mini gicon',title:'Dźwięk i muzyka',text:GSV.snd===0?'🔇':'🔊',onclick:e=>{e.stopPropagation();gSndPanel(e.currentTarget)}}),el('button',{type:'button',class:'mini grep',text:'⚑ Zgłoś',onclick:()=>gReport()}),
       el('label',{class:'gtr'},(()=>{const c=el('input',{type:'checkbox'});c.checked=GSV.tr;c.onchange=()=>{GSV.tr=c.checked;gsSave();gRender()};return c})(),' Tłumacz karty (PL)'),
       el('button',{type:'button',class:'mini gicon',title:'Pełny ekran',text:'⛶',onclick:()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen();else GEL.requestFullscreen&&GEL.requestFullscreen().catch(()=>{})}}),
@@ -118,6 +118,8 @@ function gMidEl(){
 }
 function gFan(h,cards,my){
   const n=cards.length,mid=(n-1)/2;
+  if(GT.watch){cards.forEach((c,i)=>{const a=(i-mid)*Math.min(7,40/Math.max(1,n)),y=Math.abs(i-mid)*Math.abs(i-mid)*2.2,s=el('div',{class:'gs hc gwbk'},el('div',{class:'gk back by'}));   // 1.0216: pokaz - ręka zakryta
+    s.dataset.gid=c.id;s.style.setProperty('--a',a+'deg');s.style.setProperty('--y',y+'px');s.style.zIndex=10+i;h.append(s)});return}
   cards.forEach((c,i)=>{const a=(i-mid)*Math.min(7,40/Math.max(1,n)),y=Math.abs(i-mid)*Math.abs(i-mid)*2.2;
     const s=gK(c,{cls:'hc'});s.style.setProperty('--a',a+'deg');s.style.setProperty('--y',y+'px');s.style.zIndex=10+i;
     if(my&&gCanPlay(GME,c))s.classList.add('can');
@@ -230,7 +232,7 @@ function gExec(o,k,c,t){
 function gWinOn(on){if(!GEL)return;GEL.classList.toggle('gwin',on);document.documentElement.classList.toggle('gwin-open',on)}
 
 // ---------- animacje ----------
-const gSleep=ms=>new Promise(r=>setTimeout(r,G&&G.fast?0:ms*(GSV.spd||1)));
+const gSleep=ms=>new Promise(r=>setTimeout(r,G&&G.fast?0:ms*(GSV.spd||1))).then(()=>GT.wpause?gWPause():0);   // 1.0216: pauza pokazu, gdy ramka jest poza ekranem
 function gFlipFirst(){const m={};if(!GEL)return m;GEL.querySelectorAll('[data-gid]').forEach(e=>{const r=e.getBoundingClientRect();if(r.width)m[e.dataset.gid]={r,sp:e.classList.contains('spent'),field:!!e.closest('.gfield'),mine:!!e.closest('.gmat.me'),hand:!!e.closest('.gthand'),node:e.cloneNode(true)}});return m}
 function gFlipLast(m){
   if(!m||matchMedia('(prefers-reduced-motion: reduce)').matches&&false)return;
@@ -250,8 +252,8 @@ function gFlipLast(m){
 async function gTurnBanner(o){
   if(G.fast)return;gRender();gSnd('turn');const mine=o===GME;
   GT.tst=0;(GT.gh=GT.gh||[]).push([G.p[GME].gigs.length,G.p[1-GME].gigs.length]);
-  if(!mine)GT.lstart=G.log.length;else if(GT.lstart!=null){gRecap(G.log.slice(GT.lstart));GT.lstart=null}
-  const b=el('div',{class:'gturn'+(mine?'':' op')},el('small',{text:'TURA '+G.turn+(G.over?' · DOGRYWKA':'')}),el('b',{text:mine?'TWOJA TURA':'TURA RYWALA'}));
+  if(GT.watch);else if(!mine)GT.lstart=G.log.length;else if(GT.lstart!=null){gRecap(G.log.slice(GT.lstart));GT.lstart=null}
+  const b=el('div',{class:'gturn'+(mine?'':' op')},el('small',{text:'TURA '+G.turn+(G.over?' · DOGRYWKA':'')}),el('b',{text:GT.watch?G.p[o].name:mine?'TWOJA TURA':'TURA RYWALA'}));
   document.body.append(b);await gSleep(mine?1100:900);b.classList.add('out');setTimeout(()=>b.remove(),350);
 }
 async function gRollAnim(o,s,v){
@@ -381,7 +383,7 @@ function gTip(k,txt,sel){
   document.body.append(b);const bw=b.offsetWidth,bh=b.offsetHeight;let top=r.top-bh-12;if(top<8)top=r.bottom+12;b.style.left=Math.max(8,Math.min(innerWidth-bw-8,r.left+r.width/2-bw/2))+'px';b.style.top=top+'px';
 }
 function gTips(){
-  if(!G||G.win||G.act!==GME)return;
+  if(!G||GT.watch||G.win||G.act!==GME)return;
   if(GT.mode&&GT.mode.dice)return gTip('dice','Na początku tury wybierasz kość z fixera. Rzut daje Ci nowy gig — kto zbierze 7 gigów (lub ma więcej po dogrywce), wygrywa. d20 zostaje na koniec.','#tab-game .gmat.me .gfix');
   if(GT.mode&&GT.mode.pay)return gTip('pay','Płacisz, obracając Eddies albo Legendy (każda = 1 €$). Kliknij, które chcesz obrócić, albo „Automatycznie”.','#tab-game .gmat.me .glegz');
   if(GT.mode)return;
@@ -443,7 +445,7 @@ async function gVsIntro(dA,dB){
   const side=(p,d,cls)=>el('div',{class:'gvsside '+cls},el('div',{class:'gvsleg'},...d.legends.slice(0,3).map((s,k)=>{const w=el('div',{class:'gdkc',style:'--k:'+(k-1)});if(GDATA[s])w.append(gFace(GDATA[s]));return w})),
     el('b',{text:p.name}),el('small',{text:d.name.replace(/^(?:⭐|🏆)\s*/u,'')}));
   const ov=el('div',{class:'gvsov'},side(G.p[GME],dA,'l'),el('div',{class:'gvsx',text:'VS'}),side(G.p[1-GME],dB,'r'),
-    el('div',{class:'gvsf',text:G.first===GME?'Zaczynasz Ty':'Zaczyna rywal'}));
+    el('div',{class:'gvsf',text:GT.watch?'Zaczyna '+G.p[G.first].name:G.first===GME?'Zaczynasz Ty':'Zaczyna rywal'}));
   ov.onclick=()=>ov.dataset.skip=1;document.body.append(ov);gSnd('turn');
   for(let i=0;i<24&&!ov.dataset.skip;i++)await new Promise(r=>setTimeout(r,100));ov.classList.add('out');await new Promise(r=>setTimeout(r,300));ov.remove();
 }
@@ -900,7 +902,7 @@ function gCombo(n){const t=['','','PODWÓJNA KRADZIEŻ!','POTRÓJNA KRADZIEŻ!',
 const gWknd=()=>{const d=new Date().getDay();return d===0||d===6};
 document.addEventListener('keydown',e=>{if(!/^[1-9]$/.test(e.key)||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||''))return;if(!G||G.win||GV.scr!=='table'||!GEL)return;
   const c=GEL.querySelectorAll('.gthand .gs')[+e.key-1];if(c){e.preventDefault();c.click();c.classList.add('ghintx');setTimeout(()=>c.classList.remove('ghintx'),900)}});
-addEventListener('beforeunload',e=>{if(typeof G!=='undefined'&&G&&!G.win&&GV.scr==='table'&&G.turn>1){e.preventDefault();e.returnValue=''}});
+addEventListener('beforeunload',e=>{if(!window.WATCH&&typeof G!=='undefined'&&G&&!G.win&&GV.scr==='table'&&G.turn>1){e.preventDefault();e.returnValue=''}});
 
 // ---------- karta dnia w sklepie ----------
 function gCotd(b){const day=new Date().toISOString().slice(0,10);let h=0;for(const ch of day)h=(h*31+ch.charCodeAt(0))>>>0;
@@ -914,5 +916,28 @@ const gApp=(b,...a)=>b.append(...a.filter(x=>x!=null&&x!==false));
 try{const bu=k=>'url('+URL.createObjectURL(new Blob([COL_BACK_SVG[k]],{type:'image/svg+xml'}))+')';document.documentElement.style.setProperty('--bky',bu('yellow'));document.documentElement.style.setProperty('--bkd',bu('dark'))}catch(e){}
 // 2.52: tryb widza - nagrane partie botów (te same co na stronie Start) w dużym oknie
 function gWatch(){const ov=el('div',{class:'artov gwatch'}),close=()=>{document.removeEventListener('keydown',k);ov.remove()},k=e=>{if(e.key==='Escape')close()};
-  ov.append(el('div',{class:'artbox gwatchbox',role:'dialog','aria-modal':'true','aria-label':'Tryb widza'},el('div',{class:'kwallh'},el('h3',{text:'📺 Tryb widza'}),el('button',{type:'button',class:'cl-x',text:'✕','aria-label':'Zamknij',onclick:close})),homeDemoEl()));
+  ov.append(el('div',{class:'artbox gwatchbox',role:'dialog','aria-modal':'true','aria-label':'Tryb widza'},el('div',{class:'kwallh'},el('h3',{text:'📺 Tryb widza'}),el('button',{type:'button',class:'cl-x',text:'✕','aria-label':'Zamknij',onclick:close})),homeDemoEl(true)));
   ov.onmousedown=e=>{if(e.target===ov)close()};document.addEventListener('keydown',k);document.body.append(ov)}
+
+// 1.0216: TRYB POKAZU - index.html?watch=1 w ramce (iframe) na Starcie i w „📺 Tryb widza”: prawdziwy stół gry ze wszystkimi animacjami,
+// grają dwa boty (poziom 3, talie turniejowe) partie z listy HOME_GAMES (seed = ta sama partia), obie ręce zakryte (rewersy).
+// Ramka nic nie zapisuje (zapisy do localStorage wyłączone w index.html), nie łączy się z Chmurą i nie gra dźwięków.
+const gWPause=()=>new Promise(r=>{const t=setInterval(()=>{if(!GT.wpause){clearInterval(t);r()}},250)});
+async function gWatchBoot(){
+  GT.watch=true;GSV.snd=0;GSV.mus=0;GSV.autoend=0;GSV.spd=1;GSV.tips=0;
+  GEL=$('tab-game');if(!GEL)return;GEL.classList.add('on');GEL.textContent='';
+  window.addEventListener('message',e=>{if(e.origin!==location.origin)return;const m=e.data||{};if(m.w==='pause')GT.wpause=!!m.v});
+  try{await gLoad();await gLoadPL()}catch(e){GEL.textContent='Nie udało się wczytać gry.';return}
+  const ds=gDecks(),nm=d=>d.name.replace(/^(?:⭐|🏆)\s*/u,'').replace(/ — .*/,'').replace(/ \([^)]*\)/,'');
+  let i=Math.abs(parseInt(new URLSearchParams(location.search).get('g'),10)||0);
+  for(let guard=0;guard<500;guard++){
+    const sp=HOME_GAMES[i%HOME_GAMES.length],A=ds.find(d=>d.id===sp[1]),B=ds.find(d=>d.id===sp[2]);i++;if(!A||!B)continue;
+    Math.random=hRand(sp[0]);document.querySelectorAll('.gvsov,.gturn,.groll,.gwend').forEach(x=>x.remove());
+    gNew({...A,name:nm(A)},{...B,name:nm(B)},{lvl:3});GME=0;G.p[0].bot=G.p[1].bot=true;G.p[0].lvl=G.p[1].lvl=3;GT.gh=[];GT.mode=null;
+    GV.scr='table';G.ui={announce:gSafe(gAnnounce),turnStart:gSafe(gTurnBanner),roll:gSafe(gRollAnim),fight:gSafe(gFightAnim),steal:gSafe(gStealAnim),toast:()=>0};
+    G.onUpd=gRender;G.onEnd=()=>0;G.onLog=()=>{const lg=GEL.querySelector('.gtlog');if(lg){lg.append(el('div',{text:G.log[G.log.length-1]}));lg.scrollTop=lg.scrollHeight}};
+    gRender();await gVsIntro(A,B);gShufAnim();await gLoop();
+    const w=G.win||{o:-1,why:''},b=el('div',{class:'gwend'},el('small',{text:'KONIEC PARTII · TURA '+G.turn}),el('b',{text:w.o<0?'REMIS':'WYGRYWA '+G.p[w.o].name}),el('span',{text:w.why||''}));
+    document.body.append(b);try{parent.postMessage({w:'done',i},location.origin)}catch(e){}await gSleep(4500);b.remove();
+  }
+}

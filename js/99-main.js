@@ -42,11 +42,12 @@ loadD();buildDB();$('dpack').value=D.lastPack||1;showPrev(null);renderD();
   // 2.35: każda zakładka ma własny adres (#/publiczne, #/konto/kolekcja…) - link można wysłać znajomemu
   const R=routeParse();if(R){SETT.tab=R.tab;if(R.kt)try{COLS.kt=R.kt}catch(e){}if(R.kw)try{kwShow(R.kw,true)}catch(e){}}
   {let go=new URLSearchParams(location.search).get('u')?'public':SETT.tab;if((!go||OWN_TABS.includes(go)||TT_SUB.includes(go))&&!IS_OWNER)go='home';   // 2.12: TikTok tylko dla właściciela   // ?u=… = link do profilu publicznego (1.54)
+   if(window.WATCH)go=null;   // 1.0216: ramka pokazu nie otwiera zakładek
    if(go){const tb=document.querySelector('.tab[data-tab="'+go+'"]');if(tb&&!tb.classList.contains('on'))tb.click()}}
   {const cs=new URLSearchParams(location.search).get('c');   // ?c=slug = link do karty (1.91): otwiera jej szczegóły
    if(cs&&typeof bySlug!=='undefined'&&bySlug[cs])setTimeout(()=>{try{colOpen(bySlug[cs])}catch(e){}},400)}
-  cloudBoot();
-  window.__ready=true;routeSync();
+  if(!window.WATCH)cloudBoot();
+  window.__ready=true;routeSync();if(window.WATCH)setTimeout(()=>{try{gWatchBoot()}catch(e){console.warn(e)}},0);
 })();
 // 2.41: odnośniki w stopce przełączają istniejące zakładki
 {const n=document.querySelector('.fnav');if(n)[['home','Start'],['game','Afterlife'],['best','The Best'],['wiedza','Wiedza'],['public','Publiczne'],['data','Konto']].forEach(([k,x])=>n.append(el('button',{type:'button',text:x,onclick:()=>{const b=document.querySelector('.tab[data-tab="'+k+'"]');if(b)b.click();scrollTo({top:0})}})))}

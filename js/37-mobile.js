@@ -104,7 +104,7 @@ function mobInit(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mobInit);else mobInit();
 // PWA: rejestracja service workera (tylko http/https, nie z dysku) + krótka wibracja po dodaniu karty na telefonie
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if(!window.WATCH&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 // 1.69: „Co nowego” - raz po aktualizacji, tylko dla osób, które już wcześniej korzystały ze strony (mają zapisany spis kart)
 const WN_VER='2.00',WN=[
   ['📈','Wykres wartości kolekcji','Statystyki → „Wartość kolekcji - 30 dni” (pojawi się, gdy masz karty dodane w różnych dniach)'],
@@ -125,7 +125,7 @@ function whatsNew(){
   ov.append(box);document.body.append(ov);box.focus();
   document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k)}});
 }
-window.addEventListener('load',()=>setTimeout(()=>{try{whatsNew()}catch(e){}},900));
+window.addEventListener('load',()=>setTimeout(()=>{try{if(!window.WATCH)whatsNew()}catch(e){}},900));
 // 1.72: przycisk „Wstecz” w telefonie zamyka otwarte okno (szczegóły karty, ustawienia, Chmura…) i arkusz „Więcej”, zamiast wychodzić ze strony
 (function(){
   let skip=0,depth=0;const isOv=n=>n.nodeType===1&&n.classList.contains('artov');

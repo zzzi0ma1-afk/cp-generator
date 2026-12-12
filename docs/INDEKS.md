@@ -178,9 +178,9 @@ BF_KEY:2, MK:3, BF:4, mkSave:5, BEST_MAX:6, bestAll:7, bestShort:12, bestOwn:14,
 _WIEDZA: poradniki o TCG. Lewy spis jest przyklejony (sticky) i podświetla czytany poradnik._
 KW:5, KWCUR:16, kwGet:17, kwLead:18, kwShow:19, kwAll:30, renderWiedza:37
 
-## js/84-home.js  (216 linii)
+## js/84-home.js  (233 linii)
 _STRONA GŁÓWNA („Start”): hero z zachętą do konta, pokazowa partia Afterlife (animacja), funkcje strony, 3 kroki, najdroższe karty._
-goTab:2, homeDemo:3, renderHome:4, homeTop:37, homeDemoOld:44, HOME_GAMES:75, HREC:76, hRand:77, homeRecord:78, homeRecAll:94, homeDemoEl:96, homeReplay:102, gShufH:127, homeMine:129, HOME_NEWS:145, homeNews:149, homeDeckTip:151, homeCotd:155, hlOpen:167, hlDaySub:186, homeHL:187, hlDayState:196, hlDaily:197
+goTab:2, homeDemo:3, renderHome:4, homeTop:37, homeDemoOld:44, HOME_GAMES:75, HREC:76, hRand:77, homeRecord:78, homeRecAll:94, homeDemoEl:98, homeDemoElOld:113, homeReplay:119, gShufH:144, homeMine:146, HOME_NEWS:162, homeNews:166, homeDeckTip:168, homeCotd:172, hlOpen:184, hlDaySub:203, homeHL:204, hlDayState:213, hlDaily:214
 
 ## js/85-game-core.js  (302 linii)
 _AFTERLIFE — silnik gry Cyberpunk TCG (zasady wg gosolo.pl/pelne-zasady). Stan gry G, akcje graczy, walka, kradzież gigów, bot._
@@ -194,9 +194,9 @@ buff:4, discardR:5, discardMe:6, trashTop:7, toHandFrom:8, searchTop:9, defR:10,
 _AFTERLIFE — interfejs: lobby (graj z botem / ze znajomym / ranking), talie, sklep (ED), nagrody dzienne i zadania, stół do gry, tłumaczenie kart._
 GS_KEY:2, GSV:3, gsSave:5, gsScore:7, gsAdopt:8, today:10, GPL:11, gLoadPL:12, COLN:14, gText:15, gFmt:16, gTextEl:17, gStarter:19, gDeckCheck:29, GDECK_MAX:40, gOwn:41, gMissing:42, gGrantStart:43, gMyDecks:44, gDecks:45, QUESTS:47, gDaily:48, gQuest:53, PACKS:55, gOpenPack:56, gSellVal:62, GV:64, renderGame:65, gMenu:85, gQuests:95, gShop:101, gPackShow:116, gRules:121, gDecksView:132, gDeckEdit:140, gArt:159, gCardEl:160, gPowSafe:168, gEndResolve:170, GSVlvl:171, gLoop:172, gOnEnd:181, gUiReaction:187, gWelcome:202, gReport:212, gReports:237
 
-## js/88-game-table.js  (919 linii)
+## js/88-game-table.js  (944 linii)
 _AFTERLIFE 2.38 — stół jak prawdziwa mata (fixer z lewej, pole, Legendy + Eddies pod polem, talia/trash z prawej, paski gigów przy krawędzi),_
-GME:1, GT:5, MATS:6, gMat:11, GIMG:13, gImgUrl:14, gFace:20, gTrOver:27, gFore:31, gK:37, gZoom:56, gRender:63, gMatEl:82, gMidEl:109, gFan:119, gBubble:129, gHandMenu:136, gUnitMenu:140, gPreview:147, gPileShow:154, gToast:155, gOnBoard:157, gUiChoose:158, gUiBlock:167, gPeek:169, gPick:172, gBanner:173, gAutoPay:181, gUiPay:182, gPayToggle:186, gPayDone:187, gAnnounce:189, gStart:198, gMulligan:207, gAct:219, gPickTarget:220, gDo:222, gExec:223, gWinOn:230, gSleep:233, gFlipFirst:234, gFlipLast:235, gTurnBanner:250, gRollAnim:257, gFightAnim:263, gStealAnim:269, gSafe:276, gHint:279, GAC:287, gSnd:288, gOnEnd:297, gDragStart:331, gFloatAt:354, GMX:359, gArrow:361, gTip:378, gTips:383, gSeeable:394, gById:395, GLP:397, gMenu:401, gConfetti:429, gLoop:431, gVsIntro:442, gDecksView:451, gMissShow:474, gDeckEdit:478, gPackShow:514, gQuests:526, gRules:539, gAtkShow:555, GBOTN:566, GKWH:568, gKwHelp:569, GMUS:572, gMusic:573, gHelp:584, GACH:592, gAchCheck:607, gAchView:608, GACHP:610, GSAY:613, gBotSay:615, gShake:623, gAutoFill:625, gChal:632, gColl:635, gSimBots:651, gPassScreen:658, gHotTurn:661, gStartHot:662, gHotEnd:671, gHotPick:678, GRANKS:684, gRank:685, GAR_COST:688, gArRand:689, gArOpts:690, gArPick:695, gArDeck:696, gArena:697, gArPlay:719, GEMO:723, GEMOR:724, gEmote:725, gShufAnim:731, GTUT:734, gTutStart:743, gTutTick:745, SLEEVES:756, gSleeveSvg:773, gSlv:792, gSleevesShop:793, gVol:798, gSndPanel:799, gRecap:810, gMvp:819, gCountUp:824, GCAMP:829, gCampBot:832, GCAMPT:834, gCampPlay:835, GCAMPD:837, gCampDeck:838, gCamp:839, gAutoEnd:852, gCraftCost:855, gGigChart:858, gSplash:865, gSuggest:872, GLVR:888, gLvReward:889, gLvNext:890, gCombo:897, gWknd:900, gCotd:906, gApp:912, gWatch:916
+GME:1, GT:5, MATS:6, gMat:11, GIMG:13, gImgUrl:14, gFace:20, gTrOver:27, gFore:31, gK:37, gZoom:56, gRender:63, gMatEl:82, gMidEl:109, gFan:119, gBubble:131, gHandMenu:138, gUnitMenu:142, gPreview:149, gPileShow:156, gToast:157, gOnBoard:159, gUiChoose:160, gUiBlock:169, gPeek:171, gPick:174, gBanner:175, gAutoPay:183, gUiPay:184, gPayToggle:188, gPayDone:189, gAnnounce:191, gStart:200, gMulligan:209, gAct:221, gPickTarget:222, gDo:224, gExec:225, gWinOn:232, gSleep:235, gFlipFirst:236, gFlipLast:237, gTurnBanner:252, gRollAnim:259, gFightAnim:265, gStealAnim:271, gSafe:278, gHint:281, GAC:289, gSnd:290, gOnEnd:299, gDragStart:333, gFloatAt:356, GMX:361, gArrow:363, gTip:380, gTips:385, gSeeable:396, gById:397, GLP:399, gMenu:403, gConfetti:431, gLoop:433, gVsIntro:444, gDecksView:453, gMissShow:476, gDeckEdit:480, gPackShow:516, gQuests:528, gRules:541, gAtkShow:557, GBOTN:568, GKWH:570, gKwHelp:571, GMUS:574, gMusic:575, gHelp:586, GACH:594, gAchCheck:609, gAchView:610, GACHP:612, GSAY:615, gBotSay:617, gShake:625, gAutoFill:627, gChal:634, gColl:637, gSimBots:653, gPassScreen:660, gHotTurn:663, gStartHot:664, gHotEnd:673, gHotPick:680, GRANKS:686, gRank:687, GAR_COST:690, gArRand:691, gArOpts:692, gArPick:697, gArDeck:698, gArena:699, gArPlay:721, GEMO:725, GEMOR:726, gEmote:727, gShufAnim:733, GTUT:736, gTutStart:745, gTutTick:747, SLEEVES:758, gSleeveSvg:775, gSlv:794, gSleevesShop:795, gVol:800, gSndPanel:801, gRecap:812, gMvp:821, gCountUp:826, GCAMP:831, gCampBot:834, GCAMPT:836, gCampPlay:837, GCAMPD:839, gCampDeck:840, gCamp:841, gAutoEnd:854, gCraftCost:857, gGigChart:860, gSplash:867, gSuggest:874, GLVR:890, gLvReward:891, gLvNext:892, gCombo:899, gWknd:902, gCotd:908, gApp:914, gWatch:918, gWPause:925, gWatchBoot:926
 
 ## js/89-game-net.js  (129 linii)
 _AFTERLIFE — gra ze znajomymi online (2.41). Połączenie bezpośrednie (WebRTC przez PeerJS z CDN, bez konta)._
@@ -206,9 +206,9 @@ NET:4, NET_PRE:5, gNetLib:6, gNetSend:7, gSer:9, gNetSnap:10, NHID:16, gMat1:17,
 _AFTERLIFE — najeżdżanie na karty w ręce i w ręce startowej (2.42)._
 HOV:4, gHovPick:5, gHovSet:14, gHovRun:17
 
-## js/99-main.js  (95 linii)
+## js/99-main.js  (96 linii)
 _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli, cloudBoot(), window.__ready. Ładowany ostatni._
-ROUTE_TAB:4, ROUTE_KT:5, routeBusy:6, routeParse:7, routeOf:16, RT_BASE:23, routeTitle:24, routeSync:27, qsNav:61, qsOpen:66, kbHelp:79
+ROUTE_TAB:4, ROUTE_KT:5, routeBusy:6, routeParse:7, routeOf:16, RT_BASE:23, routeTitle:24, routeSync:27, qsNav:62, qsOpen:67, kbHelp:80
 
 ## Identyfikatory elementów w index.html (wg zakładek)
 

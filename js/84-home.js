@@ -93,7 +93,24 @@ async function homeRecord(spec){
 // 2.57: pokaz rusza po pierwszej partii, kolejne liczą się w tle (po jednej, żeby nie przycinać strony na telefonie)
 function homeRecAll(){if(!HREC_P)HREC_P=(async()=>{await gLoad();await gLoadPL();const one=async s=>{try{const r=await homeRecord(s);if(r&&r.win&&r.fr.length>8)HREC.push(r)}catch(e){console.warn('demo',e)}};
   let i=0;while(i<HOME_GAMES.length&&!HREC.length)await one(HOME_GAMES[i++]);(async()=>{while(i<HOME_GAMES.length){await new Promise(r=>setTimeout(r,250));await one(HOME_GAMES[i++])}})();return HREC})();return HREC_P}
-function homeDemoEl(){
+// 1.0216: pokaz partii = prawdziwy stół gry w ramce (index.html?watch=1, patrz gWatchBoot w 88-game-table.js);
+// ramka ma stały „wirtualny” rozmiar (komputer 1280×790, telefon 430×930) i jest skalowana do szerokości bloku; rusza dopiero, gdy jest na ekranie
+function homeDemoEl(big){
+  if(window.WATCH)return el('div');
+  let gi=0,ifr=null,vis=false;const fr=el('div',{class:'hwframe'}),lab=el('div',{class:'hdlab',text:'AFTERLIFE · pokaz: dwa boty grają nagrane partie (karty na rękach zakryte)'});
+  const w=el('div',{class:'hdemo hwatch'+(big?' big':'')},lab,fr,el('div',{class:'hdbtns'},
+    el('button',{type:'button',class:'mini',text:'Następna partia ⏭',onclick:()=>{gi++;load()}}),
+    el('button',{type:'button',class:'primary',text:'Zagraj naprawdę ▶',onclick:()=>{const ov=w.closest('.artov');if(ov)ov.remove();goTab('game')}})));
+  const size=()=>{if(!ifr)return;const W=fr.clientWidth||600,ph=W<620,vw=ph?430:1280,vh=ph?930:790,k=W/vw;ifr.style.width=vw+'px';ifr.style.height=vh+'px';ifr.style.transform='scale('+k+')';fr.style.height=Math.round(vh*k)+'px'};
+  const load=()=>{fr.textContent='';ifr=el('iframe',{class:'hwifr',title:'Pokaz partii Afterlife',tabindex:'-1','aria-hidden':'true',loading:'lazy',src:'index.html?watch=1&g='+gi+'&v='+APP_VER+'#/start'});fr.append(ifr);size()};
+  window.addEventListener('message',e=>{if(e.origin===location.origin&&ifr&&e.source===ifr.contentWindow&&e.data&&e.data.w==='done')gi=e.data.i});
+  const send=v=>{try{ifr&&ifr.contentWindow.postMessage({w:'pause',v},location.origin)}catch(e){}};
+  if('ResizeObserver'in window)new ResizeObserver(size).observe(fr);
+  const io=new IntersectionObserver(es=>es.forEach(en=>{vis=en.isIntersecting;if(vis&&!ifr)load();else send(!vis)}),{rootMargin:'100px'});
+  setTimeout(()=>io.observe(fr),0);document.addEventListener('visibilitychange',()=>send(document.hidden||!vis));
+  return w;
+}
+function homeDemoElOld(){
   const w=el('div',{class:'hdemo hrec'},el('div',{class:'hdlab',text:'AFTERLIFE · partie botów (poziom 3, talie turniejowe)'}));
   const msg=el('div',{class:'hdmsg',text:'Wczytuję nagrane partie…'});w.append(msg);
   homeRecAll().then(R=>{if(!w.isConnected)return;if(!R.length){const o=homeDemoOld();w.replaceWith(o);return}homeReplay(w,R)}).catch(()=>{if(w.isConnected)w.replaceWith(homeDemoOld())});

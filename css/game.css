@@ -840,3 +840,20 @@ html.gwin-open .mnav,html.gwin-open .totop{display:none!important}
 .groll.op .grring{border-color:var(--red)}
 @keyframes grring{from{transform:scale(.6);opacity:1}to{transform:scale(2.4);opacity:0}}
 @media (prefers-reduced-motion:reduce){.grring{display:none}}
+/* 1.0216: pokaz partii - prawdziwy stół w ramce */
+.hwatch{padding:10px;min-height:0;display:block}
+.hwframe{position:relative;width:100%;overflow:hidden;background:#050103;border:1px solid var(--line);margin:8px 0}
+.hwifr{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;background:#050103}
+.hwatch .hdbtns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;position:static}
+.gwatchbox .hwatch{border:0;background:none;padding:0}.gwatchbox{width:min(1100px,96vw)}
+html.watch body{overflow:hidden}
+html.watch .wrap>*:not(#tab-game):not(.panel),html.watch .panel:not(#tab-game),html.watch .mnav,html.watch .totop,html.watch #appver,html.watch footer,html.watch .toast,html.watch .gtoast{display:none!important}
+html.watch #tab-game{display:block!important}
+html.watch #tab-game .gwallet,html.watch #tab-game .grkb,html.watch #tab-game .gtbar,html.watch .gend,html.watch .ghint,html.watch .gtip{display:none!important}
+.gwbk{pointer-events:none}
+.gwend{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:300;background:rgba(5,1,3,.94);border:2px solid var(--y);padding:22px 40px;text-align:center;display:flex;flex-direction:column;gap:6px;box-shadow:0 0 40px rgba(252,238,10,.25);animation:gwend .4s ease-out}
+.gwend small{letter-spacing:.2em;opacity:.75}.gwend b{font:700 34px Rajdhani,sans-serif;color:var(--y);text-transform:uppercase}.gwend span{opacity:.85}
+@keyframes gwend{from{opacity:0;transform:translate(-50%,-40%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@media(max-width:600px){html.watch #tab-game .gtlog{display:none!important}html.watch #tab-game.gwin{overflow:hidden}}
+html.watch #tab-game.gwin{overflow:hidden}
+.hhero:has(.hwatch){grid-template-columns:1fr}.hhero .hwatch{grid-column:1/-1}
