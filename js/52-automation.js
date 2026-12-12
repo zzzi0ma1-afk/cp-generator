@@ -332,8 +332,13 @@ function auCards(){
 }
 
 // ---------- wczytanie filmu ----------
-function auLoad(f){
+const AU_HEVC='Ten film jest nagrany w kodeku HEVC (H.265) - tak zapisuje telefon, a przeglądarka go nie odtwarza. Przeciągnij plik na „Konwertuj do montazu.bat” (folder [Tiktok] Cyberpunk TCG) - zrobi kopię MP4 H.264 1080p w podfolderze H264 - i wczytaj tę kopię.';
+async function auSniff(f){   // 'hevc' | '' - kodek z nagłówka MP4 (moov zwykle jest na początku pliku)
+  try{const t=new TextDecoder('latin1').decode(await f.slice(0,Math.min(f.size,4e6)).arrayBuffer());if(/hvc1|hev1/.test(t))return 'hevc'}catch(e){}return ''}
+async function auLoad(f){
   if(!f||AU.busy)return;if(!/^video\//.test(f.type)&&!/\.(mp4|mov|webm|m4v|mkv)$/i.test(f.name))return auMsg('To nie jest plik wideo.',true);
+  if(!f.size)return auMsg('Ten plik jest pusty (0 bajtów) - nagranie nie zapisało się do końca. Skopiuj je jeszcze raz z telefonu.',true);
+  AU.hevc=await auSniff(f)==='hevc';
   auPause();if(AU.url)URL.revokeObjectURL(AU.url);AU.on=false;AU.file=f;AU.url=URL.createObjectURL(f);auMsg('Wczytuję film…');auv.src=AU.url;auv.load();
 }
 auv.addEventListener('loadedmetadata',()=>{
@@ -347,11 +352,11 @@ auv.addEventListener('loadedmetadata',()=>{
     $('auname').textContent=AU.file.name+' ('+W+'×'+H+', '+auFmt(AU.dur)+')'+(p?' · wczytano zapisany montaż':'');auMsg('');
     auNav();auBoxes();auChanged(true);auSeekTo(0);
   };
-  if(!auv.videoWidth){auMsg('Przeglądarka nie odczytuje obrazu z tego filmu (np. kodek HEVC z iPhone\'a). Zapisz go jako MP4 H.264.',true);return}
+  if(!auv.videoWidth){auMsg(AU.hevc?AU_HEVC:'Przeglądarka nie odczytuje obrazu z tego filmu. Zapisz go jako MP4 H.264.',true);return}
   if(isFinite(auv.duration))return go();
   auv.addEventListener('seeked',()=>{auv.currentTime=0;go()},{once:true});auv.currentTime=1e7;
 });
-auv.addEventListener('error',()=>{if(auv.src)auMsg('Nie udało się wczytać filmu. Najpewniejszy format to MP4 (H.264).',true)});
+auv.addEventListener('error',()=>{if(auv.src)auMsg(AU.hevc?AU_HEVC:'Nie udało się wczytać filmu. Najpewniejszy format to MP4 (H.264).',true)});
 auv.addEventListener('ended',()=>{if(AU.play&&!AU.busy)auTick()});
 $('aufile').addEventListener('change',e=>{auLoad(e.target.files[0]);e.target.value=''});
 $('austage').addEventListener('dragover',e=>{if(!AU.dragCard)e.preventDefault()});
