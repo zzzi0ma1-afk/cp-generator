@@ -66,7 +66,7 @@ function auAuto(D,role){
   const r=v=>Math.round(Math.max(0,v)*100)/100;return{hs:0,pc:r(pc),ph:r(ph),cd:r(cd),he:r(he)};
 }
 function auChain(sp){   // etapy licznika: kwota przed kartą (a), zmiana (delta), czasy
-  const real=sp.filter(x=>x.c.k!=='intro'),cards=real.filter(x=>x.c.k==='card'),st=[];let bal=AU.start;   // k:'pack' = cena za paczkę: działa odwrotnie niż karta
+  const real=sp.filter(x=>x.c.k!=='intro'&&x.c.k!=='icon'),cards=real.filter(x=>x.c.k==='card'),st=[];let bal=AU.start;   // k:'pack' = cena za paczkę: działa odwrotnie niż karta
   real.forEach(x=>{const j=cards.indexOf(x),D=x.o1-x.o0,role=j<0?'':(cards.length===1||j===cards.length-1)?'last':j===0?'first':'',delta=(x.c.k==='pack'?-1:1)*auPln(x.c);
     st.push({x,D,tm:x.c.tm||auAuto(D,role),auto:auAuto(D,role),a:bal,delta,end:bal+delta});bal+=delta});
   // następna karta od razu: panel z ceną zostaje wysunięty, więc dla widza to jeden licznik bez znikania
@@ -128,6 +128,7 @@ function auOverlay(x,W,H,T){   // licznik i baner intro w chwili T gotowego film
     const Wb=cv2.width,Hb=cv2.height,k=IL.k,m=IL.m-2*k,cut=26*k+2*k;
     x.save();x.translate(R.i[0],R.i[1]);x.scale(R.i[2]/Wb,R.i[3]/Hb);x.beginPath();   // tylko wnętrze ramki banera, bez prostokątnego tła
     x.moveTo(m,m);x.lineTo(Wb-m-cut,m);x.lineTo(Wb-m,m+cut);x.lineTo(Wb-m,Hb-m);x.lineTo(m+cut,Hb-m);x.lineTo(m,Hb-m-cut);x.closePath();x.clip();x.drawImage(cv2,0,0);x.restore()}
+  auIconsDraw(x,W,H,T);
 }
 function auSnapDraw(W,H){   // linie przyciągania: domyślne (cyjan) i zapisane (różowe, z nazwą)
   aux.save();aux.setLineDash([8,6]);aux.lineWidth=2;aux.strokeStyle='rgba(0,240,255,.8)';
@@ -233,13 +234,15 @@ function auKill(g){
   AU.cards=AU.cards.filter(c=>{if(c.a===g.id&&c.b===g.id)return false;if(c.a===g.id)c.a=next.id;if(c.b===g.id)c.b=prev.id;return true});
   AU.segs.splice(i,1);auChanged();auMsg('Fragment usunięty z osi (Ctrl+Z przywraca).');
 }
+const auLane=c=>c.k==='icon'?'i':'c';   // ikony mają własny pas na osi i mogą leżeć na tych samych fragmentach co karty
 function auDrop(id){
-  const d=AU.dragCard;AU.dragCard=null;if(!d)return;auPush();const it=AU.P.it,i=auIdx(it,id);
-  AU.cards=AU.cards.filter(c=>{const a=auIdx(it,c.a),b=auIdx(it,c.b);if(i<a||i>b)return true;if(a===b)return false;   // zwolnij ten fragment
+  const d=AU.dragCard;AU.dragCard=null;if(!d)return;auPush();const it=AU.P.it,i=auIdx(it,id),ln=d.k==='icon'?'i':'c';
+  AU.cards=AU.cards.filter(c=>{if(auLane(c)!==ln)return true;const a=auIdx(it,c.a),b=auIdx(it,c.b);if(i<a||i>b)return true;if(a===b)return false;   // zwolnij ten fragment
     if(a===i){c.a=it[i+1].g.id;return true}c.b=it[i-1].g.id;return true});
   if(d.k==='intro')AU.cards=AU.cards.filter(c=>c.k!=='intro');
   const c={id:auId(),k:d.k,a:id,b:id,snd:''};
-  if(d.k==='intro')c.cfg=auIntroCfg();else if(d.k==='pack')Object.assign(c,{name:'Cena za paczkę',price:d.price});else Object.assign(c,{eid:d.e.id,name:d.e.name,slug:d.e.slug||null,ps:d.e.ps||null,price:d.e.price,pln:auR2(d.e.price*rate()),kurs:rate()});
+  if(d.k==='icon')Object.assign(c,{snd:'none',ic:{type:d.type,col:'yellow',lab:''},pos:{x:.5,y:.45,s:.3,r:0}});
+  else if(d.k==='intro')c.cfg=auIntroCfg();else if(d.k==='pack')Object.assign(c,{name:'Cena za paczkę',price:d.price});else Object.assign(c,{eid:d.e.id,name:d.e.name,slug:d.e.slug||null,ps:d.e.ps||null,price:d.e.price,pln:auR2(d.e.price*rate()),kurs:rate()});
   AU.cards.push(c);auChanged();
 }
 function auStr0(e,c,side){   // rozciąganie / skracanie karty na sąsiednie fragmenty
@@ -247,7 +250,7 @@ function auStr0(e,c,side){   // rozciąganie / skracanie karty na sąsiednie fra
   const mv=ev=>{const it=AU.P.it,b=(ev.clientX-lin.getBoundingClientRect().left)/AU.pps,segs=it.map((x,i)=>x.g?i:-1).filter(i=>i>=0);
     let j=it.findIndex(x=>x.g&&b>=x.b0&&b<x.b1);if(j<0)j=b<it[segs[0]].b0?segs[0]:segs[segs.length-1];
     const A=auIdx(it,c.a),B=auIdx(it,c.b);let i0=A,i1=B;if(side==='a')i0=Math.min(j,B);else i1=Math.max(j,A);
-    for(const o of AU.cards){if(o===c)continue;const p0=auIdx(it,o.a),p1=auIdx(it,o.b);if(side==='a'&&p1<A&&p1>=i0)i0=p1+1;if(side==='b'&&p0>B&&p0<=i1)i1=p0-1}
+    for(const o of AU.cards){if(o===c||auLane(o)!==auLane(c))continue;const p0=auIdx(it,o.a),p1=auIdx(it,o.b);if(side==='a'&&p1<A&&p1>=i0)i0=p1+1;if(side==='b'&&p0>B&&p0<=i1)i1=p0-1}
     const na=it[i0].g.id,nb=it[i1].g.id;if(na!==c.a||nb!==c.b){c.a=na;c.b=nb;moved=true;auChanged(true)}};
   const up=()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);if(!moved)AU.hist.pop();else auChanged()};
   window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);
@@ -260,7 +263,7 @@ function auTl(){
   let rul=$('aurul');if(!rul){rul=el('div',{id:'aurul'});lin.prepend(rul)}rul.textContent='';
   const step=[.1,.2,.5,1,2,5,10,15,30,60,120,300].find(s=>s*pps>=64)||600;
   for(let t=0;t<=it.total+1e-6;t+=step)rul.append(el('span',{style:`left:${t*pps}px`,text:step<1?t.toFixed(1)+' s':Math.floor(t/60)+':'+String(Math.round(t%60)).padStart(2,'0')}));
-  const sg=$('ausegs'),mu=$('aumute'),ln=$('aulane');sg.textContent='';mu.textContent='';ln.textContent='';const off=AU.clip?1:0;
+  const sg=$('ausegs'),mu=$('aumute'),ln=$('aulane'),lni=$('auicl');sg.textContent='';mu.textContent='';ln.textContent='';lni.textContent='';const off=AU.clip?1:0;
   it.forEach((x,i)=>{const L=x.b1-x.b0,w=Math.max(2,L*pps);
     const d=el('div',{class:'auseg'+(x.clip?' clip':'')+(x.g&&x.g.del?' del':'')+(x.g&&x.g.mute?' mut':''),style:`left:${x.b0*pps}px;width:${w}px`,title:x.clip?'Intro z pikselami (kliknij, aby poprawić)':'Kliknij: ustawienia fragmentu'});
     if(w>34)d.append(el('b',{text:x.clip?'INTRO':String(i-off+1)}),el('small',{text:L.toFixed(1)+' s'+(x.sp!==1?' · ×'+x.sp:'')}));
@@ -271,6 +274,9 @@ function auTl(){
     sg.append(d)});
   for(const c of AU.cards){let i0=auIdx(it,c.a),i1=auIdx(it,c.b);if(i0<0||i1<0)continue;if(i1<i0)[i0,i1]=[i1,i0];
     const l=it[i0].b0*pps,w=Math.max(8,(it[i1].b1-it[i0].b0)*pps),sp=AU.P.sp.find(q=>q.c===c);
+    if(c.k==='icon'){const ch=el('div',{class:'auchip icon',style:`left:${l}px;width:${w}px`,title:auIcName(c.ic.type)+(sp?' · '+(sp.o1-sp.o0).toFixed(2)+' s':'')+' · kliknij: rozmiar, obrót, kolor'});
+      const hl=el('i',{class:'auh l'}),hr=el('i',{class:'auh r'});hl.onpointerdown=e=>auStr0(e,c,'a');hr.onpointerdown=e=>auStr0(e,c,'b');
+      ch.append(hl,el('img',{class:'auici',src:auIcThumb(c.ic.type,c.ic.col),alt:''}),el('span',{text:auIcName(c.ic.type)}),hr);ch.onclick=e=>{if(e.target.classList.contains('auh'))return;auCardMenu(c,e)};lni.append(ch);continue}
     const ch=el('div',{class:'auchip'+(c.k==='intro'?' intro':c.k==='pack'?' pack':'')+(c.snd==='none'?' nos':'')+(c.tm?' tmd':''),style:`left:${l}px;width:${w}px`,title:(c.k==='intro'?'Intro':c.name+' · '+auZl(auPln(c))+(c.k==='card'?' ('+money(+c.price||0)+')':''))+(sp?' · '+(sp.o1-sp.o0).toFixed(2)+' s':' · na usuniętych fragmentach')+' · kliknij: ustawienia'});
     const hl=el('i',{class:'auh l',title:'Przeciągnij, aby rozciągnąć'}),hr=el('i',{class:'auh r',title:'Przeciągnij, aby rozciągnąć'});
     hl.onpointerdown=e=>auStr0(e,c,'a');hr.onpointerdown=e=>auStr0(e,c,'b');
@@ -314,6 +320,7 @@ function auCardMenu(c,e){
     if(c.k==='intro'){c.cfg=c.cfg||auIntroCfg();p.append(el('h4',{text:'Intro - baner „Dzień X/Y”'}));
       const f=(lab,key)=>{const i=el('input',{type:'text',value:c.cfg[key]||''});i.onfocus=()=>auPush();i.onchange=()=>{c.cfg[key]=i.value;auChanged()};return el('label',{class:'aurow'},el('span',{text:lab}),i)};
       p.append(f('Dzień (X)','x'),f('Z ilu dni (Y)','y'),f('Napis główny','title'),f('Słowo przy numerze','pre'),el('p',{class:'hint',text:'Długość intro = długość fragmentów pod kafelkiem. Rozciągnij kafelek, żeby trwało dłużej.'}))}
+    else if(c.k==='icon'){auIconMenu(c,p);return}
     else if(c.k==='pack'){p.append(el('h4',{text:'Cena za paczkę'}));const i=el('input',{type:'text',inputmode:'decimal',value:String(c.price)});i.onfocus=()=>auPush();i.onchange=()=>{c.price=Math.max(0,num(i.value));auChanged()};
       p.append(el('label',{class:'aurow'},el('span',{text:'Koszt paczki (zł)'}),i),el('p',{class:'hint',text:'Odejmuje się od salda (karty dodają). Karty są przeliczane z € na zł po kursie NBP.'}))}
     else p.append(el('h4',{text:c.name+' · '+auZl(auPln(c))}),el('p',{class:'hint',text:money(+c.price||0)+' × kurs NBP '+(+(c.kurs||rate())).toFixed(4)+(c.kurs?' (z chwili dodania)':' (dzisiejszy)')}));
@@ -388,7 +395,11 @@ function auCards(){
   const w=$('aucards');w.textContent='';const used=new Set(AU.cards.map(c=>c.eid));
   const tile=(d,inner,cls,tip)=>{const t=el('div',{class:'autile '+(cls||''),draggable:'true',title:tip},...inner);
     t.ondragstart=ev=>{AU.dragCard=d;ev.dataTransfer.setData('text/plain','au');ev.dataTransfer.effectAllowed='copy'};t.ondragend=()=>{AU.dragCard=null};return t};
-  w.append(tile({k:'intro'},[el('div',{class:'th auith',text:'INTRO'}),el('span',{text:'Intro'}),el('b',{text:'glitch'})],'intro'+(AU.cards.some(c=>c.k==='intro')?' used':''),'Baner „Dzień X/Y” z dźwiękiem glitch - przeciągnij na fragment'));
+  document.querySelectorAll('#autabs button').forEach(b=>b.classList.toggle('on',b.dataset.aut===AU.ctab));$('aucbar').style.display=AU.ctab==='cards'?'':'none';
+  if(AU.ctab==='edit'){   // Edycja: intro i ikony
+    w.append(tile({k:'intro'},[el('div',{class:'th auith',text:'INTRO'}),el('span',{text:'Intro'}),el('b',{text:'glitch'})],'intro'+(AU.cards.some(c=>c.k==='intro')?' used':''),'Baner „Dzień X/Y” z dźwiękiem glitch - przeciągnij na fragment'));
+    for(const[t,n]of AU_ICONS)w.append(tile({k:'icon',type:t},[el('img',{class:'th auicth',src:auIcThumb(t,'yellow'),alt:''}),el('span',{text:n}),el('b',{text:'ikona'})],'icon',n+' - przeciągnij na fragment; na podglądzie przesuwasz ją myszką, kółkiem zmieniasz rozmiar, Shift + kółko obraca'));
+    w.append(el('p',{class:'hint',text:'Ikony leżą na osobnym pasku osi, więc mogą być w tym samym miejscu co karta. Kliknij ikonę na osi: kolor, podpis, rozmiar, obrót.'}));return}
   {let pc=22;try{pc=AU.pack!=null?pcost(AU.pack):packCost()}catch(e){}
     w.append(tile({k:'pack',price:pc},[el('div',{class:'th auith aupk',text:'📦'}),el('span',{text:'Cena za paczkę'}),el('b',{text:auZl(pc)})],'pack','Koszt paczki w zł - odejmuje się od salda; przeciągnij na fragment (np. przy otwieraniu kolejnej paczki)'))}
   const es=AU.pack==null?[]:D.entries.filter(e=>e.pack===AU.pack);
@@ -448,13 +459,18 @@ addEventListener('resize',()=>{if(AU.on&&active==='auto')auTl()});
 function auPt(e){const r=auc.getBoundingClientRect();return[(e.clientX-r.left)/r.width*auc.width,(e.clientY-r.top)/r.height*auc.height]}
 function auHit(px,py){const R=auRects(auc.width,auc.height),inr=q=>px>=q[0]&&px<=q[0]+q[2]&&py>=q[1]&&py<=q[1]+q[3],io=AU.P&&AU.P.intros.some(n=>AU.T>=n.o0&&AU.T<n.o1);
   return io&&inr(R.i)?'i':inr(R.c)?'c':inr(R.i)?'i':null}
-auc.addEventListener('pointerdown',e=>{if(!AU.on||AU.busy)return;const[px,py]=auPt(e),k=auHit(px,py);if(!k)return;e.preventDefault();auc.setPointerCapture(e.pointerId);AU.lastK=k;AU.drag={k,px,py,o:Object.assign({},AU.pos[k])}});
+auc.addEventListener('pointerdown',e=>{if(!AU.on||AU.busy)return;const[px,py]=auPt(e),ic=auIconAt(px,py);
+  if(ic){e.preventDefault();auc.setPointerCapture(e.pointerId);auPush();AU.drag={k:'ic',c:ic,px,py,o:Object.assign({},ic.pos)};return}
+  const k=auHit(px,py);if(!k)return;e.preventDefault();auc.setPointerCapture(e.pointerId);AU.lastK=k;AU.drag={k,px,py,o:Object.assign({},AU.pos[k])}});
 auc.addEventListener('pointermove',e=>{const[px,py]=auPt(e),d=AU.drag;
-  if(!d){auc.style.cursor=AU.on&&auHit(px,py)?'grab':'';return}
+  if(!d){auc.style.cursor=AU.on&&(auIconAt(px,py)||auHit(px,py))?'grab':'';return}
   let nx=d.o.x+(px-d.px)/auc.width,ny=d.o.y+(py-d.py)/auc.height;d.snap=e.shiftKey;
   if(e.shiftKey){const b=auSnap(nx,ny);ny=b.y;nx=b.x}
-  AU.pos[d.k].x=clamp(nx);AU.pos[d.k].y=clamp(ny);auc.style.cursor='grabbing'});
-const auUp=()=>{if(!AU.drag)return;AU.drag=null;auSavePos()};auc.addEventListener('pointerup',auUp);auc.addEventListener('pointercancel',auUp);
+  const tg=d.k==='ic'?d.c.pos:AU.pos[d.k];tg.x=clamp(nx);tg.y=clamp(ny);auc.style.cursor='grabbing'});
+const auUp=()=>{if(!AU.drag)return;const ic=AU.drag.k==='ic';AU.drag=null;if(ic)auSave();else auSavePos()};
+auc.addEventListener('wheel',e=>{if(!AU.on||AU.busy)return;const[px,py]=auPt(e),c=auIconAt(px,py);if(!c)return;e.preventDefault();
+  const now=Date.now();if(!AU.whl||now-AU.whl>700)auPush();AU.whl=now;const dv=e.deltaY||e.deltaX;
+  if(e.shiftKey)c.pos.r=((c.pos.r+(dv>0?5:-5)+540)%360)-180;else c.pos.s=Math.min(1.2,Math.max(.04,c.pos.s*(dv>0?.93:1.075)));clearTimeout(AU.whlT);AU.whlT=setTimeout(auSave,400)},{passive:false});auc.addEventListener('pointerup',auUp);auc.addEventListener('pointercancel',auUp);
 // podgląd elementów aplikacji TikTok (orientacyjnie: co zasłania serduszko, opis, przyciski)
 $('aushowtt').addEventListener('change',()=>{$('autt').hidden=!$('aushowtt').checked});
 $('autt').innerHTML=`<svg viewBox="0 0 1080 1920" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="auts"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity=".6"/></filter></defs>
