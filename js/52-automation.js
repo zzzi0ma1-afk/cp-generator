@@ -13,6 +13,10 @@ const auId=()=>Math.random().toString(36).slice(2,9);
 const AU_KEY='cp_auto_v1',AU_POS_KEY='cp_auto_pos',AU_SNAP=[.1,.3,.5,.7,.9];
 AU.pos=(()=>{const d={c:{x:.5,y:.16,s:.92},i:{x:.5,y:.34,s:.9}};try{const j=JSON.parse(localStorage.getItem(AU_POS_KEY)||'null');if(j&&j.c&&j.i)return j}catch(e){}return d})();
 const auSavePos=()=>{try{localStorage.setItem(AU_POS_KEY,JSON.stringify(AU.pos))}catch(e){}};
+// zapisane pozycje (własne linie przyciągania) - wspólne dla wszystkich filmów
+const AU_LINES_KEY='cp_auto_lines';
+AU.lines=(()=>{try{const j=JSON.parse(localStorage.getItem(AU_LINES_KEY)||'[]');if(Array.isArray(j))return j.filter(q=>q&&isFinite(q.y))}catch(e){}return[]})();
+const auSaveLines=()=>{try{localStorage.setItem(AU_LINES_KEY,JSON.stringify(AU.lines))}catch(e){}};
 
 // ---------- zapis montażu (na film: nazwa + rozmiar pliku) ----------
 const auKey=()=>AU.file?AU.file.name+'|'+AU.file.size:'';
@@ -70,7 +74,7 @@ function auV(s){   // obiekt V dla renderV2, czasy liczone od początku karty
   const tm=s.tm,sl=Math.max(.2,Math.min(VEXT_T,(tm.pc||1)*.6));
   const e0=s.open?-10:tm.hs,pc0=s.open?tm.hs:tm.hs+Math.min(sl*.6,tm.pc*.4),pc1=Math.max(pc0+.05,tm.hs+tm.pc),bc0=pc1+tm.ph,bc1=bc0+Math.max(.05,tm.cd);
   const r0=s.keep?1e9:bc1+Math.min(.15,tm.he*.25);
-  return Object.assign({},AU.vb,{lab:s.x.c.k==='pack'?'CENA PACZKI':AU.vb.lab,a:s.a,delta:s.delta,end:s.end,pc:pc1-pc0,cd:Math.max(.05,tm.cd),sl,t:{e0,pc0,pc1,bc0,bc1,r0,r1:r0+sl},total:s.D});
+  return Object.assign({},AU.vb,{lab:s.x&&s.x.c.k==='pack'?'CENA PACZKI':AU.vb.lab,a:s.a,delta:s.delta,end:s.end,pc:pc1-pc0,cd:Math.max(.05,tm.cd),sl,t:{e0,pc0,pc1,bc0,bc1,r0,r1:r0+sl},total:s.D});
 }
 function auPrepV(st){   // wygląd licznika z zakładki Licznik v2; wielkość cyfr wspólna dla całego filmu (bez skoków między kartami)
   readV2();const sep=$('v2sep').checked;AU.vb={bgm:'transparent',tag:$('v2tag').value,bl:$('v2bl').value,lab:$('v2lab').value,cur:$('v2cur').value,sep};
@@ -122,12 +126,44 @@ function auOverlay(x,W,H,T){   // licznik i baner intro w chwili T gotowego film
     x.save();x.translate(R.i[0],R.i[1]);x.scale(R.i[2]/Wb,R.i[3]/Hb);x.beginPath();   // tylko wnętrze ramki banera, bez prostokątnego tła
     x.moveTo(m,m);x.lineTo(Wb-m-cut,m);x.lineTo(Wb-m,m+cut);x.lineTo(Wb-m,Hb-m);x.lineTo(m+cut,Hb-m);x.lineTo(m,Hb-m-cut);x.closePath();x.clip();x.drawImage(cv2,0,0);x.restore()}
 }
+function auSnapDraw(W,H){   // linie przyciągania: domyślne (cyjan) i zapisane (różowe, z nazwą)
+  aux.save();aux.setLineDash([8,6]);aux.lineWidth=2;aux.strokeStyle='rgba(0,240,255,.8)';
+  for(const f of AU_SNAP){aux.beginPath();aux.moveTo(0,f*H);aux.lineTo(W,f*H);aux.stroke()}aux.beginPath();aux.moveTo(W/2,0);aux.lineTo(W/2,H);aux.stroke();
+  const fs=Math.max(12,Math.round(W/38));aux.font=`700 ${fs}px Rajdhani`;aux.textBaseline='bottom';aux.textAlign='left';
+  for(const l of AU.lines){const y=l.y*H,x=l.x*W;aux.strokeStyle='rgba(255,43,214,.95)';aux.setLineDash([14,5]);aux.beginPath();aux.moveTo(0,y);aux.lineTo(W,y);aux.stroke();
+    aux.setLineDash([]);aux.beginPath();aux.moveTo(x,y-fs*.7);aux.lineTo(x,y+fs*.7);aux.stroke();
+    const t=l.n||'pozycja',tw=aux.measureText(t).width;aux.fillStyle='rgba(0,0,0,.65)';aux.fillRect(6,y-fs-6,tw+10,fs+4);aux.fillStyle='#ff6be4';aux.fillText(t,11,y-4)}
+  aux.restore()}
+function auSnap(nx,ny){   // najbliższa linia w pionie; zapisana linia ustawia też swoje x
+  let b={y:AU_SNAP[0],x:.5};for(const f of AU_SNAP)if(Math.abs(f-ny)<Math.abs(b.y-ny))b={y:f,x:.5};
+  for(const l of AU.lines)if(Math.abs(l.y-ny)<Math.abs(b.y-ny))b={y:l.y,x:l.x};return b}
+function auPosSave(){   // przycisk Zapisz pozycję: nazwa + który element
+  const ov=el('div',{class:'artov'}),box=el('div',{class:'artbox autbox',tabindex:'-1'}),k0=AU.lastK||'c';
+  const nm=el('input',{type:'text',value:'Pozycja '+(AU.lines.length+1),maxlength:'40'}),sel=el('select',null,el('option',{value:'c',text:'licznika'}),el('option',{value:'i',text:'intro'}));sel.value=k0;
+  const done=()=>{document.removeEventListener('keydown',kk);ov.remove()},kk=e=>{if(e.key==='Escape')done();else if(e.key==='Enter'&&e.target!==sel)ok()};
+  const ok=()=>{const p=AU.pos[sel.value],n=nm.value.trim()||('Pozycja '+(AU.lines.length+1));AU.lines.push({id:Date.now().toString(36),n,k:sel.value,x:+p.x.toFixed(4),y:+p.y.toFixed(4)});auSaveLines();done();auMsg('Zapisano pozycję „'+n+'”. Z Shift licznik i intro przyciągają się do niej (różowa linia) - też w innych filmach.')};
+  box.append(el('h3',{text:'Zapisz pozycję'}),el('div',{class:'grid'},el('label',null,'Nazwa',nm),el('label',null,'Zapisz obecne miejsce',sel)),
+    el('p',{class:'hint',text:'Pozycja zostaje na stałe, także gdy otworzysz inny film. Przy przeciąganiu z Shift pojawi się jako różowa linia.'}),
+    el('div',{class:'btns'},el('button',{type:'button',class:'primary',text:'Zapisz',onclick:ok}),el('button',{type:'button',text:'Anuluj',onclick:done})));
+  ov.append(box);ov.onmousedown=e=>{if(e.target===ov)done()};document.addEventListener('keydown',kk);document.body.append(ov);nm.focus();nm.select();
+}
+function auPosList(){   // okno ze wszystkimi zapisanymi pozycjami
+  const ov=el('div',{class:'artov'}),box=el('div',{class:'artbox autbox',tabindex:'-1'}),ls=el('div',{class:'aulines'});
+  const done=()=>{document.removeEventListener('keydown',kk);ov.remove()},kk=e=>{if(e.key==='Escape')done()};
+  const fill=()=>{ls.replaceChildren();if(!AU.lines.length){ls.append(el('p',{class:'hint',text:'Nie ma jeszcze zapisanych pozycji. Ustaw licznik albo intro na podglądzie i kliknij „Zapisz pozycję”.'}));return}
+    for(const l of AU.lines)ls.append(el('div',{class:'auline'},el('span',{class:'aulsw'}),el('b',{text:l.n}),el('span',{class:'hint',text:(l.k==='i'?'intro':'licznik')+' · '+Math.round(l.y*100)+'% wysokości'}),
+      el('button',{type:'button',class:'mini',text:'Ustaw licznik',onclick:()=>{AU.pos.c.x=l.x;AU.pos.c.y=l.y;auSavePos()}}),
+      el('button',{type:'button',class:'mini',text:'Ustaw intro',onclick:()=>{AU.pos.i.x=l.x;AU.pos.i.y=l.y;auSavePos()}}),
+      el('button',{type:'button',class:'mini danger',text:'Usuń',onclick:()=>{AU.lines=AU.lines.filter(q=>q!==l);auSaveLines();fill()}})))};
+  fill();box.append(el('h3',{text:'Zapisane pozycje'}),ls,el('div',{class:'btns'},el('button',{type:'button',class:'primary',text:'Zamknij',onclick:done})));
+  ov.append(box);ov.onmousedown=e=>{if(e.target===ov)done()};document.addEventListener('keydown',kk);document.body.append(ov);box.focus();
+}
 function auDraw(){
   const W=auc.width,H=auc.height,it=AU.P.it,x=it[AU.cur];
   if(x&&x.clip)auPix(aux,W,H,auv.currentTime,AU.clip);else{aux.imageSmoothingEnabled=true;aux.drawImage(auv,0,0,W,H)}
   if(x&&x.g&&x.g.del){aux.fillStyle='rgba(255,0,60,.38)';aux.fillRect(0,0,W,H);aux.fillStyle='#fff';aux.font=`700 ${Math.round(W/13)}px Rajdhani`;aux.textAlign='center';aux.textBaseline='middle';aux.fillText('USUNIĘTY FRAGMENT',W/2,H/2)}
   else auOverlay(aux,W,H,AU.T);
-  if(AU.drag&&AU.drag.snap){aux.save();aux.strokeStyle='rgba(0,240,255,.8)';aux.setLineDash([8,6]);aux.lineWidth=2;for(const f of AU_SNAP){aux.beginPath();aux.moveTo(0,f*H);aux.lineTo(W,f*H);aux.stroke()}aux.beginPath();aux.moveTo(W/2,0);aux.lineTo(W/2,H);aux.stroke();aux.restore()}
+  if(AU.drag&&AU.drag.snap)auSnapDraw(W,H);
   $('auhead').style.left=(AU.t*AU.pps)+'px';
   const tm=$('autime');if(tm)tm.textContent=auFmt(AU.t)+' / '+auFmt(it.total)+'  ·  w filmie '+auFmt(AU.T)+' / '+auFmt(it.out);
 }
@@ -377,6 +413,7 @@ $('austart').addEventListener('input',()=>{AU.start=num($('austart').value);auPl
 $('ausign').addEventListener('change',()=>{auPush();AU.sign=+$('ausign').value;auChanged()});
 $('auzoom').addEventListener('input',()=>{AU.zoom=+$('auzoom').value;if(AU.on){auTl();auTlScroll()}});
 $('auundo').onclick=auUndo;
+$('aupsave').onclick=auPosSave;$('aupslist').onclick=auPosList;
 $('auscc').value=Math.round(AU.pos.c.s*100);$('ausci').value=Math.round(AU.pos.i.s*100);
 $('auscc').addEventListener('input',()=>{AU.pos.c.s=+$('auscc').value/100;auSavePos()});
 $('ausci').addEventListener('input',()=>{AU.pos.i.s=+$('ausci').value/100;auSavePos()});
@@ -386,11 +423,11 @@ addEventListener('resize',()=>{if(AU.on&&active==='auto')auTl()});
 function auPt(e){const r=auc.getBoundingClientRect();return[(e.clientX-r.left)/r.width*auc.width,(e.clientY-r.top)/r.height*auc.height]}
 function auHit(px,py){const R=auRects(auc.width,auc.height),inr=q=>px>=q[0]&&px<=q[0]+q[2]&&py>=q[1]&&py<=q[1]+q[3],io=AU.P&&AU.P.intros.some(n=>AU.T>=n.o0&&AU.T<n.o1);
   return io&&inr(R.i)?'i':inr(R.c)?'c':inr(R.i)?'i':null}
-auc.addEventListener('pointerdown',e=>{if(!AU.on||AU.busy)return;const[px,py]=auPt(e),k=auHit(px,py);if(!k)return;e.preventDefault();auc.setPointerCapture(e.pointerId);AU.drag={k,px,py,o:Object.assign({},AU.pos[k])}});
+auc.addEventListener('pointerdown',e=>{if(!AU.on||AU.busy)return;const[px,py]=auPt(e),k=auHit(px,py);if(!k)return;e.preventDefault();auc.setPointerCapture(e.pointerId);AU.lastK=k;AU.drag={k,px,py,o:Object.assign({},AU.pos[k])}});
 auc.addEventListener('pointermove',e=>{const[px,py]=auPt(e),d=AU.drag;
   if(!d){auc.style.cursor=AU.on&&auHit(px,py)?'grab':'';return}
   let nx=d.o.x+(px-d.px)/auc.width,ny=d.o.y+(py-d.py)/auc.height;d.snap=e.shiftKey;
-  if(e.shiftKey){ny=AU_SNAP.reduce((a,b)=>Math.abs(b-ny)<Math.abs(a-ny)?b:a);nx=.5}
+  if(e.shiftKey){const b=auSnap(nx,ny);ny=b.y;nx=b.x}
   AU.pos[d.k].x=clamp(nx);AU.pos[d.k].y=clamp(ny);auc.style.cursor='grabbing'});
 const auUp=()=>{if(!AU.drag)return;AU.drag=null;auSavePos()};auc.addEventListener('pointerup',auUp);auc.addEventListener('pointercancel',auUp);
 // podgląd elementów aplikacji TikTok (orientacyjnie: co zasłania serduszko, opis, przyciski)
