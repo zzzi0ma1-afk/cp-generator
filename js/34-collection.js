@@ -62,6 +62,12 @@ function colVarSets(v){
 }
 function colMinPriceR(c){const l=c.slug&&MK[c.slug]&&MK[c.slug].l;if(!l||!c.vr)return colMinPrice(c);let m=null;for(const x of l)if(rarKey(x[2])===c.vr&&x[3]!=null&&(m==null||x[3]<m))m=x[3];return m!=null?m:(RAR[c.slug]===c.vr?colMinPrice(c):null)}
 const colOwnOf=(c,M)=>c.vbase?c.vo:M.own[colKey(c)];
+// 1.0230: kafelek innej rzadkości (np. Iconic, Nova) pokazuje zdjęcie wydania tej rzadkości, a nie główną okładkę karty
+function colVarPs(v){
+  const c=v.vbase||v;if(!c.slug||!v.vr||v.vr===((RAR[c.slug])||'inne'))return null;
+  if(v.vo){const e=v.vo.es.find(e=>e.ps&&paFile(c.slug,e.ps));if(e)return e.ps}
+  const l=(MK[c.slug]&&MK[c.slug].l||[]).filter(x=>rarKey(x[2])===v.vr).map(x=>String(x[1])+'|'+x[0]).filter(k=>paFile(c.slug,k));
+  return l.find(k=>/Retail$/.test(k))||l.find(k=>!/Beta|Pre-Release/.test(k))||l[0]||null}
 const colSet=ps=>{const s=String(ps||'').split('|').slice(1).join('|').replace(/^Welcome to Night City — /,'');return s||'-'};
 
 // numer karty (z indeksu numerów zestawu Welcome to Night City) i cena rynkowa wydania domyślnego (z MK - pobrane w The Best / przy dodawaniu)
@@ -161,10 +167,10 @@ function colTilt(t,inner,max){
 }
 function colTile(c,M,bind){
   const k=colKey(c),o=colOwnOf(c,M),nv=(M.vg[k]||[]).length;
-  const inner=el('div',{class:'cc-in'},thumb(c,{fetch:true}),o?el('span',{class:'cc-n',text:'×'+o.n}):null,colWish()[k]?el('span',{class:'cc-w'+(colWishHit(c)?' hit':''),title:colWishHit(c)?'Lista życzeń: cena docelowa osiągnięta!':'Na liście życzeń',text:'♥'}):null,nv?el('span',{class:'cc-v',title:'Warianty tej postaci: '+nv,text:'◈ '+nv}):null,el('i',{class:'cc-sh'}));
+  const vps=colVarPs(c),inner=el('div',{class:'cc-in'},thumb(c,{fetch:true,ps:vps||undefined}),o?el('span',{class:'cc-n',text:'×'+o.n}):null,colWish()[k]?el('span',{class:'cc-w'+(colWishHit(c)?' hit':''),title:colWishHit(c)?'Lista życzeń: cena docelowa osiągnięta!':'Na liście życzeń',text:'♥'}):null,nv?el('span',{class:'cc-v',title:'Warianty tej postaci: '+nv,text:'◈ '+nv}):null,el('i',{class:'cc-sh'}));
   const t=el('div',{class:'cc'+(o?'':' miss')+(bind?' bcell':''),tabindex:'0',role:'button','aria-label':c.name+(o?' - posiadasz '+o.n+' szt.':' - nie posiadasz')},inner,el('div',{class:'cc-nm',text:c.name}),(!o&&!bind)?(()=>{const p=colMinPriceR(c);return p!=null?el('div',{class:'cc-p',text:'od '+money(p)}):null})():null);
-  colTilt(t,inner);t.onclick=()=>colOpen(c.vbase||c);
-  t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();colOpen(c.vbase||c)}};
+  const op=()=>colOpen(c.vbase||c,vps?{ed:vps}:undefined);colTilt(t,inner);t.onclick=op;
+  t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();op()}};
   return t;
 }
 
@@ -172,12 +178,12 @@ function colTile(c,M,bind){
 function colRow(c,M){
   const k=colKey(c),o=colOwnOf(c,M),rk=c.vr||(c.slug&&RAR[c.slug]),nv=(M.vg[k]||[]).length;
   const r=el('div',{class:'row crow'+(o?'':' miss'),tabindex:'0',role:'button','aria-label':c.name+(o?' - posiadasz '+o.n+' szt.':' - nie posiadasz')},
-    thumb(c,{fetch:true}),
+    thumb(c,{fetch:true,ps:colVarPs(c)||undefined}),
     el('div',{class:'nm'},(rk&&RPATH[rk])?rarEl({rar:rk}):null,colWish()[k]?el('span',{class:'cc-wl',text:'♥ '}):null,c.name,c.pl?el('small',{text:c.pl}):null),
     el('span',{class:'tl crt',text:(c.type?TYPE_PL[c.type]:'-')+(c.cost!=null?' · '+c.cost:'')+(nv?' · ◈ '+nv:'')}),
     el('b',{class:'crn'+(o?' pos':''),text:o?'×'+o.n:'-'}),
     o?el('span',{class:'crv',text:money(o.sum)}):(()=>{const p=colMinPriceR(c);return el('span',{class:'crv crvm',title:'najtańsza oferta na rynku',text:p!=null?'od '+money(p):''})})());
-  r.onclick=()=>colOpen(c.vbase||c);r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();colOpen(c.vbase||c)}};
+  const vp=colVarPs(c),op=()=>colOpen(c.vbase||c,vp?{ed:vp}:undefined);r.onclick=op;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();op()}};
   return r;
 }
 // widok „Binder”: 18 kart na stronie (3×3 | przerwa | 3×3), strzałki i numer strony

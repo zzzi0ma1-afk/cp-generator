@@ -101,7 +101,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | wykres zmiany ceny jednej karty | `openPriceChart` (`26-price-history.js`) |
 | wykres bilansu | `drawChart` (`33-chart.js`) |
 | ranking The Best, filtry | `renderBest`, `bestFilters` (`80-best.js`; miniatura w wierszu otwiera `colOpen`) |
-| kolekcja, szczegóły karty | `renderCol`, `colOpen` (`34-collection.js`) |
+| kolekcja, szczegóły karty | `renderCol`, `colOpen` (`34-collection.js`); zdjęcie kafelka innej rzadkości (Iconic/Nova) = `colVarPs` |
 | statystyki kolekcji | `renderStats` (`35-stats.js`); przełączanie podzakładek Konto: `ktShow`/`ktVis` (`34-collection.js`) |
 | pole „Wykres ceny dowolnej karty” (The Best) | koniec `75-history-srv.js` (`#bsq`, `#bsqac`) |
 | filtry/sortowanie Kolekcji (Rarity, Typ, Zestaw / box, Sortuj) | `colFilt`, `colSetsOf`, `COL_SORTS` (`34-collection.js`) |
