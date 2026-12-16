@@ -98,9 +98,9 @@ CHT:3, chZoomed:4, chBuild:5, chPrice:13, drawChart:14, chSetView:56, chZoom:57,
 _DANE: rewers karty jako SVG (COL_BACK_SVG: yellow = zwykła karta, dark = odwrócony rewers Legend). Od 1.49 przerysowany czysto: bryły z krawędziami w pionie/poziomie/45°, proste linie, napis z wektorowych konturów liter (Rajdhani). Jedna bardzo długa linia — NIE otwieraj tego pliku w całości. Źródłowe pliki: assets/images/rewers-*.svg. Używa ich 34-collection.js (colBackFace) i 51-pack-open.js (backImg)._
 COL_BACK_SVG:2
 
-## js/34-collection.js  (512 linii)
+## js/34-collection.js  (514 linii)
 _KONTO → „Kolekcja” (od 1.34): podzakładki „Dodaj karty” / „Kolekcja”, siatka kart z pochylaniem pod kursorem, filtry, karty nieposiadane (wyszarzone), widok szczegółów z wariantami postaci. Dane tylko do odczytu z D.entries i DB - nic tu nie zmienia kolekcji._
-COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colWished:15, colWishToggle:16, colWishT:18, colWishHit:19, colMinPrice:20, colBase:21, colVarName:22, colRarLabel:23, COL_NOSET:25, colSetsOf:26, colRarsOf:35, RORD:42, colEntRar:43, colVariants:49, colVarSets:56, colMinPriceR:63, colOwnOf:64, colVarPs:66, colSet:71, colNumC:74, colNum:75, colMkt:79, COLC_KEY:86, COLC:87, colcSave:88, colcSrvD:89, colcLoad:90, colParseColors:97, colCI:104, colcBusy:105, colFetchColors:106, colModel:119, colList:131, colTilt:159, colTile:168, colRow:178, BIND_MQ:190, colBinder:192, BIND_PRE:212, bindPre:213, bindAnim:222, bindSnap:223, bindFlip:229, bindRO:279, bindNameH:280, COL_BACK:292, colBackFace:294, colCloudNag:298, COL_LAST:305, colOpen:306, colFB:409, colFilt:410, colUI:444, colBuild:445, colWelcome:461, renderCol:469, colVisible:489, colRefresh:490, ktShow:493, ktVis:501, colTrend:507
+COL_KEY:2, COLS:3, COL_SORTS:6, setOn:9, colSave:10, colKey:11, colWish:14, colWished:15, colWishToggle:16, colWishT:18, colWishHit:19, colMinPrice:20, colBase:21, colVarName:22, colRarLabel:23, COL_NOSET:25, colSetsOf:26, colRarsOf:35, RORD:42, colEntRar:43, colVariants:49, colVarSets:56, colMinPriceR:63, colOwnOf:64, colVarPs:66, colSet:71, colNumC:74, colNum:75, colMkt:79, COLC_KEY:86, COLC:87, colcSave:88, colcSrvD:89, colcLoad:90, colParseColors:97, colCI:104, colcBusy:105, colFetchColors:106, colModel:119, colList:131, colTilt:159, colTile:168, colRow:178, BIND_MQ:190, colBinder:192, BIND_PRE:212, bindPre:213, bindAnim:222, bindSnap:223, bindFlip:229, bindRO:281, bindNameH:282, COL_BACK:294, colBackFace:296, colCloudNag:300, COL_LAST:307, colOpen:308, colFB:411, colFilt:412, colUI:446, colBuild:447, colWelcome:463, renderCol:471, colVisible:491, colRefresh:492, ktShow:495, ktVis:503, colTrend:509
 
 ## js/35-stats.js  (221 linii)
 _KONTO → „Statystyki” (od 1.45): podsumowanie kolekcji liczone z D.entries / D.meta (tylko odczyt): wydatki i bilans, paczki (najlepsza / najgorsza),_
@@ -218,7 +218,7 @@ NET:4, NET_PRE:5, gNetLib:6, gNetSend:7, gSer:9, gNetSnap:10, NHID:16, gMat1:17,
 _AFTERLIFE — najeżdżanie na karty w ręce i w ręce startowej (2.42)._
 HOV:4, gHovPick:5, gHovSet:14, gHovRun:17
 
-## js/99-main.js  (96 linii)
+## js/99-main.js  (105 linii)
 _START: pierwsze wczytanie danych, przywrócenie ustawień, uruchomienie pętli, cloudBoot(), window.__ready. Ładowany ostatni._
 ROUTE_TAB:4, ROUTE_KT:5, routeBusy:6, routeParse:7, routeOf:16, RT_BASE:23, routeTitle:24, routeSync:27, qsNav:62, qsOpen:67, kbHelp:80
 

@@ -93,3 +93,12 @@ new MutationObserver(ms=>{for(const m of ms){
   m.removedNodes.forEach(n=>{if(!(n instanceof HTMLElement)||!n.classList.contains('artov'))return;const p=n._prev;
     if(p&&p.isConnected&&(document.activeElement===document.body||!document.activeElement||!document.activeElement.isConnected)&&!document.querySelector('.artov'))try{p.focus({preventScroll:true})}catch(e){}})}})
   .observe(document.body,{childList:true});
+// 1.0231: na komputerze główne menu zmniejsza czcionkę i odstępy, aż wszystkie zakładki się zmieszczą (właściciel ma ich więcej)
+(()=>{const t=document.querySelector('.tabs');if(!t)return;let busy=false;
+  const fit=()=>{if(busy)return;busy=true;t.style.removeProperty('--tfs');t.style.removeProperty('--tpx');
+    if(innerWidth>640){const b=t.querySelector('.tab');let f=parseFloat(getComputedStyle(b).fontSize),px=parseFloat(getComputedStyle(b).paddingLeft);
+      for(let i=0;i<30&&t.scrollWidth>t.clientWidth+1&&f>11;i++){f-=.5;px=Math.max(5,px-.6);t.style.setProperty('--tfs',f+'px');t.style.setProperty('--tpx',px+'px')}
+      t.scrollLeft=0}
+    busy=false};
+  window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['class']});fit()})();

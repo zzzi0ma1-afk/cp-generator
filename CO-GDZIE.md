@@ -105,7 +105,8 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | statystyki kolekcji | `renderStats` (`35-stats.js`); przełączanie podzakładek Konto: `ktShow`/`ktVis` (`34-collection.js`) |
 | pole „Wykres ceny dowolnej karty” (The Best) | koniec `75-history-srv.js` (`#bsq`, `#bsqac`) |
 | filtry/sortowanie Kolekcji (Rarity, Typ, Zestaw / box, Sortuj) | `colFilt`, `colSetsOf`, `COL_SORTS` (`34-collection.js`) |
-| Binder (stała wysokość miejsc) | `colBinder`, `bindNameH` (`34-collection.js`) |
+| Binder (stała wysokość miejsc) | `colBinder`, `bindNameH`, przewracanie `bindFlip` (oś na grzbiecie) (`34-collection.js`) |
+| dopasowanie głównego menu do szerokości (komputer) | samowywołująca się funkcja na końcu `99-main.js` (zmienne CSS `--tfs`/`--tpx` na `.tabs`) |
 | historia cen z serwera | `75-history-srv.js` |
 | animacja otwierania paczki (cięcie, stos kart do góry) | `drawOpening` (`51-pack-open.js`) |
 | przejścia kart w filmie (karta do góry i za stos) | `renderPack` (`50-scene-pack-video.js`) |

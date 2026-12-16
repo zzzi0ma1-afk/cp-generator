@@ -246,9 +246,11 @@ function bindFlip(g,snap,d){
     if(src){const c=src.cloneNode(true);c.style.cssText='position:absolute;top:0;left:'+off+'px;width:'+W+'px;height:'+H+'px;margin:0';f.append(c)}
     const sh=el('i',{class:'bfs-sh'});f.append(sh);return[f,sh]};
   const strips=[];let parent=root;
+  // 1.0231: oś obrotu na grzbiecie bindera (środek przerwy między stronami), a nie na krawędzi strony - inaczej kartka lądowała obok strony i na końcu przeskakiwała
+  const sp=!one&&snap.r?(snap.l.x+snap.l.w+snap.r.x)/2:null,o0=sp==null?0:(s>0?turn.x-sp:sp-(turn.x+W));
   for(let i=0;i<N;i++){
     const st=el('div',{class:'bstrip'});
-    st.style.width=w+'px';st.style.height=H+'px';st.style.transformOrigin=s>0?'left center':'right center';
+    st.style.width=w+'px';st.style.height=H+'px';st.style.transformOrigin=i===0&&o0?(s>0?(-o0)+'px center':'calc(100% + '+o0+'px) center'):(s>0?'left center':'right center');
     st.style.left=s>0?(i?w:0)+'px':(i?-w:W-w)+'px';
     const fo=s>0?-i*w:-(W-(i+1)*w),bo=s>0?-(W-(i+1)*w):-i*w;
     const[ff,fsh]=face(front,fo,'bfs-f'),[bf,bsh]=face(back,bo,'bfs-b');

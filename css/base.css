@@ -119,6 +119,8 @@ canvas.c-ico{width:min(100%,460px);height:auto}
   .tabs::-webkit-scrollbar{display:none}
   .tab{flex:0 0 auto;white-space:nowrap;font-size:clamp(14px,1.45vw,19px);padding:9px clamp(8px,1.1vw,16px);clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,0 100%)}
   .tab.right{margin-left:auto}
+  /* 1.0231: główne menu dopasowuje się do szerokości (tabsFit w 99-main.js) - żadna zakładka nie wypada poza ekran */
+  .tabs>.tab{font-size:var(--tfs,clamp(14px,1.4vw,18px));padding:9px var(--tpx,clamp(8px,1vw,14px))}
 }
 .appver{position:fixed;right:10px;bottom:6px;z-index:5;color:#8a8a8a;font:500 12px/1 Rajdhani,system-ui,sans-serif;letter-spacing:.06em;opacity:.75;pointer-events:none;user-select:none}
 
