@@ -54,12 +54,12 @@ function pdEditor(R){
   const drawRes=()=>{res.textContent='';const qq=normS(PD.q||'');
     DB.filter(c=>c.slug&&(!qq||c.n.includes(qq)||normS(c.pl||'').includes(qq))&&(PD.t!=='legends'||c.type==='legends')&&(PD.t!=='own'||own[c.slug]))
       .sort((a,b)=>(own[b.slug]?1:0)-(own[a.slug]?1:0)||(a.type==='legends'?0:1)-(b.type==='legends'?0:1)||a.name.localeCompare(b.name)).slice(0,60)
-      .forEach(c=>{const n=cnt(c.slug);res.append(el('button',{type:'button',class:'pdrow'+(n?' in':''),title:'Dodaj do talii',onclick:()=>add(c)},thumb(c,{fetch:true}),el('span',{class:'pdrn',text:c.name}),
+      .forEach(c=>{const n=cnt(c.slug);res.append(el('button',{type:'button',class:'pdrow'+(n?' in':''),title:'Dodaj do talii',onclick:()=>add(c)},thumb(c,{fetch:true}),el('span',{class:'pdrn'},c.name,topTrEl(c.slug,'pdtrt')),
         el('small',{class:own[c.slug]?'pos':'tl',text:own[c.slug]?'masz '+own[c.slug]:'brak'}),el('b',{text:n?'×'+n:'+'})))})};
   const pill=el('button',{type:'button',class:'gdepill pdpill',onclick:()=>side.scrollIntoView({behavior:'smooth',block:'start'})});   // 2.51: telefon - licznik talii zawsze widoczny
   const draw=()=>{drawRes();side.textContent='';const S=pdSum(dk,own),err=pdCheck(dk),by={};S.m.forEach(x=>by[x.c.slug]=x);pill.textContent='🃏 '+dk.cards.length+' / 40-50 · Legendy '+dk.legends.length+'/3'+(S.n?' · brakuje '+S.n:'')+' ▾';pill.classList.toggle('ok',!err.length);
     const line=s=>{const x=by[s];if(!x)return null;return el('div',{class:'pdl'+(x.miss?' miss':'')},thumb(x.c,{fetch:true}),el('button',{type:'button',class:'pdln',title:'Szczegóły i ceny',text:x.c.name,onclick:()=>{try{colOpen(x.c)}catch(e){}}}),el('small',{text:x.miss?'brakuje '+x.miss+(x.p!=null?' · od '+money(x.p):''):'✓ '+x.have+'/'+x.need}),el('b',{text:'×'+x.need}),
-      el('button',{type:'button',class:'mini',text:'−',title:'Usuń 1','aria-label':'Usuń 1: '+x.c.name,onclick:()=>rem(s)}))};
+      el('button',{type:'button',class:'mini',text:'−',title:'Usuń 1','aria-label':'Usuń 1: '+x.c.name,onclick:()=>rem(s)}),topTrEl(s,'pdtrt wide'))};
     side.append(el('div',{class:'pdcount'+(err.length?'':' ok')},el('b',{text:String(dk.cards.length)}),el('span',{text:' / 40-50 kart · Legendy '+dk.legends.length+'/3'})),
       el('small',{class:err.length?'neg':'pos',text:err.length?'⚠ '+err.join(', '):'✓ talia zgodna z zasadami'}),
       S.tot?el('small',{class:'tl',text:'Cała talia warta ok. '+money(S.tot)+' ≈ '+(S.tot*rate()).toFixed(0)+' zł (najtańsze wydania)'}):null,
@@ -69,7 +69,7 @@ function pdEditor(R){
         (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent='✓ Skopiowano listę ('+S.miss.length+')';setTimeout(()=>b.textContent='📋 Brakujące: lista (Cardmarket)',2000)},()=>prompt('Skopiuj listę:',txt))}}):null,
       S.n?stCopyBtn('📋 Brakujące: wiadomość (Discord)',()=>'Szukam do talii „'+dk.name+'” (Cyberpunk TCG):\n'+S.miss.map(x=>'• '+x.c.name+' ×'+x.miss).join('\n')):null,
       pdCurve(dk),el('h4',{text:'Legendy'}),...dk.legends.map(line),el('h4',{text:'Karty'}),...[...new Set(dk.cards)].sort((a,b)=>(bySlug[a].cost||0)-(bySlug[b].cost||0)||bySlug[a].name.localeCompare(bySlug[b].name)).map(line))};
-  R.append(el('div',{class:'pdetop'},el('button',{type:'button',class:'mini',text:'‹ Wszystkie talie',onclick:()=>{PD.edit=-1;renderDecks()}}),nm,el('button',{type:'button',class:'mini',text:'▶ Do Afterlife',onclick:()=>pdToGame(dk)}),
+  R.append(el('div',{class:'pdetop'},el('button',{type:'button',class:'mini',text:'‹ Wszystkie talie',onclick:()=>{PD.edit=-1;renderDecks()}}),nm,el('button',{type:'button',class:'mini',text:'▶ Do Afterlife',onclick:()=>pdToGame(dk)}),topTrBtn(()=>{if(PD.edit>=0&&!TOPD.on)renderDecks()}),
       stCopyBtn('📋 Lista tekstowa',()=>pdText(dk)),stCopyBtn('🔗 Link do talii',()=>pdLink(dk)),
       el('button',{type:'button',class:'mini',text:'🖼 Obrazek talii',title:'Pobierz PNG z kartami talii - do wrzucenia na Discord albo Instagram',onclick:e=>pdImage(dk,e.currentTarget)})),
     el('div',{class:'pdwrap'},el('div',{class:'pdleft'},q,tf,res),side),pill);

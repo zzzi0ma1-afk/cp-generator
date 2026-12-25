@@ -118,9 +118,13 @@ MOB_MQ:4, MOB_IC:5, MOB_TABS:15, MOB_TOOLS:16, mobTab:17, mobCur:18, mobSync:19,
 _2.47: TALIE Z PRAWDZIWYCH KART (Konto → Talie). Talie zapisane w SETT.pdecks (idą do chmury razem z ustawieniami)._
 PD:4, pdList:5, pdSave:6, pdIsLeg:7, pdOwned:8, pdMissing:10, pdCheck:14, pdSum:20, renderDecks:21, pdEditor:44, pdImport:78, pdToGame:87, pdText:95, pdParse:97, pdPaste:109, pdB64:117, pdUnB64:118, pdLink:119, pdFromUrl:120, pdCurve:129, pdImage:132, cardsImage:137
 
-## js/39-top-decks.js  (55 linii)
+## js/39-top-decks.js  (106 linii)
 _1.0232: TOPOWE TALIE (Konto → Talie → „🏆 Topowe talie”). Najczęściej grane: data/top-decks.json (automat tools/update_top_decks.py, raz dziennie),_
-TOPD:4, topShort:5, topLoad:6, topOpen:14, topBar:15, topBtn:17, topCols:25, topMiss:26, renderTop:27, topDetail:43
+TOPD:6, topCnt:8, topSw:9, topEff:10, TOP_ROLE:13, topRoles:17, topScore:18, topSubs:22, topSwap:30, topKeep:31, topTr:33, topTrEl:34, topTrBtn:35, topShort:37, topLoad:38, topOpen:47, topBar:48, topBtn:50, TOPCOL:59, topCols:60, topMiss:62, renderTop:63, topTip:79, topDetail:80
+
+## js/39a-top-tips.js  (84 linii)
+_1.0233: porady „Jak grać” i karty kluczowe topowych talii (używa 39-top-decks.js)._
+TOP_TIPS:5, TOP_LEG:55
 
 ## js/40-scanner.js  (119 linii)
 _SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki._
