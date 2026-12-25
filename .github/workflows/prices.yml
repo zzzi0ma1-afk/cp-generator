@@ -42,11 +42,14 @@ jobs:
       - name: Uzupełnij kolory kart
         run: python3 tools/update_colors.py js/20-cards-data.js data/card-colors.json || echo "Kolory - pominięto (strona nie odpowiada)"
 
+      - name: Topowe talie
+        run: python3 tools/update_top_decks.py js/20-cards-data.js data/top-decks.json || echo "Topowe talie - pominięto (strona nie odpowiada)"
+
       - name: Zapisz zmiany w repozytorium
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add js/73-cm-data.js data/price-history.json data/card-colors.json data/printings.json data/printing-art.json
+          git add js/73-cm-data.js data/price-history.json data/card-colors.json data/printings.json data/printing-art.json data/top-decks.json
           if git diff --cached --quiet; then
             echo "Bez zmian cen - nic do zapisania"
           else

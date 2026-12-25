@@ -118,6 +118,10 @@ MOB_MQ:4, MOB_IC:5, MOB_TABS:15, MOB_TOOLS:16, mobTab:17, mobCur:18, mobSync:19,
 _2.47: TALIE Z PRAWDZIWYCH KART (Konto → Talie). Talie zapisane w SETT.pdecks (idą do chmury razem z ustawieniami)._
 PD:4, pdList:5, pdSave:6, pdIsLeg:7, pdOwned:8, pdMissing:10, pdCheck:14, pdSum:20, renderDecks:21, pdEditor:44, pdImport:78, pdToGame:87, pdText:95, pdParse:97, pdPaste:109, pdB64:117, pdUnB64:118, pdLink:119, pdFromUrl:120, pdCurve:129, pdImage:132, cardsImage:137
 
+## js/39-top-decks.js  (55 linii)
+_1.0232: TOPOWE TALIE (Konto → Talie → „🏆 Topowe talie”). Najczęściej grane: data/top-decks.json (automat tools/update_top_decks.py, raz dziennie),_
+TOPD:4, topShort:5, topLoad:6, topOpen:14, topBar:15, topBtn:17, topCols:25, topMiss:26, renderTop:27, topDetail:43
+
 ## js/40-scanner.js  (119 linii)
 _SKANER (zdjęcia i kamera): OCR (Tesseract.js), dopasowanie nazw, odczyt numeru z rogu, lista wyników renderScan, dodawanie do paczki._
 NK:5, saveNum:6, numIdxAdd:7, numFromFiles:8, lev:9, simil:10, scoreName:11, analyzeOCR:12, tessP:26, loadTess:27, tw:29, ocrCanvas:30, convexHull:31, readNumber:36, SCN:58, skmsg:59, scanSource:60, findCardByText:72, renderScan:73, scanTargetBox:96, addScanned:97, guard:110

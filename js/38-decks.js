@@ -21,12 +21,12 @@ function pdSum(dk,own){const m=pdMissing(dk,own),miss=m.filter(x=>x.miss),n=miss
 function renderDecks(){
   const R=$('kt-deck');if(!R)return;R.textContent='';
   if(PD.edit>=0&&pdList()[PD.edit])return pdEditor(R);
-  PD.edit=-1;const own=pdOwned(),L=pdList();
+  PD.edit=-1;if(TOPD.on)return renderTop(R);const own=pdOwned(),L=pdList();
   R.append(el('div',{class:'pdhead'},el('div',{},el('h3',{class:'sth',text:'Talie z Twoich kart'}),
       el('p',{class:'tl',text:'Złóż talię z prawdziwych kart: przy każdej karcie widać, ile ich masz w kolekcji, a czego brakuje i za ile. Talię przeniesiesz do Afterlife i z powrotem.'})),
-    el('div',{class:'pdbtns'},el('button',{type:'button',class:'primary',text:'+ Nowa talia',onclick:()=>{L.push({name:'Nowa talia',legends:[],cards:[]});pdSave();PD.edit=L.length-1;renderDecks()}}),
+    el('div',{class:'pdbtns'},el('button',{type:'button',class:'topbtn',text:'🏆 Topowe talie',onclick:topOpen}),el('button',{type:'button',class:'primary',text:'+ Nowa talia',onclick:()=>{L.push({name:'Nowa talia',legends:[],cards:[]});pdSave();PD.edit=L.length-1;renderDecks()}}),
       el('button',{type:'button',text:'⬇ Importuj z Afterlife',onclick:pdImport}),el('button',{type:'button',text:'📋 Wklej listę',onclick:pdPaste}))));
-  if(!L.length){R.append(el('div',{class:'empty',text:'Nie masz jeszcze talii. Zacznij od nowej albo zaimportuj gotową z Afterlife.'}));return}
+  if(!L.length){R.append(el('div',{class:'empty',text:'Nie masz jeszcze talii. Zacznij od nowej, zobacz topowe talie albo zaimportuj gotową z Afterlife.'}));return}
   const g=el('div',{class:'pdgrid'});
   L.forEach((dk,i)=>{const S=pdSum(dk,own),err=pdCheck(dk);
     g.append(el('div',{class:'pdcard'},

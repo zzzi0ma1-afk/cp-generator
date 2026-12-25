@@ -28,7 +28,7 @@ data/printing-art.json     obrazki wydań {d, a:{slug:{"numer|zestaw":plik}}} (z
 data/printings.json       wydania kart {d, m:{slug:[[zestaw,numer,rarity],…]}} BEZ cen (zapisuje automat; kolejność numerów = kolejność idProduktu Cardmarket, tak parujemy)
 data/card-colors.json      kolory kart {d, c:{slug:[kolory]}} (uzupełnia automat; nie edytować ręcznie)
 docs/                      INDEKS.md (generowany), CHANGELOG.md
-tools/                     make_cm_data.py, update_history.py, update_colors.py, update_printings.py, make_index.py, smoke-test.js, test-boxes-undo-chart.js
+tools/                     make_cm_data.py, update_history.py, update_colors.py, update_printings.py, update_top_decks.py, make_index.py, smoke-test.js, test-boxes-undo-chart.js
 js/                        kod aplikacji (tabela niżej)
 js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 ```
@@ -65,6 +65,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | `37-mobile.js` | Telefon (≤640 px, style w `css/mobile.css`): dolny pasek `.mnav` (`MOB_TABS`, klika istniejące `.tab[data-tab]`), arkusz „Więcej” `.msheet` (`mobSheet`), przycisk „Filtry i sortowanie” `mobFilt` (Kolekcja `.colfl`, The Best `#bsf`; klasa `.mfwrap/.mfopen`), rozwijanie `p.sub`, start w Kolekcji przy pierwszej wizycie; okno „Co nowego” `whatsNew` (raz na wersję `WN_VER`, znacznik `cp_wn`, tylko gdy są karty w spisie); „Wstecz” zamyka okna `.artov` i arkusz (pushState/popstate, tylko ≤640 px); „Zainstaluj jako aplikację” `mobInstall` (`beforeinstallprompt` / instrukcja iOS); ✕ w polach wyszukiwania `qxAdd` (`QX_SEL`, owija input w `.qxw`); cały wiersz `.bsrow` w Rynku otwiera szczegóły (klik przekazany do `.bsth`); pasek offline `.offbar`; kropka „cena docelowa” na Kolekcji `mobWishHits`/`.mhit`; siatka 3 w rzędzie `mobDense` (`COLS.dense`); 2.40: przycisk Wstecz/arkusz — przy cofaniu zachowuje bieżący adres (`window.__ignoreHash` pomija jeden `hashchange` w 99-main), Import z arkusza tworzy własne pole pliku i woła `imAllFile`; krótsze placeholdery #bsq/#skadd na ≤640 px |
 | `40-scanner.js`, `41-scanner-video.js` | skaner zdjęć/kamery (Tesseract z CDN) i skaner nagrań; 2.47: `skLive` (podgląd klatki), `skDrawTag`/`skTagThumb` (cena w miejscu nazwy karty), `skPriceTxt` |
 | `38-decks.js` | Konto → Talie (`#/konto/talie`): talie z prawdziwych kart w `SETT.pdecks` (`renderDecks`, `pdEditor`, `pdMissing`), import z Afterlife (`pdImport`), kopia do gry (`pdToGame` → `gMissing`/`gMissShow`); 2.49: tekst `pdText`/`pdParse`/`pdPaste`, link `pdLink` + `pdFromUrl` (`?talia=`); 2.73/2.75: obrazek PNG z kartami `cardsImage` (talia: `pdImage`, kolekcja: przycisk w Statystykach) |
+| `39-top-decks.js` | Talie → „🏆 Topowe talie”: `TOPD`, `topLoad` (`data/top-decks.json` + wpisy `top` z `data/game-decks.json`), `renderTop` (miniatury), `topDetail` (karty, wyszarzone brakujące), `topBar`, `topBtn` („Stwórz talię” przy 100% → `SETT.pdecks`, pole `top`); wywoływane z `renderDecks` |
 | `50-scene-pack-video.js` | zakładka „Wideo” (`renderPack`), **rejestr scen `scenes`**, obsługa zakładek (`TT_SUB`, `TAB_KEYS`), pętla `loop` |
 | `51-pack-art.js` | **dane**: `PACK_ART` (grafika paczki jako data-URL, 1 długa linia — nie otwieraj) |
 | `51-pack-open.js` | animacja otwierania paczki (`drawOpening`, `drawPack`, `drawBack`, `OPEN_T`) |
@@ -157,7 +158,7 @@ js/vendor/mp4-muxer.js     biblioteka (minified; nie edytować)
 | OCR | Tesseract.js 5.1.1 z `cdn.jsdelivr.net` (`40-scanner.js`) |
 | konta/chmura | Firebase (SDK z `gstatic.com`; projekt `zzzi0ma1-cp-generator`; konfiguracja `FB_DEFAULT` w `70-cloud.js`) |
 
-**Automat** `.github/workflows/prices.yml` (codziennie 05:30 UTC, ręcznie: Actions → „Ceny kart” → Run workflow): pobiera 2 pliki Cardmarket → `tools/make_cm_data.py` zapisuje `js/73-cm-data.js` → `tools/update_history.py` dopisuje `data/price-history.json` → `tools/update_printings.py` zapisuje `data/printings.json` (wydania bez cen) i `data/printing-art.json` (obrazki wydań) → `tools/update_colors.py` uzupełnia `data/card-colors.json` (tylko brakujące karty) → commit. Wymaga: Settings → Actions → General → Workflow permissions = **Read and write**.
+**Automat** `.github/workflows/prices.yml` (codziennie 05:30 UTC, ręcznie: Actions → „Ceny kart” → Run workflow): pobiera 2 pliki Cardmarket → `tools/make_cm_data.py` zapisuje `js/73-cm-data.js` → `tools/update_history.py` dopisuje `data/price-history.json` → `tools/update_printings.py` zapisuje `data/printings.json` (wydania bez cen) i `data/printing-art.json` (obrazki wydań) → `tools/update_colors.py` uzupełnia `data/card-colors.json` (tylko brakujące karty) → `tools/update_top_decks.py` zapisuje `data/top-decks.json` (najczęściej grane talie z ripperdeck.gg: /meta + strony archetypów) → commit. Wymaga: Settings → Actions → General → Workflow permissions = **Read and write**.
 
 ## 9. Model danych (localStorage)
 | Klucz | Zawartość |
