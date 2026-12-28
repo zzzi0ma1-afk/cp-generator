@@ -363,6 +363,8 @@ button.cl-link:hover:not(:disabled){background:transparent;color:#fff;opacity:1}
 @keyframes cdinl{from{transform:translateX(40px);opacity:.3}}@keyframes cdinr{from{transform:translateX(-40px);opacity:.3}}
 /* 1.54: Publiczne - sortowanie, udostępnianie, wyróżniony profil z linku */
 .pubsort{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;max-width:340px;margin:6px 0 0;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:#9d946f}.pubsort select{flex:1;width:auto;min-width:0}
+/* 1.0234: konta niepubliczne w „Publiczne” (tylko właściciel, 36a-private.js) */
+.privsec a{color:var(--y)}.privbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 10px;padding:10px 12px;border:1px dashed var(--line)}.privbar .mini{margin:0}.privsec{margin-top:26px}.privsec h3{margin:0 0 4px}.privw .accban{border-left-color:#9d946f}.privtag{margin-left:10px;font-size:13px;padding:2px 8px;border:1px solid #9d946f;color:#c9bf95;vertical-align:middle;letter-spacing:.06em}
 .pubsh{margin:8px 0 0 8px}.pubw.pubhi .accban{box-shadow:0 0 0 2px var(--y),0 0 22px rgba(252,238,10,.35)}
 @media(max-width:640px){.pubsh{margin:8px 0 0}}
 /* 1.55: pasek postępu kolekcji w banerze profilu */

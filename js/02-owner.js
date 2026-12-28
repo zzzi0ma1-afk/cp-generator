@@ -18,7 +18,7 @@ function ownSet(ok){
   const was=IS_OWNER;IS_OWNER=ok;
   try{ok?localStorage.setItem('cp_own','1'):localStorage.removeItem('cp_own')}catch(e){}
   document.documentElement.classList.toggle('owner',ok);
-  if(!ok)ownLeave();
+  if(!ok){ownLeave();try{privReset()}catch(e){}}
   if(was!==ok){try{renderD()}catch(e){}try{mobSync()}catch(e){}}
 }
 // zwykły użytkownik nie może zostać na zakładce właściciela

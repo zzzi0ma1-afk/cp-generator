@@ -1,5 +1,5 @@
 rules_version = '2';
-// CP Generator — reguły Firestore (2.37). Wklej całość w Firebase → Firestore Database → Rules → Publish.
+// CP Generator — reguły Firestore (1.0234). Wklej całość w Firebase → Firestore Database → Rules → Publish.
 // Właściciel: UID z listy (Konto → Ustawienia konta → „Twój UID”) ALBO zweryfikowany e-mail o podanym skrócie SHA-256.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -18,9 +18,14 @@ service cloud.firestore {
                    'moderator', 'mod', 'support', 'cpgenerator', 'cp generator', 'cp-generator'];
     }
 
-    // prywatne dane kolekcji — tylko właściciel konta
+    // prywatne dane kolekcji — czyta i zapisuje właściciel konta; właściciel strony może je tylko czytać (1.0234)
     match /users/{uid}/{document=**} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read: if isOwner();
+    }
+    // 1.0234: lista wszystkich kont dla właściciela strony (zapytanie po grupie kolekcji „m” = ustawienia i paczki)
+    match /{path=**}/m/{id} {
+      allow read: if isOwner();
     }
 
     // nicki: dokument nicks/{nick małymi literami} = { uid } — nick może mieć tylko jedna osoba

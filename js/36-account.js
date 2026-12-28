@@ -140,6 +140,7 @@ async function renderPublic(){
   pq.addEventListener('input',pqf);
   root.append(el('div',{class:'pubtools'},el('label',{class:'pubsort'},'Sortuj ',sel),el('label',{class:'pubq'},pq)),el('p',{class:'tl pubnone',hidden:'',text:'Brak profilu o takim nicku.'}));
   setTimeout(pqf,0);window.PUB_F=pqf;
+  if(IS_OWNER)root.append(privBar());   // 1.0234: podgląd kont niepublicznych (36a-private.js)
   const list=el('div',{class:'publist'});root.append(list);
   const a=accGet(),uid=CL.user&&CL.user.uid;
   if(!a.pub)list.append(el('div',{class:'pubcta'},el('span',{text:'Twojego profilu tu jeszcze nie ma. Pokaż kolekcję innym i znajdź osoby do wymiany.'}),el('button',{type:'button',class:'mini',text:'Włącz profil publiczny →',onclick:()=>{const tb=document.querySelector('.tab[data-tab="data"]');if(tb)tb.click();ktShow('acc');window.scrollTo(0,0)}})));   // 1.98
@@ -158,6 +159,7 @@ async function renderPublic(){
     arr.forEach(([id,d])=>{list.append(pubCard(d,false,id));n++});
     {const own=a.pub&&a.dk?[[uid,{dk:pubDecks()}]]:[];const pt=pubTopCards(own.concat(arr));if(pt)list.after(pt)}   // 2.93try{window.PUB_F&&window.PUB_F()}catch(e){}
     if(want){const w=list.querySelector('[data-u="'+CSS.escape(want)+'"]');if(w){w.classList.add('pubhi');setTimeout(()=>smoothEl?smoothEl(w,80):w.scrollIntoView(),100)}}
+    if(IS_OWNER&&PRIV.on&&list.isConnected)root.append(privList(new Set(arr.map(x=>x[0]).concat(uid||[]))));
     note.textContent=n||list.children.length?'':'Nikt jeszcze nie udostępnił profilu. Włącz „Konto publiczne” w Konto → Ustawienia konta.';
   }catch(e){note.textContent='Nie udało się wczytać profili innych osób ('+(e.code||e.message)+').'}
 }
@@ -165,7 +167,7 @@ document.addEventListener('DOMContentLoaded',()=>{try{accTabBtn()}catch(e){}});
 
 function pubMyCnt(){const m={};D.entries.forEach(e=>{if(e.slug)m[e.slug]=(m[e.slug]||0)+1});return m}
 // 2.54: talie do profilu publicznego (maks. 6, w zwartej postaci: [nazwa, legendy, [[karta, kopie]…]])
-function pubDecks(){if(typeof pdList!=='function')return null;return pdList().slice(0,6).map(d=>{const n={};d.cards.forEach(s=>n[s]=(n[s]||0)+1);return JSON.stringify([String(d.name||'Talia').slice(0,60),d.legends.slice(0,3),Object.entries(n)])})}
+function pubDecks(l){if(!l&&typeof pdList!=='function')return null;return (l||pdList()).slice(0,6).map(d=>{const n={};d.cards.forEach(s=>n[s]=(n[s]||0)+1);return JSON.stringify([String(d.name||'Talia').slice(0,60),d.legends.slice(0,3),Object.entries(n)])})}
 // 2.93: „Najczęściej w taliach społeczności” - karty z opublikowanych talii (pole dk w profilach publicznych)
 function pubTopCards(arr){try{const cnt={},leg={};let nd=0;
   arr.forEach(([,d])=>(d.dk||[]).forEach(js=>{try{const[,L,C]=JSON.parse(js);nd++;const seen=new Set();(L||[]).forEach(s=>{if(bySlug[s]&&!seen.has(s)){seen.add(s);leg[s]=(leg[s]||0)+1}});(C||[]).forEach(([s])=>{if(bySlug[s]&&!seen.has(s)){seen.add(s);cnt[s]=(cnt[s]||0)+1}})}catch(e){}}));
